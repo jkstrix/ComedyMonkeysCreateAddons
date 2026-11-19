@@ -41,14 +41,41 @@ public class TradeBotStationScreen extends AbstractSimiScreen {
 	private static final int SPRITES_V = H + 4, GAUGE_U = 0, CROSS_U = 60, CROSS_HOVER_U = 70;
 
 	private final BlockPos pos;
+	/** What a full charge is (a server setting), as it opened or as a recording kept it. */
+	private final int fullCharge;
+	/** Drawn in a Dailies recording's playback: it takes no part in play and sends nothing. */
+	private final boolean playback;
 
-	private TradeBotStationScreen(BlockPos pos) {
+	private TradeBotStationScreen(BlockPos pos, int fullCharge, boolean playback) {
 		super(Component.translatable("block." + ComedyMonkeysCreateAddons.MOD_ID + ".trade_bot"));
 		this.pos = pos;
+		this.fullCharge = fullCharge;
+		this.playback = playback;
 	}
 
 	public static void open(BlockPos pos) {
-		Minecraft.getInstance().setScreen(new TradeBotStationScreen(pos));
+		Minecraft.getInstance().setScreen(new TradeBotStationScreen(pos, CMConfig.SERVER.tradeBotFullCharge(), false));
+	}
+
+	/**
+	 * The screen as a Dailies recording holds it, for its playback: it reads the station at {@code pos} in the playback
+	 * world, as the recording has it at each moment. Sends nothing, and never closes itself.
+	 */
+	public static TradeBotStationScreen readOnly(BlockPos pos, int fullCharge) {
+		return new TradeBotStationScreen(pos, fullCharge, true);
+	}
+
+	public BlockPos pos() {
+		return pos;
+	}
+
+	public int fullCharge() {
+		return fullCharge;
+	}
+
+	/** Where its window starts on the screen, as {x, y} (Dailies keeps the recorded pointer from there). */
+	public int[] corner() {
+		return new int[] {guiLeft, guiTop};
 	}
 
 	@Nullable
@@ -66,7 +93,7 @@ public class TradeBotStationScreen extends AbstractSimiScreen {
 	@Override
 	public void tick() {
 		super.tick();
-		if (station() == null)
+		if (station() == null && !playback)
 			onClose(); // the station's gone (packed up, or out of range)
 	}
 
@@ -82,7 +109,7 @@ public class TradeBotStationScreen extends AbstractSimiScreen {
 		// status and charge
 		// status on the left, his charge as a number on the right of the same line, and the gauge beside it
 		graphics.drawString(font, statusText(station), x + STATUS_X + 4, y + STATUS_Y + 3, GuiKit.TEXT, false);
-		float charge = Mth.clamp((float) station.botCharge() / CMConfig.SERVER.tradeBotFullCharge(), 0, 1);
+		float charge = Mth.clamp((float) station.botCharge() / Math.max(1, fullCharge), 0, 1);
 		String percent = Math.round(charge * 100) + "%";
 		graphics.drawString(font, percent, x + GAUGE_X - 6 - font.width(percent), y + STATUS_Y + 3, GuiKit.LABEL, false);
 		graphics.blit(BACKGROUND, x + GAUGE_X + 1, y + GAUGE_Y + 1, GAUGE_U, SPRITES_V, Math.round(GAUGE_W * charge), 12);
@@ -143,7 +170,7 @@ public class TradeBotStationScreen extends AbstractSimiScreen {
 	@Override
 	public boolean mouseClicked(double mouseX, double mouseY, int button) {
 		TradeBotStationBlockEntity station = station();
-		if (button == 0 && station != null) {
+		if (button == 0 && station != null && !playback) {
 			List<BlockPos> inputs = station.inputPositions();
 			for (int i = 0; i < inputs.size() && i < ROW_Y.length; i++)
 				if (overCross(ROW_Y[i], mouseX, mouseY))

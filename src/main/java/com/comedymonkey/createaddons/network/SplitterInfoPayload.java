@@ -93,7 +93,14 @@ public record SplitterInfoPayload(BlockPos pos, List<Row> rows, int has, int wan
 		return TYPE;
 	}
 
+	/**
+	 * Opens the Splitter's screen. Not while a Dailies recording plays back, which hands this message back as it was
+	 * recorded: there the screen is drawn from the recording instead, as the recorder had it (client/dailies).
+	 */
 	public static void handle(SplitterInfoPayload payload, IPayloadContext context) {
-		context.enqueueWork(() -> com.comedymonkey.createaddons.client.SplitterScreen.open(payload));
+		context.enqueueWork(() -> {
+			if (!com.comedymonkey.createaddons.client.DailiesPlayback.active())
+				com.comedymonkey.createaddons.client.SplitterScreen.open(payload);
+		});
 	}
 }

@@ -45,10 +45,17 @@ public final class TradeBotLinkPicking {
 		return station != null;
 	}
 
+	/** Stops picking, as walking out of his range does (Dailies' display test stops it before its next display). */
+	public static void stop() {
+		if (station == null)
+			return;
+		PacketDistributor.sendToServer(new TradeBotStationPayload(station, TradeBotStationPayload.Action.STOP_PICKING, station));
+		station = null;
+	}
+
 	private static void finish() {
 		station = null;
-		Minecraft mc = Minecraft.getInstance();
-		mc.gui.setOverlayMessage(Component.translatable("message.comedymonkeysaddons.trade_bot.picking_done"), false);
+		com.comedymonkey.createaddons.client.StatusLine.show(Component.translatable("message.comedymonkeysaddons.trade_bot.picking_done"));
 	}
 
 	public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
@@ -116,6 +123,6 @@ public final class TradeBotLinkPicking {
 	}
 
 	private static void hint() {
-		Minecraft.getInstance().gui.setOverlayMessage(Component.translatable("message.comedymonkeysaddons.trade_bot.picking"), false);
+		com.comedymonkey.createaddons.client.StatusLine.show(Component.translatable("message.comedymonkeysaddons.trade_bot.picking"));
 	}
 }

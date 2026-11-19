@@ -6,7 +6,6 @@ import java.util.Locale;
 import java.util.TreeSet;
 
 import com.comedymonkey.createaddons.ComedyMonkeysCreateAddons;
-import com.comedymonkey.createaddons.config.CMConfig;
 import com.comedymonkey.createaddons.content.electric.ElectricMotorBlockEntity;
 import com.comedymonkey.createaddons.network.MotorSettingsPayload;
 import com.simibubi.create.foundation.gui.AllIcons;
@@ -36,43 +35,66 @@ public class ElectricMotorScreen extends AbstractSimiScreen {
 	private static final int TEXT = 0xD8D2C4, TEAL = 0x8FD6CC;
 
 	private final BlockPos pos;
+	/** The server's power settings it reads out with, as it opened (or as a recording kept them). */
+	private final PowerRates rates;
 	private final int[] stresses;
 	private int speed;
 	private int stress;
 	private boolean reversed;
+	/** Drawn in a Dailies recording's playback: it takes no part in play and sends nothing. */
+	private final boolean playback;
 	private IconButton direction;
 
-	private ElectricMotorScreen(BlockPos pos, ElectricMotorBlockEntity motor) {
+	private ElectricMotorScreen(BlockPos pos, int speed, int stress, boolean reversed, PowerRates rates, boolean playback) {
 		super(Component.translatable("block." + ComedyMonkeysCreateAddons.MOD_ID + ".electric_motor"));
 		this.pos = pos;
-		this.stresses = stressSteps();
-		this.speed = nearest(SPEEDS, motor.getSpeedSetting());
-		this.stress = nearest(stresses, motor.getStressSetting());
-		this.reversed = motor.isReversed();
+		this.rates = rates;
+		this.stresses = stressSteps(rates);
+		this.speed = nearest(SPEEDS, speed);
+		this.stress = nearest(stresses, stress);
+		this.reversed = reversed;
+		this.playback = playback;
 	}
 
 	public static void open(BlockPos pos) {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.level != null && mc.level.getBlockEntity(pos) instanceof ElectricMotorBlockEntity motor)
-			mc.setScreen(new ElectricMotorScreen(pos, motor));
+			mc.setScreen(new ElectricMotorScreen(pos, motor.getSpeedSetting(), motor.getStressSetting(), motor.isReversed(), PowerRates.current(), false));
 	}
 
-	/** One Lava Generator's worth of stress, from the config (the motor draws FE per SU). */
-	private static double generatorStress() {
-		return CMConfig.SERVER.generatorFePerTick() / Math.max(1e-6, CMConfig.SERVER.motorFePerStress());
+	/** The screen as a Dailies recording holds it, for its playback: it sends nothing when it closes. */
+	public static ElectricMotorScreen readOnly(int speed, int stress, boolean reversed, PowerRates rates) {
+		return new ElectricMotorScreen(BlockPos.ZERO, speed, stress, reversed, rates, true);
 	}
 
-	private static double turbineStress() {
-		return CMConfig.SERVER.turbineFePerTick() / Math.max(1e-6, CMConfig.SERVER.motorFePerStress());
+	public int speed() {
+		return speed;
+	}
+
+	public int stress() {
+		return stress;
+	}
+
+	public boolean reversed() {
+		return reversed;
+	}
+
+	public PowerRates rates() {
+		return rates;
+	}
+
+	/** Where its window starts on the screen, as {x, y} (Dailies keeps the recorded pointer from there). */
+	public int[] corner() {
+		return new int[] {guiLeft, guiTop};
 	}
 
 	/** Quarter and half a generator, whole generators, a turbine, and the motor's most. */
-	private static int[] stressSteps() {
-		int max = ElectricMotorBlockEntity.maxStress(), step = ElectricMotorBlockEntity.STRESS_STEP;
+	private static int[] stressSteps(PowerRates rates) {
+		int max = rates.maxStress(), step = ElectricMotorBlockEntity.STRESS_STEP;
 		TreeSet<Integer> steps = new TreeSet<>();
 		for (double n : new double[] {0.25, 0.5, 1, 2, 3, 4, 6, 8, 12})
-			steps.add((int) Math.round(generatorStress() * n / step) * step);
-		steps.add((int) Math.round(turbineStress() / step) * step);
+			steps.add((int) Math.round(rates.generatorStress() * n / step) * step);
+		steps.add((int) Math.round(rates.turbineStress() / step) * step);
 		steps.add(max / step * step);
 		return steps.stream().filter(s -> s >= step && s <= max).mapToInt(Integer::intValue).toArray();
 	}
@@ -151,33 +173,34 @@ public class ElectricMotorScreen extends AbstractSimiScreen {
 		graphics.drawString(font, tr("stress_label"), x + 12, y + 54, TEXT, true);
 		graphics.drawString(font, tr("direction_label"), x + 12, y + 78, TEXT, true);
 		graphics.drawString(font, directionName(), x + 110, y + 78, TEXT, true);
-		graphics.drawString(font, tr("usage", String.format(Locale.ROOT, "%,.0f", ElectricMotorBlockEntity.usageFor(stress))),
+		graphics.drawString(font, tr("usage", String.format(Locale.ROOT, "%,.0f", rates.motorUsage(stress))),
 			x + 16, y + 103, TEAL, true);
 		graphics.drawString(font, supplyNeeded(), x + 16, y + 113, TEXT, true);
 	}
 
 	/** "1 Lava Generator", "1/2 a Lava Generator", "1 Geothermal Turbine"... */
 	private Component supplyNeeded() {
-		int turbine = (int) Math.round(turbineStress() / ElectricMotorBlockEntity.STRESS_STEP) * ElectricMotorBlockEntity.STRESS_STEP;
+		int turbine = (int) Math.round(rates.turbineStress() / ElectricMotorBlockEntity.STRESS_STEP) * ElectricMotorBlockEntity.STRESS_STEP;
 		if (stress == turbine)
 			return tr("supply_turbine");
-		double generators = stress / generatorStress();
+		double generators = stress / rates.generatorStress();
 		if (Math.abs(generators - 0.25) < 0.01)
 			return tr("supply_quarter");
 		if (Math.abs(generators - 0.5) < 0.01)
 			return tr("supply_half");
 		if (stress > turbine)
-			return tr("supply_more", String.format(Locale.ROOT, "%.1f", stress / turbineStress()));
+			return tr("supply_more", String.format(Locale.ROOT, "%.1f", stress / rates.turbineStress()));
 		long whole = Math.round(generators);
 		String count = Math.abs(generators - whole) < 0.01 ? String.valueOf(whole) : String.format(Locale.ROOT, "%.1f", generators);
 		if (generators >= 4)
-			return tr("supply_many_turbine", count, Math.round(100 * stress / turbineStress()));
+			return tr("supply_many_turbine", count, Math.round(100 * stress / rates.turbineStress()));
 		return tr(whole == 1 ? "supply_one" : "supply_many", count);
 	}
 
 	@Override
 	public void onClose() {
-		PacketDistributor.sendToServer(new MotorSettingsPayload(pos, speed, stress, reversed));
+		if (!playback)
+			PacketDistributor.sendToServer(new MotorSettingsPayload(pos, speed, stress, reversed));
 		super.onClose();
 	}
 }

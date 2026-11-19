@@ -1,6 +1,8 @@
 package com.comedymonkey.createaddons.client;
 
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
@@ -43,9 +45,18 @@ public final class QuickTransferControls {
 	private QuickTransferControls() {}
 
 	public static void onScreenInit(ScreenEvent.Init.Post event) {
-		if (!(event.getScreen() instanceof AbstractContainerScreen<?> screen) || !(screen.getMenu() instanceof QuickTransferMenu quick)
-			|| quick.firstPlayerSlot() >= screen.getMenu().slots.size())
-			return;
+		if (event.getScreen() instanceof AbstractContainerScreen<?> screen)
+			for (Button button : make(screen, false))
+				event.addListener(button);
+	}
+
+	/**
+	 * The buttons for a screen of ours with a player inventory, none for any other screen. In a Dailies recording's
+	 * playback ({@code playback}) they are only drawn, as the recorder saw them: they send nothing.
+	 */
+	public static List<Button> make(AbstractContainerScreen<?> screen, boolean playback) {
+		if (!(screen.getMenu() instanceof QuickTransferMenu quick) || quick.firstPlayerSlot() >= screen.getMenu().slots.size())
+			return List.of();
 		// The inventory panel, found from its first slot
 		Slot first = screen.getMenu().slots.get(quick.firstPlayerSlot());
 		int panelLeft = screen.getGuiLeft() + first.x - 8;
@@ -53,23 +64,36 @@ public final class QuickTransferControls {
 		int right = panelLeft + MenuLayout.INVENTORY_WIDTH - 7;
 		int y = panelTop + 3;
 		int containerId = screen.getMenu().containerId;
+		List<Button> buttons = new ArrayList<>();
 		// Machines that only hand out their output get just the two take buttons
 		int from = quick.allowsQuickTransferIn() ? 0 : 2;
 		for (int i = from; i < BUTTONS.length; i++) {
 			Action action = BUTTONS[i];
-			int u = SPRITE_U[i];
-			Button button = new Button(right - (BUTTONS.length - i) * (SIZE + 1), y, SIZE, SIZE, Component.empty(),
-				b -> PacketDistributor.sendToServer(new QuickTransferPayload(containerId, action, -1)), narration -> narration.get()) {
-				@Override
-				protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-					graphics.blit(GuiKit.WIDGETS, getX(), getY(), u, isHoveredOrFocused() ? SPRITE_HOVER_V : SPRITE_V, SIZE, SIZE);
-				}
-			};
+			Button button = new QuickButton(right - (BUTTONS.length - i) * (SIZE + 1), y, SPRITE_U[i], b -> {
+				if (!playback)
+					PacketDistributor.sendToServer(new QuickTransferPayload(containerId, action, -1));
+			});
 			String key = ComedyMonkeysCreateAddons.MOD_ID + ".gui.quick_transfer." + action.name().toLowerCase(Locale.ROOT);
 			button.setTooltip(Tooltip.create(Component.translatable(key).append("\n")
 				.append(Component.translatable(ComedyMonkeysCreateAddons.MOD_ID + ".gui.quick_transfer.wheel")
 					.withStyle(ChatFormatting.GRAY))));
-			event.addListener(button);
+			buttons.add(button);
+		}
+		return buttons;
+	}
+
+	/** One of the quick move buttons, a class of its own so a screen can tell whether it has them. */
+	public static final class QuickButton extends Button {
+		private final int u;
+
+		private QuickButton(int x, int y, int u, OnPress press) {
+			super(x, y, SIZE, SIZE, Component.empty(), press, narration -> narration.get());
+			this.u = u;
+		}
+
+		@Override
+		protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+			graphics.blit(GuiKit.WIDGETS, getX(), getY(), u, isHoveredOrFocused() ? SPRITE_HOVER_V : SPRITE_V, SIZE, SIZE);
 		}
 	}
 

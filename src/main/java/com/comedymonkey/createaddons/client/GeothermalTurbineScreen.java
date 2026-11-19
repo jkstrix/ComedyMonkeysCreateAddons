@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.Locale;
 
 import com.comedymonkey.createaddons.ComedyMonkeysCreateAddons;
-import com.comedymonkey.createaddons.config.CMConfig;
 import com.comedymonkey.createaddons.content.electric.GeothermalControllerBlockEntity;
 import com.comedymonkey.createaddons.network.TurbineSettingsPayload;
 import com.simibubi.create.foundation.gui.AllIcons;
@@ -33,27 +32,56 @@ public class GeothermalTurbineScreen extends AbstractSimiScreen {
 	private static final int TEXT = 0xD8D2C4, TEAL = 0x8FD6CC;
 
 	private final BlockPos pos;
+	/** The server's power settings it reads out with, as it opened (or as a recording kept them). */
+	private final PowerRates rates;
 	/** Tenths of full output, 1 to 10, and as it was when opened. */
 	private int tenths;
 	private final int opened;
+	/** Drawn in a Dailies recording's playback: it takes no part in play and sends nothing. */
+	private final boolean playback;
 
-	private GeothermalTurbineScreen(BlockPos pos, GeothermalControllerBlockEntity turbine) {
+	private GeothermalTurbineScreen(BlockPos pos, int opened, int tenths, PowerRates rates, boolean playback) {
 		super(Component.translatable("block." + ComedyMonkeysCreateAddons.MOD_ID + ".geothermal_controller"));
 		this.pos = pos;
-		this.tenths = this.opened = turbine.outputTenths();
+		this.rates = rates;
+		this.opened = opened;
+		this.tenths = tenths;
+		this.playback = playback;
 	}
 
 	public static void open(BlockPos pos) {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.level != null && mc.level.getBlockEntity(pos) instanceof GeothermalControllerBlockEntity turbine)
-			mc.setScreen(new GeothermalTurbineScreen(pos, turbine));
+			mc.setScreen(new GeothermalTurbineScreen(pos, turbine.outputTenths(), turbine.outputTenths(), PowerRates.current(), false));
 	}
 
-	private static int full() {
-		return Math.max(0, CMConfig.SERVER.turbineFePerTick());
+	/** The screen as a Dailies recording holds it, for its playback: what it opened at, what it's set to now. Sends nothing. */
+	public static GeothermalTurbineScreen readOnly(int opened, int tenths, PowerRates rates) {
+		return new GeothermalTurbineScreen(BlockPos.ZERO, opened, Math.max(1, Math.min(STEPS, tenths)), rates, true);
 	}
 
-	private static int fe(int tenths) {
+	public int opened() {
+		return opened;
+	}
+
+	public int tenths() {
+		return tenths;
+	}
+
+	public PowerRates rates() {
+		return rates;
+	}
+
+	/** Where its window starts on the screen, as {x, y} (Dailies keeps the recorded pointer from there). */
+	public int[] corner() {
+		return new int[] {guiLeft, guiTop};
+	}
+
+	private int full() {
+		return Math.max(0, rates.turbineFe());
+	}
+
+	private int fe(int tenths) {
 		return (int) Math.round(full() * tenths / (double) STEPS);
 	}
 
@@ -95,14 +123,14 @@ public class GeothermalTurbineScreen extends AbstractSimiScreen {
 		graphics.drawString(font, tr("power_label"), x + 12, y + 32, TEXT, true);
 		double share = tenths / (double) STEPS;
 		graphics.drawString(font, tr("makes", n(fe(tenths))), x + 16, y + 61, TEAL, true);
-		graphics.drawString(font, tr("burns", n(CMConfig.SERVER.turbineLavaPerSecond() * share), n(CMConfig.SERVER.turbineWaterPerSecond() * share)),
+		graphics.drawString(font, tr("burns", n(rates.turbineLava() * share), n(rates.turbineWater() * share)),
 			x + 16, y + 72, TEXT, true);
-		graphics.drawString(font, tr("worth", n(fe(tenths) / (double) Math.max(1, CMConfig.SERVER.generatorFePerTick()))), x + 16, y + 83, TEXT, true);
+		graphics.drawString(font, tr("worth", n(fe(tenths) / (double) Math.max(1, rates.generatorFe()))), x + 16, y + 83, TEXT, true);
 	}
 
 	@Override
 	public void onClose() {
-		if (tenths != opened)
+		if (tenths != opened && !playback)
 			PacketDistributor.sendToServer(new TurbineSettingsPayload(pos, tenths));
 		super.onClose();
 	}

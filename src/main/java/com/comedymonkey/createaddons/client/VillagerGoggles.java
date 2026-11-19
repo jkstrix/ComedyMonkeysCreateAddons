@@ -90,7 +90,8 @@ public final class VillagerGoggles {
 		Minecraft mc = Minecraft.getInstance();
 		int lookingAt = -1;
 		BlockPos lookingAtStation = null;
-		if (mc.player != null && mc.level != null && !mc.player.isSpectator() && GogglesItem.isWearingGoggles(mc.player)) {
+		// (not in a Dailies recording's playback, where there's no server to ask: it draws the recorder's box itself)
+		if (mc.player != null && mc.level != null && !mc.player.isSpectator() && GogglesItem.isWearingGoggles(mc.player) && !DailiesPlayback.active()) {
 			HitResult hit = mc.hitResult;
 			// (a seated villager is still what the crosshair finds: seats aren't pickable)
 			if (hit instanceof EntityHitResult entityHit && entityHit.getEntity() instanceof Villager v)
@@ -131,16 +132,28 @@ public final class VillagerGoggles {
 	// ---- the goggle box
 
 	private static void draw(GuiGraphics graphics, DeltaTracker delta) {
+		Shown shown = shown();
+		if (shown != null)
+			paint(graphics, shown, delta.getGameTimeDeltaPartialTick(false));
+	}
+
+	/**
+	 * What the goggle box shows now: its lines (the first left room for the goggles drawn over its start), the trades
+	 * listed on Shift, and how long it has been looked at, for its fade; null while it shows nothing. Dailies' recordings
+	 * keep it as this (client/dailies).
+	 */
+	@Nullable
+	public static Shown shown() {
 		Minecraft mc = Minecraft.getInstance();
 		WorkstationViewPayload v = view;
 		if (v == null || mc.level == null || mc.player == null || mc.options.hideGui || mc.gameMode == null
 			|| mc.gameMode.getPlayerMode() == GameType.SPECTATOR)
-			return;
+			return null;
 		List<Component> lines = new ArrayList<>();
 		List<MerchantOffer> trades = List.of();
 		if (v.aboutVillager()) {
 			if (!(mc.level.getEntity(v.villager()) instanceof Villager villager))
-				return;
+				return null;
 			villagerLines(mc, villager, v, lines);
 			if (!v.offers().isEmpty()) {
 				if (Screen.hasShiftDown())
@@ -152,10 +165,19 @@ public final class VillagerGoggles {
 		} else
 			stationLines(mc, v, lines);
 		if (lines.isEmpty())
-			return;
+			return null;
 		// the title leaves room for the goggles drawn over its start, as Create's own boxes do
 		lines.set(0, Component.literal("    ").append(lines.get(0)));
+		return new Shown(lines, trades, hoverTicks);
+	}
 
+	/** Draws a goggle box, the player's own or one a Dailies recording kept, where Create's own goggle box goes. */
+	public static void paint(GuiGraphics graphics, Shown shown, float partialTick) {
+		Minecraft mc = Minecraft.getInstance();
+		List<Component> lines = shown.lines();
+		List<MerchantOffer> trades = shown.trades();
+		if (lines.isEmpty())
+			return;
 		Font font = mc.font;
 		int width = 0;
 		for (Component line : lines)
@@ -171,7 +193,7 @@ public final class VillagerGoggles {
 		int posY = Math.min(screenHeight / 2 + cfg.overlayOffsetY.get(), screenHeight - height - 20);
 		int x = posX + 12, y = Mth.clamp(posY - 12, 4, Math.max(4, screenHeight - height - 4));
 
-		float fade = Mth.clamp((hoverTicks + delta.getGameTimeDeltaPartialTick(false)) / 24f, 0, 1);
+		float fade = Mth.clamp((shown.hoverTicks() + partialTick) / 24f, 0, 1);
 		boolean custom = cfg.overlayCustomColor.get();
 		Color background = custom ? new Color(cfg.overlayBackgroundColor.get()) : BoxElement.COLOR_VANILLA_BACKGROUND.copy().scaleAlpha(.75f);
 		Color borderTop = custom ? new Color(cfg.overlayBorderColorTop.get()) : BoxElement.COLOR_VANILLA_BORDER.getFirst().copy();
@@ -199,6 +221,9 @@ public final class VillagerGoggles {
 		}
 		graphics.pose().popPose();
 	}
+
+	/** A goggle box's content: its lines, the trades listed under them, and the ticks it has been looked at. */
+	public record Shown(List<Component> lines, List<MerchantOffer> trades, int hoverTicks) {}
 
 	private static void villagerLines(Minecraft mc, Villager villager, WorkstationViewPayload v, List<Component> lines) {
 		VillagerData data = villager.getVillagerData();

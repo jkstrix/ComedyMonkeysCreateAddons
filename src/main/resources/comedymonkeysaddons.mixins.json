@@ -27,7 +27,9 @@
     "VeilRenderSystemMixin",
     "FlywheelSourceFileMixin",
     "LevelRendererVeilFlywheelMixin",
-    "GoggleOverlayRendererMixin"
+    "GoggleOverlayRendererMixin",
+    "ScreenWidgetsAccessor",
+    "GuiOverlayMessageAccessor"
   ],
   "injectors": {
     "defaultRequire": 0

@@ -46,16 +46,50 @@ public class TradeMasterStationScreen extends AbstractSimiScreen {
 	private static final int THUMB = 0xFF4E4A44, THUMB_TOP = 0xFF615C55, THUMB_EDGE = 0xFF2A2622;
 
 	private final BlockPos pos;
+	/** What a full charge is (a server setting), as it opened or as a recording kept it. */
+	private final int fullCharge;
+	/** Drawn in a Dailies recording's playback: it takes no part in play and sends nothing. */
+	private final boolean playback;
 	/** The first of the other gauges shown. */
 	private int scroll;
 
-	private TradeMasterStationScreen(BlockPos pos) {
+	private TradeMasterStationScreen(BlockPos pos, int fullCharge, int scroll, boolean playback) {
 		super(Component.translatable("block." + ComedyMonkeysCreateAddons.MOD_ID + ".trade_master"));
 		this.pos = pos;
+		this.fullCharge = fullCharge;
+		this.scroll = scroll;
+		this.playback = playback;
 	}
 
 	public static void open(BlockPos pos) {
-		Minecraft.getInstance().setScreen(new TradeMasterStationScreen(pos));
+		Minecraft.getInstance().setScreen(new TradeMasterStationScreen(pos, CMConfig.SERVER.tradeBotFullCharge(), 0, false));
+	}
+
+	/**
+	 * The screen as a Dailies recording holds it, for its playback: it reads the station at {@code pos} in the playback
+	 * world, as the recording has it at each moment, with the list scrolled as the recorder had it. Sends nothing, and
+	 * never closes itself.
+	 */
+	public static TradeMasterStationScreen readOnly(BlockPos pos, int fullCharge, int scroll) {
+		return new TradeMasterStationScreen(pos, fullCharge, Math.max(0, scroll), true);
+	}
+
+	public BlockPos pos() {
+		return pos;
+	}
+
+	public int fullCharge() {
+		return fullCharge;
+	}
+
+	/** The first of the other gauges shown. */
+	public int scroll() {
+		return scroll;
+	}
+
+	/** Where its window starts on the screen, as {x, y} (Dailies keeps the recorded pointer from there). */
+	public int[] corner() {
+		return new int[] {guiLeft, guiTop};
 	}
 
 	@Nullable
@@ -73,7 +107,7 @@ public class TradeMasterStationScreen extends AbstractSimiScreen {
 	@Override
 	public void tick() {
 		super.tick();
-		if (station() == null)
+		if (station() == null && !playback)
 			onClose(); // the station's gone (packed up, or out of range)
 	}
 
@@ -89,7 +123,7 @@ public class TradeMasterStationScreen extends AbstractSimiScreen {
 
 		// status on the left, his charge as a number on the right of the same line, and the gauge beside it
 		graphics.drawString(font, statusText(station, status), x + STATUS_X + 4, y + STATUS_Y + 3, GuiKit.TEXT, false);
-		float charge = Mth.clamp((float) station.botCharge() / CMConfig.SERVER.tradeBotFullCharge(), 0, 1);
+		float charge = Mth.clamp((float) station.botCharge() / Math.max(1, fullCharge), 0, 1);
 		String percent = Math.round(charge * 100) + "%";
 		graphics.drawString(font, percent, x + GAUGE_X - 6 - font.width(percent), y + STATUS_Y + 3, GuiKit.LABEL, false);
 		graphics.blit(BACKGROUND, x + GAUGE_X + 1, y + GAUGE_Y + 1, GAUGE_U, SPRITES_V, Math.round(GAUGE_W * charge), 12);
@@ -201,7 +235,7 @@ public class TradeMasterStationScreen extends AbstractSimiScreen {
 
 	@Override
 	public boolean mouseClicked(double mouseX, double mouseY, int button) {
-		if (button == 0 && station() != null && overButton(mouseX, mouseY)) {
+		if (button == 0 && !playback && station() != null && overButton(mouseX, mouseY)) {
 			PacketDistributor.sendToServer(new TradeBotStationPayload(pos, TradeBotStationPayload.Action.CALL_HOME, pos));
 			Minecraft.getInstance().getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(
 				net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK, 1));

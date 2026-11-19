@@ -3,6 +3,7 @@ package com.comedymonkey.createaddons.client.jetpack;
 import java.time.LocalDate;
 import java.time.Month;
 
+import org.jetbrains.annotations.Nullable;
 import org.lwjgl.glfw.GLFW;
 
 import com.comedymonkey.createaddons.ComedyMonkeysCreateAddons;
@@ -214,27 +215,51 @@ public final class JetpackClient {
 
 	/** The wind gauge: the jetpack, a bar of its wind, and what's switched on. */
 	private static void drawGauge(GuiGraphics graphics) {
+		Gauge gauge = gauge();
+		if (gauge != null)
+			drawGauge(graphics, gauge);
+	}
+
+	/**
+	 * The wind gauge as it shows now: the jetpack worn, its wind and what's switched on, where the client config puts it
+	 * and how big; null while it doesn't show. Dailies' recordings keep it as this (client/dailies).
+	 */
+	@Nullable
+	public static Gauge gauge() {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.player == null || mc.options.hideGui || !CMConfig.CLIENT_SPEC.isLoaded() || !CMConfig.CLIENT.jetpackOverlay.get())
-			return;
+			return null;
 		ItemStack jetpack = Jetpacks.worn(mc.player);
 		if (jetpack.isEmpty())
-			return;
+			return null;
 		JetpackState state = mc.player.getData(com.comedymonkey.createaddons.registry.ModAttachments.JETPACK);
-		float scale = (float) (double) CMConfig.CLIENT.jetpackOverlayScale.get();
+		String mode = !state.engine() ? "engine_off" : state.wings() ? "wings" : state.hover() ? "hover" : null;
+		return new Gauge(jetpack, Jetpacks.fill(jetpack), mode, CMConfig.CLIENT.jetpackOverlayX.get(), CMConfig.CLIENT.jetpackOverlayY.get(),
+			(float) (double) CMConfig.CLIENT.jetpackOverlayScale.get());
+	}
+
+	/** Draws a gauge, the player's own or one a Dailies recording kept. */
+	public static void drawGauge(GuiGraphics graphics, Gauge gauge) {
+		Minecraft mc = Minecraft.getInstance();
+		float scale = gauge.scale();
 		int width = 64, height = 20;
-		int x = CMConfig.CLIENT.jetpackOverlayX.get(), y = CMConfig.CLIENT.jetpackOverlayY.get();
+		int x = gauge.x(), y = gauge.y();
 		float px = x >= 0 ? x : graphics.guiWidth() + x - width * scale, py = y >= 0 ? y : graphics.guiHeight() + y - height * scale;
 		graphics.pose().pushPose();
 		graphics.pose().translate(px, py, 0);
 		graphics.pose().scale(scale, scale, 1);
-		graphics.renderItem(jetpack, 0, 0);
-		int fill = Math.round(44 * Jetpacks.fill(jetpack));
+		graphics.renderItem(gauge.jetpack(), 0, 0);
+		int fill = Math.round(44 * gauge.fill());
 		graphics.fill(18, 5, 62, 9, 0xFF1C1E21);
-		graphics.fill(18, 5, 18 + fill, 9, Jetpacks.fill(jetpack) <= 0.1f ? 0xFFA3712A : 0xFF8A949C);
-		String key = !state.engine() ? "engine_off" : state.wings() ? "wings" : state.hover() ? "hover" : null;
-		if (key != null)
-			graphics.drawString(mc.font, Component.translatable(ComedyMonkeysCreateAddons.MOD_ID + ".jetpack.hud." + key), 18, 11, 0xFFB0B0A8, true);
+		graphics.fill(18, 5, 18 + fill, 9, gauge.fill() <= 0.1f ? 0xFFA3712A : 0xFF8A949C);
+		if (gauge.mode() != null)
+			graphics.drawString(mc.font, Component.translatable(ComedyMonkeysCreateAddons.MOD_ID + ".jetpack.hud." + gauge.mode()), 18, 11, 0xFFB0B0A8, true);
 		graphics.pose().popPose();
 	}
+
+	/**
+	 * The wind gauge's content: the jetpack drawn, the share of its wind left (0 to 1), what's switched on ("engine_off",
+	 * "wings", "hover" or null), and its place (negative from the right or bottom) and scale.
+	 */
+	public record Gauge(ItemStack jetpack, float fill, @Nullable String mode, int x, int y, float scale) {}
 }

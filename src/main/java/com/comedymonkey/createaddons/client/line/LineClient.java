@@ -1,5 +1,7 @@
 package com.comedymonkey.createaddons.client.line;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Function;
 
 import com.comedymonkey.createaddons.content.line.LineBlock;
@@ -22,6 +24,7 @@ import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -115,13 +118,22 @@ public final class LineClient {
 		if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS)
 			return;
 		Minecraft mc = Minecraft.getInstance();
-		if (mc.level == null || mc.player == null || !GogglesItem.isWearingGoggles(mc.player) || !holdingLine(mc.player))
-			return;
-		Vec3 cam = event.getCamera().getPosition();
+		List<BlockPos> hidden = hiddenLines();
+		if (!hidden.isEmpty())
+			drawLines(event.getPoseStack(), event.getCamera().getPosition(), mc.level, hidden);
+	}
+
+	/**
+	 * The encased lines the player's goggles show now, nearest chunks first; none unless the goggles are worn and a line
+	 * held. Dailies' recordings keep these (client/dailies). Not in a recording's playback, which draws the recorder's.
+	 */
+	public static List<BlockPos> hiddenLines() {
+		Minecraft mc = Minecraft.getInstance();
+		if (mc.level == null || mc.player == null || !GogglesItem.isWearingGoggles(mc.player) || !holdingLine(mc.player)
+			|| com.comedymonkey.createaddons.client.DailiesPlayback.active())
+			return List.of();
 		BlockPos centre = mc.player.blockPosition();
-		MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
-		VertexConsumer lines = buffers.getBuffer(XrayLines.TYPE);
-		PoseStack ms = event.getPoseStack();
+		List<BlockPos> hidden = new ArrayList<>();
 		int cx = centre.getX() >> 4, cz = centre.getZ() >> 4;
 		for (int x = cx - 1; x <= cx + 1; x++)
 			for (int z = cz - 1; z <= cz + 1; z++) {
@@ -132,16 +144,26 @@ public final class LineClient {
 					if (!(be instanceof LineBlockEntity line) || line.encasing() == null)
 						continue;
 					BlockPos pos = be.getBlockPos();
-					if (pos.distSqr(centre) > OUTLINE_RANGE * OUTLINE_RANGE)
-						continue;
-					if (!(be.getBlockState().getBlock() instanceof LineBlock block))
-						continue;
-					VoxelShape shape = block.lineShape(be.getBlockState(), mc.level, pos);
-					LevelRenderer.renderVoxelShape(ms, lines, shape, pos.getX() - cam.x, pos.getY() - cam.y, pos.getZ() - cam.z,
-						// one colour, the whole line's outline (true would colour each box of the shape differently)
-						0x6f / 255f, 0xb7 / 255f, 0xc4 / 255f, 0.5f, false);
+					if (pos.distSqr(centre) <= OUTLINE_RANGE * OUTLINE_RANGE && be.getBlockState().getBlock() instanceof LineBlock)
+						hidden.add(pos);
 				}
 			}
+		return hidden;
+	}
+
+	/** Outlines these lines through everything, each as its block in this level is shaped now (a gone one is skipped). */
+	public static void drawLines(PoseStack ms, Vec3 cam, Level level, List<BlockPos> lines) {
+		MultiBufferSource.BufferSource buffers = Minecraft.getInstance().renderBuffers().bufferSource();
+		VertexConsumer outlines = buffers.getBuffer(XrayLines.TYPE);
+		for (BlockPos pos : lines) {
+			BlockState state = level.getBlockState(pos);
+			if (!(state.getBlock() instanceof LineBlock block))
+				continue;
+			VoxelShape shape = block.lineShape(state, level, pos);
+			LevelRenderer.renderVoxelShape(ms, outlines, shape, pos.getX() - cam.x, pos.getY() - cam.y, pos.getZ() - cam.z,
+				// one colour, the whole line's outline (true would colour each box of the shape differently)
+				0x6f / 255f, 0xb7 / 255f, 0xc4 / 255f, 0.5f, false);
+		}
 		buffers.endBatch(XrayLines.TYPE);
 	}
 }

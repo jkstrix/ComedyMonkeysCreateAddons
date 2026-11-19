@@ -155,6 +155,22 @@ public class ComedyMonkeysCreateAddonsClient {
 			modBus.addListener(com.comedymonkey.createaddons.compat.pipez.cover.client.CoveredPipeModel::wrapPipes);
 			modBus.addListener(com.comedymonkey.createaddons.compat.pipez.cover.client.PipeCoverClient::registerColors);
 		}
+		registerDailies();
+	}
+
+	/**
+	 * With Dailies installed, our machines' screens, the jetpack's gauge, the villager goggles and the rest go into its
+	 * recordings and are drawn again in playback (client/dailies). Without it nothing of Dailies is touched: the hook
+	 * class is only loaded here, after the check.
+	 */
+	private static void registerDailies() {
+		if (!ModList.get().isLoaded("dailies"))
+			return;
+		try {
+			com.comedymonkey.createaddons.client.dailies.CreateAddonsDailies.register();
+		} catch (LinkageError tooOld) {
+			com.mojang.logging.LogUtils.getLogger().warn("ComedyMonkey's Create Addons: this version of Dailies has no compat API, so our screens are left out of its recordings", tooOld);
+		}
 	}
 
 	/** Trade Bot's clips run on a clock that keeps the server's real pace without jumping when it corrects the time. */

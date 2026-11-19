@@ -94,6 +94,9 @@ repositories {
     }
 }
 
+// The version of Dailies' API jar in libs/
+def dailiesApiVersion = '1.1.0'
+
 configurations {
     sableJar
     // Tests compile against the same optional APIs (Create, Ponder, Pipez, Sable...) as the mod
@@ -112,6 +115,10 @@ var extractSableCompanion = tasks.register('extractSableCompanion', Copy) {
 }
 
 dependencies {
+    // Dailies' compat API, so our screens and overlays are drawn in Dailies' recordings (client/dailies). Only compiled
+    // against, from a copy of Dailies' API jar (its gradlew apiJar) kept in libs/, so it builds anywhere and is never
+    // packed in: the mod runs without Dailies, and touches the hooks only when Dailies is loaded
+    compileOnly files("libs/dailies-api-${dailiesApiVersion}.jar")
     // Create API to compile against
     compileOnly("com.simibubi.create:create-${minecraft_version}:${create_build}:slim") { transitive = false }
     compileOnly("net.createmod.ponder:ponder-neoforge:${ponder_version}") { transitive = false }

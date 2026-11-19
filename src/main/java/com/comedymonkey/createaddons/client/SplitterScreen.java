@@ -37,12 +37,17 @@ public class SplitterScreen extends AbstractSimiScreen {
 	private final byte[] priorities = {1, 1, 1, 1, 1, 1};
 	private final int h;
 	private final ResourceLocation background;
+	/** Drawn in a Dailies recording's playback: it takes no part in play and sends nothing. */
+	private final boolean playback;
 
-	private SplitterScreen(SplitterInfoPayload info) {
+	private SplitterScreen(SplitterInfoPayload info, @Nullable byte[] set, boolean playback) {
 		super(Component.translatable("item." + ComedyMonkeysCreateAddons.MOD_ID + ".splitter"));
 		this.info = info;
+		this.playback = playback;
 		for (SplitterInfoPayload.Row r : info.rows())
 			priorities[r.dir().ordinal()] = (byte) r.priority();
+		if (set != null)
+			System.arraycopy(set, 0, priorities, 0, Math.min(set.length, priorities.length));
 		int rows = Math.max(3, Math.min(4, info.rows().size()));
 		this.h = TOP + rows * ROW + 3 + 24 + 8;
 		this.background = ComedyMonkeysCreateAddons.asResource("textures/gui/splitter_" + rows + ".png");
@@ -50,7 +55,29 @@ public class SplitterScreen extends AbstractSimiScreen {
 
 	public static void open(SplitterInfoPayload info) {
 		if (Minecraft.getInstance().level != null)
-			Minecraft.getInstance().setScreen(new SplitterScreen(info));
+			Minecraft.getInstance().setScreen(new SplitterScreen(info, null, false));
+	}
+
+	/**
+	 * The screen as a Dailies recording holds it, for its playback: what the server said of the splitter, and the
+	 * priorities as they were being set (one a direction). Sends nothing.
+	 */
+	public static SplitterScreen readOnly(SplitterInfoPayload info, byte[] priorities) {
+		return new SplitterScreen(info, priorities, true);
+	}
+
+	public SplitterInfoPayload info() {
+		return info;
+	}
+
+	/** The priority set for each direction, by its ordinal: 0 First, 1 Second, 2 Last. */
+	public byte[] priorities() {
+		return priorities.clone();
+	}
+
+	/** Where its window starts on the screen, as {x, y} (Dailies keeps the recorded pointer from there). */
+	public int[] corner() {
+		return new int[] {guiLeft, guiTop};
 	}
 
 	private static MutableComponent tr(String key, Object... args) {
@@ -175,7 +202,7 @@ public class SplitterScreen extends AbstractSimiScreen {
 		boolean changed = false;
 		for (SplitterInfoPayload.Row r : info.rows())
 			changed |= priorities[r.dir().ordinal()] != r.priority();
-		if (changed)
+		if (changed && !playback)
 			PacketDistributor.sendToServer(new SplitterSettingsPayload(info.pos(), priorities.clone()));
 		super.onClose();
 	}
