@@ -97,8 +97,12 @@ final class CreateAddonsDisplayTest implements DisplayTest {
 		stage.waitTicks(5);
 	}
 
-	/** Opens a machine's window as its block does on the server (a wrench, or sneak-use for the wellspring). */
+	/**
+	 * Opens a machine's window as its block does on the server (a wrench, or sneak-use for the wellspring), standing by it
+	 * first: the server shuts a window at once when its player is too far from the block.
+	 */
 	private static void openWindow(Stage stage, BlockPos pos) throws Exception {
+		standBy(stage, pos);
 		stage.onServer(player -> {
 			if (player.level().getBlockEntity(pos) instanceof PointedDripstoneGeneratorBlockEntity dripstone)
 				player.openMenu(dripstone, buf -> buf.writeBlockPos(dripstone.getBlockPos()));
