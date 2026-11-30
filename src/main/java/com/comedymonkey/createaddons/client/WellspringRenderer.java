@@ -6,6 +6,7 @@ import com.comedymonkey.createaddons.content.wellspring.WellspringBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.createmod.catnip.platform.NeoForgeCatnipServices;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -50,7 +51,15 @@ public class WellspringRenderer implements BlockEntityRenderer<WellspringBlockEn
 
 		float top = FLOOR + (CEILING - FLOOR) * Math.min(fill, 1f);
 		NeoForgeCatnipServices.FLUID_RENDERER.renderFluidBox(fluid, INSET, FLOOR, INSET, 1 - INSET, top, 1 - INSET,
-			buffers, poseStack, light, false, true);
+			buffers, poseStack, fluidLight(fluid, light), false, true);
+	}
+
+	/**
+	 * The light the stored fluid is drawn at: full-bright for a fluid that gives off light of its own (lava), going by its
+	 * fluid type's light level rather than which fluid it is; water, honey and chocolate take the light at the block.
+	 */
+	public static int fluidLight(FluidStack fluid, int light) {
+		return !fluid.isEmpty() && fluid.getFluidType().getLightLevel(fluid) > 0 ? LightTexture.FULL_BRIGHT : light;
 	}
 
 	/** The canisters are its only part models (for this renderer, or Flywheel's visual); the fluid stays here. */

@@ -4,7 +4,7 @@
 // Usage: node design/models/cobble-generator.export.js
 const fs = require('fs');
 const path = require('path');
-const { ASSETS, fitUv, DIRS, C } = require('./process-box.lib.js');
+const { ASSETS, fitUv, DIRS, C, applyGlow } = require('./process-box.lib.js');
 const G = require('./cobble-generator.gen.js');
 
 const NS = 'comedymonkeysaddons';
@@ -38,6 +38,7 @@ function blockModel(cubes, particle) {
       el.rotation = { origin: r3(c.rot[2]), axis: c.rot[0], angle: c.rot[1] };
     }
     if (c.shade === false) el.shade = false;
+    applyGlow(el, c, faces);
     el.faces = faces;
     for (const p of [...c.from, ...c.to]) if (p < -16 || p > 32) throw new Error(c.name + ' is outside the model bounds');
     return el;
@@ -70,11 +71,17 @@ function itemInterior(p, brass) {
   out.push(...lift(G.drill(brass), 8.75));
   return out;
 }
+// The lava in the basin: the generator's light source (it always glows, ModBlocks), so it's in the block model and
+// declared full-bright, where a renderer reads it, rather than drawn by CobbleGeneratorRenderer. Minecraft's own lava
+// glows all over, as the lava block does. UVs as the renderer drew it, unshaded as it was.
+const T = 'minecraft:block/lava_still';
+const LAVA_POOL = C('lava_pool', [2, 2, 2], [6, 3, 13], { up: T, north: T, south: T, west: T, east: T, all: null },
+  { uv: { up: [2, 2, 6, 13], north: [10, 13, 14, 14], south: [2, 13, 6, 14], west: [2, 13, 13, 14], east: [3, 13, 14, 14] }, shade: false, glow: true });
 let n = 0;
 for (const g of IDS) {
   const side = `cg:${G.id(g.tier, g.p)}_side`;
-  write('block', g.id, G.shell(g.tier, g.p, g.wireless), side);
-  if (g.wireless) write('block', g.id + '_powered', G.shell(g.tier, g.p, 'powered'), side);
+  write('block', g.id, [...G.shell(g.tier, g.p, g.wireless), LAVA_POOL], side);
+  if (g.wireless) write('block', g.id + '_powered', [...G.shell(g.tier, g.p, 'powered'), LAVA_POOL], side);
   write('item', g.id, [...G.shell(g.tier, g.p, g.wireless), ...itemInterior(g.p, g.tier === 'brass')], side);
   n += g.wireless ? 3 : 2;
 }
@@ -82,7 +89,8 @@ for (const g of IDS) {
 write('block', 'cobble_generator_drill', G.drill(false), 'cg:cobble_generator_drill');
 write('block', 'cobble_generator_drill_brass', G.drill(true), 'cg:cobble_generator_drill');
 write('block', 'cobble_generator_drill_rod', G.rod(), 'cg:cobble_generator_steel_light');
-for (const s of ['running', 'full', 'off']) write('block', `cobble_generator_lamp_${s}`, G.lampLit(s), `cg:cobble_generator_lamp_${s}`);
+// the lamp's lenses: drawn full-bright by the renderer, so every face gives off light
+for (const s of ['running', 'full', 'off']) write('block', `cobble_generator_lamp_${s}`, G.lampLit(s).map((c) => ({ ...c, glow: true })), `cg:cobble_generator_lamp_${s}`);
 console.log(`wrote ${n} generator models and 6 part models`);
 
 let tex = 0;

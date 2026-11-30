@@ -4,7 +4,7 @@
 // Usage: node design/models/engines.export.js
 const fs = require('fs');
 const path = require('path');
-const { ASSETS, fitUv, DIRS } = require('./process-box.lib.js');
+const { ASSETS, fitUv, DIRS, applyGlow } = require('./process-box.lib.js');
 const E = require('./engines.gen.js');
 
 const NS = 'comedymonkeysaddons';
@@ -39,7 +39,7 @@ function blockModel(cubes, particle) {
     }
     if (c.shade === false) el.shade = false;
     // the firebox and the exhaust mouths are full-bright while it burns
-    if (c.glow) el.neoforge_data = { block_light: 15, sky_light: 15 };
+    applyGlow(el, c, faces);
     el.faces = faces;
     for (const p of [...c.from, ...c.to]) if (p < -16 || p > 32) throw new Error(c.name + ' is outside the model bounds');
     return el;

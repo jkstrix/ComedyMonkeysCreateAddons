@@ -2,7 +2,7 @@
 // blocks, and the geothermal_turbine_* textures. Usage: node design/models/geothermal-turbine.export.js
 const fs = require('fs');
 const path = require('path');
-const { ASSETS, defaultUv, fitUv, DIRS } = require('./process-box.lib.js');
+const { ASSETS, defaultUv, fitUv, DIRS, applyGlow, glowing } = require('./process-box.lib.js');
 const G = require('./geothermal-turbine.gen.js');
 
 const NS = 'comedymonkeysaddons';
@@ -28,6 +28,7 @@ function blockModel(cubes, particle) {
       el.rotation = { origin: r3(c.rot[2]), axis: c.rot[0], angle: c.rot[1] };
     }
     if (c.shade === false) el.shade = false;
+    applyGlow(el, c, faces);
     el.faces = faces;
     for (const p of [...c.from, ...c.to]) if (p < -16 || p > 32) throw new Error(c.name + ' is outside the model bounds');
     return el;
@@ -43,14 +44,15 @@ const write = (name, cubes, particle) => {
 
 // formed machine and renderer parts, in the formed frame
 write('geothermal_turbine', G.machine(), 'panel');
-write('geothermal_turbine_glow', G.glow(), 'glow');
+// the parts the renderer draws full-bright as a whole give off light on every face
+write('geothermal_turbine_glow', glowing(G.glow()), 'glow');
 write('geothermal_turbine_rotor', G.rotor(), 'blade');
 write('geothermal_turbine_needle_energy', G.needleEnergy(), 'needle');
 write('geothermal_turbine_needle_steam', G.needleSteam(), 'needle');
-write('geothermal_turbine_lamp_output', G.lamp('output', 'lamp_cyan'), 'lamp_cyan');
-write('geothermal_turbine_lamp_stall', G.lamp('stall', 'lamp_red'), 'lamp_red');
-write('geothermal_turbine_gauge_lava', G.gaugeFill('lava', 'lava'), 'lava');
-write('geothermal_turbine_gauge_water', G.gaugeFill('water', 'water'), 'water');
+write('geothermal_turbine_lamp_output', glowing(G.lamp('output', 'lamp_cyan')), 'lamp_cyan');
+write('geothermal_turbine_lamp_stall', glowing(G.lamp('stall', 'lamp_red')), 'lamp_red');
+write('geothermal_turbine_gauge_lava', glowing(G.gaugeFill('lava', 'lava')), 'lava');
+write('geothermal_turbine_gauge_water', glowing(G.gaugeFill('water', 'water')), 'water');
 // unformed blocks (their blockstates and item models already point here)
 write('geothermal_casing', G.casing(), 'panel');
 write('geothermal_core', G.core(), 'panel');

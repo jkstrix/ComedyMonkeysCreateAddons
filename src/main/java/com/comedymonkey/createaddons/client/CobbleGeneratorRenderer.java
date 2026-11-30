@@ -49,7 +49,6 @@ public class CobbleGeneratorRenderer extends SafeBlockEntityRenderer<CobbleGener
 
 	private static final BlockSprite WATER_STILL = new BlockSprite(ResourceLocation.withDefaultNamespace("block/water_still"));
 	private static final BlockSprite WATER_FLOW = new BlockSprite(ResourceLocation.withDefaultNamespace("block/water_flow"));
-	private static final BlockSprite LAVA_STILL = new BlockSprite(ResourceLocation.withDefaultNamespace("block/lava_still"));
 	private static final BlockSprite LAVA_FLOW = new BlockSprite(ResourceLocation.withDefaultNamespace("block/lava_flow"));
 	private static final BlockSprite BLUE_ICE = new BlockSprite(ResourceLocation.withDefaultNamespace("block/blue_ice"));
 	/** Plains water colour; the water sprites are grey and tinted in-world. */
@@ -142,8 +141,8 @@ public class CobbleGeneratorRenderer extends SafeBlockEntityRenderer<CobbleGener
 		int glow = LightTexture.FULL_BRIGHT;
 
 		GeneratorProduct product = be.product();
-		// Lava in the basin, and water beside it (or a block of blue ice, for basalt and blackstone)
-		box(vc, pose, LAVA_STILL.get(), WHITE, glow, 2, 2, 2, 6, 3, 13);
+		// The water beside the lava (or a block of blue ice, for basalt and blackstone). The lava in the basin is in the
+		// block model, declared full-bright there: it's the generator's light source (design/models/cobble-generator.export.js)
 		if (product.usesBlueIce())
 			box(vc, pose, BLUE_ICE.get(), WHITE, light, 10, 2, 4, 14, 6, 9);
 		else

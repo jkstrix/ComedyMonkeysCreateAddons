@@ -1,6 +1,6 @@
 // A part list -> Java block model JSON, for the exporters (the family's: no AO; cutout unless said otherwise). `ref` turns a
 // generator texture key ('cage:bars') into the mod's texture name.
-const { fitUv, DIRS } = require('./process-box.lib.js');
+const { fitUv, DIRS, applyGlow } = require('./process-box.lib.js');
 
 function blockModel(ref, cubes, particle, renderType = 'minecraft:cutout', parent = 'block/block') {
   const vars = new Map();
@@ -21,6 +21,7 @@ function blockModel(ref, cubes, particle, renderType = 'minecraft:cutout', paren
       el.rotation = { origin: c.rot[2], axis: c.rot[0], angle: c.rot[1] };
     }
     if (c.shade === false) el.shade = false;
+    applyGlow(el, c, faces);
     el.faces = faces;
     for (const p of [...c.from, ...c.to]) if (p < -16 || p > 32) throw new Error(c.name + ' is outside the model bounds');
     return el;

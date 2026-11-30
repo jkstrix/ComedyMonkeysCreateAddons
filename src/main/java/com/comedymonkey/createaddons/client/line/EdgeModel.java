@@ -56,7 +56,8 @@ public class EdgeModel extends BakedModelWrapper<BakedModel> {
 	public static void registerModels(ModelEvent.RegisterAdditional event) {
 		for (String p : PARTS) {
 			event.register(part(p));
-			event.register(part(p + "_glow"));
+			for (int step = 0; step < com.comedymonkey.createaddons.content.light.LightKind.STEPS.length; step++)
+				event.register(part(p + "_glow" + com.comedymonkey.createaddons.client.LightRenderer.glowSuffix(step)));
 			event.register(part(p + "_glass"));
 		}
 	}
@@ -86,7 +87,7 @@ public class EdgeModel extends BakedModelWrapper<BakedModel> {
 
 	private static String key(BlockAndTintGetter level, BlockPos pos, BlockState state, String mode) {
 		int edges = EdgeLinks.edgesAt(level, pos);
-		StringBuilder key = new StringBuilder(mode);
+		StringBuilder key = new StringBuilder(RunLook.withStep(mode, state));
 		for (Direction face : Direction.values())
 			for (Direction side : WireLink.across(face)) {
 				if (!EdgeLinks.has(edges, face, side))

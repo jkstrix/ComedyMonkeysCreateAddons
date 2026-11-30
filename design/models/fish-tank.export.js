@@ -4,7 +4,7 @@
 // glow on the back wall. The sunken cogwheel is Create's own, drawn by the renderer at FT.COG.
 const fs = require('fs');
 const path = require('path');
-const { ASSETS, C } = require('./process-box.lib.js');
+const { ASSETS, C, glowing } = require('./process-box.lib.js');
 const BM = require('./block-model.lib.js');
 const FT = require('./fish-tank.gen.js');
 const { ITEMS } = require('./monster-cage.gen.js');
@@ -41,7 +41,7 @@ writeJson('block/fish_tank_water.json', blockModel([
   C('water', [1, 0, 0.75], [15, 1, 13.75], { north: 'tank:water', east: 'tank:water', west: 'tank:water', up: 'tank:water_top', all: null },
     { uv: { north: [0, 0, 16, 16], east: [0, 0, 16, 16], west: [0, 0, 16, 16], up: [0, 0, 16, 16] }, shade: false }),
 ], 'tank:water', 'minecraft:translucent'));
-writeJson('block/fish_tank_glow.json', blockModel(FT.glow(), 'tank:glow', 'minecraft:translucent'));
+writeJson('block/fish_tank_glow.json', blockModel(glowing(FT.glow()), 'tank:glow', 'minecraft:translucent'));
 writeJson('item/fish_food.json', { parent: 'minecraft:item/generated', textures: { layer0: `${NS}:item/fish_food` } });
 
 // ---------- textures ----------

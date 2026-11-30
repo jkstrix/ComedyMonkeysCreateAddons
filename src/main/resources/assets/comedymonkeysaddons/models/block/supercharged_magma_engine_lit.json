@@ -1314,10 +1314,6 @@
         12.4,
         2.8
       ],
-      "neoforge_data": {
-        "block_light": 15,
-        "sky_light": 15
-      },
       "faces": {
         "north": {
           "uv": [
@@ -2788,10 +2784,6 @@
         "axis": "z",
         "angle": 45
       },
-      "neoforge_data": {
-        "block_light": 15,
-        "sky_light": 15
-      },
       "faces": {
         "north": {
           "uv": [
@@ -3490,10 +3482,6 @@
         ],
         "axis": "z",
         "angle": -45
-      },
-      "neoforge_data": {
-        "block_light": 15,
-        "sky_light": 15
       },
       "faces": {
         "north": {

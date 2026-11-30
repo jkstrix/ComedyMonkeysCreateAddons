@@ -53,7 +53,7 @@ import net.minecraft.world.item.DyeColor;
 public final class FestoonVisual extends AbstractBlockEntityVisual<FestoonBlockEntity> implements SimpleDynamicVisual {
 	/** The rod model in each texture (flex, steel, unlit glass, lit glass), made once per resource reload. */
 	private static final Map<Integer, Model> MODELS = new ConcurrentHashMap<>();
-	private static final int FLEX = 0, STEEL = 1, GLASS_OFF = 2, GLASS_LIT = 3;
+	private static final int FLEX = 0, STEEL = 1, GLASS_OFF = 2;
 
 	/** On a ship or a contraption its position is relative to that: the camera distance says nothing about it. */
 	private final boolean embedded;
@@ -64,6 +64,8 @@ public final class FestoonVisual extends AbstractBlockEntityVisual<FestoonBlockE
 	private BlockPos laidAt;
 	private Direction laidFacing;
 	private List<FestoonBlockEntity.Span> laidSpans;
+	/** The brightness step its lit bulbs are in (each step's lit glass is its own texture). */
+	private int laidStep = -1;
 	/** (read by light updates, on other threads) */
 	private volatile FestoonGeometry.Layout layout;
 	private LongSet sections = new LongOpenHashSet();
@@ -101,7 +103,7 @@ public final class FestoonVisual extends AbstractBlockEntityVisual<FestoonBlockE
 
 	@Override
 	public void beginFrame(DynamicVisual.Context context) {
-		if (stale) {
+		if (stale || blockEntity.step() != laidStep) {
 			stale = false;
 			layOut();
 		}
@@ -129,8 +131,9 @@ public final class FestoonVisual extends AbstractBlockEntityVisual<FestoonBlockE
 		BlockPos at = blockEntity.getBlockPos();
 		Direction facing = blockEntity.getBlockState().getValue(FestoonHookBlock.FACING);
 		List<FestoonBlockEntity.Span> spans = blockEntity.spans();
-		if (layout != null && facing == laidFacing && at.equals(laidAt) && spans.equals(laidSpans))
+		if (layout != null && facing == laidFacing && at.equals(laidAt) && spans.equals(laidSpans) && blockEntity.step() == laidStep)
 			return;
+		laidStep = blockEntity.step();
 		laidAt = at.immutable();
 		laidFacing = facing;
 		laidSpans = List.copyOf(spans);
@@ -144,7 +147,7 @@ public final class FestoonVisual extends AbstractBlockEntityVisual<FestoonBlockE
 			rods.add(rod);
 			TransformedInstance litBulb = null;
 			if (part == FestoonGeometry.Part.BULB) {
-				litBulb = instance(GLASS_LIT);
+				litBulb = instance(FestoonRenderer.litSprite(laidStep));
 				litBulb.setTransform(layout.matrix(i, x, y, z));
 				litBulb.light(LightTexture.FULL_BRIGHT);
 			}

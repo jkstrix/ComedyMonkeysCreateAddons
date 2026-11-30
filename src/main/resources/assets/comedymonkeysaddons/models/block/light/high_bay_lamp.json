@@ -6,8 +6,7 @@
     "particle": "comedymonkeysaddons:block/light/steel",
     "steel": "comedymonkeysaddons:block/light/steel",
     "galv": "comedymonkeysaddons:block/light/galv",
-    "steel_fins": "comedymonkeysaddons:block/light/steel_fins",
-    "bell_inner": "comedymonkeysaddons:block/light/bell_inner"
+    "steel_fins": "comedymonkeysaddons:block/light/steel_fins"
   },
   "elements": [
     {
@@ -946,15 +945,6 @@
             12
           ],
           "texture": "#steel"
-        },
-        "down": {
-          "uv": [
-            2,
-            4,
-            14,
-            12
-          ],
-          "texture": "#bell_inner"
         }
       }
     },
@@ -1015,15 +1005,6 @@
             14
           ],
           "texture": "#steel"
-        },
-        "down": {
-          "uv": [
-            4,
-            2,
-            12,
-            14
-          ],
-          "texture": "#bell_inner"
         }
       }
     },
@@ -1084,15 +1065,6 @@
             13
           ],
           "texture": "#steel"
-        },
-        "down": {
-          "uv": [
-            3,
-            3,
-            13,
-            13
-          ],
-          "texture": "#bell_inner"
         }
       }
     },

@@ -286,4 +286,20 @@ function fitGui(elements) {
   const r3 = (n) => Math.round(n * 1000) / 1000;
   return { rotation: rot, translation: [r3((-(minX + maxX) / 2) * s), r3((-(minY + maxY) / 2) * s), 0], scale: [r3(s), r3(s), r3(s)] };
 }
-module.exports = { REPO, ASSETS, P, SEAM, RIVET, HI, LO, hash, mot, edge, FIELD, png, textureSet, painters, borrowed, DIRS, C, defaultUv, fitUv, shaftStub, preview, SHOW, HIDE, smooth, lerp, trayItem, fitGui };
+// ---------- light sources: NeoForge's per-quad light ("neoforge_data") ----------
+// A part's `glow` says which of its faces give off light, so a renderer reads the light source from the model instead of
+// guessing: true for every face (written once on the element), or a list of faces (written on just those faces, e.g. an
+// exhaust's mouth and not its sides). Casing never glows. A face whose texture only partly glows gets a LabPBR `_s`
+// map instead (design/emissive), never both.
+const GLOW_DATA = { block_light: 15, sky_light: 15 };
+function applyGlow(el, c, faces) {
+  if (c.glow === true) el.neoforge_data = { ...GLOW_DATA };
+  else if (Array.isArray(c.glow))
+    for (const dir of c.glow) {
+      if (!faces[dir]) throw new Error(`${c.name}: glow on ${dir}, which it doesn't have`);
+      faces[dir].neoforge_data = { ...GLOW_DATA };
+    }
+}
+/** Every face of these parts gives off light: for a part a renderer draws full-bright as a whole (a lens, runes). */
+const glowing = (cubes) => cubes.map((c) => ({ ...c, glow: true }));
+module.exports = { REPO, ASSETS, P, SEAM, RIVET, HI, LO, hash, mot, edge, FIELD, png, textureSet, painters, borrowed, DIRS, C, defaultUv, fitUv, shaftStub, preview, SHOW, HIDE, smooth, lerp, trayItem, fitGui, applyGlow, glowing };

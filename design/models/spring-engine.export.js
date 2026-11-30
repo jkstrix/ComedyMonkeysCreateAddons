@@ -6,7 +6,7 @@
 // Usage: node design/models/spring-engine.export.js
 const fs = require('fs');
 const path = require('path');
-const { ASSETS, C } = require('./process-box.lib.js');
+const { ASSETS, C, glowing } = require('./process-box.lib.js');
 const { blockModel } = require('./block-model.lib.js');
 // the generator rewrites its Blockbench preview as it loads; send that to a scratch file, not over the approved one
 process.argv[2] = path.join(require('os').tmpdir(), 'juggernaut-props.export-scratch.bbmodel');
@@ -34,7 +34,8 @@ P.COILS.forEach((k) => {
   write('block', 'spring_engine_coil_front_' + k, P.frontWin.coil[k]);
   write('block', 'spring_engine_coil_back_' + k, P.backWin.coil[k]);
 });
-P.runeBand(2, 14).forEach((r, i) => write('block', 'spring_engine_runes_' + (i + 1), r));
+// the rune bands are drawn full-bright as they light, so every face of them gives off light
+P.runeBand(2, 14).forEach((r, i) => write('block', 'spring_engine_runes_' + (i + 1), glowing(r)));
 write('block', 'spring_engine_escape_wheel', P.escapeWheel);
 write('block', 'spring_engine_anchor', P.anchor);
 write('block', 'spring_engine_ratchet', P.ratchet);

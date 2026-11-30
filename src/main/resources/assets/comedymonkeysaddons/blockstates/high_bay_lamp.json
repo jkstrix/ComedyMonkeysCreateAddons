@@ -12,6 +12,46 @@
       "apply": {
         "model": "comedymonkeysaddons:block/light/high_bay_lamp_glass"
       }
+    },
+    {
+      "when": {
+        "light": "0"
+      },
+      "apply": {
+        "model": "comedymonkeysaddons:block/light/high_bay_lamp_paint"
+      }
+    },
+    {
+      "when": {
+        "light": "1"
+      },
+      "apply": {
+        "model": "comedymonkeysaddons:block/light/high_bay_lamp_paint_lit"
+      }
+    },
+    {
+      "when": {
+        "light": "2"
+      },
+      "apply": {
+        "model": "comedymonkeysaddons:block/light/high_bay_lamp_paint_lit_80"
+      }
+    },
+    {
+      "when": {
+        "light": "3"
+      },
+      "apply": {
+        "model": "comedymonkeysaddons:block/light/high_bay_lamp_paint_lit_50"
+      }
+    },
+    {
+      "when": {
+        "light": "4"
+      },
+      "apply": {
+        "model": "comedymonkeysaddons:block/light/high_bay_lamp_paint_lit_25"
+      }
     }
   ]
 }

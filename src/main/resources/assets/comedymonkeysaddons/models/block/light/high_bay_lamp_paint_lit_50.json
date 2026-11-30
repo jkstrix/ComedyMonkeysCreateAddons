@@ -1,0 +1,83 @@
+{
+  "parent": "block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "comedymonkeysaddons:block/light/steel",
+    "bell_inner_lit_50": "comedymonkeysaddons:block/light/bell_inner_lit_50"
+  },
+  "elements": [
+    {
+      "name": "h_dome12_a",
+      "from": [
+        2,
+        3.5,
+        4
+      ],
+      "to": [
+        14,
+        5.5,
+        12
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            2,
+            4,
+            14,
+            12
+          ],
+          "texture": "#bell_inner_lit_50"
+        }
+      }
+    },
+    {
+      "name": "h_dome12_b",
+      "from": [
+        4,
+        3.5,
+        2
+      ],
+      "to": [
+        12,
+        5.5,
+        14
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            4,
+            2,
+            12,
+            14
+          ],
+          "texture": "#bell_inner_lit_50"
+        }
+      }
+    },
+    {
+      "name": "h_dome12_c",
+      "from": [
+        3,
+        3.5,
+        3
+      ],
+      "to": [
+        13,
+        5.5,
+        13
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#bell_inner_lit_50"
+        }
+      }
+    }
+  ]
+}

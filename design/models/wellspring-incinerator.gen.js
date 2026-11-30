@@ -132,8 +132,10 @@ const n = (k) => 'in:' + k;
 // the mouth: x 4-12, y 3-10, 4 px deep; lit swaps the ash and the back wall for embers (full-bright)
 function incinerator(lit) {
   const S = { east: n('side'), west: n('side'), south: n('side') };
-  // the parts that glow when it's lit are their own thin elements, so only they go full-bright
-  const hot = (o = {}) => (lit ? { glow: true, ...o } : o);
+  // the parts that glow when it's lit are their own thin elements in the lit model. Their textures only partly glow (a
+  // hob in a dark plate, embers with soot), so they give off light by their emissive maps (design/emissive), not by a
+  // declaration on the whole face (map: says so; the exporter writes nothing for it)
+  const hot = (o = {}) => (lit ? { map: true, ...o } : o);
   return [
     C('back', [0, 0, 4], [16, 15.75, 16], { ...S, north: n('steel'), down: n('bottom'), up: null }),
     C('front_bottom', [0, 0, 0], [16, 3, 4], { north: n('steel'), east: n('side'), west: n('side'), up: n('ash'), down: n('bottom') }),

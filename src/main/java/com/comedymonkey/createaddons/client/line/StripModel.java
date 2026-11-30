@@ -64,7 +64,8 @@ public class StripModel extends BakedModelWrapper<BakedModel> {
 		for (String p : PARTS) {
 			event.register(part(p));
 			if (LIT.contains(p)) {
-				event.register(part(p + "_glow"));
+				for (int step = 0; step < com.comedymonkey.createaddons.content.light.LightKind.STEPS.length; step++)
+					event.register(part(p + "_glow" + LightRenderer.glowSuffix(step)));
 				event.register(part(p + "_glass"));
 			}
 		}
@@ -108,7 +109,7 @@ public class StripModel extends BakedModelWrapper<BakedModel> {
 	}
 
 	private static String key(BlockAndTintGetter level, BlockPos pos, BlockState state, String mode) {
-		StringBuilder key = new StringBuilder(mode);
+		StringBuilder key = new StringBuilder(RunLook.withStep(mode, state));
 		for (Direction face : Direction.values())
 			key.append(';').append(LightStripBlock.hasFace(state, face) ? Integer.toString(StripLinks.links(level, pos, state, face)) : "x");
 		return key.toString();

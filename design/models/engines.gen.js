@@ -109,7 +109,7 @@ function engine(state, sup) {
     C('plinth', [0.5, 0, 1.5], [15.5, 1, 15.5], { all: t('trim'), down: t('base') }),
     ...drumZ('drum', AX, DRUM_R, 2.5, 14.5, 1.2, t('drum'), { north: t('rim'), south: t('rim') }),
     // the firebox: a round grate in the drum's front, seen through the flywheel's spokes
-    ...disc('firebox', AX, DRUM_R - 0.6, 2.5 + LAYER, 2.55 + LAYER, t(lit ? 'glow_round' : 'grate_round')).map((c) => ({ ...c, glow: lit })),
+    ...disc('firebox', AX, DRUM_R - 0.6, 2.5 + LAYER, 2.55 + LAYER, t(lit ? 'glow_round' : 'grate_round')).map((c) => ({ ...c, map: lit })), // glows by its emissive map (design/emissive): embers in a trim ring
     ...disc('back_cap', AX, DRUM_R - 0.6, 14.2, 14.25, t('cap'), 'south'),
   );
   for (const [n, z0, z1] of [['f', 3.5, 5.5], ['b', 11.5, 13.5]]) // the cradle under the drum, front and back
@@ -139,7 +139,7 @@ function engine(state, sup) {
       out.push(cyl(side, `fin_${k}_r`, -1.5, dy + 0.05, 1.5, dy + 0.45, 4.5, 11.5, { all: t('fin'), up: null, down: null }));
     });
     out.push(cyl(side, 'head', -1.75, 8.75, 1.75, 9.25, 5.25, 10.75, { all: t('trim'), up: t('plate') }));
-    out.push(cyl(side, 'exhaust', -0.85, 7.25, 0.85, 8.95, 3.75, 4.5, { all: t('trim'), north: t(lit ? 'exhaust_lit' : 'exhaust'), south: null }, { uv: { north: [0, 0, 16, 16] }, glow: lit }));
+    out.push(cyl(side, 'exhaust', -0.85, 7.25, 0.85, 8.95, 3.75, 4.5, { all: t('trim'), north: t(lit ? 'exhaust_lit' : 'exhaust'), south: null }, { uv: { north: [0, 0, 16, 16] }, map: lit })); // the mouth glows by its emissive map (design/emissive), not the casing round it
   }
   if (sup) {
     // the supercharger: a finned blower in the front of the V, a brass band, and the belt down to the shaft

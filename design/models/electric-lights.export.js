@@ -19,6 +19,34 @@ G.T.paint('glow_white', (x, y) => {
   return e < 2 || hash(x, y, 13) > 0.9 ? '#e3e0dc' : '#ffffff';
 });
 
+// Brightness steps (LightKind.STEPS; the block's light property is the step + 1, 0 while dark). Everything that glows
+// while a light is on has one look per step, so it gives off light by its brightness: the lens's glow texture (and the
+// High Bay's lit reflector) has a copy per step, each with its own emissive map (design/emissive), and the glow models
+// declare the step's light. Step 0 keeps the plain names. The renderers pick the step's model (LightRenderer.glowSuffix).
+const STEPS = [1, 0.8, 0.5, 0.25];
+const stepSuffix = (step) => (step === 0 ? '' : '_' + Math.round(STEPS[step] * 100));
+const STEP_LIGHT = STEPS.map((k) => Math.max(1, Math.round(15 * k)));
+// textures written as an exact copy of another (their emissive maps differ)
+const COPY = {};
+for (let step = 1; step < STEPS.length; step++) COPY['glow_white' + stepSuffix(step)] = 'glow_white';
+for (let step = 0; step < STEPS.length; step++) COPY['bell_inner_lit' + stepSuffix(step)] = 'bell_inner';
+/** A glow model per brightness step, at rel + the step's suffix: lensOf(tex) gives its parts with the step's texture. */
+function writeGlows(rel, lensOf) {
+  for (let step = 0; step < STEPS.length; step++) {
+    const tex = 'glow_white' + stepSuffix(step);
+    writeJson(`${rel}${stepSuffix(step)}.json`, blockModel(lensOf(tex), tex, { glow: 'tint', step }));
+  }
+}
+// Painted to look lit, so shown only while the light is on, one copy per step (the High Bay's warm reflector); dark, the
+// same paint with no emissive map. Split off the body into their own models.
+const LIT_PAINT = ['bell_inner'];
+const litFaces = (cubes) => cubes.filter((c) => Object.values(c.faces).some((t) => LIT_PAINT.includes(t)))
+  .map((c) => ({ ...c, faces: Object.fromEntries(Object.entries(c.faces).map(([d, t]) => [d, LIT_PAINT.includes(t) ? t : null])) }));
+const withoutLitFaces = (cubes) => cubes.map((c) => ({ ...c,
+  faces: Object.fromEntries(Object.entries(c.faces).map(([d, t]) => [d, LIT_PAINT.includes(t) ? null : t])) }));
+const relit = (cubes, suffix) => cubes.map((c) => ({ ...c,
+  faces: Object.fromEntries(Object.entries(c.faces).map(([d, t]) => [d, t && LIT_PAINT.includes(t) ? t + '_lit' + suffix : t])) }));
+
 // Every light that is one plain block (LightKind), with its parts as built: wall and face lights on the north wall
 // facing south, ceiling lights hanging from the top of the block, the rest standing on its floor; leaning heads point north
 const KINDS = {
@@ -47,7 +75,7 @@ const ROTATIONS = {
   leaning: { north: {}, east: { y: 90 }, south: { y: 180 }, west: { y: 270 }, up: {}, down: {} },
 };
 
-function blockModel(cubes, particle, { glow = false, gui = false, renderType = 'minecraft:cutout' } = {}) {
+function blockModel(cubes, particle, { glow = false, gui = false, renderType = 'minecraft:cutout', step = 0 } = {}) {
   const vars = new Map();
   const v = (r) => { if (!vars.has(r)) vars.set(r, r.replace(/^.*[/:]/, '').replace(/[^a-z0-9_]/g, '_')); return '#' + vars.get(r); };
   const elements = cubes.filter((c) => DIRS.some((d) => (d in c.faces ? c.faces[d] : c.faces.all))).map((c) => {
@@ -72,7 +100,7 @@ function blockModel(cubes, particle, { glow = false, gui = false, renderType = '
       el.rotation = { origin: c.rot[2].map(r3), axis: c.rot[0], angle: c.rot[1] };
     }
     if (c.shade === false) el.shade = false;
-    if (glow && c.shade === false) el.neoforge_data = { block_light: 15, sky_light: 15 };
+    if (glow && c.shade === false) el.neoforge_data = { block_light: STEP_LIGHT[step], sky_light: 15 };
     el.faces = faces;
     for (const p of [...el.from, ...el.to]) if (p < -16 || p > 32) throw new Error(c.name + ' is outside the model bounds');
     return el;
@@ -96,9 +124,15 @@ for (const [id, k] of Object.entries(KINDS)) {
   const all = k.parts();
   const body = all.filter((c) => !G.isGlow(c)), glass = all.filter(G.isGlow);
   if (!glass.length) throw new Error(id + ' has no glow parts');
-  writeJson(`models/block/light/${id}.json`, blockModel(body, k.particle));
+  const paint = litFaces(body);
+  writeJson(`models/block/light/${id}.json`, blockModel(paint.length ? withoutLitFaces(body) : body, k.particle));
+  if (paint.length) {
+    writeJson(`models/block/light/${id}_paint.json`, blockModel(paint, k.particle));
+    for (let step = 0; step < STEPS.length; step++)
+      writeJson(`models/block/light/${id}_paint_lit${stepSuffix(step)}.json`, blockModel(relit(paint, stepSuffix(step)), k.particle));
+  }
   writeJson(`models/block/light/${id}_glass.json`, blockModel(lens(glass, 'glass_off'), k.particle));
-  writeJson(`models/block/light/${id}_glow.json`, blockModel(lens(glass, 'glow_white'), 'glow_white', { glow: 'tint' }));
+  writeGlows(`models/block/light/${id}_glow`, (tex) => lens(glass, tex));
   // the item: lit, in the house's warm glow
   writeJson(`models/item/${id}.json`, blockModel([...body, ...glass], k.particle, { glow: true, gui: true }));
   // multipart: the body always, the unlit glass only while it's dark; both turned to face its way
@@ -108,7 +142,13 @@ for (const [id, k] of Object.entries(KINDS)) {
   const head = HEADS[id], standing = head ? { arm: 'none' } : {};
   if (k.mount === 'fixed') {
     multipart.push({ ...(head ? { when: standing } : {}), apply: { model: model('') } }, { when: { ...standing, light: '0' }, apply: { model: model('_glass') } });
+    if (paint.length) {
+      if (head) throw new Error(id + ': lit paint on a street head');
+      multipart.push({ when: { light: '0' }, apply: { model: model('_paint') } });
+      for (let step = 0; step < STEPS.length; step++) multipart.push({ when: { light: String(step + 1) }, apply: { model: model('_paint_lit' + stepSuffix(step)) } });
+    }
   } else {
+    if (paint.length) throw new Error(id + ': lit paint is only split for fixed lights');
     for (const [facing, rot] of Object.entries(ROTATIONS[k.mount])) {
       multipart.push({ when: { ...standing, facing }, apply: { model: model(''), ...rot } });
       multipart.push({ when: { ...standing, facing, light: '0' }, apply: { model: model('_glass'), ...rot } });
@@ -123,7 +163,7 @@ for (const [id, k] of Object.entries(KINDS)) {
       const aBody = onArm.filter((c) => !G.isGlow(c)), aGlass = onArm.filter(G.isGlow);
       writeJson(`models/block/light/${id}_arm_${finish}.json`, blockModel(aBody, k.particle));
       writeJson(`models/block/light/${id}_arm_${finish}_glass.json`, blockModel(lens(aGlass, 'glass_off'), k.particle));
-      writeJson(`models/block/light/${id}_arm_${finish}_glow.json`, blockModel(lens(aGlass, 'glow_white'), 'glow_white', { glow: 'tint' }));
+      writeGlows(`models/block/light/${id}_arm_${finish}_glow`, (tex) => lens(aGlass, tex));
       for (const [facing, rot] of Object.entries(ROTATIONS.leaning)) {
         if (facing === 'up' || facing === 'down')
           continue;
@@ -148,7 +188,7 @@ for (const [id, k] of Object.entries(KINDS)) {
   for (const [name, p] of Object.entries(parts)) {
     writeJson(`models/block/light_strip/${name}.json`, blockModel(p.body, 'alu'));
     if (!p.diffuser.length) continue;
-    writeJson(`models/block/light_strip/${name}_glow.json`, blockModel(lens(p.diffuser, 'glow_white'), 'glow_white', { glow: 'tint' }));
+    writeGlows(`models/block/light_strip/${name}_glow`, (tex) => lens(p.diffuser, tex));
     writeJson(`models/block/light_strip/${name}_glass.json`, blockModel(lens(p.diffuser, 'glass_off'), 'alu'));
   }
   // the block's own model is only its particle: StripModel draws the strips from the parts
@@ -161,7 +201,7 @@ for (const [id, k] of Object.entries(KINDS)) {
 {
   for (const [name, p] of Object.entries(G.edgeParts())) {
     writeJson(`models/block/edge_light/${name}.json`, blockModel(p.body, 'alu'));
-    writeJson(`models/block/edge_light/${name}_glow.json`, blockModel(lens(p.diffuser, 'glow_white'), 'glow_white', { glow: 'tint' }));
+    writeGlows(`models/block/edge_light/${name}_glow`, (tex) => lens(p.diffuser, tex));
     writeJson(`models/block/edge_light/${name}_glass.json`, blockModel(lens(p.diffuser, 'glass_off'), 'alu'));
   }
   writeJson('models/block/edge_light/base.json', { parent: 'block/block', render_type: 'minecraft:cutout', textures: { particle: ref('alu') }, elements: [] });
@@ -201,7 +241,7 @@ for (const [id, h] of Object.entries(HANGING)) {
   writeJson(`models/block/light/${id}.json`, blockModel(under, h.rose));
   writeJson(`models/block/light/${id}_hung.json`, blockModel([G.flexSeg(h.top, 16), ...body], h.rose));
   writeJson(`models/block/light/${id}_glass.json`, blockModel(lens(glass, 'glass_off'), h.rose));
-  writeJson(`models/block/light/${id}_glow.json`, blockModel(lens(glass, 'glow_white'), 'glow_white', { glow: 'tint' }));
+  writeGlows(`models/block/light/${id}_glow`, (tex) => lens(glass, tex));
   writeJson(`models/item/${id}.json`, blockModel([...under, ...glass], h.rose, { glow: true, gui: true }));
   const model = (part) => `${NS}:block/light/${id}${part}`;
   writeJson(`blockstates/${id}.json`, { multipart: [
@@ -232,7 +272,7 @@ const BEACON = 'warning_beacon';
   writeJson(`models/block/light/${BEACON}_rotor.json`, blockModel(G.toWall(rotorBody), 'steel'));
   // dark: the bulb's glass only (no flare)
   writeJson(`models/block/light/${BEACON}_glass.json`, blockModel(G.toWall(lens(rotorGlow.filter((c) => c.name !== 'wb_flare'), 'glass_off')), 'steel'));
-  writeJson(`models/block/light/${BEACON}_glow.json`, blockModel(G.toWall(lens(rotorGlow, 'glow_white')), 'glow_white', { glow: 'tint' }));
+  writeGlows(`models/block/light/${BEACON}_glow`, (tex) => G.toWall(lens(rotorGlow, tex)));
   writeJson(`models/item/${BEACON}.json`, blockModel([...wb.base, ...wb.rotor], 'steel', { glow: true, gui: true, renderType: 'minecraft:translucent' }));
   const multipart = Object.entries(ROTATIONS.any).map(([facing, rot]) => ({ when: { facing }, apply: { model: `${NS}:block/light/${BEACON}`, ...rot } }));
   writeJson(`blockstates/${BEACON}.json`, { multipart });
@@ -248,7 +288,7 @@ const FLOOD = 'floodlight';
   writeJson(`models/block/light/${FLOOD}_yoke.json`, blockModel(fd.yoke, 'iron'));
   writeJson(`models/block/light/${FLOOD}_head.json`, blockModel(head, 'steel'));
   writeJson(`models/block/light/${FLOOD}_glass.json`, blockModel(lens(glass, 'glass_off'), 'steel'));
-  writeJson(`models/block/light/${FLOOD}_glow.json`, blockModel(lens(glass, 'glow_white'), 'glow_white', { glow: 'tint' }));
+  writeGlows(`models/block/light/${FLOOD}_glow`, (tex) => lens(glass, tex));
   writeJson(`models/item/${FLOOD}.json`, blockModel([...fd.base, ...fd.yoke, ...fd.head], 'steel', { glow: true, gui: true }));
   writeJson(`blockstates/${FLOOD}.json`, { multipart: Object.entries(ROTATIONS.any).map(([facing, rot]) => ({ when: { facing }, apply: { model: `${NS}:block/light/${FLOOD}`, ...rot } })) });
 }
@@ -416,9 +456,11 @@ for (const id of ids) if (!GROUPS.full.includes(id) && !GROUPS.small.includes(id
 // textures: only those the models use
 const texDir = path.join(ASSETS, 'textures/block/light');
 fs.mkdirSync(texDir, { recursive: true });
-for (const f of fs.readdirSync(texDir)) if (f.endsWith('.png')) fs.unlinkSync(path.join(texDir, f));
+// (not the emissive maps: design/emissive writes those)
+for (const f of fs.readdirSync(texDir)) if (f.endsWith('.png') && !f.endsWith('_s.png')) fs.unlinkSync(path.join(texDir, f));
 for (const key of used) {
-  if (!G.T.OWN[key]) throw new Error('no texture ' + key);
-  fs.writeFileSync(path.join(texDir, key + '.png'), G.T.OWN[key]);
+  const source = COPY[key] || key;
+  if (!G.T.OWN[source]) throw new Error('no texture ' + key);
+  fs.writeFileSync(path.join(texDir, key + '.png'), G.T.OWN[source]);
 }
 console.log('wrote', Object.keys(KINDS).length, 'lights,', used.size, 'textures:', [...used].sort().join(' '));

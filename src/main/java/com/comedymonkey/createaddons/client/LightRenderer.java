@@ -31,13 +31,33 @@ import net.neoforged.neoforge.client.event.ModelEvent;
  * (P4). Dark, the lens is the unlit glass baked into the block model, so a dark light costs nothing here.
  */
 public class LightRenderer extends SafeBlockEntityRenderer<LightBlockEntity> {
-	private static final Map<LightKind, ModelResourceLocation> GLOW = new EnumMap<>(LightKind.class), GLASS = new EnumMap<>(LightKind.class);
+	/** Each kind's lit lens, one per brightness step (see {@link #glowSuffix}), and its unlit glass. */
+	private static final Map<LightKind, ModelResourceLocation[]> GLOW = new EnumMap<>(LightKind.class);
+	private static final Map<LightKind, ModelResourceLocation> GLASS = new EnumMap<>(LightKind.class);
 
 	static {
 		for (LightKind k : LightKind.values()) {
-			GLOW.put(k, model(k.id() + "_glow"));
+			ModelResourceLocation[] steps = new ModelResourceLocation[LightKind.STEPS.length];
+			for (int step = 0; step < steps.length; step++)
+				steps[step] = model(k.id() + "_glow" + glowSuffix(step));
+			GLOW.put(k, steps);
 			GLASS.put(k, model(k.id() + "_glass"));
 		}
+	}
+
+	/**
+	 * What a lit part's model name ends in at a brightness step: nothing at full, else the step's percentage ("_80",
+	 * "_50", "_25"). Each step's lens has its own copy of the glow texture, whose emissive map, and the light the model
+	 * declares, follow the step, so the lens gives off light by its brightness (design/models/electric-lights.export.js).
+	 */
+	public static String glowSuffix(int step) {
+		int s = Math.max(0, Math.min(LightKind.STEPS.length - 1, step));
+		return s == 0 ? "" : "_" + Math.round(LightKind.STEPS[s] * 100);
+	}
+
+	/** The brightness step a light (or a run, a festoon) shows: its light property less one, full while dark. */
+	public static int step(BlockState state) {
+		return state.hasProperty(LightBlock.LIGHT) ? Math.max(0, state.getValue(LightBlock.LIGHT) - 1) : 0;
 	}
 
 	/** The Warning Beacon's rotor (cog, spindle, reflector), turned about its dome's axis. */
@@ -58,14 +78,19 @@ public class LightRenderer extends SafeBlockEntityRenderer<LightBlockEntity> {
 		return ModelResourceLocation.standalone(ComedyMonkeysCreateAddons.asResource("block/light/" + name));
 	}
 
-	/** Its lit lens (the coloured light reads where it sits from this). */
+	/** Its lit lens at full brightness (the coloured light reads where it sits from this: every step's lens is the same shape). */
 	public static ModelResourceLocation glow(LightKind kind) {
-		return GLOW.get(kind);
+		return GLOW.get(kind)[0];
 	}
 
-	/** A head's lens on an arm of a finish (lit or the unlit glass). */
-	private static ModelResourceLocation armLens(LightKind kind, com.comedymonkey.createaddons.content.light.ArmFinish finish, boolean lit) {
-		return model(kind.id() + "_arm_" + finish.getSerializedName() + (lit ? "_glow" : "_glass"));
+	/** Its lit lens at a brightness step. */
+	public static ModelResourceLocation glow(LightKind kind, int step) {
+		return GLOW.get(kind)[Math.max(0, Math.min(LightKind.STEPS.length - 1, step))];
+	}
+
+	/** A head's lens on an arm of a finish: lit at a brightness step, or the unlit glass. */
+	private static ModelResourceLocation armLens(LightKind kind, com.comedymonkey.createaddons.content.light.ArmFinish finish, boolean lit, int step) {
+		return model(kind.id() + "_arm_" + finish.getSerializedName() + (lit ? "_glow" + glowSuffix(step) : "_glass"));
 	}
 
 	private static boolean onArms(LightKind kind) {
@@ -73,7 +98,7 @@ public class LightRenderer extends SafeBlockEntityRenderer<LightBlockEntity> {
 	}
 
 	public static void registerModels(ModelEvent.RegisterAdditional event) {
-		GLOW.values().forEach(event::register);
+		GLOW.values().forEach(steps -> java.util.Arrays.stream(steps).forEach(event::register));
 		GLASS.values().forEach(event::register);
 		event.register(BEACON_ROTOR);
 		event.register(FLOOD_YOKE);
@@ -82,8 +107,9 @@ public class LightRenderer extends SafeBlockEntityRenderer<LightBlockEntity> {
 			if (onArms(k))
 				for (var f : new com.comedymonkey.createaddons.content.light.ArmFinish[] {com.comedymonkey.createaddons.content.light.ArmFinish.IRON,
 					com.comedymonkey.createaddons.content.light.ArmFinish.STEEL}) {
-					event.register(armLens(k, f, true));
-					event.register(armLens(k, f, false));
+					for (int step = 0; step < LightKind.STEPS.length; step++)
+						event.register(armLens(k, f, true, step));
+					event.register(armLens(k, f, false, 0));
 				}
 	}
 
@@ -131,9 +157,9 @@ public class LightRenderer extends SafeBlockEntityRenderer<LightBlockEntity> {
 			// on a Lamp Post's arm: built facing north, away from the post, turned as a leaning head is
 			turnAway(ms, facing);
 			if (lit)
-				sink.part(armLens(kind, arm, true), ms, LightTexture.FULL_BRIGHT, RenderType.cutout(), tint(be, time, pt));
+				sink.part(armLens(kind, arm, true, step(state)), ms, LightTexture.FULL_BRIGHT, RenderType.cutout(), tint(be, time, pt));
 			else
-				sink.part(armLens(kind, arm, false), ms, light);
+				sink.part(armLens(kind, arm, false, 0), ms, light);
 		} else if (kind == LightKind.FLOODLIGHT) {
 			floodlight(be, facing, ms, sink, light, lit, time, pt);
 		} else {
@@ -147,7 +173,7 @@ public class LightRenderer extends SafeBlockEntityRenderer<LightBlockEntity> {
 				sink.part(BEACON_ROTOR, ms, light);
 			}
 			if (lit)
-				sink.part(GLOW.get(kind), ms, LightTexture.FULL_BRIGHT, RenderType.cutout(), tint(be, time, pt));
+				sink.part(glow(kind, step(state)), ms, LightTexture.FULL_BRIGHT, RenderType.cutout(), tint(be, time, pt));
 			else
 				sink.part(GLASS.get(kind), ms, light);
 		}
@@ -183,7 +209,7 @@ public class LightRenderer extends SafeBlockEntityRenderer<LightBlockEntity> {
 		ms.translate(-0.5, -PIN, -0.5);
 		sink.part(FLOOD_HEAD, ms, light);
 		if (lit)
-			sink.part(GLOW.get(LightKind.FLOODLIGHT), ms, LightTexture.FULL_BRIGHT, RenderType.cutout(), tint(be, time, pt));
+			sink.part(glow(LightKind.FLOODLIGHT, step(be.getBlockState())), ms, LightTexture.FULL_BRIGHT, RenderType.cutout(), tint(be, time, pt));
 		else
 			sink.part(GLASS.get(LightKind.FLOODLIGHT), ms, light);
 	}

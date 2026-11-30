@@ -19,6 +19,10 @@
         5.9,
         2.25
       ],
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
       "faces": {
         "north": {
           "uv": [
@@ -88,6 +92,10 @@
         5.9,
         2.25
       ],
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
       "faces": {
         "north": {
           "uv": [
@@ -157,6 +165,10 @@
         11,
         2.25
       ],
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
       "faces": {
         "north": {
           "uv": [
@@ -226,6 +238,10 @@
         11,
         2.25
       ],
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
       "faces": {
         "north": {
           "uv": [

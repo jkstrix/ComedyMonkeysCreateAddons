@@ -4,7 +4,7 @@
 // lens (dark and lit), coil tips (dark and lit) and the shield's six faces (animated, translucent, full-bright).
 const fs = require('fs');
 const path = require('path');
-const { ASSETS, C, DIRS } = require('./process-box.lib.js');
+const { ASSETS, C, DIRS, glowing } = require('./process-box.lib.js');
 const BM = require('./block-model.lib.js');
 const MC = require('./monster-cage.gen.js');
 MC.writePreview();
@@ -53,13 +53,13 @@ writeJson('block/flooded_monster_cage_water_column.json', blockModel([
 ], 'cage:water_col'));
 writeJson('block/netherite_monster_cage_reflector.json', blockModel(MC.reflector(), 'neth:reflector'));
 writeJson('block/netherite_monster_cage_lens.json', blockModel(MC.beacon(), 'neth:lens'));
-writeJson('block/netherite_monster_cage_lens_lit.json', blockModel(MC.beaconLit(), 'neth:lens_lit'));
-writeJson('block/netherite_monster_cage_tips_lit.json', blockModel(MC.tips(true), 'neth:tip_lit'));
+writeJson('block/netherite_monster_cage_lens_lit.json', blockModel(glowing(MC.beaconLit()), 'neth:lens_lit'));
+writeJson('block/netherite_monster_cage_tips_lit.json', blockModel(glowing(MC.tips(true)), 'neth:tip_lit'));
 writeJson('block/netherite_monster_cage_tips_dark.json', blockModel(MC.tips(false), 'neth:tip_dark'));
 // the shield: one model per face, so the renderer can leave out a face against a solid block
 for (const dir of DIRS)
   writeJson(`block/netherite_monster_cage_shield_${dir}.json`, blockModel([
-    C(`shield_${dir}`, [-1, -1, -1], [17, 17, 17], { [dir]: 'neth:shield', all: null }, { uv: { [dir]: [0, 0, 16, 16] }, shade: false }),
+    C(`shield_${dir}`, [-1, -1, -1], [17, 17, 17], { [dir]: 'neth:shield', all: null }, { uv: { [dir]: [0, 0, 16, 16] }, shade: false, glow: true }),
   ], 'neth:shield', 'minecraft:translucent'));
 
 // ---------- the jars: their 3D models (from the Capture Bottle's) and builtin item models drawn by MonsterJarRenderer ----------

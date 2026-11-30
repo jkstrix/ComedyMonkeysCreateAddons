@@ -4,7 +4,7 @@
 // Usage: node design/models/winding-key.export.js
 const fs = require('fs');
 const path = require('path');
-const { ASSETS } = require('./process-box.lib.js');
+const { ASSETS, glowing } = require('./process-box.lib.js');
 const { blockModel } = require('./block-model.lib.js');
 // the generator rewrites its Blockbench preview as it loads; send that to a scratch file, not over the approved one
 process.argv[2] = path.join(require('os').tmpdir(), 'juggernaut-props.export-scratch.bbmodel');
@@ -25,7 +25,7 @@ const write = (kind, name, cubes, particle, renderType) => {
 write('block', 'winding_key', P.keyBase, 'jp:bronze');
 write('block', 'winding_key_key', P.keyTurning, 'jp:bronze');
 // drawn full-bright by the renderer once the key has some wind in it
-write('block', 'winding_key_runes', P.keyRunes, 'jp:bronze');
+write('block', 'winding_key_runes', glowing(P.keyRunes), 'jp:bronze');
 write('item', 'winding_key', [...P.keyBase, ...P.keyTurning], 'jp:bronze');
 
 let n = 0;

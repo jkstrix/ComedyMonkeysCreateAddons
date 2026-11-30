@@ -117,8 +117,10 @@ function generator(state = 'empty') {
     C('front_r', [13, 2, 1], [15, 8, 2], { all: t('plate'), west: t('dark'), south: null, down: null }),
     C('front_t', [3, 6, 1], [13, 8, 2], { all: t('plate'), down: t('dark'), south: null, east: null, west: null }),
     C('front_b', [3, 2, 1], [13, 4, 2], { all: t('plate'), up: t('dark'), south: null, east: null, west: null, down: null }),
-    C('lava', [3, 4, 1.75], [13, 6, 2], { north: t(lit ? 'glow' : full ? 'still' : 'grate'), all: null }, { glow: full }),
-    C('window_glass_f', [3, 4, 1.25], [13, 6, 1.25], { north: t('fireglass'), all: null }, { uv: { north: [0, 0, 16, 4] }, shade: false }),
+    // the lava glows by its emissive map (design/emissive: veins bright, crust faint), dimmer while it only sits in the
+    // tank; the glass in front of it glows with it, declared only while there's lava (its texture is the empty state's too)
+    C('lava', [3, 4, 1.75], [13, 6, 2], { north: t(lit ? 'glow' : full ? 'still' : 'grate'), all: null }, { map: full }),
+    C('window_glass_f', [3, 4, 1.25], [13, 6, 1.25], { north: t('fireglass'), all: null }, { uv: { north: [0, 0, 16, 4] }, shade: false, glow: full }),
     C('bezel_t', [2.5, 6, 0.75], [13.5, 6.5, 1], { all: t('andesite'), south: null }),
     C('bezel_b', [2.5, 3.5, 0.75], [13.5, 4, 1], { all: t('andesite'), south: null }),
     C('bezel_l', [2.5, 4, 0.75], [3, 6, 1], { all: t('andesite'), south: null, up: null, down: null }),

@@ -1,0 +1,71 @@
+{
+  "parent": "block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "comedymonkeysaddons:block/light/glow_white_80",
+    "glow_white_80": "comedymonkeysaddons:block/light/glow_white_80"
+  },
+  "elements": [
+    {
+      "name": "ed_je_glow",
+      "from": [
+        13.5,
+        0.75,
+        1.5
+      ],
+      "to": [
+        16,
+        2.25,
+        2.25
+      ],
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 12,
+        "sky_light": 15
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            13.75,
+            13.75,
+            14.5,
+            15.25
+          ],
+          "texture": "#glow_white_80",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            13.5,
+            13.75,
+            16,
+            15.25
+          ],
+          "texture": "#glow_white_80",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            1.5,
+            13.75,
+            2.25,
+            15.25
+          ],
+          "texture": "#glow_white_80",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            13.5,
+            1.5,
+            16,
+            2.25
+          ],
+          "texture": "#glow_white_80",
+          "tintindex": 0
+        }
+      }
+    }
+  ]
+}

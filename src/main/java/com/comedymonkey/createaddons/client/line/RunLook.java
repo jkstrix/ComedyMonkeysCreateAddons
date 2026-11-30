@@ -12,7 +12,8 @@ import net.minecraft.world.level.block.state.BlockState;
 /**
  * How a block of a run (Light Strip, Edge Light) shows its diffuser in its baked model: "lit", "dark" (the unlit glass),
  * "body" (none: a starving run's flicker is drawn frame by frame by RunFlickerRenderer), or only the diffuser, "glow" or
- * "glass" (what RunFlickerRenderer draws).
+ * "glass" (what RunFlickerRenderer draws). In a model's key the mode carries the block's brightness step after an '@'
+ * ("lit@2"), so the lit diffuser is the step's (LightRenderer.glowSuffix).
  */
 final class RunLook {
 	private RunLook() {}
@@ -24,15 +25,31 @@ final class RunLook {
 		return level.getBlockEntity(pos) instanceof LightBlockEntity be && be.phase() == LightBlockEntity.Phase.FADING ? "body" : "lit";
 	}
 
-	/** The channel or trim the diffuser sits in is drawn. */
-	static boolean body(String mode) {
-		return mode.equals("lit") || mode.equals("dark") || mode.equals("body");
+	/** The mode with the block's brightness step, as a model's key holds it. */
+	static String withStep(String mode, BlockState state) {
+		return mode + "@" + com.comedymonkey.createaddons.client.LightRenderer.step(state);
 	}
 
-	/** Which diffuser is drawn ("_glow" or "_glass"), or none. */
+	private static String base(String mode) {
+		int at = mode.indexOf('@');
+		return at < 0 ? mode : mode.substring(0, at);
+	}
+
+	private static int step(String mode) {
+		int at = mode.indexOf('@');
+		return at < 0 ? 0 : Integer.parseInt(mode.substring(at + 1));
+	}
+
+	/** The channel or trim the diffuser sits in is drawn. */
+	static boolean body(String mode) {
+		String m = base(mode);
+		return m.equals("lit") || m.equals("dark") || m.equals("body");
+	}
+
+	/** Which diffuser is drawn ("_glow" at the brightness step, or "_glass"), or none. */
 	static @Nullable String diffuser(String mode) {
-		return switch (mode) {
-			case "lit", "glow" -> "_glow";
+		return switch (base(mode)) {
+			case "lit", "glow" -> "_glow" + com.comedymonkey.createaddons.client.LightRenderer.glowSuffix(step(mode));
 			case "dark", "glass" -> "_glass";
 			default -> null;
 		};

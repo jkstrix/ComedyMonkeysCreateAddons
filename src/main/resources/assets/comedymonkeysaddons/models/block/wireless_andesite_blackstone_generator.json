@@ -18,7 +18,8 @@
     "cobble_generator_pipe": "comedymonkeysaddons:block/cobble_generator_pipe",
     "cobble_generator_dark": "comedymonkeysaddons:block/cobble_generator_dark",
     "redstone_antenna": "create:block/redstone_antenna",
-    "redstone_bridge": "create:block/redstone_bridge"
+    "redstone_bridge": "create:block/redstone_bridge",
+    "lava_still": "minecraft:block/lava_still"
   },
   "elements": [
     {
@@ -886,6 +887,71 @@
             2
           ],
           "texture": "#redstone_bridge"
+        }
+      }
+    },
+    {
+      "name": "lava_pool",
+      "from": [
+        2,
+        2,
+        2
+      ],
+      "to": [
+        6,
+        3,
+        13
+      ],
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            13,
+            14,
+            14
+          ],
+          "texture": "#lava_still"
+        },
+        "east": {
+          "uv": [
+            3,
+            13,
+            14,
+            14
+          ],
+          "texture": "#lava_still"
+        },
+        "south": {
+          "uv": [
+            2,
+            13,
+            6,
+            14
+          ],
+          "texture": "#lava_still"
+        },
+        "west": {
+          "uv": [
+            2,
+            13,
+            13,
+            14
+          ],
+          "texture": "#lava_still"
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            6,
+            13
+          ],
+          "texture": "#lava_still"
         }
       }
     }

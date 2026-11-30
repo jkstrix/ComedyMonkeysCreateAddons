@@ -17,7 +17,8 @@
     "cobble_generator_steel": "comedymonkeysaddons:block/cobble_generator_steel",
     "cobble_generator_steel_light": "comedymonkeysaddons:block/cobble_generator_steel_light",
     "cobble_generator_pipe": "comedymonkeysaddons:block/cobble_generator_pipe",
-    "cobble_generator_dark": "comedymonkeysaddons:block/cobble_generator_dark"
+    "cobble_generator_dark": "comedymonkeysaddons:block/cobble_generator_dark",
+    "lava_still": "minecraft:block/lava_still"
   },
   "elements": [
     {
@@ -762,6 +763,71 @@
             10
           ],
           "texture": "#cobble_generator_dark"
+        }
+      }
+    },
+    {
+      "name": "lava_pool",
+      "from": [
+        2,
+        2,
+        2
+      ],
+      "to": [
+        6,
+        3,
+        13
+      ],
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            13,
+            14,
+            14
+          ],
+          "texture": "#lava_still"
+        },
+        "east": {
+          "uv": [
+            3,
+            13,
+            14,
+            14
+          ],
+          "texture": "#lava_still"
+        },
+        "south": {
+          "uv": [
+            2,
+            13,
+            6,
+            14
+          ],
+          "texture": "#lava_still"
+        },
+        "west": {
+          "uv": [
+            2,
+            13,
+            13,
+            14
+          ],
+          "texture": "#lava_still"
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            6,
+            13
+          ],
+          "texture": "#lava_still"
         }
       }
     }

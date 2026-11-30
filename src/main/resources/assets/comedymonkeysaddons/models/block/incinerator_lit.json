@@ -461,10 +461,6 @@
           ],
           "texture": "#top_lit"
         }
-      },
-      "neoforge_data": {
-        "block_light": 15,
-        "sky_light": 15
       }
     },
     {
@@ -489,10 +485,6 @@
           ],
           "texture": "#ember"
         }
-      },
-      "neoforge_data": {
-        "block_light": 15,
-        "sky_light": 15
       }
     },
     {
@@ -517,10 +509,6 @@
           ],
           "texture": "#ember_bed"
         }
-      },
-      "neoforge_data": {
-        "block_light": 15,
-        "sky_light": 15
       }
     },
     {

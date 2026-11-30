@@ -48,12 +48,28 @@ public class FestoonRenderer extends SafeBlockEntityRenderer<FestoonBlockEntity>
 
 	public FestoonRenderer(BlockEntityRendererProvider.Context context) {}
 
-	/** Flex, steel, unlit glass and lit glass, from the block atlas. */
+	/** Flex, steel, unlit glass, then the lit glass at each brightness step (from {@link #LIT}), from the block atlas. */
 	static TextureAtlasSprite[] sprites() {
 		TextureAtlasSprite[] s = sprites;
-		if (s == null)
-			sprites = s = new TextureAtlasSprite[] {sprite("flex"), sprite("steel"), sprite("glass_off"), sprite("glow_white")};
+		if (s == null) {
+			s = new TextureAtlasSprite[LIT + com.comedymonkey.createaddons.content.light.LightKind.STEPS.length];
+			s[0] = sprite("flex");
+			s[1] = sprite("steel");
+			s[2] = sprite("glass_off");
+			// each step's own copy of the glow, whose emissive map follows the step (LightRenderer.glowSuffix)
+			for (int step = 0; step < s.length - LIT; step++)
+				s[LIT + step] = sprite("glow_white" + LightRenderer.glowSuffix(step));
+			sprites = s;
+		}
 		return s;
+	}
+
+	/** Where the lit glass starts in {@link #sprites}: the full-brightness one, then each dimmer step. */
+	static final int LIT = 3;
+
+	/** The lit glass's index in {@link #sprites} at a brightness step. */
+	static int litSprite(int step) {
+		return LIT + Math.max(0, Math.min(com.comedymonkey.createaddons.content.light.LightKind.STEPS.length - 1, step));
 	}
 
 	private static TextureAtlasSprite sprite(String name) {
@@ -78,7 +94,7 @@ public class FestoonRenderer extends SafeBlockEntityRenderer<FestoonBlockEntity>
 		int glow = lit ? LightRenderer.runGlow(be.dye(), be.step()) : 0xFFFFFF;
 		VertexConsumer vc = buffer.getBuffer(RenderType.cutout());
 		TextureAtlasSprite[] s = sprites();
-		TextureAtlasSprite bulb = lit ? s[3] : s[2];
+		TextureAtlasSprite bulb = lit ? s[litSprite(be.step())] : s[2];
 		// (the light where each block of string passes, looked up once a frame)
 		long[] cells = layout.cells();
 		int[] lights = strings.lights();
