@@ -97,6 +97,8 @@ public final class ModAdvancements {
 	public static final String JUGGERNAUT_SUMMONED = "juggernaut_summoned";
 	/** A Spring Engine wound full ("Tightly Wound", D41). */
 	public static final String SPRING_ENGINE_FULL = "spring_engine_full";
+	/** Landed 3,000 blocks from the Spring Catapult that threw them ("Stupid Far", player-catapult spec D32). */
+	public static final String CATAPULT_STUPID_FAR = "catapult_stupid_far";
 	/** How close a player has to be to the ritual to see him wake (as the ritual's own messages). */
 	public static final int SUMMON_NEARBY = 32;
 	/** Trades one Trade Bot makes in a day for his challenge, and emeralds one trip earns for his goal. */

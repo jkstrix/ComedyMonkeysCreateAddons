@@ -67,6 +67,8 @@ public final class PartsVisual<T extends BlockEntity> extends AbstractBlockEntit
 	private int next;
 	/** Blocks above its own that its parts can reach (a tall tower's column and arcs): it moves while they're in view. */
 	private int above = 3;
+	/** Blocks to each side its parts can reach (a Spring Catapult's ramp swings 5 round its cradle). */
+	private int around = 2;
 
 	public PartsVisual(VisualizationContext context, T be, float partialTick, Parts<T> parts) {
 		this(context, be, partialTick, parts, b -> true);
@@ -91,12 +93,18 @@ public final class PartsVisual<T extends BlockEntity> extends AbstractBlockEntit
 	@Override
 	public boolean isVisible(FrustumIntersection frustum) {
 		float x = visualPos.getX(), y = visualPos.getY(), z = visualPos.getZ();
-		return frustum.testAab(x - 2, y - 2, z - 2, x + 3, y + above, z + 3);
+		return frustum.testAab(x - around, y - 2, z - around, x + 1 + around, y + above, z + 1 + around);
 	}
 
 	/** Its parts reach this many blocks up (3 unless set). */
 	public PartsVisual<T> reaching(int above) {
 		this.above = above;
+		return this;
+	}
+
+	/** Its parts reach this many blocks to each side (2 unless set). */
+	public PartsVisual<T> reachingAround(int around) {
+		this.around = around;
 		return this;
 	}
 

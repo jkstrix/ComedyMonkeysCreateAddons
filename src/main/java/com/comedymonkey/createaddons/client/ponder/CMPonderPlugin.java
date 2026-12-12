@@ -36,6 +36,8 @@ public class CMPonderPlugin implements PonderPlugin {
 			.addStoryBoard("spring_engine", JuggernautScenes::springEngine);
 		helper.forComponents(ModBlocks.JETPACK_WINDING_STATION.getId(), ModItems.CLOCKWORK_JETPACK.getId(), ModItems.NETHERITE_CLOCKWORK_JETPACK.getId())
 			.addStoryBoard("jetpack_winding_station", JetpackScenes::windingStation);
+		helper.forComponents(ModBlocks.CATAPULT_BASE.getId(), ModBlocks.SPRING_CRADLE.getId(), ModBlocks.LAUNCH_TRACK.getId())
+			.addStoryBoard("spring_catapult", CatapultScenes::springCatapult);
 		helper.forComponents(ModBlocks.WELLSPRING.getId())
 			.addStoryBoard("wellspring", WellspringScenes::wellspring);
 

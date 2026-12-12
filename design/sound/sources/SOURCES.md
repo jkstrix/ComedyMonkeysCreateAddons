@@ -256,3 +256,21 @@ Stage 2 real sounds for the Clockwork Jetpack and its Winding Station (design/so
 | 0633.ogg | metal-slinky | https://bigsoundbank.com/metal-slinky-s0633.html | searched, not used |
 
 Searched with no usable result: BigSoundBank "umbrella" (only rain under an umbrella), "sail" (none), "toy" (no wind-up toys). Rung 4: one synth layer, the air whoosh in boost (no clean real air surge).
+
+## Spring Catapult (2026-12-12)
+Stage 2 real sounds for the Spring Catapult (design/sound/player-catapult/). Rung 2: the Kenney packs (impactPunch_heavy, impactPlate_heavy, impactMetal_heavy/medium, impactBell_heavy, creak1/2) and the Juggernaut's cuts (jug_spring_a/b, jug_whoosh_1..6, jug_anvil_1). Rung 3, new BigSoundBank recordings (all CC0), cut by design/sound/player-catapult/cuts.js into bigsoundbank/cuts/ (prefix sc_). Rung 4: one synth sub thump under the buffer slam (the recorded impacts have no low end).
+
+| File | Recording | Page | Cuts |
+|---|---|---|---|
+| 0901.ogg | manual-winch-1 | https://bigsoundbank.com/manual-winch-1-s0901.html | sc_click_winch_1..4 (2.29, 2.382, 2.823, 3.134 s; 0.07 s each) |
+| 1824.ogg | ratchet-tensioner | https://bigsoundbank.com/ratchet-tensioner-s1824.html | sc_click_strap_1..4 (0.082, 0.903, 2.743, 3.641 s) |
+| 0795.ogg | large-ratchet | https://bigsoundbank.com/large-ratchet-s0795.html | sc_ratchet_burst_1..4 (1.232-1.47, 2.527-2.74, 3.924-4.15, 5.329-5.53 s) |
+| 2470.ogg | manual-roller-shutter-opening-out-1 | https://bigsoundbank.com/manual-roller-shutter-opening-out-1-s2470.html | sc_rattle_shutter_1..3 (0.85-1.85, 5.9-7.0, 9.0-10.0 s) |
+| 1456.ogg | rollercoaster-oziris-1 | https://bigsoundbank.com/rollercoaster-oziris-1-s1456.html | sc_coaster (9.0-10.6 s) |
+| 1277.ogg | car-sliding-door | https://bigsoundbank.com/detail-1277-car-sliding-door.html | sc_roll_door_1..3 and sc_slam_door_1..3 (closings at 4.2, 11.18, 17.75 s) |
+| 1795.ogg | whoosh-3 | https://bigsoundbank.com/whoosh-3-s1795.html | sc_whoosh_a (whole) |
+| 1800.ogg | whoosh-7 | https://bigsoundbank.com/whoosh-7-s1800.html | sc_whoosh_b (whole) |
+| 1797.ogg | whoosh-5 | https://bigsoundbank.com/whoosh-5-s1797.html | sc_whoosh_c (whole; cut, not used yet) |
+| 0708.ogg | little-electric-winch | https://bigsoundbank.com/little-electric-winch-s0708.html | sc_jack_1 (0.15-1.15 s), sc_jack_2 (2.2-3.95 s) |
+
+Searched, not used (files not kept): 0794 small-ratchet, 0902 manual-winch-2, 1133 manual-chain-hoist-mounted, 0316 rapid-rattle, 0317 rattle-moderately-fast, 0923 rattle (wooden noisemakers), 2472/2474 roller shutter closing, 1453 rollercoaster-goudurix-1, 0336 sliding door, 0140 bicycle rear wheel, 3611/3614 pinball, 0573 whoosh-2, 2244 metal ball bounce. Nothing on BigSoundBank for "catapult", "slingshot", "crossbow", "pulley", "trolley", "bearing".

@@ -1,0 +1,13 @@
+{
+  "spring_catapult.charge_click": 0.3926,
+  "spring_catapult.charge_full": 0.3793,
+  "spring_catapult.fire": 0.346,
+  "spring_catapult.shuttle_return": 0.2259,
+  "spring_catapult.tilt_up": 0.2978,
+  "spring_catapult.tilt_down": 0.2183,
+  "spring_catapult.empty_clunk": 0.3707,
+  "spring_catapult.form": 0.3837,
+  "spring_catapult.charge_click_b": 0.319,
+  "spring_catapult.fire_b": 0.4406,
+  "spring_catapult.shuttle_return_b": 0.1442
+}

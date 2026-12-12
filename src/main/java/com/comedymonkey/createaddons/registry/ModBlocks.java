@@ -345,6 +345,16 @@ public final class ModBlocks {
 	/** Where a Clockwork Jetpack is wound (jetpack spec D38-D45): a post it hangs on, wound from a shaft below. */
 	public static final DeferredBlock<com.comedymonkey.createaddons.content.jetpack.JetpackWindingStationBlock> JETPACK_WINDING_STATION = BLOCKS.register("jetpack_winding_station",
 		() -> new com.comedymonkey.createaddons.content.jetpack.JetpackWindingStationBlock(machine().noOcclusion()));
+	/** The Spring Catapult's three parts (player-catapult spec D19, D21); pistons can't push any of them (D29). */
+	public static final DeferredBlock<com.comedymonkey.createaddons.content.catapult.CatapultBaseBlock> CATAPULT_BASE = BLOCKS.register("catapult_base",
+		() -> new com.comedymonkey.createaddons.content.catapult.CatapultBaseBlock(machine().mapColor(MapColor.STONE).sound(SoundType.WOOD)
+			.pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
+	public static final DeferredBlock<com.comedymonkey.createaddons.content.catapult.SpringCradleBlock> SPRING_CRADLE = BLOCKS.register("spring_cradle",
+		() -> new com.comedymonkey.createaddons.content.catapult.SpringCradleBlock(machine().mapColor(MapColor.STONE).sound(SoundType.WOOD)
+			.pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
+	public static final DeferredBlock<com.comedymonkey.createaddons.content.catapult.LaunchTrackBlock> LAUNCH_TRACK = BLOCKS.register("launch_track",
+		() -> new com.comedymonkey.createaddons.content.catapult.LaunchTrackBlock(machine().mapColor(MapColor.STONE).strength(2.0f, 6.0f)
+			.sound(SoundType.METAL).pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
 	public static final DeferredBlock<LavaGeneratorBlock> LAVA_GENERATOR = BLOCKS.register("lava_generator",
 		() -> new LavaGeneratorBlock(machine().lightLevel(state -> state.getValue(LavaGeneratorBlock.LIT) ? 9
 			: state.getValue(LavaGeneratorBlock.FUELLED) ? 4 : 0)));

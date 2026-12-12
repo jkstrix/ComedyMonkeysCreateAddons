@@ -1,0 +1,204 @@
+{
+ "charge_click": {
+  "variants": 4,
+  "sources": [
+   "bigsoundbank/cuts/sc_click_winch_1.wav",
+   "bigsoundbank/cuts/sc_click_winch_2.wav",
+   "bigsoundbank/cuts/sc_click_winch_3.wav",
+   "bigsoundbank/cuts/sc_click_winch_4.wav",
+   "kenney-rpg-audio/Audio/creak1.ogg"
+  ],
+  "synth": []
+ },
+ "charge_full": {
+  "variants": 2,
+  "sources": [
+   "bigsoundbank/cuts/sc_click_strap_1.wav",
+   "bigsoundbank/cuts/sc_click_strap_2.wav",
+   "bigsoundbank/cuts/sc_click_strap_3.wav",
+   "bigsoundbank/cuts/sc_click_strap_4.wav",
+   "kenney-impact-sounds/Audio/impactMetal_medium_000.ogg",
+   "kenney-impact-sounds/Audio/impactMetal_medium_001.ogg",
+   "kenney-impact-sounds/Audio/impactMetal_medium_002.ogg",
+   "kenney-impact-sounds/Audio/impactMetal_medium_003.ogg",
+   "kenney-impact-sounds/Audio/impactMetal_medium_004.ogg",
+   "kenney-impact-sounds/Audio/impactBell_heavy_000.ogg",
+   "kenney-rpg-audio/Audio/creak2.ogg"
+  ],
+  "synth": []
+ },
+ "fire": {
+  "variants": 3,
+  "sources": [
+   "bigsoundbank/cuts/sc_ratchet_burst_1.wav",
+   "bigsoundbank/cuts/sc_ratchet_burst_2.wav",
+   "bigsoundbank/cuts/sc_ratchet_burst_3.wav",
+   "bigsoundbank/cuts/sc_ratchet_burst_4.wav",
+   "bigsoundbank/cuts/sc_whoosh_a.wav",
+   "bigsoundbank/cuts/sc_whoosh_b.wav",
+   "bigsoundbank/cuts/sc_rattle_shutter_1.wav",
+   "bigsoundbank/cuts/sc_rattle_shutter_2.wav",
+   "bigsoundbank/cuts/sc_rattle_shutter_3.wav",
+   "bigsoundbank/cuts/jug_spring_a.wav",
+   "bigsoundbank/cuts/jug_spring_b.wav",
+   "kenney-impact-sounds/Audio/impactPunch_heavy_000.ogg",
+   "kenney-impact-sounds/Audio/impactPunch_heavy_001.ogg",
+   "kenney-impact-sounds/Audio/impactPunch_heavy_002.ogg",
+   "kenney-impact-sounds/Audio/impactPunch_heavy_003.ogg",
+   "kenney-impact-sounds/Audio/impactPunch_heavy_004.ogg",
+   "kenney-impact-sounds/Audio/impactMetal_heavy_000.ogg",
+   "kenney-impact-sounds/Audio/impactMetal_heavy_001.ogg",
+   "kenney-impact-sounds/Audio/impactMetal_heavy_002.ogg",
+   "kenney-impact-sounds/Audio/impactMetal_heavy_003.ogg",
+   "kenney-impact-sounds/Audio/impactMetal_heavy_004.ogg"
+  ],
+  "synth": [
+   "bump"
+  ]
+ },
+ "shuttle_return": {
+  "variants": 3,
+  "sources": [
+   "bigsoundbank/cuts/sc_roll_door_1.wav",
+   "bigsoundbank/cuts/sc_roll_door_2.wav",
+   "bigsoundbank/cuts/sc_roll_door_3.wav",
+   "bigsoundbank/cuts/sc_rattle_shutter_1.wav",
+   "bigsoundbank/cuts/sc_rattle_shutter_2.wav",
+   "bigsoundbank/cuts/sc_rattle_shutter_3.wav",
+   "bigsoundbank/cuts/sc_slam_door_1.wav",
+   "bigsoundbank/cuts/sc_slam_door_2.wav",
+   "bigsoundbank/cuts/sc_slam_door_3.wav",
+   "bigsoundbank/cuts/sc_click_winch_1.wav",
+   "bigsoundbank/cuts/sc_click_winch_2.wav",
+   "bigsoundbank/cuts/sc_click_winch_3.wav",
+   "bigsoundbank/cuts/sc_click_winch_4.wav"
+  ],
+  "synth": []
+ },
+ "tilt_up": {
+  "variants": 2,
+  "sources": [
+   "bigsoundbank/cuts/sc_jack_1.wav",
+   "bigsoundbank/cuts/sc_jack_2.wav",
+   "kenney-impact-sounds/Audio/impactPlate_heavy_000.ogg",
+   "kenney-impact-sounds/Audio/impactPlate_heavy_001.ogg",
+   "kenney-impact-sounds/Audio/impactPlate_heavy_002.ogg",
+   "kenney-impact-sounds/Audio/impactPlate_heavy_003.ogg",
+   "kenney-impact-sounds/Audio/impactPlate_heavy_004.ogg",
+   "bigsoundbank/cuts/sc_click_winch_1.wav",
+   "bigsoundbank/cuts/sc_click_winch_2.wav",
+   "bigsoundbank/cuts/sc_click_winch_3.wav",
+   "bigsoundbank/cuts/sc_click_winch_4.wav"
+  ],
+  "synth": []
+ },
+ "tilt_down": {
+  "variants": 2,
+  "sources": [
+   "bigsoundbank/cuts/sc_jack_1.wav",
+   "bigsoundbank/cuts/sc_jack_2.wav",
+   "kenney-impact-sounds/Audio/impactPlate_heavy_000.ogg",
+   "kenney-impact-sounds/Audio/impactPlate_heavy_001.ogg",
+   "kenney-impact-sounds/Audio/impactPlate_heavy_002.ogg",
+   "kenney-impact-sounds/Audio/impactPlate_heavy_003.ogg",
+   "kenney-impact-sounds/Audio/impactPlate_heavy_004.ogg"
+  ],
+  "synth": []
+ },
+ "empty_clunk": {
+  "variants": 2,
+  "sources": [
+   "bigsoundbank/cuts/sc_click_strap_1.wav",
+   "bigsoundbank/cuts/sc_click_strap_2.wav",
+   "bigsoundbank/cuts/sc_click_strap_3.wav",
+   "bigsoundbank/cuts/sc_click_strap_4.wav",
+   "kenney-impact-sounds/Audio/impactPlate_heavy_000.ogg",
+   "kenney-impact-sounds/Audio/impactPlate_heavy_001.ogg",
+   "kenney-impact-sounds/Audio/impactPlate_heavy_002.ogg",
+   "kenney-impact-sounds/Audio/impactPlate_heavy_003.ogg",
+   "kenney-impact-sounds/Audio/impactPlate_heavy_004.ogg",
+   "bigsoundbank/cuts/sc_click_winch_1.wav",
+   "bigsoundbank/cuts/sc_click_winch_2.wav",
+   "bigsoundbank/cuts/sc_click_winch_3.wav",
+   "bigsoundbank/cuts/sc_click_winch_4.wav"
+  ],
+  "synth": []
+ },
+ "form": {
+  "variants": 1,
+  "sources": [
+   "bigsoundbank/cuts/jug_anvil_1.wav",
+   "kenney-impact-sounds/Audio/impactMetal_heavy_000.ogg",
+   "kenney-impact-sounds/Audio/impactMetal_heavy_001.ogg",
+   "kenney-impact-sounds/Audio/impactMetal_heavy_002.ogg",
+   "kenney-impact-sounds/Audio/impactMetal_heavy_003.ogg",
+   "kenney-impact-sounds/Audio/impactMetal_heavy_004.ogg",
+   "bigsoundbank/cuts/sc_ratchet_burst_1.wav",
+   "bigsoundbank/cuts/sc_ratchet_burst_2.wav",
+   "bigsoundbank/cuts/sc_ratchet_burst_3.wav",
+   "bigsoundbank/cuts/sc_ratchet_burst_4.wav",
+   "bigsoundbank/cuts/jug_spring_b.wav"
+  ],
+  "synth": []
+ },
+ "charge_click_b": {
+  "variants": 4,
+  "sources": [
+   "bigsoundbank/cuts/sc_click_strap_1.wav",
+   "bigsoundbank/cuts/sc_click_strap_2.wav",
+   "bigsoundbank/cuts/sc_click_strap_3.wav",
+   "bigsoundbank/cuts/sc_click_strap_4.wav",
+   "kenney-rpg-audio/Audio/creak1.ogg"
+  ],
+  "synth": []
+ },
+ "fire_b": {
+  "variants": 3,
+  "sources": [
+   "bigsoundbank/cuts/sc_ratchet_burst_1.wav",
+   "bigsoundbank/cuts/sc_ratchet_burst_2.wav",
+   "bigsoundbank/cuts/sc_ratchet_burst_3.wav",
+   "bigsoundbank/cuts/sc_ratchet_burst_4.wav",
+   "bigsoundbank/cuts/jug_whoosh_1.wav",
+   "bigsoundbank/cuts/jug_whoosh_2.wav",
+   "bigsoundbank/cuts/jug_whoosh_3.wav",
+   "bigsoundbank/cuts/jug_whoosh_4.wav",
+   "bigsoundbank/cuts/jug_whoosh_5.wav",
+   "bigsoundbank/cuts/jug_whoosh_6.wav",
+   "bigsoundbank/cuts/sc_coaster.wav",
+   "bigsoundbank/cuts/jug_spring_a.wav",
+   "bigsoundbank/cuts/jug_spring_b.wav",
+   "kenney-impact-sounds/Audio/impactPunch_heavy_000.ogg",
+   "kenney-impact-sounds/Audio/impactPunch_heavy_001.ogg",
+   "kenney-impact-sounds/Audio/impactPunch_heavy_002.ogg",
+   "kenney-impact-sounds/Audio/impactPunch_heavy_003.ogg",
+   "kenney-impact-sounds/Audio/impactPunch_heavy_004.ogg",
+   "kenney-impact-sounds/Audio/impactMetal_heavy_000.ogg",
+   "kenney-impact-sounds/Audio/impactMetal_heavy_001.ogg",
+   "kenney-impact-sounds/Audio/impactMetal_heavy_002.ogg",
+   "kenney-impact-sounds/Audio/impactMetal_heavy_003.ogg",
+   "kenney-impact-sounds/Audio/impactMetal_heavy_004.ogg"
+  ],
+  "synth": [
+   "bump"
+  ]
+ },
+ "shuttle_return_b": {
+  "variants": 3,
+  "sources": [
+   "bigsoundbank/cuts/sc_rattle_shutter_1.wav",
+   "bigsoundbank/cuts/sc_rattle_shutter_2.wav",
+   "bigsoundbank/cuts/sc_rattle_shutter_3.wav",
+   "kenney-impact-sounds/Audio/impactPunch_heavy_000.ogg",
+   "kenney-impact-sounds/Audio/impactPunch_heavy_001.ogg",
+   "kenney-impact-sounds/Audio/impactPunch_heavy_002.ogg",
+   "kenney-impact-sounds/Audio/impactPunch_heavy_003.ogg",
+   "kenney-impact-sounds/Audio/impactPunch_heavy_004.ogg",
+   "bigsoundbank/cuts/sc_click_winch_1.wav",
+   "bigsoundbank/cuts/sc_click_winch_2.wav",
+   "bigsoundbank/cuts/sc_click_winch_3.wav",
+   "bigsoundbank/cuts/sc_click_winch_4.wav"
+  ],
+  "synth": []
+ }
+}

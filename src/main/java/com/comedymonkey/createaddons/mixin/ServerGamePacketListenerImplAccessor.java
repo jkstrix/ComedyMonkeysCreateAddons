@@ -13,4 +13,8 @@ import net.minecraft.server.network.ServerGamePacketListenerImpl;
 public interface ServerGamePacketListenerImplAccessor {
 	@Accessor("aboveGroundTickCount")
 	void setAboveGroundTickCount(int ticks);
+
+	/** A Spring Catapult's thrown boat is no more "floating" than its thrown player (player-catapult spec D33). */
+	@Accessor("aboveGroundVehicleTickCount")
+	void setAboveGroundVehicleTickCount(int ticks);
 }

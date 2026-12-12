@@ -63,6 +63,9 @@ public final class ModSounds {
 	/** The Clockwork Jetpack's and its Winding Station's sounds, from the entries {@code design/sound/clockwork-jetpack/export-game.js} writes. */
 	public static final Map<String, DeferredHolder<SoundEvent, SoundEvent>> JETPACK = registerPrefixed("clockwork_jetpack.");
 
+	/** The Spring Catapult's sounds, from the entries {@code design/sound/player-catapult/export-game.js} writes. */
+	public static final Map<String, DeferredHolder<SoundEvent, SoundEvent>> CATAPULT = registerPrefixed("spring_catapult.");
+
 	/** The Electric Lights' sounds (design/sound/electric-lights): lit lights are silent, these mark changes. */
 	public static final Map<String, DeferredHolder<SoundEvent, SoundEvent>> LIGHTS = registerPrefixed("lights.");
 
@@ -78,6 +81,11 @@ public final class ModSounds {
 	public static SoundEvent juggernaut(String id) {
 		DeferredHolder<SoundEvent, SoundEvent> holder = JUGGERNAUT.get(id);
 		return holder == null ? null : holder.get();
+	}
+
+	/** One of the Spring Catapult's sounds; throws for an unknown id. */
+	public static SoundEvent catapult(String id) {
+		return get(CATAPULT, id, "Spring Catapult");
 	}
 
 	/** One of the Clockwork Jetpack's sounds, or null for an id the sound design doesn't have. */

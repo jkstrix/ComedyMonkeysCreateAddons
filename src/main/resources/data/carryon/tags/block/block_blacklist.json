@@ -16,6 +16,18 @@
     {
       "id": "comedymonkeysaddons:netherite_monster_cage",
       "required": false
+    },
+    {
+      "id": "comedymonkeysaddons:catapult_base",
+      "required": false
+    },
+    {
+      "id": "comedymonkeysaddons:spring_cradle",
+      "required": false
+    },
+    {
+      "id": "comedymonkeysaddons:launch_track",
+      "required": false
     }
   ]
 }

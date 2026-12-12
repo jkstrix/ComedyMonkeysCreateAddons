@@ -3609,5 +3609,121 @@
       "comedymonkeysaddons:trade_bot/wheee_2",
       "comedymonkeysaddons:trade_bot/wheee_3"
     ]
+  },
+  "spring_catapult.charge_click": {
+    "subtitle": "subtitles.comedymonkeysaddons.spring_catapult.charge_click",
+    "sounds": [
+      {
+        "name": "comedymonkeysaddons:spring_catapult/charge_click_1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "comedymonkeysaddons:spring_catapult/charge_click_2",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "comedymonkeysaddons:spring_catapult/charge_click_3",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "comedymonkeysaddons:spring_catapult/charge_click_4",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "spring_catapult.charge_full": {
+    "subtitle": "subtitles.comedymonkeysaddons.spring_catapult.charge_full",
+    "sounds": [
+      {
+        "name": "comedymonkeysaddons:spring_catapult/charge_full_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "comedymonkeysaddons:spring_catapult/charge_full_2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "spring_catapult.fire": {
+    "subtitle": "subtitles.comedymonkeysaddons.spring_catapult.fire",
+    "sounds": [
+      {
+        "name": "comedymonkeysaddons:spring_catapult/fire_1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "comedymonkeysaddons:spring_catapult/fire_2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "comedymonkeysaddons:spring_catapult/fire_3",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "spring_catapult.shuttle_return": {
+    "subtitle": "subtitles.comedymonkeysaddons.spring_catapult.shuttle_return",
+    "sounds": [
+      {
+        "name": "comedymonkeysaddons:spring_catapult/shuttle_return_1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "comedymonkeysaddons:spring_catapult/shuttle_return_2",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "comedymonkeysaddons:spring_catapult/shuttle_return_3",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "spring_catapult.tilt_up": {
+    "subtitle": "subtitles.comedymonkeysaddons.spring_catapult.tilt_up",
+    "sounds": [
+      {
+        "name": "comedymonkeysaddons:spring_catapult/tilt_up_1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "comedymonkeysaddons:spring_catapult/tilt_up_2",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "spring_catapult.tilt_down": {
+    "subtitle": "subtitles.comedymonkeysaddons.spring_catapult.tilt_down",
+    "sounds": [
+      {
+        "name": "comedymonkeysaddons:spring_catapult/tilt_down_1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "comedymonkeysaddons:spring_catapult/tilt_down_2",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "spring_catapult.empty_clunk": {
+    "subtitle": "subtitles.comedymonkeysaddons.spring_catapult.empty_clunk",
+    "sounds": [
+      {
+        "name": "comedymonkeysaddons:spring_catapult/empty_clunk_1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "comedymonkeysaddons:spring_catapult/empty_clunk_2",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "spring_catapult.form": {
+    "subtitle": "subtitles.comedymonkeysaddons.spring_catapult.form",
+    "sounds": [
+      {
+        "name": "comedymonkeysaddons:spring_catapult/form_1",
+        "attenuation_distance": 16
+      }
+    ]
   }
 }

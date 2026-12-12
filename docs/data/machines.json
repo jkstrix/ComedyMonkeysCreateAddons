@@ -3498,6 +3498,137 @@
     ]
   },
   {
+    "id": "spring-catapult",
+    "name": "Spring Catapult",
+    "registry": [
+      "comedymonkeysaddons:catapult_base",
+      "comedymonkeysaddons:spring_cradle",
+      "comedymonkeysaddons:launch_track"
+    ],
+    "summary": "A cheap andesite launch ramp that swings round like a turret and throws whatever sits in its cradle: thousands of blocks if you wear wings.",
+    "tags": [
+      "travel"
+    ],
+    "stage": "early",
+    "teach": {
+      "what": "A launch ramp built from three parts: a Catapult Base, a Spring Cradle on top and 4 Launch Track laid in a line from the cradle. Complete, it forms into a ramp that turns round the cradle like a turret. Wind its spring from the side, aim it from below, and a redstone pulse throws whatever is in the cradle: players, mobs, and boats with their riders.",
+      "why": "Fast travel without rockets. With an Elytra or a [[clockwork-jetpack]] on, a full charge throws you low and fast, and once you open your wings you glide thousands of blocks. Without wings it is a toy: a boat skimmed across a lake, a mob flung over a wall.",
+      "when": "Early: an Andesite Casing, a Cogwheel, a Shaft, andesite alloy and Iron Sheets. It really pays off once you have an Elytra or a Clockwork Jetpack.",
+      "interacts": "Any rotation winds it, so a Hand Crank is enough. A second shaft underneath aims it, without joining that network. Goggles show the charge, the aim, the angle and the launch speed; a comparator reads the charge. Create contraptions can carry it, though pistons can't push it.",
+      "mistakes": [
+        "Hoping to throw further with more RPM, more power or a lighter load. Only the charge sets how far a throw goes; RPM just winds it faster.",
+        "Waiting too long to open your wings. You keep the throw's speed for a second; after that the air slows you as usual.",
+        "Building it in a cramped spot. The ramp sweeps 5 blocks round the cradle, and a block in its way stops it turning.",
+        "Firing without wings and expecting to live. A wingless throw lands about 330 blocks out, usually hard.",
+        "Expecting a winged player to tilt a boat. Boats always go almost flat."
+      ]
+    },
+    "stats": [
+      {
+        "label": "Stress",
+        "value": "4",
+        "unit": "SU per RPM while winding",
+        "gauge": 0.25
+      },
+      {
+        "label": "Winged throw",
+        "value": "3,000+",
+        "unit": "blocks at full charge"
+      }
+    ],
+    "specs": [
+      [
+        "Full charge",
+        "16 turns of the charging shaft: about 30 seconds of Hand Crank"
+      ],
+      [
+        "Launch speed",
+        "600 blocks a second at full charge, times the charge"
+      ],
+      [
+        "Angle with wings",
+        "5° (anyone in the cradle wearing an Elytra or a Clockwork Jetpack)"
+      ],
+      [
+        "Angle without wings",
+        "8°: about 330 blocks for a player or mob, about 300 for a boat"
+      ],
+      [
+        "Aiming",
+        "Geared 16:1: a Hand Crank turns it about 12° a second"
+      ],
+      [
+        "Sweep",
+        "5 blocks round the cradle, from cradle height to 4 above"
+      ],
+      [
+        "Between shots",
+        "1 second"
+      ]
+    ],
+    "power": {
+      "kind": "rotation",
+      "stress": "4 SU per RPM while it winds; none once the spring is full. Aiming takes none",
+      "speed": "Any; faster winds it sooner"
+    },
+    "inputs": [
+      "A shaft into any side of the Catapult Base winds the spring.",
+      "A shaft or other kinetic block turning under the Base aims the ramp.",
+      "A redstone pulse on the Base or the Cradle fires it."
+    ],
+    "outputs": [
+      "Whatever stands or sits in the cradle, thrown along the ramp: players, mobs, and boats with everyone in them. Never dropped items or TNT."
+    ],
+    "rules": [
+      "Lay 4 Launch Track in a straight line from the Spring Cradle, at its height. The last one placed forms it: the tracks go into the Base and come back out when it is taken apart.",
+      "Click the cradle empty-handed to sit on the shuttle, or with a boat to set one on it facing down the ramp; get in as usual. The shot throws them off it.",
+      "It picks the angle itself: 5° if anyone in the cradle wears wings, 8° for everything else. A boat and whoever is in it always go at 8°.",
+      "With wings on, you keep the throw's speed for up to a second until you open them, as you would to glide.",
+      "Only the charge sets how far it throws. The payload, the power and the heading never change the launch speed.",
+      "A pulse with nothing in the cradle, or no charge, just clunks and keeps the charge.",
+      "The ramp is solid: it stops what walks into it, and can be walked up like stairs.",
+      "A sneaking Wrench takes it apart again, if the tracks have room to go back down along its aim. Breaking any part drops every part once."
+    ],
+    "setups": [
+      {
+        "title": "A launch pad",
+        "body": [
+          {
+            "list": [
+              "Place the Catapult Base, then the Spring Cradle on top.",
+              "Lay 4 Launch Track in a line from the cradle, at its height. The ramp forms.",
+              "Put a Hand Crank on a shaft into a side of the Base and crank until Goggles show 100%.",
+              "For aiming, run a second shaft up into the bottom of the Base (a Hand Crank on it is fine) and turn it until the ramp points your way.",
+              "Put on an Elytra, stand in the cradle (or click it to sit), and press a button on the Cradle. Open your wings straight away."
+            ],
+            "ordered": true
+          },
+          {
+            "tip": "Build one at each base and you have a rocket-free travel network, one way at a time."
+          }
+        ]
+      }
+    ],
+    "tips": [
+      "Sit on the shuttle rather than standing on it: you go with the ramp as it tilts and turns.",
+      "Set a boat on the seat and climb in for a ride across a lake."
+    ],
+    "facts": [
+      "Landing 3,000 blocks from the catapult earns Stupid Far.",
+      "A test flight from 0, 0 came down at -3,000, -3,000: about 4,240 blocks."
+    ],
+    "related": [
+      "clockwork-jetpack",
+      "jetpack-winding-station"
+    ],
+    "gallery": [
+      {
+        "src": "renders/spring-catapult-boat.png",
+        "caption": "A boat on the seat, facing down the ramp"
+      }
+    ]
+  },
+  {
     "id": "string-tangler",
     "name": "String Tangler",
     "registry": [

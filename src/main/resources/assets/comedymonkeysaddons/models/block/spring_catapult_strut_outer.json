@@ -1,0 +1,167 @@
+{
+  "parent": "block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "comedymonkeysaddons:block/spring_catapult_strut_outer",
+    "particle": "comedymonkeysaddons:block/spring_catapult_strut_outer"
+  },
+  "elements": [
+    {
+      "name": "strut_tube_outer",
+      "from": [
+        7,
+        3.25,
+        -9.25
+      ],
+      "to": [
+        9,
+        5.25,
+        3.5
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          4.25,
+          2.75
+        ],
+        "axis": "x",
+        "angle": 22.5
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            6.5,
+            6.5,
+            7.5,
+            7.5
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            6,
+            0,
+            12.5,
+            1
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            6.5,
+            8.5,
+            7.5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            0,
+            6.5,
+            6.5,
+            7.5
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            1,
+            6.5
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            1,
+            0,
+            2,
+            6.5
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "strut_collar",
+      "from": [
+        6.75,
+        3,
+        -9.75
+      ],
+      "to": [
+        9.25,
+        5.5,
+        -8.75
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          4.25,
+          2.75
+        ],
+        "axis": "x",
+        "angle": 22.5
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            0,
+            3.5,
+            1.5
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            5,
+            0,
+            5.5,
+            1.5
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            3.5,
+            0,
+            5,
+            1.5
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            5.5,
+            0,
+            6,
+            1.5
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            8.5,
+            6.5,
+            10,
+            7
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            10,
+            6.5,
+            11.5,
+            7
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

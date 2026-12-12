@@ -1,0 +1,31 @@
+{
+  "variants": {
+    "facing=north,formed=false": {
+      "model": "comedymonkeysaddons:block/spring_cradle"
+    },
+    "facing=north,formed=true": {
+      "model": "comedymonkeysaddons:block/spring_catapult_turret"
+    },
+    "facing=east,formed=false": {
+      "model": "comedymonkeysaddons:block/spring_cradle",
+      "y": 90
+    },
+    "facing=east,formed=true": {
+      "model": "comedymonkeysaddons:block/spring_catapult_turret"
+    },
+    "facing=south,formed=false": {
+      "model": "comedymonkeysaddons:block/spring_cradle",
+      "y": 180
+    },
+    "facing=south,formed=true": {
+      "model": "comedymonkeysaddons:block/spring_catapult_turret"
+    },
+    "facing=west,formed=false": {
+      "model": "comedymonkeysaddons:block/spring_cradle",
+      "y": 270
+    },
+    "facing=west,formed=true": {
+      "model": "comedymonkeysaddons:block/spring_catapult_turret"
+    }
+  }
+}

@@ -43,6 +43,12 @@ public final class ModEntities {
 		() -> EntityType.Builder.<ThrownCog>of(ThrownCog::new, MobCategory.MISC).sized(1.2f, 1.2f).clientTrackingRange(6)
 			.updateInterval(2).build("thrown_cog"));
 
+	/** The seat on a formed Spring Catapult's shuttle: tracked and sized like Create's seat, which it is otherwise. */
+	public static final DeferredHolder<EntityType<?>, EntityType<com.comedymonkey.createaddons.content.catapult.CatapultSeatEntity>> CATAPULT_SEAT =
+		ENTITY_TYPES.register("catapult_seat", () -> EntityType.Builder.<com.comedymonkey.createaddons.content.catapult.CatapultSeatEntity>of(
+			com.comedymonkey.createaddons.content.catapult.CatapultSeatEntity::new, MobCategory.MISC).sized(0.25f, 0.35f).noSummon().fireImmune()
+			.clientTrackingRange(5).updateInterval(Integer.MAX_VALUE).build("catapult_seat"));
+
 	private ModEntities() {}
 
 	public static void registerAttributes(EntityAttributeCreationEvent event) {

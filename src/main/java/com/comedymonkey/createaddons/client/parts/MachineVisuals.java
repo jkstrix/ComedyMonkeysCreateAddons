@@ -44,6 +44,13 @@ public final class MachineVisuals {
 		visualWhen(ModBlockEntities.CLOCKWORK_INLET, com.comedymonkey.createaddons.client.TubeRenderers.Inlet::parts, be -> !be.isBrass(), be -> true);
 		visual(ModBlockEntities.WINDING_KEY, com.comedymonkey.createaddons.client.juggernaut.WindingKeyRenderer::parts, true);
 		visual(ModBlockEntities.SPRING_ENGINE, com.comedymonkey.createaddons.client.juggernaut.SpringEngineRenderer::parts, true);
+		// the Spring Catapult's turret and ramp, only while it's formed; the ramp swings 5 blocks round and tilts up to 5 above
+		SimpleBlockEntityVisualizer.builder(ModBlockEntities.CATAPULT_BASE.get())
+			.factory((context, be, partialTick) -> new PartsVisual<>(context, be, partialTick,
+				com.comedymonkey.createaddons.client.catapult.SpringCatapultRenderer::parts,
+				com.comedymonkey.createaddons.content.catapult.CatapultBaseBlockEntity::formed).reaching(7).reachingAround(6))
+			.skipVanillaRender(be -> true)
+			.apply();
 		visual(ModBlockEntities.JETPACK_WINDING_STATION, com.comedymonkey.createaddons.client.jetpack.JetpackWindingStationRenderer::parts, true);
 		visual(ModBlockEntities.LAVA_GENERATOR, ElectricRenderers.Generator::parts, true);
 		visual(ModBlockEntities.GEOTHERMAL_CONTROLLER, ElectricRenderers.Turbine::parts, true);

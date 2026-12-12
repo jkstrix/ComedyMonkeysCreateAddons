@@ -175,6 +175,14 @@ public final class CMConfig {
 		public final ModConfigSpec.LongValue springEngineCapacity;
 		public final ModConfigSpec.IntValue springEngineMaxStress;
 		public final ModConfigSpec.IntValue springEngineMaxWindStress;
+		/** The Spring Catapult (design/specs/player-catapult.md D27, D35). */
+		public final ModConfigSpec.DoubleValue catapultMaxLaunchSpeed;
+		public final ModConfigSpec.DoubleValue catapultTurnsPerCharge;
+		public final ModConfigSpec.DoubleValue catapultStressPerRpm;
+		public final ModConfigSpec.IntValue catapultCooldownTicks;
+		public final ModConfigSpec.BooleanValue catapultThrowMobs;
+		public final ModConfigSpec.DoubleValue catapultAngleWings;
+		public final ModConfigSpec.DoubleValue catapultAngleBallistic;
 		public final ModConfigSpec.BooleanValue juggernautRuins;
 		public final ModConfigSpec.BooleanValue juggernautEndRuins;
 		// the Clockwork Jetpack: Create Jetpack's options and defaults (spec D4), except hover descend (D5), plus flight
@@ -816,6 +824,24 @@ public final class CMConfig {
 				.translation("comedymonkeysaddons.configuration.juggernautRuins").define("juggernautRuins", true);
 			juggernautEndRuins = builder.comment("Juggernaut Ruins on the End's outer islands (spacing in worldgen/structure_set/juggernaut_ruin_end.json).")
 				.translation("comedymonkeysaddons.configuration.juggernautEndRuins").define("juggernautEndRuins", true);
+			builder.pop();
+
+			builder.comment("Spring Catapult: a launch ramp wound by any rotation and fired by redstone. Only its charge sets how far a throw goes.")
+				.push("springCatapult");
+			catapultMaxLaunchSpeed = builder.comment("Launch speed at a full charge, in blocks per tick (a gliding player carries about 100 times this).")
+				.translation("comedymonkeysaddons.configuration.catapultMaxLaunchSpeed").defineInRange("max_launch_speed", 30.0, 0.0, 100.0);
+			catapultTurnsPerCharge = builder.comment("Turns of the charging shaft for a full charge (a Hand Crank at 32 RPM: 30 seconds for 16).")
+				.translation("comedymonkeysaddons.configuration.catapultTurnsPerCharge").defineInRange("turns_per_charge", 16.0, 0.25, 4096.0);
+			catapultStressPerRpm = builder.comment("Stress a Spring Catapult puts on its charging shaft while it winds, per RPM; none once full.")
+				.translation("comedymonkeysaddons.configuration.catapultStressPerRpm").defineInRange("stress_per_rpm", 4.0, 0.0, 1024.0);
+			catapultCooldownTicks = builder.comment("Ticks between shots.")
+				.translation("comedymonkeysaddons.configuration.catapultCooldownTicks").defineInRange("cooldown_ticks", 20, 0, 12000);
+			catapultThrowMobs = builder.comment("Whether it throws mobs. Off, it throws only players and boats carrying a player.")
+				.translation("comedymonkeysaddons.configuration.catapultThrowMobs").define("throw_mobs", true);
+			catapultAngleWings = builder.comment("Launch angle, in degrees above level, when anyone in the cradle wears wings (an elytra or a Clockwork Jetpack): low and fast, the speed held till they open their wings.")
+				.translation("comedymonkeysaddons.configuration.catapultAngleWings").defineInRange("angle_wings", 5.0, 0.0, 80.0);
+			catapultAngleBallistic = builder.comment("Launch angle, in degrees above level, for everything else (the furthest a wingless throw goes).")
+				.translation("comedymonkeysaddons.configuration.catapultAngleBallistic").defineInRange("angle_ballistic", 8.0, 0.0, 80.0);
 			builder.pop();
 
 			builder.comment("Clockwork Jetpack: the Mainspring on your back. The same options and defaults as Create Jetpack, except that hover",

@@ -1,5 +1,34 @@
 [
   {
+    "version": "2.10.0",
+    "from": "2.9.0",
+    "date": "2026-12-12",
+    "title": "Stupid far",
+    "summary": "The [[spring-catapult]]: a cheap andesite launch ramp, wound by any rotation, that throws you thousands of blocks if you wear wings.",
+    "highlights": [
+      "spring-catapult"
+    ],
+    "sections": [
+      {
+        "title": "Spring Catapult",
+        "icon": "star",
+        "body": [
+          "Three parts make it: a Catapult Base, a Spring Cradle on top and 4 Launch Track in a line. Complete, the tracks become a ramp that swings round the cradle like a turret.",
+          {
+            "list": [
+              "**Wind it from the side** with any rotation: a Hand Crank fills it in about 30 seconds. **Aim it from below**, geared down so a crank steers it finely.",
+              "**A redstone pulse throws** whatever is in the cradle: players, mobs, and boats with their riders. Only the charge sets how far.",
+              "**With an Elytra or a [[clockwork-jetpack]] on**, it throws you low and fast; open your wings within a second and glide 3,000 blocks and more. Without wings, about 330 blocks.",
+              "**Sit on the shuttle**, or click the cradle with a boat to set one on it, facing down the ramp.",
+              "Goggles show the charge, aim, angle and speed; a comparator reads the charge; a Ponder scene shows the whole build.",
+              "Land 3,000 blocks away for the challenge **Stupid Far**."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
     "version": "2.9.0",
     "from": "2.8.1",
     "date": "2026-12-12",

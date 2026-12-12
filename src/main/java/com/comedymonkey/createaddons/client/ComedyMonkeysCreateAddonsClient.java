@@ -55,6 +55,7 @@ public class ComedyMonkeysCreateAddonsClient {
 		// Engineer's Goggles on villagers and their workstations
 		modBus.addListener(VillagerGoggles::registerGui);
 		net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(VillagerGoggles::onClientTick);
+		net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.comedymonkey.createaddons.client.catapult.CatapultGhost::onClientTick);
 		modBus.addListener(net.neoforged.neoforge.client.event.EntityRenderersEvent.AddLayers.class, com.comedymonkey.createaddons.client.jetpack.JetpackLayer::addLayers);
 		net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.comedymonkey.createaddons.client.jetpack.JetpackClient::onClientTick);
 		net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.comedymonkey.createaddons.client.jetpack.JetpackClient::onPlayerTick);
@@ -260,6 +261,7 @@ public class ComedyMonkeysCreateAddonsClient {
 		event.registerBlockEntityRenderer(ModBlockEntities.WINDING_KEY.get(), com.comedymonkey.createaddons.client.juggernaut.WindingKeyRenderer::new);
 		event.registerBlockEntityRenderer(ModBlockEntities.SPRING_ENGINE.get(), com.comedymonkey.createaddons.client.juggernaut.SpringEngineRenderer::new);
 		event.registerBlockEntityRenderer(ModBlockEntities.JETPACK_WINDING_STATION.get(), com.comedymonkey.createaddons.client.jetpack.JetpackWindingStationRenderer::new);
+		event.registerBlockEntityRenderer(ModBlockEntities.CATAPULT_BASE.get(), com.comedymonkey.createaddons.client.catapult.SpringCatapultRenderer::new);
 		event.registerBlockEntityRenderer(ModBlockEntities.LAVA_GENERATOR.get(), ElectricRenderers.Generator::new);
 		event.registerBlockEntityRenderer(ModBlockEntities.BATTERY.get(), BatteryRenderer::new);
 		event.registerBlockEntityRenderer(ModBlockEntities.LIGHT.get(), LightRenderer::new);
@@ -276,6 +278,7 @@ public class ComedyMonkeysCreateAddonsClient {
 		event.registerEntityRenderer(ModEntities.TRADE_MASTER.get(),
 			context -> new TradeBotRenderer(context, com.comedymonkey.createaddons.content.tradebot.BotKind.TRADE_MASTER));
 		event.registerEntityRenderer(ModEntities.CLOCKWORK_JUGGERNAUT.get(), com.comedymonkey.createaddons.client.juggernaut.JuggernautRenderer::new);
+		event.registerEntityRenderer(ModEntities.CATAPULT_SEAT.get(), com.simibubi.create.content.contraptions.actors.seat.SeatEntity.Render::new);
 		event.registerEntityRenderer(ModEntities.THROWN_COG.get(), context -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(context, 2.5f, false));
 		event.registerBlockEntityRenderer(ModBlockEntities.TRADE_BOT_STATION.get(), TradeBotStationRenderer::new);
 		event.registerBlockEntityRenderer(ModBlockEntities.HELPER_BOT.get(), com.comedymonkey.createaddons.client.helperbot.HelperBotRenderer::new);
@@ -306,6 +309,7 @@ public class ComedyMonkeysCreateAddonsClient {
 		PointedDripstoneGeneratorRenderer.registerModels(event);
 		com.comedymonkey.createaddons.client.juggernaut.WindingKeyRenderer.registerModels(event);
 		com.comedymonkey.createaddons.client.juggernaut.SpringEngineRenderer.registerModels(event);
+		com.comedymonkey.createaddons.client.catapult.SpringCatapultRenderer.registerModels(event);
 		com.comedymonkey.createaddons.client.jetpack.JetpackModel.registerModels(event);
 		MachineRenderers.registerModels(event);
 		AutoHarvesterRenderer.registerModels(event);

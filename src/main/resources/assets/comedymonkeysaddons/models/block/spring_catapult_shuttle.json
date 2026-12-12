@@ -1,0 +1,389 @@
+{
+  "parent": "block/block",
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "0": "comedymonkeysaddons:block/spring_catapult_shuttle",
+    "particle": "comedymonkeysaddons:block/spring_catapult_shuttle"
+  },
+  "elements": [
+    {
+      "name": "shuttle_shoe_w1",
+      "from": [
+        4,
+        17,
+        -2
+      ],
+      "to": [
+        5,
+        18,
+        -1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            11,
+            13,
+            12
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            13,
+            11,
+            14,
+            12
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            14,
+            11,
+            15,
+            12
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            15,
+            11,
+            16,
+            12
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            0,
+            12,
+            1,
+            13
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "shuttle_shoe_w2",
+      "from": [
+        4,
+        17,
+        2
+      ],
+      "to": [
+        5,
+        18,
+        3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            12,
+            2,
+            13
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            2,
+            12,
+            3,
+            13
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            3,
+            12,
+            4,
+            13
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            4,
+            12,
+            5,
+            13
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            5,
+            12,
+            6,
+            13
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "shuttle_shoe_e1",
+      "from": [
+        11,
+        17,
+        -2
+      ],
+      "to": [
+        12,
+        18,
+        -1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            12,
+            7,
+            13
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            7,
+            12,
+            8,
+            13
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            12,
+            9,
+            13
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            9,
+            12,
+            10,
+            13
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            10,
+            12,
+            11,
+            13
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "shuttle_shoe_e2",
+      "from": [
+        11,
+        17,
+        2
+      ],
+      "to": [
+        12,
+        18,
+        3
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11,
+            12,
+            12,
+            13
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            12,
+            12,
+            13,
+            13
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            13,
+            12,
+            14,
+            13
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            14,
+            12,
+            15,
+            13
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            15,
+            12,
+            16,
+            13
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "shuttle_saddle",
+      "from": [
+        4,
+        18,
+        -2.5
+      ],
+      "to": [
+        12,
+        19,
+        3.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            9,
+            8,
+            10
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            0,
+            11,
+            6,
+            12
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            8,
+            9,
+            16,
+            10
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            6,
+            11,
+            12,
+            12
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            8,
+            6
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            8,
+            0,
+            16,
+            6
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "shuttle_lip",
+      "from": [
+        4.5,
+        17,
+        3.5
+      ],
+      "to": [
+        11.5,
+        20,
+        4.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            6,
+            7,
+            9
+          ],
+          "texture": "#0"
+        },
+        "east": {
+          "uv": [
+            14,
+            6,
+            15,
+            9
+          ],
+          "texture": "#0"
+        },
+        "south": {
+          "uv": [
+            7,
+            6,
+            14,
+            9
+          ],
+          "texture": "#0"
+        },
+        "west": {
+          "uv": [
+            15,
+            6,
+            16,
+            9
+          ],
+          "texture": "#0"
+        },
+        "up": {
+          "uv": [
+            0,
+            10,
+            7,
+            11
+          ],
+          "texture": "#0"
+        },
+        "down": {
+          "uv": [
+            7,
+            10,
+            14,
+            11
+          ],
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

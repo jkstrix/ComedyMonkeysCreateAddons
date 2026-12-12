@@ -83,6 +83,9 @@ public final class ModCreativeTabs {
 				output.accept(ModItems.CLOCKWORK_JETPACK.get());
 				output.accept(ModItems.NETHERITE_CLOCKWORK_JETPACK.get());
 				output.accept(ModItems.JETPACK_WINDING_STATION.get());
+				output.accept(ModItems.CATAPULT_BASE.get());
+				output.accept(ModItems.SPRING_CRADLE.get());
+				output.accept(ModItems.LAUNCH_TRACK.get());
 				output.accept(ModItems.CLOCKWORK_JUGGERNAUT_SPAWN_EGG.get());
 				// Helper Bot, plain and in every dye
 				output.accept(ModItems.HELPER_BOT.get());

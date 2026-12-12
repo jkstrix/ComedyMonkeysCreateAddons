@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spring Catapult</title>
+<meta name="claude:search" content="A one-minute quick read of the Spring Catapult, a Minecraft Create multiblock launch ramp that winds a spring from rotation and throws whatever is in its cradle on a redstone pulse, always at the best angle for distance, far enough for an elytra glide of about 3,000 blocks. It shows a side-view diagram of the flight arcs, the core loop as steps, key numbers, does and doesn't rules, what-if answers and readiness bars, in a muted andesite palette. Also a game design spec summary or feature one-pager.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e6e6e1,#1a1a18);--sf:light-dark(#f2f2ee,#23231f);--fg:light-dark(#22231f,#e4e2da);--mu:light-dark(#5f6058,#a09e94);--ln:light-dark(#c9c8c0,#393832);
+--ac:light-dark(#8a6626,#c9a058);--and:light-dark(#8d8f87,#6e706a);--and2:light-dark(#a9aba3,#85877f);--iron:light-dark(#4a4d50,#3a3c3e);
+--sky:light-dark(#dfe3e2,#202422);--ground:light-dark(#b9b6a8,#34332d);
+--ok:light-dark(#4c7a46,#84b07c);--warn:light-dark(#a3712a,#d4a35a);--bad:light-dark(#9a4436,#d0806f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 "IBM Plex Sans","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1000px;margin:0 auto;padding:28px 16px 56px;display:grid;gap:44px}
+h1,h2,h3{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:600;margin:0;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(2.4rem,7vw,3.4rem);font-weight:700}
+h2{font-size:1.75rem}
+h3{font-size:1.15rem}
+p{margin:0}
+section{display:grid;gap:16px}
+.sub{color:var(--mu);max-width:62ch}
+.band{height:10px;border-radius:2px;background:linear-gradient(90deg,var(--and) 0 60%,var(--bg) 60% 62%,var(--iron) 62% 80%,var(--bg) 80% 82%,var(--ac) 82% 100%)}
+header{display:grid;gap:14px}
+.pitch{font-size:1.15rem;max-width:60ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:.85rem;font-weight:500;padding:6px 10px;border-radius:3px;border:1px solid var(--ln);background:var(--sf)}
+.chip.ok{border-color:var(--ok);color:var(--ok)}
+.pic{background:var(--sf);border:1px solid var(--ln);border-radius:4px;padding:10px}
+.pic svg{display:block;width:100%;height:auto}
+.pic text{font:500 13px "IBM Plex Sans",sans-serif;fill:var(--fg)}
+.pic text.m{fill:var(--mu)}
+.hero{display:grid;gap:20px}
+.idiot{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 24px}
+.idiot li{padding:6px 0 6px 14px;border-left:3px solid var(--ac);font-weight:500}
+.loop{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;counter-reset:s}
+.loop li{counter-increment:s;display:grid;gap:6px;align-content:start;padding:14px;background:var(--sf);border:1px solid var(--ln);border-radius:3px}
+.loop li::before{content:counter(s);font:600 1.4rem/1 "Saira Condensed",sans-serif;color:var(--ac)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:4px;overflow:hidden}
+.nums div{background:var(--sf);padding:14px 16px;display:grid;gap:2px}
+.nums b{font:600 1.7rem/1.1 "Saira Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.nums span{color:var(--mu);font-size:.85rem}
+.dist{display:grid;gap:10px}
+.dist .r{display:grid;grid-template-columns:10em minmax(0,1fr) 6.5em;gap:12px;align-items:center}
+.dist .t{height:14px;background:var(--ln);border-radius:2px;overflow:hidden}
+.dist .t i{display:block;height:100%}
+.dist b{font-variant-numeric:tabular-nums;text-align:end}
+@media(max-width:600px){.dist .r{grid-template-columns:minmax(0,1fr) 6em}.dist .t{grid-column:1/3;grid-row:2}}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:3px;padding:14px 16px;display:grid;gap:8px;align-content:start}
+.card ul{margin:0;padding-left:18px;display:grid;gap:5px}
+.card.do h3{color:var(--ok)}
+.card.dont h3{color:var(--warn)}
+.qa{display:grid;gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:4px;overflow:hidden}
+.qa div{background:var(--sf);padding:12px 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:4px 18px}
+@media(max-width:600px){.qa div{grid-template-columns:minmax(0,1fr)}}
+.qa b{font-weight:600}
+.qa span{color:var(--mu)}
+.score{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3em;gap:12px;align-items:center}
+.row .t{height:10px;background:var(--ln);border-radius:2px;overflow:hidden}
+.row .t i{display:block;height:100%;background:var(--ac)}
+.row small{grid-column:2/4;color:var(--mu);font-size:.85rem;margin-top:-6px}
+.row b{font-variant-numeric:tabular-nums;text-align:end}
+.row.all b,.row.all span{font-weight:700}
+.open{display:grid;gap:8px}
+.open div{padding:10px 14px;border:1px dashed var(--warn);border-radius:3px;background:var(--sf)}
+footer{color:var(--mu);font-size:.88rem;border-top:1px solid var(--ln);padding-top:14px}
+code{font-size:.9em}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="band"></div>
+  <h1>Spring Catapult</h1>
+  <p class="pitch">An andesite launch ramp for Create. Crank a spring into it, aim it with a shaft, and a redstone pulse throws whatever is in its cradle, always at the <b>best angle for distance</b>. Open your elytra in the air and you glide about <b>3,000 blocks</b>. Without wings, nothing goes much past 330.</p>
+  <div class="chips">
+    <span class="chip ok">Design 90% ready</span>
+    <span class="chip">Early game · andesite and iron</span>
+    <span class="chip">Multiblock · Hand Crank works</span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="pic" role="img" aria-label="Side view: the catapult on the left throws three arcs. A low elytra glide runs far to the right to about 3,000 blocks. The ramp tilts to 45 degrees for a winged player and lies at 8 degrees for anything else. A flat skim without wings lands about 330 blocks out; a boat skims about 300 blocks into a lake.">
+    <svg viewBox="0 0 960 330" id="arcs">
+      <rect x="0" y="0" width="960" height="330" fill="var(--sky)"/>
+      <path d="M0 288 C120 280 220 292 330 286 S560 276 700 284 S900 290 960 284 L960 330 L0 330Z" fill="var(--ground)"/>
+      <path d="M150 287 q36 -6 72 0 z" fill="var(--and2)" opacity=".7"/>
+      <rect x="140" y="285" width="96" height="6" rx="3" fill="light-dark(#8fa3a6,#3c4a4c)"/>
+      <!-- no wings: tall arc -->
+      <path d="M58 266 C80 252 120 246 150 256 C170 263 180 272 188 284" fill="none" stroke="var(--bad)" stroke-width="3" stroke-dasharray="7 6"/>
+      <!-- boat lob -->
+      <path d="M58 268 C90 260 130 258 156 270 C166 276 172 282 176 287" fill="none" stroke="var(--and)" stroke-width="3" stroke-dasharray="3 5"/>
+      <!-- elytra glide -->
+      <path d="M62 236 C110 120 220 60 360 74 C560 116 780 200 930 276" fill="none" stroke="var(--ac)" stroke-width="4"/>
+      <!-- catapult -->
+      <rect x="22" y="262" width="30" height="24" fill="var(--iron)"/>
+      <rect x="26" y="252" width="22" height="12" fill="var(--and)"/>
+      <path d="M30 255 l6 -4 l6 4 l6 -4" fill="none" stroke="var(--ac)" stroke-width="2"/>
+      <path d="M44 256 L80 220 L84 224 L48 260Z" fill="var(--and2)" stroke="var(--iron)" stroke-width="1.5"/><path d="M44 260 L94 254 L94 258 L44 264Z" fill="none" stroke="var(--mu)" stroke-width="1.2" stroke-dasharray="3 3"/>
+      <circle cx="37" cy="292" r="4" fill="var(--ac)"/>
+      <line x1="10" y1="274" x2="22" y2="274" stroke="var(--ac)" stroke-width="3"/>
+      <text x="78" y="212" class="m">45° with wings</text><text x="100" y="250" class="m">8° without</text>
+      <text x="196" y="246">No wings: ~330, then a hard landing</text>
+      <text x="196" y="270" class="m">Boat: ~300, into the lake</text>
+      <text x="380" y="62">Elytra opened in the air: ~3,000 blocks</text>
+      <text x="836" y="262" class="m">≈ 3,000</text>
+      <text x="14" y="316" class="m">Spring Catapult</text>
+    </svg>
+  </div>
+  <ul class="idiot">
+    <li>Three parts: Base, Cradle, four Tracks in a line.</li>
+    <li>Any rotation winds the spring; a Hand Crank works.</li>
+    <li>A shaft from below turns it to aim.</li>
+    <li>Redstone fires it. Nothing else does.</li>
+    <li>Only charge decides how far.</li>
+    <li>Tilts itself: steep with wings, flat without.</li>
+    <li>Open your elytra mid-air: ~3,000 blocks.</li>
+    <li>No wings: ~330 blocks, then a hard landing.</li>
+    <li>Throws mobs, players and boats. Never TNT or items.</li>
+    <li>Andesite and iron. Early game, late-game payoff.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>How you use it</h2>
+  <ol class="loop">
+    <li><b>Build</b><span>Catapult Base, Spring Cradle on top, 4 Launch Track in a line. It forms.</span></li>
+    <li><b>Aim</b><span>Spin a shaft under the Base. The ramp swings round like a Turntable; stop the shaft to hold.</span></li>
+    <li><b>Charge</b><span>Crank (or power) the side shaft. 16 turns fills the spring. More charge, further throw; nothing else matters.</span></li>
+    <li><b>Fire</b><span>Step into the cradle with an elytra on. The ramp tilts up steep for you. Hit the button beside it.</span></li>
+    <li><b>Fly</b><span>Press Jump in the air to open your wings. You don't get to skip this step.</span></li>
+  </ol>
+</section>
+
+<section>
+  <h2>Key numbers</h2>
+  <div class="nums">
+    <div><b>30 b/t</b><span>launch speed at full charge (600 b/s, config)</span></div>
+    <div><b>45° / 8°</b><span>auto angle: with wings / without</span></div>
+    <div><b>16 turns</b><span>for a full charge</span></div>
+    <div><b>30 s</b><span>of Hand Crank to fill it</span></div>
+    <div><b>4 SU/RPM</b><span>while charging; 0 when full</span></div>
+    <div><b>1 s</b><span>cooldown between shots</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>How far one full shot goes</h2>
+  <p class="sub">Charge is the only thing that sets distance: not the payload, how many are in the cradle, or the power source. Half a charge throws about half as far. A vanilla launcher for comparison.</p>
+  <div class="dist" id="dist"></div>
+</section>
+
+<section>
+  <h2>Rules</h2>
+  <div class="two">
+    <div class="card do"><h3>It does</h3><ul>
+      <li>Fire on a redstone rising edge (Redstone Links too)</li>
+      <li>Throw everything living in the cradle at once, and boats with their riders</li>
+      <li>Keep its charge until fired, through reloads</li>
+      <li>Tilt itself to the best angle for what's in the cradle</li>
+      <li>Show charge %, heading, angle and speed on Goggles; charge on a comparator</li>
+      <li>Stop turning when its 5-block sweep hits a block</li>
+    </ul></div>
+    <div class="card dont"><h3>It doesn't</h3><ul>
+      <li>Open your wings for you, or let you set the angle</li>
+      <li>Throw anything further for being light, or shorter for being heavy</li>
+      <li>Throw TNT, items, arrows, minecarts or falling blocks</li>
+      <li>Fire from a click, a deployer, or while on a contraption or train</li>
+      <li>Protect your landing: fall and impact damage are vanilla</li>
+      <li>Let you stand on the ramp: only the cradle is solid</li>
+    </ul></div>
+  </div>
+</section>
+
+<section>
+  <h2>What if…?</h2>
+  <div class="qa" id="qa"></div>
+</section>
+
+<section>
+  <h2>How ready is the design?</h2>
+  <div class="score" id="score"></div>
+</section>
+
+<section>
+  <h2>Still to check</h2>
+  <div class="open">
+    <div><b>Tuning.</b> Set the max speed so a level-flying elytra player lands ~3,000 blocks out at 45°, and check the 45° / 8° angles feel right.</div>
+    <div><b>Server load.</b> 600 b/s into new land outruns chunk generation. Test on a dedicated server before the numbers are final.</div>
+    <div><b>The two-shaft Base.</b> Aim from below plus charge from the side on one block needs a prototype first.</div>
+  </div>
+</section>
+
+<footer>
+  Full spec: <code>design/specs/player-catapult.md</code> (38 decisions, 2026-12-12). Next: the look, a voxel-art-director brief at <code>design/briefs/player-catapult.md</code>.
+</footer>
+
+</div>
+<script>
+{
+const dist=[
+  ["Spring Catapult + elytra",3000,"var(--ac)","~3,000"],
+  ["No wings (player or mob), 8°",330,"var(--bad)","~330"],
+  ["Boat with riders, 8°",300,"var(--and)","~300"],
+  ["Vanilla wind charge launcher, straight up",165,"var(--iron)","~40–165 up"]
+];
+document.getElementById('dist').innerHTML=dist.map(([n,v,c,l])=>`<div class="r"><span>${n}</span><div class="t"><i style="width:${Math.max(2,v/3000*100)}%;background:${c}"></i></div><b>${l}</b></div>`).join('');
+
+const qa=[
+  ["I fire it without wings?","It fires anyway, almost flat: ~330 blocks out, ~70 up, and the landing usually kills you."],
+  ["I forget to open my elytra?","You fly a steep cannonball arc. Usually fatal."],
+  ["Two players stand in the cradle?","Both go together, same speed. If either wears wings, both go steep."],
+  ["The cradle is empty when it fires?","Nothing happens, a clunk plays, the charge is kept."],
+  ["I break it while it's charged?","Every part drops once; the charge is lost."],
+  ["It's on a contraption or train?","It won't fire and keeps its charge."],
+  ["Its chunk unloads?","Charge and heading are saved; nothing happens until it loads."],
+  ["I fire into land nobody has explored?","Chunks may lag behind you. Servers can lower the max speed."],
+  ["I aim at the Nether roof or into the End void?","Vanilla consequences. No protection."],
+  ["A mob dies on landing?","It drops loot but no XP, like a drop tower."]
+];
+document.getElementById('qa').innerHTML=qa.map(([q,a])=>`<div><b>${q}</b><span>${a}</span></div>`).join('');
+
+const sc=[
+  ["Gameplay",95,"All rules set; launch feel and 45°/8° need tuning in play"],
+  ["World integration",90,"Nether roof and End void left to vanilla; chunk load untested"],
+  ["Balance",90,"Max speed tuned in play to 3,000 blocks; server load needs a test"],
+  ["Progression",95,"Early build, elytra payoff; nothing missing"],
+  ["Automation",90,"Redstone and comparator covered; Display Boards left out"],
+  ["Edge cases",90,"Two-input kinetic Base needs a prototype"],
+  ["Overall",90,"Lowest areas: in-play tuning, a server test, the two-shaft prototype",true]
+];
+document.getElementById('score').innerHTML=sc.map(([n,v,w,all])=>`<div class="row${all?' all':''}"><span>${n}</span><div class="t"><i style="width:${v}%"></i></div><b>${v}%</b><small>${w}</small></div>`).join('');
+}
+</script>
+</body>
+</html>

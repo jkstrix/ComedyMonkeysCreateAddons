@@ -156,6 +156,9 @@ public final class ModItems {
 	public static final DeferredItem<com.comedymonkey.createaddons.content.jetpack.ClockworkJetpackItem> NETHERITE_CLOCKWORK_JETPACK = ITEMS.register("netherite_clockwork_jetpack",
 		() -> new com.comedymonkey.createaddons.content.jetpack.ClockworkJetpackItem(net.minecraft.world.item.ArmorMaterials.NETHERITE, new Item.Properties().rarity(Rarity.EPIC).fireResistant()));
 	public static final DeferredItem<BlockItem> JETPACK_WINDING_STATION = ITEMS.registerSimpleBlockItem(ModBlocks.JETPACK_WINDING_STATION);
+	public static final DeferredItem<BlockItem> CATAPULT_BASE = ITEMS.registerSimpleBlockItem(ModBlocks.CATAPULT_BASE);
+	public static final DeferredItem<BlockItem> SPRING_CRADLE = ITEMS.registerSimpleBlockItem(ModBlocks.SPRING_CRADLE);
+	public static final DeferredItem<BlockItem> LAUNCH_TRACK = ITEMS.registerSimpleBlockItem(ModBlocks.LAUNCH_TRACK);
 	public static final DeferredItem<com.comedymonkey.createaddons.content.electric.BatteryItem> BATTERY = ITEMS.register("battery",
 		() -> new com.comedymonkey.createaddons.content.electric.BatteryItem(ModBlocks.BATTERY.get(), new Item.Properties()));
 	public static final DeferredItem<BlockItem> GEOTHERMAL_CASING = ITEMS.registerSimpleBlockItem(ModBlocks.GEOTHERMAL_CASING);

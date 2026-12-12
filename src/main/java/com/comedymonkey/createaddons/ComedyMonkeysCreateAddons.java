@@ -119,6 +119,7 @@ public class ComedyMonkeysCreateAddons {
 		modBus.addListener(com.comedymonkey.createaddons.gametest.HelperBotGameTests::register);
 		modBus.addListener(com.comedymonkey.createaddons.gametest.JuggernautGameTests::register);
 		modBus.addListener(com.comedymonkey.createaddons.gametest.JetpackGameTests::register);
+		modBus.addListener(com.comedymonkey.createaddons.gametest.CatapultGameTests::register);
 		if (SableCompat.LOADED)
 			modBus.addListener(com.comedymonkey.createaddons.gametest.SableGameTests::register);
 		NeoForge.EVENT_BUS.addListener(TradeBotCommands::register);
@@ -165,6 +166,7 @@ public class ComedyMonkeysCreateAddons {
 		NeoForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> CuckooClocks.clear());
 		// the Clockwork Jetpack: the server spends wind and keeps the flight legal; its toggles reach whoever can see the wearer
 		NeoForge.EVENT_BUS.addListener(com.comedymonkey.createaddons.content.jetpack.JetpackFlight::onPlayerTick);
+		NeoForge.EVENT_BUS.addListener(com.comedymonkey.createaddons.content.catapult.CatapultLaunches::onPlayerTick);
 		NeoForge.EVENT_BUS.addListener(com.comedymonkey.createaddons.content.jetpack.JetpackFlight::onStartTracking);
 		NeoForge.EVENT_BUS.addListener(com.comedymonkey.createaddons.content.jetpack.JetpackFlight::onJoin);
 		NeoForge.EVENT_BUS.addListener(com.comedymonkey.createaddons.content.jetpack.JetpackFlight::onRespawn);
@@ -329,6 +331,9 @@ public class ComedyMonkeysCreateAddons {
 			com.comedymonkey.createaddons.network.JetpackTogglePayload.STREAM_CODEC, com.comedymonkey.createaddons.network.JetpackTogglePayload::handle);
 		event.registrar("1").playToServer(com.comedymonkey.createaddons.network.JetpackInputPayload.TYPE,
 			com.comedymonkey.createaddons.network.JetpackInputPayload.STREAM_CODEC, com.comedymonkey.createaddons.network.JetpackInputPayload::handle);
+		// a Spring Catapult's throw, to the client that moves the thrown player (or the boat they steer)
+		event.registrar("1").playToClient(com.comedymonkey.createaddons.network.CatapultLaunchPayload.TYPE,
+			com.comedymonkey.createaddons.network.CatapultLaunchPayload.STREAM_CODEC, com.comedymonkey.createaddons.network.CatapultLaunchPayload::handle);
 		event.registrar("1").playToClient(com.comedymonkey.createaddons.network.JetpackStatePayload.TYPE,
 			com.comedymonkey.createaddons.network.JetpackStatePayload.STREAM_CODEC, com.comedymonkey.createaddons.network.JetpackStatePayload::handle);
 		// Engineer's Goggles on villagers and workstations: the client asks, the server answers
@@ -345,6 +350,10 @@ public class ComedyMonkeysCreateAddons {
 	private void commonSetup(FMLCommonSetupEvent event) {
 		// the Electric Lights move with the blocks they're fixed to (Create contraptions)
 		com.comedymonkey.createaddons.content.light.LightMovement.register();
+		// Create contraptions may carry the Spring Catapult (it just won't fire while moved), though pistons can't push it (D29)
+		com.simibubi.create.api.contraption.BlockMovementChecks.registerMovementAllowedCheck((state, level, pos) ->
+			com.comedymonkey.createaddons.content.catapult.CatapultPattern.isPart(state) ? com.simibubi.create.api.contraption.BlockMovementChecks.CheckResult.SUCCESS
+				: com.simibubi.create.api.contraption.BlockMovementChecks.CheckResult.PASS);
 		event.enqueueWork(() -> {
 			// Create-style "Hold [Shift] for Summary" tooltips, read from the lang file
 			registerCreateTooltip(ModBlocks.WELLSPRING.asItem());
@@ -396,6 +405,11 @@ public class ComedyMonkeysCreateAddons {
 			BlockStressValues.IMPACTS.register(ModBlocks.CLOCKWORK_RECEIVER.get(), CMConfig.SERVER::clockworkReceiverStress);
 			registerCreateTooltip(ModItems.WINDING_KEY.get());
 			registerCreateTooltip(ModItems.SPRING_ENGINE.get());
+			// the Spring Catapult: its charging shaft's stress per RPM, from the config each time Create asks
+			BlockStressValues.IMPACTS.register(ModBlocks.CATAPULT_BASE.get(), () -> CMConfig.Server.get(CMConfig.SERVER.catapultStressPerRpm));
+			registerCreateTooltip(ModItems.CATAPULT_BASE.get());
+			registerCreateTooltip(ModItems.SPRING_CRADLE.get());
+			registerCreateTooltip(ModItems.LAUNCH_TRACK.get());
 			// Every generator, by tier: the Brass ones make 16 at a time and load the network to match
 			for (var generator : ModBlocks.generators()) {
 				CobbleGeneratorBlock block = generator.get();

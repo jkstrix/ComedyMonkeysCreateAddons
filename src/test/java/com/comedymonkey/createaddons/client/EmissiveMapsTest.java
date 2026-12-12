@@ -59,10 +59,18 @@ class EmissiveMapsTest {
 		}
 	}
 
-	/** A full material map: one with a normal map beside it (as ModelMaker exports them). */
+	/**
+	 * Material maps kept for their shine alone, their normal maps taken away (the user, 2026-12-12, of the Spring
+	 * Catapult: "take away the bump map just leave the shinyness").
+	 */
+	private static final List<String> SHINE_ONLY = List.of("catapult_base", "launch_track", "spring_cradle", "spring_catapult_");
+
+	/** A full material map: one with a normal map beside it (as ModelMaker exports them), or one kept for its shine. */
 	private static boolean isMaterialMap(Path map) {
-		String name = map.getFileName().toString();
-		return Files.exists(map.resolveSibling(name.substring(0, name.length() - "_s.png".length()) + "_n.png"));
+		String name = map.getFileName().toString(), texture = name.substring(0, name.length() - "_s.png".length());
+		if (SHINE_ONLY.stream().anyMatch(s -> s.endsWith("_") ? texture.startsWith(s) : texture.equals(s)))
+			return true;
+		return Files.exists(map.resolveSibling(texture + "_n.png"));
 	}
 
 	/** Whether a map gives off light anywhere (alpha below 255). */

@@ -176,6 +176,11 @@ public final class ModBlockEntities {
 			() -> BlockEntityType.Builder.of(com.comedymonkey.createaddons.content.jetpack.JetpackWindingStationBlockEntity::new, ModBlocks.JETPACK_WINDING_STATION.get()).build(null));
 
 	@SuppressWarnings("DataFlowIssue")
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.comedymonkey.createaddons.content.catapult.CatapultBaseBlockEntity>> CATAPULT_BASE =
+		BLOCK_ENTITY_TYPES.register("catapult_base",
+			() -> BlockEntityType.Builder.of(com.comedymonkey.createaddons.content.catapult.CatapultBaseBlockEntity::new, ModBlocks.CATAPULT_BASE.get()).build(null));
+
+	@SuppressWarnings("DataFlowIssue")
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.comedymonkey.createaddons.content.tube.ClockworkTubeBlockEntity>> CLOCKWORK_TUBE =
 		BLOCK_ENTITY_TYPES.register("clockwork_tube",
 			() -> BlockEntityType.Builder.of(com.comedymonkey.createaddons.content.tube.ClockworkTubeBlockEntity::new, ModBlocks.CLOCKWORK_TUBE.get()).build(null));

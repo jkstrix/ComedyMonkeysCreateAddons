@@ -1,0 +1,31 @@
+{
+  "parent": "comedymonkeysaddons:root",
+  "display": {
+    "icon": {
+      "id": "comedymonkeysaddons:spring_cradle"
+    },
+    "title": {
+      "translate": "advancements.comedymonkeysaddons.stupid_far"
+    },
+    "description": {
+      "translate": "advancements.comedymonkeysaddons.stupid_far.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "comedymonkeysaddons:action",
+      "conditions": {
+        "action": "catapult_stupid_far"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

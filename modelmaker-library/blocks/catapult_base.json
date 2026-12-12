@@ -1,0 +1,164 @@
+{
+  "id": "catapult_base",
+  "name": "Catapult Base",
+  "description": "Spring Catapult part 1: the steel and andesite base box. The aiming shaft comes in from below and the charging shaft into any side (shaft-socket tiles on the bottom and all four sides). The Spring Cradle stands on top. Spec design/specs/player-catapult.md.",
+  "format": "java_block",
+  "tags": [
+    "create",
+    "multiblock",
+    "andesite",
+    "kinetic",
+    "catapult"
+  ],
+  "source": {
+    "model": "spring_catapult",
+    "group": "catapult_base"
+  },
+  "bounds": {
+    "min": [
+      0,
+      0,
+      0
+    ],
+    "max": [
+      16,
+      16,
+      16
+    ]
+  },
+  "doc": {
+    "name": "catapult_base",
+    "format": "java_block",
+    "groups": [
+      {
+        "id": "d8f97138-fd64-4198-bb6b-6c1db837c5d2",
+        "name": "catapult_base",
+        "parent": null,
+        "origin": [
+          8,
+          0,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "cubes": [
+      {
+        "id": "0d34690d-54c3-4ba9-b469-64c242a91630",
+        "name": "base_body",
+        "parent": "d8f97138-fd64-4198-bb6b-6c1db837c5d2",
+        "from": [
+          0,
+          0,
+          0
+        ],
+        "to": [
+          16,
+          16,
+          16
+        ],
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "back",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true,
+            "material": "base"
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      }
+    ],
+    "materials": [
+      {
+        "id": "back",
+        "name": "Back with shaft socket",
+        "color": "#494e52",
+        "pattern": "plate",
+        "noise": 0,
+        "prompt": "dark steel back plate, andesite rim, a centred round shaft socket with four bolts",
+        "metal": 0.5,
+        "rough": 0.55,
+        "tile": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA00lEQVR4nGPIzsv6X1yWD8Y19ZX/QXwYBvFhciCMrBamngFEaOmbkoVBhjCATAVxbJy8CGIHNz8wBrFDo5MhBoAIfAYga0LGGAbAFIH4MEUwpyLLIbsA5HoMA2Aa41Pz4Ng/NBbDlXi9ANIkr6yOgkGGoBsAjgVYIMJcALMd3QBX72C4RSC1cBcgxwJIghQDwC7A5gWQc7EZgDUMYAkJWRLEBxkC0gTDRAcitmjEJofXBdgSDro4PB2gByIxSRqrF0ACpGJ4bsSVXZHFYepgWR0mBwDpnuhMChJmvgAAAABJRU5ErkJggg=="
+      },
+      {
+        "id": "base",
+        "name": "Base",
+        "color": "#494e52",
+        "pattern": "plate",
+        "noise": 0,
+        "prompt": "dark steel base plate with a andesite rim",
+        "metal": 0.4,
+        "rough": 0.6,
+        "tile": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAApUlEQVR4nGPIzsv6X1yWD8Y19ZX/QXwYBvFhciCMrBamngFEaOmbkoVBhjCATAVxbJy8ULCDmx+GGDIOjU6GGAAicBmAbAi6gTgNIGQzTB5kAMj1OF1ACBP0AiFXgAwAxwIsEEnFcBfgigViwgDsAmxewBaQOGMBlpBwhT4ucbIDEdkLKC4gJxrB6YDYQERPmRheAAmQiuG5EVd2RRaHqYNldZgcAP0O5/rhORXmAAAAAElFTkSuQmCC"
+      }
+    ],
+    "style": {
+      "theme": "Create-style andesite machine: dark blued steel panels in a 2 px andesite frame, a glass front showing the process inside, walnut lid boards and brass fittings; crisp 16x16 pixel art, clean and new.",
+      "palette": [
+        "#7c7f79",
+        "#3c424a",
+        "#634532",
+        "#6f7f87",
+        "#a9bac2",
+        "#2f343b",
+        "#6fb7c4",
+        "#4f8f99",
+        "#8f7638"
+      ],
+      "wear": 0.15,
+      "symmetry": "x",
+      "symmetryPlane": 8
+    },
+    "animations": [],
+    "minecraft": {
+      "namespace": "comedymonkeysaddons",
+      "targetVersion": "1.21.1"
+    },
+    "target": {
+      "detail": 4,
+      "size": [
+        1,
+        1,
+        1
+      ]
+    },
+    "density": 1,
+    "order": {
+      "": [
+        "d8f97138-fd64-4198-bb6b-6c1db837c5d2"
+      ],
+      "d8f97138-fd64-4198-bb6b-6c1db837c5d2": [
+        "0d34690d-54c3-4ba9-b469-64c242a91630"
+      ]
+    },
+    "positionKeys": "model"
+  }
+}

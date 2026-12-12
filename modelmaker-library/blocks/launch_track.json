@@ -1,0 +1,976 @@
+{
+  "id": "launch_track",
+  "name": "Launch Track",
+  "description": "Spring Catapult part 3: one boom section laid flat (box girder, iron rails, rubber rollers). Four in a row next to the cradle form the multiblock, and are then drawn as the single boom of the formed spring_catapult entity. Spec design/specs/player-catapult.md.",
+  "format": "java_block",
+  "tags": [
+    "create",
+    "multiblock",
+    "andesite",
+    "catapult"
+  ],
+  "source": {
+    "model": "spring_catapult",
+    "group": "launch_track"
+  },
+  "bounds": {
+    "min": [
+      3,
+      10,
+      0
+    ],
+    "max": [
+      13,
+      17.25,
+      16
+    ]
+  },
+  "doc": {
+    "name": "launch_track",
+    "format": "java_block",
+    "groups": [
+      {
+        "id": "33b9268a-68d3-4360-8f68-0bb06d8faf9c",
+        "name": "launch_track",
+        "parent": null,
+        "origin": [
+          8,
+          0,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "bbcc57bc-998b-43aa-9db6-ab1b2785f3ea",
+        "name": "track_roller_1",
+        "parent": "33b9268a-68d3-4360-8f68-0bb06d8faf9c",
+        "origin": [
+          5.5,
+          16.25,
+          2
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "4dc6dee9-a116-4e78-a74a-383a6734120f",
+        "name": "track_roller_1_1_2",
+        "parent": "33b9268a-68d3-4360-8f68-0bb06d8faf9c",
+        "origin": [
+          5.5,
+          16.25,
+          6
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "906b8ebc-7c29-4345-8433-bb773dda7c87",
+        "name": "track_roller_1_2",
+        "parent": "33b9268a-68d3-4360-8f68-0bb06d8faf9c",
+        "origin": [
+          5.5,
+          16.25,
+          10
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "9ebb736c-479c-4d18-862d-193944000b33",
+        "name": "track_roller_1_3",
+        "parent": "33b9268a-68d3-4360-8f68-0bb06d8faf9c",
+        "origin": [
+          5.5,
+          16.25,
+          14
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "cubes": [
+      {
+        "id": "d1203f6c-5d82-46ab-a41b-daf84ba102b0",
+        "name": "track_web_w",
+        "parent": "33b9268a-68d3-4360-8f68-0bb06d8faf9c",
+        "from": [
+          3.5,
+          12,
+          0
+        ],
+        "to": [
+          4.5,
+          16,
+          16
+        ],
+        "origin": [
+          4,
+          14,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "steel",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "e3c140b7-3961-4231-8c15-e375ca187175",
+        "name": "track_web_e",
+        "parent": "33b9268a-68d3-4360-8f68-0bb06d8faf9c",
+        "from": [
+          11.5,
+          12,
+          0
+        ],
+        "to": [
+          12.5,
+          16,
+          16
+        ],
+        "origin": [
+          12,
+          14,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "steel",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "0958472a-2eba-454b-ac20-ccdc74e058ae",
+        "name": "track_flange",
+        "parent": "33b9268a-68d3-4360-8f68-0bb06d8faf9c",
+        "from": [
+          4.5,
+          12,
+          0
+        ],
+        "to": [
+          11.5,
+          13,
+          16
+        ],
+        "origin": [
+          8,
+          12.5,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "steel_dark",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "733629a8-38f3-443a-a669-cc8d0468d29f",
+        "name": "track_deck",
+        "parent": "33b9268a-68d3-4360-8f68-0bb06d8faf9c",
+        "from": [
+          4.5,
+          15,
+          0
+        ],
+        "to": [
+          11.5,
+          16,
+          16
+        ],
+        "origin": [
+          8,
+          15.5,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "steel",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "48bac926-d711-44f7-8fdf-1df9e5353300",
+        "name": "track_rail_w",
+        "parent": "33b9268a-68d3-4360-8f68-0bb06d8faf9c",
+        "from": [
+          4,
+          16,
+          0
+        ],
+        "to": [
+          5,
+          17,
+          16
+        ],
+        "origin": [
+          4.5,
+          16.5,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "iron",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "385128f1-698d-4ba9-9503-98d72c018931",
+        "name": "track_rail_e",
+        "parent": "33b9268a-68d3-4360-8f68-0bb06d8faf9c",
+        "from": [
+          11,
+          16,
+          0
+        ],
+        "to": [
+          12,
+          17,
+          16
+        ],
+        "origin": [
+          11.5,
+          16.5,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "iron",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "96d799ed-006b-4dfb-ab80-c256802ebdf7",
+        "name": "track_rib_w",
+        "parent": "33b9268a-68d3-4360-8f68-0bb06d8faf9c",
+        "from": [
+          3,
+          12,
+          7.5
+        ],
+        "to": [
+          3.5,
+          16,
+          8.5
+        ],
+        "origin": [
+          3.25,
+          14,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "steel",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "4cfc2599-2281-4264-aea8-622021a64496",
+        "name": "track_rib_e",
+        "parent": "33b9268a-68d3-4360-8f68-0bb06d8faf9c",
+        "from": [
+          12.5,
+          12,
+          7.5
+        ],
+        "to": [
+          13,
+          16,
+          8.5
+        ],
+        "origin": [
+          12.75,
+          14,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "steel",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "977cdb4b-0ed9-4ae3-9c99-253e46351ec5",
+        "name": "track_foot_1",
+        "parent": "33b9268a-68d3-4360-8f68-0bb06d8faf9c",
+        "from": [
+          3.5,
+          10,
+          1
+        ],
+        "to": [
+          5.5,
+          12,
+          3
+        ],
+        "origin": [
+          4.5,
+          11,
+          2
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "steel_dark",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "dc6d8746-b054-4410-bd83-66e6fe21807e",
+        "name": "track_foot_2",
+        "parent": "33b9268a-68d3-4360-8f68-0bb06d8faf9c",
+        "from": [
+          10.5,
+          10,
+          1
+        ],
+        "to": [
+          12.5,
+          12,
+          3
+        ],
+        "origin": [
+          11.5,
+          11,
+          2
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "steel_dark",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "8f130fdb-45b3-43a8-9ca2-55d7f6ff9bb1",
+        "name": "track_foot_3",
+        "parent": "33b9268a-68d3-4360-8f68-0bb06d8faf9c",
+        "from": [
+          3.5,
+          10,
+          13
+        ],
+        "to": [
+          5.5,
+          12,
+          15
+        ],
+        "origin": [
+          4.5,
+          11,
+          14
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "steel_dark",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "c7a9a337-d4c3-4d3a-ba15-9de69377eb69",
+        "name": "track_foot_4",
+        "parent": "33b9268a-68d3-4360-8f68-0bb06d8faf9c",
+        "from": [
+          10.5,
+          10,
+          13
+        ],
+        "to": [
+          12.5,
+          12,
+          15
+        ],
+        "origin": [
+          11.5,
+          11,
+          14
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "steel_dark",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "5edd7b4d-eb90-4b41-b8a1-b4d6b913c9fd",
+        "name": "track_roller_1_1",
+        "parent": "bbcc57bc-998b-43aa-9db6-ab1b2785f3ea",
+        "from": [
+          5.5,
+          15.25,
+          1
+        ],
+        "to": [
+          10.5,
+          17.25,
+          3
+        ],
+        "origin": [
+          8,
+          16.25,
+          2
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "rubber",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "7fa83fd0-0747-49b7-98d3-a6813a5d8afa",
+        "name": "track_roller_1_1_1",
+        "parent": "4dc6dee9-a116-4e78-a74a-383a6734120f",
+        "from": [
+          5.5,
+          15.25,
+          5
+        ],
+        "to": [
+          10.5,
+          17.25,
+          7
+        ],
+        "origin": [
+          8,
+          16.25,
+          6
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "rubber",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "0fb40a03-afc8-4b02-8d6c-850f9be6b440",
+        "name": "track_roller_1_1_2_2",
+        "parent": "906b8ebc-7c29-4345-8433-bb773dda7c87",
+        "from": [
+          5.5,
+          15.25,
+          9
+        ],
+        "to": [
+          10.5,
+          17.25,
+          11
+        ],
+        "origin": [
+          8,
+          16.25,
+          10
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "rubber",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "64f06804-59f8-4e4b-ad3e-70b601583f87",
+        "name": "track_roller_1_1_3",
+        "parent": "9ebb736c-479c-4d18-862d-193944000b33",
+        "from": [
+          5.5,
+          15.25,
+          13
+        ],
+        "to": [
+          10.5,
+          17.25,
+          15
+        ],
+        "origin": [
+          8,
+          16.25,
+          14
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "rubber",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      }
+    ],
+    "materials": [
+      {
+        "id": "steel",
+        "name": "Dark steel",
+        "color": "#3c424a",
+        "pattern": "plate",
+        "noise": 0.05,
+        "prompt": "dark blued steel plate, near flat, crisp bevelled edges",
+        "tile": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADsklEQVR4AeyXS08UQRDHe4epgn0gCxpiQrz4CTx40oOaGI2Jjwt3P72JIYoblgX2Ydb+VW0PveNAdiDxpPG/9fxXd1f39AzFq3efl28/Hq/h9fsvazZx8gD6p+Ovy2fPXyyR+PL8Jh3fyzcflgAdJL1YzOfhcjKpMB6NKj2PoQNyT3+eBP6dfP8W8M1ns4pDfLyqQQ42cXSADtCJFSig1x8gQikSuv1+EFWzRa+lqOu9Va4lrH6Sry2/gCiqYT6frUqFkGaIBASQQPQ6dz6fhvvyCwamMGCghGSL+qpFXRKvYrId7ssvRLRqN8WbIOqDi7rMc+7Ltw7kBTlU2KLXE2PFCcRy0IHcbssv6oXLeAgpmPtFfTKicf/jiScOOAN5Hr62/OopgJxD1NudD4AuquHg4aGlDvcfmWz6Eb2ZL+oxiWeoEHWjXiQNhl/UVy7qudwDW7FTk/PxjefnNn4esw6Iql0oDJaDRGykqE8CO4EtQBe9O98mwI1EoQQOkqivFp/o+uCiGn7HG5QWEr8L3xbFFlCgjO0E6AkkMBFsdFE/iOgAfwJckGwkOZvwrQMQuNGQoF4MX46Um7aAWPKht+FXE7iYnMNdA4VEfeW0mVWJamjKbfJtwrd74PLiPNRB+8wX35Rno9N45U49J9rEFotFkLiHTMryajXIMX/Mb+SvzpB14MHwIOQ4evLU3oj4uvHNaLI3CF0Q7cPHR6Esy4CkZcTrgLdWBy6IfGJlPHdImwCrSKDVvOexKY4E6ACdewCdPCS+BPgAezweBSQgD6ADdPIKZgL29g8CcqfXs5UxO+xcJn2xmMMP/cGuccjL+bvDYSB3fDYySRwboKfcLSlDobodOp2OHSz2DbBCJDMEud7pdEK317cJjH79CE38xNnZ6dmXUp3PgcV3dTEJBW8zWgKs6uon2aJ+IYm6JFzFOITxQwYbEEtItqjzRF0Sr2KR//97oKAdgNYADgkSH0AX9ctIdP2dwE1IDiAPtOXbYwixDlHfM4oD4khRnwy2xD1ENkF0M34h6on1Imkw/KK+clHPJbYVL5IUQ9ZBjqjni/7NF/WYdUBUW30PDHb3bLxSvIhoO76R4w9baBPguY129Z9nVNSL4xT1FaCD6fTSvgcW8RHEbssX9XpsoU2gjO0EFEughYv4wsBGF/W9Rwf4E+CCZCPJ2YRvE4DQy/7cqhcjniPl0sLkTz7sNvxqAlyPkHNQSNRXTptZleg/+B6Yza7sUN76Pt/we4CJ3/Y98AcAAP//0ot4rgAAAAZJREFUAwBO6Oz+wpamgwAAAABJRU5ErkJggg==",
+        "metal": 0.5,
+        "rough": 0.55
+      },
+      {
+        "id": "steel_dark",
+        "name": "Dark steel (recess)",
+        "color": "#2f343b",
+        "pattern": "metal",
+        "noise": 0.05,
+        "prompt": "very dark steel, recesses and gear teeth",
+        "tile": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAE4UlEQVR4AaTX23LjRBAG4GlZWcc5wJNwAVVQFFXc8P4PA7U5KHGc0F9rO6U1WbjAld99/Ht6WhrJmX785fe3n3/7442Erc7+4adf32PsLTq3pdhWZ/8Xf3p9fR2Pj/fjeHwez89Pgz1Nu7HbzWOXeHt7K784ndxC/sPD3Vc5eKDOlkN/eTm+r6XOxDG+fC4uPo1leRin00t56PN8MfhJOB6Pg6yE/JIbESMiyo+jpsWenh7HLjchH9TZ8uVMWWNcXl4Vmb4mPY8usiyP3NW1SR0OVxXrwoL7/WHsciG6hY45zeY/PS3DQmz8y8tD1ZIHkwWX3LWkLkA2bm6+qwKalKuQGIlnYTuNCO7aSETURCJiXF/flh/fgpqLiNoEfl0CO4iISlS4lPxCaNuo6XwZqgUU5cfnAzkkyGVHRF1Wuk2IAf5kB4pwIJCd1DJiba7jJChI4psgHV9NNsmGrc0vF78mQGkHHYzKiJBBAXKbx5YLmiW3wI9Ym8ePWG9UDcuLiDFFrAkcIz/GAgpaLF31FxFjnzerou1vjoTWcQ+H6zo5aohBxMf8STGQpEiDfY77u7/qxPC/vKxHFRf4TA2fZNs1CfS7z38Wn45P1iWQsORx0z0dFCJBIuna8UPf3XQxfDunR0Td5RHrdNtnIsYPt7ffc4+6CWnOJ2kxRbfNIIgpYLdijp5dsMXwccEEPjoZNgD4Sx59/K/uAc5ehK6RXsAibH5QZJ5n7kLH8GFt8J9PTVzAv7i4GBP2kuOf85HLuWRndqFTUlzMAq2T8khYvvBdgiX5fDgkqPUtft0Dc+5EArImjBwU5Ad+UkE6OWfTfPMZn89lkEdXq3U8us3Nya8JtJNEkCBIB37NkUCXQwfF2pZPdxnoIAeHlLu+E67qEV/HEEGiRbfjQgD+Rtt22L6eFPucb0G+RkTUM8JU5E8SdKcBRSNi7PLNBhJGfsRALgkKkBmuVzguRES9kHAhYj2SnSsH2DAppAgYm2b4IqIKK7KFo8PWDI4iZMS6MH776HLVbZxOp5pAc2oCzqwdcyIoAOwl73CSveQdvt9f1kNGHoi5hPRpmmr3vcORn+WMf8jfE6f8wSMf6h5wZiPWpxZn8t7//B5gWMQukNnkkg3JJ/n8PLORiLWWKW35cm2EX5NuxjqGiisAEkhoAp0fiY8NePwkOyLqvU8HueJ0EjTIBryagAAHgu7ItsmGCdDFAa9l+7ey8/lAbku6KdYEtoU42dCjRWrYgRho1lToCrbOBiNuHilfnph1+N4fRJwcxgISga/h94D7pf1dRBw/Iup1u+VbVJzc5w9Sm8Jna7guAYckRRrsc/T7nN9xJI35I74FxCPWGzIixsP952qQ/5THMSJGXYKRnyWPi85TrT+NlLL5shg/9N1Nl3LOP+VRi1gXF9eQRuUDPl9NQIL3OQkSuhlJbH4FQGzJI2gKbLFv8cX+jV/3gEVcDzeNmwzofBYQBzY/7OufkV29ULYxXJAjny6uETY/4M/5Fq0Glhz/nK/G3plkNgn07S74lpwACcv/4Nc9MGcnrtmSRQ/5i5YO57omImLwR6zPfnnNd0LE5IENkdC6huWQc246H9/TyK8qSioowQ1Hh4gYiotHrLqctkl2xPokvLq6GZ8+7fM/7dN4fT1V/efnpaRctTr/bwAAAP//zz6LNgAAAAZJREFUAwDZnMBVycyu3AAAAABJRU5ErkJggg==",
+        "metal": 0.5,
+        "rough": 0.6
+      },
+      {
+        "id": "iron",
+        "name": "Worked iron",
+        "color": "#8a8c86",
+        "pattern": "metal",
+        "noise": 0.1,
+        "prompt": "worked iron, pale mid grey, brushed, the lightest metal on the machine",
+        "tile": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEcElEQVR4AaSXS2/cVgyFL7WLOMvO5HemaJNFW7RpFgmQBxAEyOMnRpOdJXmpnI8cWvLEDhzb8AGfh+S9utJI3b/P/1pev325/PnsSciPn98vb969Ch3/py8flucv/gkfElT86bPfl//+/ztyt3x4BerBwSYXFP+Pp0+WzszaNE1t+7csy5U5jmPDBn3fN4CPhP1hj/iBj9PMEIrN1/juLl/2O4jfkYVyOBxQFZxPcpKeiTgY0r0Pn6sIPpeN3PLn+RJXY0g4GGbW5nluu52H9A2/gzxNc3MVg4AEEP0q0Rt5TX9IVy6Ah41Me9IOPYpaZibpYrSQ5GGwUFddVw14HVtbBgnDcNQqcxewAXEkgFQ5DIyPOH70ilEXG/T9I0QAzjAM0QO9KyIGGX6aribGR86gwdABOSWJoRefM+Ja3V35cQYo7tE4t4yiwFWI4khXHB828FMMfcs341DPscLKQfot/BiAoKsgq0BSFFTDVa6HkqbkAFdxP+Ob5SBcivl0MKmPDaf4XSk0cRUi6CrGFiLLTpk7VDoFB11P7HP+fv+bDl/fuq6Lg0mOn+qXDr9zNQM4C4OuN6AoSeVHB2XnkB6NyoeEC+BzO+IDcAE6gB+XgEQcBQIkgtTzNnWtAJs8YsUriR+Qk/Epbl/iHgv1sJv+Mj437YDLXP+5RklgZTy1sjkrWrPy3sZ2DYXc4lf48SguMlPVgSmfa3Kauxq59PLfJOHTfBuD8zN+9/XrsM3X7bOedMgUXLc0b69slHnD6RBWEWKl34Ufj+JtEddKqwDNKYjc+tFrKB6tD+HHJaAgjdbGubryITkbxNGRg+4UJLgLnzxwzu+4TaoA0nWd/bQLSFYK0YwHSw6GTYxioHSk38KHQy4SuHqws6fbcC1McAuSyoYEqhDbT6xs9HP8nL9vMQCrXIvlLyFFQRVEd60uZd662MQfwo9DyJQUy+L91ZPNtU00QNIEHekaBMDDRqY9BRedXL+VzzOm1x2nB1EmpoHO4aIgesHVsHRilcPA+InjR68YeoF46eQNunWR8Lt68GCQ5Jra1ZCVYQOSh7NTj9+VSwz9vvx4I6I4xUAWyweOaxBspG+alQ8JHsKPQ0hxVzNWgaQoWFe3Hkz8gKZI4BrO78nvjscjNeJAuAphuIpxCZBlp/R4xS6dgQddT2yG9TvwyQXkwo9fQ1dDnIVB1xtQlKTyo896vS47h8wTXT4kXHATnxrkAPhxBkjEUSBAIkg9f5JdK8Qmj1jxSuIH5GT8Hu8DFKAgzUDqfWNFxArE0EuiA7MuLme+Hbs+RC7j2XAbPw4hRJBT54HDBq7LA9m1epdeP0rEzgGf35ZtDt8EW/45J15KIRSqADbkcZwaL5ijvhFH6ezIGHp+M/I+QW6BWDW5iT+qxsXFRXy6kRePYu4EM2tmpu+3XUgzvucutYWzcHnN79qNx48P8s8N+av83W4XPHbs2vuAWQ7BSTdjgDmGKZuJ0XnVPh6/RcwsvwHxm/3IN1vrmK168b8DAAD//4qYak0AAAAGSURBVAMAkX0I9wS3+xsAAAAASUVORK5CYII=",
+        "metal": 1,
+        "rough": 0.45
+      },
+      {
+        "id": "rubber",
+        "name": "Rubber",
+        "color": "#323337",
+        "pattern": "rubber",
+        "noise": 0.05,
+        "prompt": "black rubber buffer face and roller tread",
+        "tile": "data:image/png;base64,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",
+        "metal": 0,
+        "rough": 0.9
+      }
+    ],
+    "style": {
+      "theme": "Create-style andesite machine: dark blued steel panels in a 2 px andesite frame, a glass front showing the process inside, walnut lid boards and brass fittings; crisp 16x16 pixel art, clean and new.",
+      "palette": [
+        "#7c7f79",
+        "#3c424a",
+        "#634532",
+        "#6f7f87",
+        "#a9bac2",
+        "#2f343b",
+        "#6fb7c4",
+        "#4f8f99",
+        "#8f7638"
+      ],
+      "wear": 0.15,
+      "symmetry": "x",
+      "symmetryPlane": 8
+    },
+    "animations": [],
+    "minecraft": {
+      "namespace": "comedymonkeysaddons",
+      "targetVersion": "1.21.1"
+    },
+    "target": {
+      "detail": 4,
+      "size": [
+        1,
+        1,
+        1
+      ]
+    },
+    "density": 1,
+    "order": {
+      "": [
+        "33b9268a-68d3-4360-8f68-0bb06d8faf9c"
+      ],
+      "33b9268a-68d3-4360-8f68-0bb06d8faf9c": [
+        "d1203f6c-5d82-46ab-a41b-daf84ba102b0",
+        "e3c140b7-3961-4231-8c15-e375ca187175",
+        "0958472a-2eba-454b-ac20-ccdc74e058ae",
+        "733629a8-38f3-443a-a669-cc8d0468d29f",
+        "48bac926-d711-44f7-8fdf-1df9e5353300",
+        "385128f1-698d-4ba9-9503-98d72c018931",
+        "96d799ed-006b-4dfb-ab80-c256802ebdf7",
+        "4cfc2599-2281-4264-aea8-622021a64496",
+        "977cdb4b-0ed9-4ae3-9c99-253e46351ec5",
+        "dc6d8746-b054-4410-bd83-66e6fe21807e",
+        "8f130fdb-45b3-43a8-9ca2-55d7f6ff9bb1",
+        "c7a9a337-d4c3-4d3a-ba15-9de69377eb69",
+        "bbcc57bc-998b-43aa-9db6-ab1b2785f3ea",
+        "4dc6dee9-a116-4e78-a74a-383a6734120f",
+        "906b8ebc-7c29-4345-8433-bb773dda7c87",
+        "9ebb736c-479c-4d18-862d-193944000b33"
+      ],
+      "bbcc57bc-998b-43aa-9db6-ab1b2785f3ea": [
+        "5edd7b4d-eb90-4b41-b8a1-b4d6b913c9fd"
+      ],
+      "4dc6dee9-a116-4e78-a74a-383a6734120f": [
+        "7fa83fd0-0747-49b7-98d3-a6813a5d8afa"
+      ],
+      "906b8ebc-7c29-4345-8433-bb773dda7c87": [
+        "0fb40a03-afc8-4b02-8d6c-850f9be6b440"
+      ],
+      "9ebb736c-479c-4d18-862d-193944000b33": [
+        "64f06804-59f8-4e4b-ad3e-70b601583f87"
+      ]
+    },
+    "positionKeys": "model"
+  }
+}

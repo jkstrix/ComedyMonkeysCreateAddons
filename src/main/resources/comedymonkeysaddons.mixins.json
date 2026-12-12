@@ -18,7 +18,11 @@
     "ContraptionMixin",
     "SchematicPlacementMixin",
     "LivingEntityFallFlyingMixin",
-    "ServerGamePacketListenerImplAccessor"
+    "ServerGamePacketListenerImplAccessor",
+    "ServerGamePacketListenerImplCatapultMixin",
+    "BoatItemAccessor",
+    "BoatAccessor",
+    "EntityCatapultRampMixin"
   ],
   "client": [
     "PipeRendererMixin",
