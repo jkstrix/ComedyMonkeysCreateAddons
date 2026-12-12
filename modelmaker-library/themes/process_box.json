@@ -1,0 +1,248 @@
+{
+  "name": "Process box (andesite)",
+  "description": "Flight Goggles Compat's glass-fronted process blocks (animal pens, cobble generators and their kin): a 1-block steel box in a 2 px andesite frame, a glass front showing the work inside, a shaft socket at the back and a status lamp on the front frame. Built from the mod's real models and textures.",
+  "direction": "Create-style andesite machine: dark blued steel panels in a 2 px andesite frame, a glass front showing the process inside, walnut lid boards and brass fittings; crisp 16x16 pixel art, clean and new.",
+  "materials": [
+    {
+      "id": "frame",
+      "name": "Frame",
+      "color": "#494d51",
+      "pattern": "metal",
+      "noise": 0,
+      "prompt": "Create-style andesite frame: a 2 px rim of {tier} round a dark steel window recess",
+      "metal": 0.3,
+      "rough": 0.6,
+      "texture": "process_box_frame",
+      "use": "the 2 px front frame around the window (front face of the top, bottom and side walls)"
+    },
+    {
+      "id": "panel",
+      "name": "Side panel",
+      "color": "#4b5055",
+      "pattern": "plate",
+      "noise": 0,
+      "prompt": "dark blued steel side panel, andesite rim, a small inset square plate in the middle",
+      "metal": 0.5,
+      "rough": 0.55,
+      "texture": "process_box_panel",
+      "use": "plain side panels: dark steel with a 1 px inset square"
+    },
+    {
+      "id": "lid",
+      "name": "Lid",
+      "color": "#6b5e49",
+      "pattern": "planks",
+      "noise": 0,
+      "prompt": "Create andesite casing: andesite rim round dark oak boards",
+      "metal": 0,
+      "rough": 0.8,
+      "texture": "process_box_lid",
+      "use": "the top face"
+    },
+    {
+      "id": "back",
+      "name": "Back with shaft socket",
+      "color": "#494e52",
+      "pattern": "plate",
+      "noise": 0,
+      "prompt": "dark steel back plate, andesite rim, a centred round shaft socket with four bolts",
+      "metal": 0.5,
+      "rough": 0.55,
+      "texture": "process_box_back",
+      "use": "the back face: the centred 4x4 shaft socket that takes rotational power"
+    },
+    {
+      "id": "base",
+      "name": "Base",
+      "color": "#494e52",
+      "pattern": "plate",
+      "noise": 0,
+      "prompt": "dark steel base plate with a andesite rim",
+      "metal": 0.4,
+      "rough": 0.6,
+      "texture": "process_box_base",
+      "use": "the bottom face"
+    },
+    {
+      "id": "glass",
+      "name": "Window glass",
+      "color": "#77878e",
+      "pattern": "glass",
+      "noise": 0,
+      "prompt": "clear glass with a short diagonal glint top-left",
+      "rough": 0.05,
+      "opacity": 0.35,
+      "texture": "process_box_glass",
+      "use": "the front window, 1.2 px in: almost clear, 2 glint texels per 12"
+    },
+    {
+      "id": "lining",
+      "name": "Chamber lining",
+      "color": "#4d535b",
+      "pattern": "plate",
+      "noise": 0,
+      "prompt": "plain dark steel chamber wall plates",
+      "metal": 0.5,
+      "rough": 0.6,
+      "texture": "process_box_lining",
+      "use": "the chamber walls inside: plain steel (the animal pen keeps its own walnut stall lining; no other block uses it)"
+    },
+    {
+      "id": "floor",
+      "name": "Chamber floor",
+      "color": "#393e45",
+      "pattern": "grate",
+      "noise": 0,
+      "prompt": "dark checker-plate steel floor",
+      "metal": 0.5,
+      "rough": 0.6,
+      "texture": "process_box_floor",
+      "use": "the plain floor of the chamber"
+    },
+    {
+      "id": "ceiling",
+      "name": "Chamber ceiling",
+      "color": "#454b53",
+      "pattern": "plate",
+      "noise": 0,
+      "prompt": "dark steel ceiling plate",
+      "metal": 0.5,
+      "rough": 0.6,
+      "texture": "process_box_ceiling",
+      "use": "the underside of the lid inside the chamber"
+    },
+    {
+      "id": "lamp",
+      "name": "Status lamp (running)",
+      "color": "#57949f",
+      "pattern": "glow",
+      "noise": 0,
+      "prompt": "small cyan lamp lens, lit",
+      "emissive": 1,
+      "texture": "process_box_lamp",
+      "use": "the status lamp lens: cyan = running (it glows)"
+    },
+    {
+      "id": "gauge",
+      "name": "Gauge",
+      "color": "#2b3034",
+      "pattern": "glass",
+      "noise": 0,
+      "prompt": "dark gauge tube with tick marks",
+      "rough": 0.3,
+      "texture": "process_box_gauge",
+      "use": "the level gauge seen through the side slot (side_gauge kits)"
+    },
+    {
+      "id": "fitting",
+      "name": "Brass fitting",
+      "color": "#9e8340",
+      "pattern": "metal",
+      "noise": 0,
+      "prompt": "polished brass fitting",
+      "metal": 1,
+      "rough": 0.35,
+      "texture": "process_box_fitting",
+      "use": "taps, small fittings and trims on both tiers"
+    }
+  ],
+  "rules": [
+    "The window faces north (the front): a 2 px frame all round, the glass set 1.2 px in.",
+    "One shaft socket, centred on the back (south) face: the back texture carries it.",
+    "The shaft stub turns in the back and is never seen inside: the renderer draws cobble_generator_shaft into the back (x/y 6-10, z 12.5-16.02), so every block hides the 1.5 px that reaches into the chamber (the pen's hay chute, the breeder's shaft housing) or keeps its own parts clear of it (the infuser's turntable).",
+    "The status lamp sits top-right of the front frame as you face it ([2.25,14.25]-[3.75,15.75]); the renderer lays the state on it: off, cyan = running, full.",
+    "Sides are plain panels; a block that shows a level swaps them for side_gauge.",
+    "Glass is almost clear: 2 glint texels per 12, top-left.",
+    "The chamber is plain steel (the cobble generator's walls, floor and ceiling). Each block puts its own contents inside x 2-14, y 2-14, z 1.25-14. The walnut stall lining belongs to the animal pen only.",
+    "A wireless version adds wireless_link on the lid (wireless_link_powered in its _powered model) and changes nothing else.",
+    "The brass tier changes only the frame, side panels, back, base and lid; glass, chamber, lamp, gauge and wireless are the same on both tiers.",
+    "No hazard stripes. Crafted blocks look new: low wear.",
+    "Nothing in the block model moves. Movement is the renderer's: part models it places and turns (the shaft stub, the lamp overlays, figures such as the Cuckoo Clock's villager), and contents that show the job's progress; the inside is drawn only when the camera is in front of the glass."
+  ],
+  "kits": [
+    "glass_front_box",
+    "side_gauge",
+    "status_lamp",
+    "wireless_link",
+    "wireless_link_powered",
+    "villager_figure"
+  ],
+  "blocks": [
+    {
+      "name": "Animal pen",
+      "description": "glass_front_box with the pen's own interior: walnut stall lining (pen only), straw floor, rails, trough, feed chute and tray; side_gauge for the milk level.",
+      "status": "built"
+    },
+    {
+      "name": "Andesite cobble generator",
+      "description": "glass_front_box with a drill mount, lava and water nozzles and a lava pool inside. Wireless version: + wireless_link / wireless_link_powered on the lid. Basalt, blackstone, tuff and dripstone generators follow the same pattern.",
+      "status": "built"
+    },
+    {
+      "name": "Villager breeder",
+      "description": "glass_front_box with two villager beds 0.25 px in from the side walls, heads to the back (walnut frames, red blankets, linen pillows); between them a little walnut chest with its lid open and bread and carrots heaped inside; behind it a steel shaft housing with a brass cap that hides the shaft stub. Moves through its renderer, with clips for the clip library (clips/villager_breeder.clips.json): two Cuckoo Clock villagers idle, chat with hearts while breeding, hop at a birth, shake their heads when full, slump when off, and hop into their beds to sleep at night; a baby grows on the floor as breeding goes on; the generators' lamp shows the state (see specs/villager_breeder.md).",
+      "kit": "villager_breeder",
+      "status": "built"
+    },
+    {
+      "name": "String tangler",
+      "description": "glass_front_box; its chamber holds the tangling mechanism.",
+      "status": "planned"
+    },
+    {
+      "name": "Stone infuser",
+      "description": "glass_front_box; its chamber holds the infusing contents.",
+      "status": "planned"
+    }
+  ],
+  "id": "process_box",
+  "wear": 0.15,
+  "colors": [
+    {
+      "hex": "#7c7f79",
+      "name": "andesite frame",
+      "use": "frame rim, side and back rims"
+    },
+    {
+      "hex": "#3c424a",
+      "name": "panel steel",
+      "use": "side panels, back, chamber"
+    },
+    {
+      "hex": "#634532",
+      "name": "walnut",
+      "use": "the casing boards of the lid"
+    },
+    {
+      "hex": "#6f7f87",
+      "name": "glass edge",
+      "use": "window glass"
+    },
+    {
+      "hex": "#a9bac2",
+      "name": "glass glint",
+      "use": "2 texels per 12"
+    },
+    {
+      "hex": "#2f343b",
+      "name": "socket dark",
+      "use": "shaft socket, recesses"
+    },
+    {
+      "hex": "#6fb7c4",
+      "name": "lamp cyan",
+      "use": "running lamp only (glows)"
+    },
+    {
+      "hex": "#4f8f99",
+      "name": "lamp cyan edge",
+      "use": "lamp rim"
+    },
+    {
+      "hex": "#8f7638",
+      "name": "brass fitting",
+      "use": "taps and small fittings (both tiers)"
+    }
+  ],
+  "notes": "The materials are the mod's own textures (library textures process_box_*). Kit faces keep their imported pixels, so apply_theme does not repaint them: for a brass version of a block, build it on glass_front_box_brass. Wireless kits use Create's redstone_antenna and redstone_bridge textures."
+}

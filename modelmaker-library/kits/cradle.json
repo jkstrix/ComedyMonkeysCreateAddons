@@ -1,0 +1,1633 @@
+{
+  "id": "cradle",
+  "name": "Walnut rocking cradle",
+  "description": "A small walnut rocking cradle from the Villager Nursery: 3 x 2.75 x 5.25 px (x 10.5-13.5, y 2.5-5.75, z 1.75-7.0 as saved, on a floor whose top is y 2.5). Stepped curved rockers at both ends, spindled sides, a solid headboard with a cap at the back (+z), a low footboard at the front, a wool mattress (material blanket_red: map it to another wool per copy) with its top at y 3.75 and a linen pillow at the back. Sized for a baby villager drawn at the pens' scale (about 4 px) to stand in it or lie along z, head on the pillow. Its group's pivot (12, 2.5, 4.375) is the middle of the rockers' floor contact, for rocking side to side about z. Repeat at x 8 and 4 for a row of three; the Nursery's back row sits 2.5 px up and 5.5 px back.",
+  "kind": "part",
+  "format": "java_block",
+  "density": 1,
+  "tags": [
+    "cradle",
+    "crib",
+    "villager",
+    "rocking"
+  ],
+  "bounds": {
+    "min": [
+      10.5,
+      2.5,
+      1.75
+    ],
+    "max": [
+      13.5,
+      5.75,
+      7
+    ]
+  },
+  "theme": "process_box",
+  "data": {
+    "groups": [
+      {
+        "id": "257efe53-3891-4adc-a652-3f61d63b8f82",
+        "name": "cradle_1",
+        "parent": null,
+        "origin": [
+          12,
+          2.5,
+          4.375
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "cubes": [
+      {
+        "id": "57eac701-8b43-418d-a723-fd386f5ba80b",
+        "name": "c1_rocker_f_mid",
+        "parent": "257efe53-3891-4adc-a652-3f61d63b8f82",
+        "from": [
+          11.5,
+          2.5,
+          1.75
+        ],
+        "to": [
+          12.5,
+          3,
+          2
+        ],
+        "origin": [
+          12,
+          2.75,
+          1.875
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut_dark",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "9e204686-8e77-419f-be52-95070226293f",
+        "name": "c1_rocker_f_w",
+        "parent": "257efe53-3891-4adc-a652-3f61d63b8f82",
+        "from": [
+          12.5,
+          2.75,
+          1.75
+        ],
+        "to": [
+          13,
+          3.25,
+          2
+        ],
+        "origin": [
+          12.75,
+          3,
+          1.875
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut_dark",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "60c58431-f5c2-4765-a2c7-4b283f988bdb",
+        "name": "c1_rocker_f_e",
+        "parent": "257efe53-3891-4adc-a652-3f61d63b8f82",
+        "from": [
+          11,
+          2.75,
+          1.75
+        ],
+        "to": [
+          11.5,
+          3.25,
+          2
+        ],
+        "origin": [
+          11.25,
+          3,
+          1.875
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut_dark",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "88aa494b-bfb4-4115-b71d-c230e7376225",
+        "name": "c1_rocker_f_tw",
+        "parent": "257efe53-3891-4adc-a652-3f61d63b8f82",
+        "from": [
+          13,
+          3,
+          1.75
+        ],
+        "to": [
+          13.5,
+          3.5,
+          2
+        ],
+        "origin": [
+          13.25,
+          3.25,
+          1.875
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut_dark",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "efca432f-b419-4b22-b15f-63b8fe1b2b9c",
+        "name": "c1_rocker_f_te",
+        "parent": "257efe53-3891-4adc-a652-3f61d63b8f82",
+        "from": [
+          10.5,
+          3,
+          1.75
+        ],
+        "to": [
+          11,
+          3.5,
+          2
+        ],
+        "origin": [
+          10.75,
+          3.25,
+          1.875
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut_dark",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "a301a91f-5f80-479c-b194-ad63e1469fb7",
+        "name": "c1_rocker_b_mid",
+        "parent": "257efe53-3891-4adc-a652-3f61d63b8f82",
+        "from": [
+          11.5,
+          2.5,
+          6.75
+        ],
+        "to": [
+          12.5,
+          3,
+          7
+        ],
+        "origin": [
+          12,
+          2.75,
+          6.875
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut_dark",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "d6c4a7ee-cb5a-4d9e-9d3c-04202a64b3b8",
+        "name": "c1_rocker_b_w",
+        "parent": "257efe53-3891-4adc-a652-3f61d63b8f82",
+        "from": [
+          12.5,
+          2.75,
+          6.75
+        ],
+        "to": [
+          13,
+          3.25,
+          7
+        ],
+        "origin": [
+          12.75,
+          3,
+          6.875
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut_dark",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "f5adcc40-a065-46be-a1fe-4dd77e3948fa",
+        "name": "c1_rocker_b_e",
+        "parent": "257efe53-3891-4adc-a652-3f61d63b8f82",
+        "from": [
+          11,
+          2.75,
+          6.75
+        ],
+        "to": [
+          11.5,
+          3.25,
+          7
+        ],
+        "origin": [
+          11.25,
+          3,
+          6.875
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut_dark",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "e71a7dd6-07ef-498d-a8e4-38417a1bc6d5",
+        "name": "c1_rocker_b_tw",
+        "parent": "257efe53-3891-4adc-a652-3f61d63b8f82",
+        "from": [
+          13,
+          3,
+          6.75
+        ],
+        "to": [
+          13.5,
+          3.5,
+          7
+        ],
+        "origin": [
+          13.25,
+          3.25,
+          6.875
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut_dark",
+        "faces": {
+          "north": {
+            "enabled": false
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "82318a35-3581-4a0c-aa57-17f79b55af6b",
+        "name": "c1_rocker_b_te",
+        "parent": "257efe53-3891-4adc-a652-3f61d63b8f82",
+        "from": [
+          10.5,
+          3,
+          6.75
+        ],
+        "to": [
+          11,
+          3.5,
+          7
+        ],
+        "origin": [
+          10.75,
+          3.25,
+          6.875
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut_dark",
+        "faces": {
+          "north": {
+            "enabled": false
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "7edd7645-8107-4355-b4cc-add7d6c55668",
+        "name": "c1_base",
+        "parent": "257efe53-3891-4adc-a652-3f61d63b8f82",
+        "from": [
+          10.5,
+          3,
+          2
+        ],
+        "to": [
+          13.5,
+          3.25,
+          6.75
+        ],
+        "origin": [
+          12,
+          3.125,
+          4.375
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "cfdf2105-ced9-45d0-a5da-21a076e47c39",
+        "name": "c1_footboard",
+        "parent": "257efe53-3891-4adc-a652-3f61d63b8f82",
+        "from": [
+          10.75,
+          3.25,
+          2
+        ],
+        "to": [
+          13.25,
+          4.25,
+          2.25
+        ],
+        "origin": [
+          12,
+          3.75,
+          2.125
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "2be716e5-67b5-4b2e-bd4a-c259425de02e",
+        "name": "c1_post_fw",
+        "parent": "257efe53-3891-4adc-a652-3f61d63b8f82",
+        "from": [
+          13.25,
+          3.25,
+          2
+        ],
+        "to": [
+          13.5,
+          5,
+          2.25
+        ],
+        "origin": [
+          13.375,
+          4.125,
+          2.125
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "255a81cd-033e-4091-b447-7a9992eac847",
+        "name": "c1_post_fe",
+        "parent": "257efe53-3891-4adc-a652-3f61d63b8f82",
+        "from": [
+          10.5,
+          3.25,
+          2
+        ],
+        "to": [
+          10.75,
+          5,
+          2.25
+        ],
+        "origin": [
+          10.625,
+          4.125,
+          2.125
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "19a43215-2df0-4221-b122-86623178795f",
+        "name": "c1_headboard",
+        "parent": "257efe53-3891-4adc-a652-3f61d63b8f82",
+        "from": [
+          10.5,
+          3.25,
+          6.5
+        ],
+        "to": [
+          13.5,
+          5.5,
+          6.75
+        ],
+        "origin": [
+          12,
+          4.375,
+          6.625
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut_dark",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "73074779-f011-4c7d-aef3-5313110081ee",
+        "name": "c1_headcap",
+        "parent": "257efe53-3891-4adc-a652-3f61d63b8f82",
+        "from": [
+          11,
+          5.5,
+          6.5
+        ],
+        "to": [
+          13,
+          5.75,
+          6.75
+        ],
+        "origin": [
+          12,
+          5.625,
+          6.625
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut_dark",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "59268607-ea4c-408b-889f-a12e4025040c",
+        "name": "c1_side_w",
+        "parent": "257efe53-3891-4adc-a652-3f61d63b8f82",
+        "from": [
+          13.25,
+          3.25,
+          2.25
+        ],
+        "to": [
+          13.5,
+          3.75,
+          6.5
+        ],
+        "origin": [
+          13.375,
+          3.5,
+          4.375
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut",
+        "faces": {
+          "north": {
+            "enabled": false
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "a622cb91-8b70-4df2-bbf6-e873986da4d7",
+        "name": "c1_side_e",
+        "parent": "257efe53-3891-4adc-a652-3f61d63b8f82",
+        "from": [
+          10.5,
+          3.25,
+          2.25
+        ],
+        "to": [
+          10.75,
+          3.75,
+          6.5
+        ],
+        "origin": [
+          10.625,
+          3.5,
+          4.375
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut",
+        "faces": {
+          "north": {
+            "enabled": false
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "1cf4389f-ef0f-43f7-a311-b33c48caf6ad",
+        "name": "c1_rail_w",
+        "parent": "257efe53-3891-4adc-a652-3f61d63b8f82",
+        "from": [
+          13.25,
+          4.75,
+          2.25
+        ],
+        "to": [
+          13.5,
+          5,
+          6.5
+        ],
+        "origin": [
+          13.375,
+          4.875,
+          4.375
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut",
+        "faces": {
+          "north": {
+            "enabled": false
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "bac1cc05-cd1c-4227-966c-d5a7fa8e7ee5",
+        "name": "c1_rail_e",
+        "parent": "257efe53-3891-4adc-a652-3f61d63b8f82",
+        "from": [
+          10.5,
+          4.75,
+          2.25
+        ],
+        "to": [
+          10.75,
+          5,
+          6.5
+        ],
+        "origin": [
+          10.625,
+          4.875,
+          4.375
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut",
+        "faces": {
+          "north": {
+            "enabled": false
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "8a73f887-3422-414d-9e2d-49815c8d3e55",
+        "name": "c1_spindle_w1",
+        "parent": "257efe53-3891-4adc-a652-3f61d63b8f82",
+        "from": [
+          13.25,
+          3.75,
+          2.75
+        ],
+        "to": [
+          13.5,
+          4.75,
+          3
+        ],
+        "origin": [
+          13.375,
+          4.25,
+          2.875
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "7e7ec48a-c601-4fc2-8f86-2af545279971",
+        "name": "c1_spindle_e1",
+        "parent": "257efe53-3891-4adc-a652-3f61d63b8f82",
+        "from": [
+          10.5,
+          3.75,
+          2.75
+        ],
+        "to": [
+          10.75,
+          4.75,
+          3
+        ],
+        "origin": [
+          10.625,
+          4.25,
+          2.875
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "924d423e-4250-4c61-ae4c-67a653410ae0",
+        "name": "c1_mattress",
+        "parent": "257efe53-3891-4adc-a652-3f61d63b8f82",
+        "from": [
+          10.75,
+          3.25,
+          2.25
+        ],
+        "to": [
+          13.25,
+          3.75,
+          6.5
+        ],
+        "origin": [
+          12,
+          3.5,
+          4.375
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "blanket_red",
+        "faces": {
+          "north": {
+            "enabled": false
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "f1b368c4-3253-49c3-8a73-746ed5a3a962",
+        "name": "c1_pillow",
+        "parent": "257efe53-3891-4adc-a652-3f61d63b8f82",
+        "from": [
+          11.25,
+          3.75,
+          5.75
+        ],
+        "to": [
+          12.75,
+          4,
+          6.4
+        ],
+        "origin": [
+          12,
+          3.875,
+          6.075
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "pillow",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "ab43b2c5-1804-4403-bd9f-953acaac2bee",
+        "name": "c1_spindle_w1_1",
+        "parent": "257efe53-3891-4adc-a652-3f61d63b8f82",
+        "from": [
+          13.25,
+          3.75,
+          3.5
+        ],
+        "to": [
+          13.5,
+          4.75,
+          3.75
+        ],
+        "origin": [
+          13.375,
+          4.25,
+          3.625
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "656465ba-a1b6-44e8-8c3c-cf44fd69825d",
+        "name": "c1_spindle_w1_2",
+        "parent": "257efe53-3891-4adc-a652-3f61d63b8f82",
+        "from": [
+          13.25,
+          3.75,
+          4.25
+        ],
+        "to": [
+          13.5,
+          4.75,
+          4.5
+        ],
+        "origin": [
+          13.375,
+          4.25,
+          4.375
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "be3ef2be-445a-4c1c-aa17-654a7c1f7d04",
+        "name": "c1_spindle_w1_3",
+        "parent": "257efe53-3891-4adc-a652-3f61d63b8f82",
+        "from": [
+          13.25,
+          3.75,
+          5
+        ],
+        "to": [
+          13.5,
+          4.75,
+          5.25
+        ],
+        "origin": [
+          13.375,
+          4.25,
+          5.125
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "09403d72-8d44-4bf4-8b58-aa60da43c706",
+        "name": "c1_spindle_w1_4",
+        "parent": "257efe53-3891-4adc-a652-3f61d63b8f82",
+        "from": [
+          13.25,
+          3.75,
+          5.75
+        ],
+        "to": [
+          13.5,
+          4.75,
+          6
+        ],
+        "origin": [
+          13.375,
+          4.25,
+          5.875
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "4da9e376-6f40-4d80-ae11-266f05bbe2d9",
+        "name": "c1_spindle_e1_1",
+        "parent": "257efe53-3891-4adc-a652-3f61d63b8f82",
+        "from": [
+          10.5,
+          3.75,
+          3.5
+        ],
+        "to": [
+          10.75,
+          4.75,
+          3.75
+        ],
+        "origin": [
+          10.625,
+          4.25,
+          3.625
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "7c9175e7-9c03-408d-b7f6-cd9902be077c",
+        "name": "c1_spindle_e1_2",
+        "parent": "257efe53-3891-4adc-a652-3f61d63b8f82",
+        "from": [
+          10.5,
+          3.75,
+          4.25
+        ],
+        "to": [
+          10.75,
+          4.75,
+          4.5
+        ],
+        "origin": [
+          10.625,
+          4.25,
+          4.375
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "9b01f62a-1676-497f-a95b-52307978b70a",
+        "name": "c1_spindle_e1_3",
+        "parent": "257efe53-3891-4adc-a652-3f61d63b8f82",
+        "from": [
+          10.5,
+          3.75,
+          5
+        ],
+        "to": [
+          10.75,
+          4.75,
+          5.25
+        ],
+        "origin": [
+          10.625,
+          4.25,
+          5.125
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "d47f3057-c5cb-44e9-a1eb-65346c60adf4",
+        "name": "c1_spindle_e1_4",
+        "parent": "257efe53-3891-4adc-a652-3f61d63b8f82",
+        "from": [
+          10.5,
+          3.75,
+          5.75
+        ],
+        "to": [
+          10.75,
+          4.75,
+          6
+        ],
+        "origin": [
+          10.625,
+          4.25,
+          5.875
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      }
+    ],
+    "materials": [
+      {
+        "id": "walnut",
+        "name": "Walnut boards",
+        "color": "#634532",
+        "pattern": "planks",
+        "noise": 0.25,
+        "prompt": "dark walnut wainscot boards, vertical planks, fine grain",
+        "tile": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACJElEQVR4AcSXwU7cQAyGvR7Kua0qtap6QULqube+QU99lb5vpUpcKgQSAs6I2eDPzIRhE0hmkogof2yPx/a/kzg70T+/f3a/fpy+GVTs+P7tk7Tg9OtHWQJq6t19lLmI+72UkMYjRvJ0XtdXYG6euO+MgIEEC1DWqyLggV3nYq1LPYHdbp3a6YfUE8jllxJJ8W0EUnAIKi3IvwGpZxc30op/59cyBp7ycvzQPru87WvqyZcPsjbEVqjMeWiXvrZbwNpl8DABbORcMN9QT+CwgCXxk3FXZl7S/GkCaeLMtNXTpgnY/eyzbkBmmkBf3RTIAFPXOusIUDWvwkpE9PgoyEsIupMBQnr54Mt6o6Su/v1/JS+hfJlsoVN32Yvo83s5aUV6AWpgKVsR0u2olGJHSDW132SUmw30BRsO3v2vwepL9g+7ID/dWTJ7K1iNIQGK0WoAfWP0bZjvicvQdm9r9wbP2nCLNpvK6W248QpPpvdngA+E/IFBRNaR+BhDjtmM8S5AliCmtMfmkNMJRP/gsP2+tR+BsZDRfAQjvXXMfpyz91ZCB+4rWtdjko0/49k8y+UEslPyk59lcrCHS+pAkHAwWDHwRKAsav25NPEY6bGcTiCy5FaUzWNPHtsM95n0M425ni60nqv4AMahZMzQzzWdM6iKE6AfM3CwTc82krGg6n/bQT3E/qbNfnfkEuLMc9gYkhjksdlBLcZIBX2MYYwY5jwAAAD//+ouIBcAAAAGSURBVAMAKEa2br9mWKwAAAAASUVORK5CYII=",
+        "rough": 0.85
+      },
+      {
+        "id": "walnut_dark",
+        "name": "Dark walnut",
+        "color": "#4e3626",
+        "pattern": "planks",
+        "noise": 0.2,
+        "prompt": "dark walnut beams and bed frame timber",
+        "tile": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACzklEQVR4AcSXwY4TMRBEXWV+gCN3BHwB8BUI/h+JI+IEZ7Sb4NfennQms8kmHDLaSnV3lZ32jDPW+uun9/tvnz8EalxrWYcTXz6+2xOnDya/Fm7j2u/37XG3a7snJk4MOf7wRDA+JLVuN0mNeqKtLknhkU45rV6CYfIGUqe5BM3xpTC19MCZw+hbYCw6/vGdp91Jp7Vux6q7J0tacung73asunv6uk9ZmmMlNXdrTHQ/+PvP3+2e8Ns3r9s94b8Pjw08PO4aIAbEFdRA1ojXSC15rW/lYw947IG5cdq4ut08NscIj/6oAYrsYOI10CrW+mbOTyLBYGL4HJjonH6NZlbzHOpEeMjhxDrPOowGiBPkFdTjEbCiNbpdvctjqj4MNa8xGtiqSUKKOZ23XJpFFDrjDQYnyAF6IrXMLzF+PPmdcDyCWiTudnTXfcroko7edrUmTU065W7HOEkMibPHEa0+6IzVAmJADFgFeQXDydEB8TngB/F4+CDZQtWIE+mlGWIYEK9BvQKd5rI25tRyW6RD3O2lziDpoEkz7p6e7uNHJU1d0smjlKbWPce4jevSgfSqh21MpkBbXd2K+i3sH7/+vOgwqj7iiv85zO5/GHFwbB0SWbukp+8SM08FfvJ4uB4bo6KtrqrdGjMlOx9OkEcDWYCjWBqi9hJIumijeUySlhP3qAFJYzc7fn7tyovfdh3CQmpe4/TSULyKMYP6FqsDtmL8W0hv91yI9PydYXycht1PL4ViRszJtji6H/41p5dVJrKWLCnucoxNE5wGGBG+FSxgC8zHdwF0U7gVTPDcWBYAuufd7fay8SQtw6IBJqpAzZwY1LzGaBWpJbOvEtTwsnoYjCYVO7/bwaNweD6jU0mRd09dOvZLU5cmd09f9zZL0ycp7oizO7oCbVzJIzz655N6Ag1kvsWXdO6IWTHATOGlyMbP+fGc0/nOfwAAAP//XAYeigAAAAZJREFUAwCZrzGpzVnD4wAAAABJRU5ErkJggg==",
+        "rough": 0.85
+      },
+      {
+        "id": "blanket_red",
+        "name": "Red wool blanket",
+        "color": "#7d3a32",
+        "pattern": "cloth",
+        "noise": 0.2,
+        "prompt": "muted red wool blanket, soft weave",
+        "tile": "data:image/png;base64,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",
+        "rough": 1
+      },
+      {
+        "id": "pillow",
+        "name": "Linen",
+        "color": "#a39d8b",
+        "pattern": "cloth",
+        "noise": 0.15,
+        "prompt": "muted cream linen pillow",
+        "tile": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADZElEQVR4AZzUsa6jVQwE4Oi2YLdI8Lb0VDTQUdFR8Uwg0XKhBn9H/0RWNtq9ykqzc2Y89jlxsvv26y8//Bf8/tvP93O8n378/u6p0zj1zc98+WTUaRzv7TZ//n7/d/6+3f74869b1de36GPOX9Hv7//cur46ubHvudRf6X/TbKiB3337zRlO83lAY+BH461f6f9kAy6BPdwlPIhfa1Op24AM9GyKH+ZBdF39bz1BhYSdIXrz9l2mF7bvDLtPht5++s8GFIQwPIZpdWzNMtHOQGOQC/Pp8GP//TcgpAmEsTCfDnu5GmxfnQd8/JH++1egyZDNLjPEMD6OrvkO6b6+QvxK/9mARjBws6H+6fGh5tLosHwg4xzueVxyvHrSfzbQExSAnPNJeYbWNNsI5gU9vbC180f7zwY0GAI575cbRqvvR3gYpEc9Z3ln+Fz/2YAhNZ9QGGgMfJc6Q4Y5Q88G5OvF/rOBniFeXDPEMJdgF7icdlbfuZ4+Obx9eb6eL/WfDQiCcIZhQzBf3SWY5qfOg/hyu85X52M69bMBJsSsaxM9nzA+rvFxL98jeMCna3K4V069xse9/LMB4VpFL+0J8YOaOh8bgtX6ytXU+T1aDqsHNXU+lsNq57/ivppqQopBj++M02x9NTm6n9Tlg2f1x/7zAC/RlGI0D6Jzqdz2U+fXPC5aBqKf9Z/fQF+fxK/XEDpNBtAY+NF461f6P9mAS2APdwkP4tf6pKl7vAz0fCh+mAfRdfWfH6FCws4QvXn7Luu5BLbvDLtPht5++s8GFIQwPIZpdWzNMtHOQGOQC/Pp8GP//TcgpAmEsTCfDnu5GmxfnQd8/JH++1egyZDNLjPEMD6OrvkO6Z6vIfxK/9mARjBos+H+6fCh5tLosHwg4xzueVxyvHrSfzbQExSAnPNJeYbWNNsI5gU9vbC180f7zwY0GAI575cbRqvvR3gYpEc9Z3ln+Fz/2YAhNZ9QGGgMfJc6Q4Y5Q88G5OvF/rOBniFeXDPEMJdgF7icdlbfuZ4+Obx9eb6eL/WfDQiCcIZhQzBf3SWY5qfOg/hyu85X52M69bMBJsSsaxM9nzA+rvFxL98jeMCna3K4V069xse9/LMB4VpFL+0J8YOaOh8bgtX6ytXU+T1aDqsHNXU+lsNq/wMAAP//tAaSUAAAAAZJREFUAwDYdiZx4SIsdAAAAABJRU5ErkJggg==",
+        "rough": 1
+      }
+    ],
+    "order": {
+      "": [
+        "257efe53-3891-4adc-a652-3f61d63b8f82"
+      ],
+      "257efe53-3891-4adc-a652-3f61d63b8f82": [
+        "57eac701-8b43-418d-a723-fd386f5ba80b",
+        "9e204686-8e77-419f-be52-95070226293f",
+        "60c58431-f5c2-4765-a2c7-4b283f988bdb",
+        "88aa494b-bfb4-4115-b71d-c230e7376225",
+        "efca432f-b419-4b22-b15f-63b8fe1b2b9c",
+        "a301a91f-5f80-479c-b194-ad63e1469fb7",
+        "d6c4a7ee-cb5a-4d9e-9d3c-04202a64b3b8",
+        "f5adcc40-a065-46be-a1fe-4dd77e3948fa",
+        "e71a7dd6-07ef-498d-a8e4-38417a1bc6d5",
+        "82318a35-3581-4a0c-aa57-17f79b55af6b",
+        "7edd7645-8107-4355-b4cc-add7d6c55668",
+        "cfdf2105-ced9-45d0-a5da-21a076e47c39",
+        "2be716e5-67b5-4b2e-bd4a-c259425de02e",
+        "255a81cd-033e-4091-b447-7a9992eac847",
+        "19a43215-2df0-4221-b122-86623178795f",
+        "73074779-f011-4c7d-aef3-5313110081ee",
+        "59268607-ea4c-408b-889f-a12e4025040c",
+        "a622cb91-8b70-4df2-bbf6-e873986da4d7",
+        "1cf4389f-ef0f-43f7-a311-b33c48caf6ad",
+        "bac1cc05-cd1c-4227-966c-d5a7fa8e7ee5",
+        "8a73f887-3422-414d-9e2d-49815c8d3e55",
+        "7e7ec48a-c601-4fc2-8f86-2af545279971",
+        "924d423e-4250-4c61-ae4c-67a653410ae0",
+        "f1b368c4-3253-49c3-8a73-746ed5a3a962",
+        "ab43b2c5-1804-4403-bd9f-953acaac2bee",
+        "656465ba-a1b6-44e8-8c3c-cf44fd69825d",
+        "be3ef2be-445a-4c1c-aa17-654a7c1f7d04",
+        "09403d72-8d44-4bf4-8b58-aa60da43c706",
+        "4da9e376-6f40-4d80-ae11-266f05bbe2d9",
+        "7c9175e7-9c03-408d-b7f6-cd9902be077c",
+        "9b01f62a-1676-497f-a95b-52307978b70a",
+        "d47f3057-c5cb-44e9-a1eb-65346c60adf4"
+      ]
+    }
+  }
+}

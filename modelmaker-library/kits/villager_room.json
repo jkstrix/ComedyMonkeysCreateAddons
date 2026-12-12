@@ -1,0 +1,1264 @@
+{
+  "id": "villager_room",
+  "name": "Villager cottage room lining",
+  "description": "The Villager Breeder's and Nursery's cottage room, for the inside of a glass_front_box chamber: walnut wainscot to y 8.5 under warm grey plaster on the side and back walls (0.25 px skins at x 2-2.25, 13.75-14 and z 13.75-14), a dark walnut dado rail at y 8.25-8.75, a plank floor with its top at y 2.5 (plain planks, no rug), two walnut ceiling beams across x at z 4 and z 8 (y 13.5-14), and a muted brass collar round the back wall's shaft socket (x 5.5-10.5, y 5.5-10.5). The back wall leaves the socket open for the shared shaft stub (x 6-10, y 6-10, z 12.5-14).",
+  "kind": "part",
+  "format": "java_block",
+  "density": 1,
+  "tags": [
+    "room",
+    "villager",
+    "walnut",
+    "lining"
+  ],
+  "bounds": {
+    "min": [
+      2,
+      2,
+      1.5
+    ],
+    "max": [
+      14,
+      14,
+      14
+    ]
+  },
+  "theme": "process_box",
+  "data": {
+    "groups": [
+      {
+        "id": "c40bbe45-331e-477c-94e9-ecca9fe1bf39",
+        "name": "room",
+        "parent": null,
+        "origin": [
+          8,
+          0,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "cubes": [
+      {
+        "id": "383be5d9-34cf-4331-8634-d489c2dd173e",
+        "name": "floor",
+        "parent": "c40bbe45-331e-477c-94e9-ecca9fe1bf39",
+        "from": [
+          2,
+          2,
+          4
+        ],
+        "to": [
+          14,
+          2.5,
+          14
+        ],
+        "origin": [
+          8,
+          2.25,
+          9
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "floor_planks",
+        "faces": {
+          "north": {
+            "enabled": false
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true,
+            "flipU": false,
+            "flipV": false,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAKCAYAAACALL/6AAAAeElEQVR4AZSPMQqAMAxFQxcRCk4ew8ULOHkJV4/vJBTEqfKGZEjIYOGRNMn/bcqxLR3Ofe1ADuRADuRQ5OcJgva8AplPENRxEEgFuEE24OsFN/CN624Cvh6+pAPzVAX0rtEEuIE2smgC3MAPsh9o3QRa8JH9gNfhAwAA//9uOUgRAAAABklEQVQDAJPyOWmVPdbcAAAAAElFTkSuQmCC",
+            "detail": "hand-painted pixels"
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "62fe59f7-eca9-4bdd-87cf-9e137a89feeb",
+        "name": "floor_front_west",
+        "parent": "c40bbe45-331e-477c-94e9-ecca9fe1bf39",
+        "from": [
+          2,
+          2,
+          1.5
+        ],
+        "to": [
+          3,
+          2.5,
+          4
+        ],
+        "origin": [
+          2.5,
+          2.25,
+          2.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "floor_planks",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "3a556cf8-cd04-4475-99cb-492ee452c496",
+        "name": "floor_front_east",
+        "parent": "c40bbe45-331e-477c-94e9-ecca9fe1bf39",
+        "from": [
+          13,
+          2,
+          1.5
+        ],
+        "to": [
+          14,
+          2.5,
+          4
+        ],
+        "origin": [
+          13.5,
+          2.25,
+          2.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "floor_planks",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "861f5e31-0901-4aec-9c23-d9ed00df3034",
+        "name": "wainscot_west",
+        "parent": "c40bbe45-331e-477c-94e9-ecca9fe1bf39",
+        "from": [
+          2,
+          2.5,
+          1.5
+        ],
+        "to": [
+          2.25,
+          8.5,
+          13.75
+        ],
+        "origin": [
+          2.125,
+          5.5,
+          7.625
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "25fae388-a3ad-4fdc-99fa-1fda6552ac5c",
+        "name": "plaster_west",
+        "parent": "c40bbe45-331e-477c-94e9-ecca9fe1bf39",
+        "from": [
+          2,
+          8.5,
+          1.5
+        ],
+        "to": [
+          2.25,
+          14,
+          13.75
+        ],
+        "origin": [
+          2.125,
+          11.25,
+          7.625
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "plaster",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "24a85c0f-3527-4db4-886e-e8721f452e5f",
+        "name": "wainscot_east",
+        "parent": "c40bbe45-331e-477c-94e9-ecca9fe1bf39",
+        "from": [
+          13.75,
+          2.5,
+          1.5
+        ],
+        "to": [
+          14,
+          8.5,
+          13.75
+        ],
+        "origin": [
+          13.875,
+          5.5,
+          7.625
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "b67149d1-5916-4fee-9038-c5cf17fa6444",
+        "name": "plaster_east",
+        "parent": "c40bbe45-331e-477c-94e9-ecca9fe1bf39",
+        "from": [
+          13.75,
+          8.5,
+          1.5
+        ],
+        "to": [
+          14,
+          14,
+          13.75
+        ],
+        "origin": [
+          13.875,
+          11.25,
+          7.625
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "plaster",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "382f7212-5e3f-4f90-b5c5-062a22d12799",
+        "name": "wainscot_back_west",
+        "parent": "c40bbe45-331e-477c-94e9-ecca9fe1bf39",
+        "from": [
+          2,
+          2.5,
+          13.75
+        ],
+        "to": [
+          6,
+          8.5,
+          14
+        ],
+        "origin": [
+          4,
+          5.5,
+          13.875
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "a0b22775-0a02-4918-8ca9-a9d0e9e3ced3",
+        "name": "plaster_back_west",
+        "parent": "c40bbe45-331e-477c-94e9-ecca9fe1bf39",
+        "from": [
+          2,
+          8.5,
+          13.75
+        ],
+        "to": [
+          6,
+          14,
+          14
+        ],
+        "origin": [
+          4,
+          11.25,
+          13.875
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "plaster",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "8eeefff9-8cd4-4e30-835f-fa2d3e78cc7c",
+        "name": "wainscot_back_east",
+        "parent": "c40bbe45-331e-477c-94e9-ecca9fe1bf39",
+        "from": [
+          10,
+          2.5,
+          13.75
+        ],
+        "to": [
+          14,
+          8.5,
+          14
+        ],
+        "origin": [
+          12,
+          5.5,
+          13.875
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "b8a7f895-87c6-46e1-9d88-a423169a6337",
+        "name": "plaster_back_east",
+        "parent": "c40bbe45-331e-477c-94e9-ecca9fe1bf39",
+        "from": [
+          10,
+          8.5,
+          13.75
+        ],
+        "to": [
+          14,
+          14,
+          14
+        ],
+        "origin": [
+          12,
+          11.25,
+          13.875
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "plaster",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "3de21856-77c1-4fe3-92fc-45c757659476",
+        "name": "wainscot_back_mid",
+        "parent": "c40bbe45-331e-477c-94e9-ecca9fe1bf39",
+        "from": [
+          6,
+          2.5,
+          13.75
+        ],
+        "to": [
+          10,
+          6,
+          14
+        ],
+        "origin": [
+          8,
+          4.25,
+          13.875
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "0e509c08-a244-4ea9-8457-f692015837e1",
+        "name": "plaster_back_mid",
+        "parent": "c40bbe45-331e-477c-94e9-ecca9fe1bf39",
+        "from": [
+          6,
+          10,
+          13.75
+        ],
+        "to": [
+          10,
+          14,
+          14
+        ],
+        "origin": [
+          8,
+          12,
+          13.875
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "plaster",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "0a1da347-eefb-4e26-928a-40a9618f62cc",
+        "name": "rail_west",
+        "parent": "c40bbe45-331e-477c-94e9-ecca9fe1bf39",
+        "from": [
+          2.25,
+          8.25,
+          1.5
+        ],
+        "to": [
+          2.5,
+          8.75,
+          13.75
+        ],
+        "origin": [
+          2.375,
+          8.5,
+          7.625
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut_dark",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "78a767b6-36f6-46c8-8f4b-09cc2937618f",
+        "name": "rail_east",
+        "parent": "c40bbe45-331e-477c-94e9-ecca9fe1bf39",
+        "from": [
+          13.5,
+          8.25,
+          1.5
+        ],
+        "to": [
+          13.75,
+          8.75,
+          13.75
+        ],
+        "origin": [
+          13.625,
+          8.5,
+          7.625
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut_dark",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "2217f348-bcd7-408c-bd2a-b38562e3a271",
+        "name": "rail_back_west",
+        "parent": "c40bbe45-331e-477c-94e9-ecca9fe1bf39",
+        "from": [
+          2.5,
+          8.25,
+          13.5
+        ],
+        "to": [
+          5.5,
+          8.75,
+          13.75
+        ],
+        "origin": [
+          4,
+          8.5,
+          13.625
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut_dark",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "f6c8fbcd-9062-43c6-8a1a-0bc47fc3fd99",
+        "name": "rail_back_east",
+        "parent": "c40bbe45-331e-477c-94e9-ecca9fe1bf39",
+        "from": [
+          10.5,
+          8.25,
+          13.5
+        ],
+        "to": [
+          13.5,
+          8.75,
+          13.75
+        ],
+        "origin": [
+          12,
+          8.5,
+          13.625
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut_dark",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "9aac6b9b-0286-4c37-8a4d-4e2ffffe878c",
+        "name": "collar_top",
+        "parent": "c40bbe45-331e-477c-94e9-ecca9fe1bf39",
+        "from": [
+          5.5,
+          10,
+          13.25
+        ],
+        "to": [
+          10.5,
+          10.5,
+          13.75
+        ],
+        "origin": [
+          8,
+          10.25,
+          13.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "brass",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "e3ae90a2-a698-4837-a77a-8df8889a82c4",
+        "name": "collar_bottom",
+        "parent": "c40bbe45-331e-477c-94e9-ecca9fe1bf39",
+        "from": [
+          5.5,
+          5.5,
+          13.25
+        ],
+        "to": [
+          10.5,
+          6,
+          13.75
+        ],
+        "origin": [
+          8,
+          5.75,
+          13.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "brass",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "fefddf04-e7d8-4113-a116-9612b478555e",
+        "name": "collar_west",
+        "parent": "c40bbe45-331e-477c-94e9-ecca9fe1bf39",
+        "from": [
+          5.5,
+          6,
+          13.25
+        ],
+        "to": [
+          6,
+          10,
+          13.75
+        ],
+        "origin": [
+          5.75,
+          8,
+          13.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "brass",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "02b33308-4081-4d6c-93cd-7adedd026440",
+        "name": "collar_east",
+        "parent": "c40bbe45-331e-477c-94e9-ecca9fe1bf39",
+        "from": [
+          10,
+          6,
+          13.25
+        ],
+        "to": [
+          10.5,
+          10,
+          13.75
+        ],
+        "origin": [
+          10.25,
+          8,
+          13.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "brass",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "792f5f07-cbda-42c7-a176-0e2efbd41073",
+        "name": "beam_front",
+        "parent": "c40bbe45-331e-477c-94e9-ecca9fe1bf39",
+        "from": [
+          2.25,
+          13.5,
+          3.75
+        ],
+        "to": [
+          13.75,
+          14,
+          4.25
+        ],
+        "origin": [
+          8,
+          13.75,
+          4
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut_dark",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "983adc4b-84de-49c4-a07e-2081c34e8e01",
+        "name": "beam_mid",
+        "parent": "c40bbe45-331e-477c-94e9-ecca9fe1bf39",
+        "from": [
+          2.25,
+          13.5,
+          7.75
+        ],
+        "to": [
+          13.75,
+          14,
+          8.25
+        ],
+        "origin": [
+          8,
+          13.75,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut_dark",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "a4682a1f-fb49-4f47-a972-40ed830c5bbb",
+        "name": "floor_front_mid",
+        "parent": "c40bbe45-331e-477c-94e9-ecca9fe1bf39",
+        "from": [
+          3,
+          2,
+          1.5
+        ],
+        "to": [
+          13,
+          2.5,
+          4
+        ],
+        "origin": [
+          8,
+          2.25,
+          2.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "floor_planks",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      }
+    ],
+    "materials": [
+      {
+        "id": "walnut",
+        "name": "Walnut boards",
+        "color": "#634532",
+        "pattern": "planks",
+        "noise": 0.25,
+        "prompt": "dark walnut wainscot boards, vertical planks, fine grain",
+        "tile": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACJElEQVR4AcSXwU7cQAyGvR7Kua0qtap6QULqube+QU99lb5vpUpcKgQSAs6I2eDPzIRhE0hmkogof2yPx/a/kzg70T+/f3a/fpy+GVTs+P7tk7Tg9OtHWQJq6t19lLmI+72UkMYjRvJ0XtdXYG6euO+MgIEEC1DWqyLggV3nYq1LPYHdbp3a6YfUE8jllxJJ8W0EUnAIKi3IvwGpZxc30op/59cyBp7ycvzQPru87WvqyZcPsjbEVqjMeWiXvrZbwNpl8DABbORcMN9QT+CwgCXxk3FXZl7S/GkCaeLMtNXTpgnY/eyzbkBmmkBf3RTIAFPXOusIUDWvwkpE9PgoyEsIupMBQnr54Mt6o6Su/v1/JS+hfJlsoVN32Yvo83s5aUV6AWpgKVsR0u2olGJHSDW132SUmw30BRsO3v2vwepL9g+7ID/dWTJ7K1iNIQGK0WoAfWP0bZjvicvQdm9r9wbP2nCLNpvK6W248QpPpvdngA+E/IFBRNaR+BhDjtmM8S5AliCmtMfmkNMJRP/gsP2+tR+BsZDRfAQjvXXMfpyz91ZCB+4rWtdjko0/49k8y+UEslPyk59lcrCHS+pAkHAwWDHwRKAsav25NPEY6bGcTiCy5FaUzWNPHtsM95n0M425ni60nqv4AMahZMzQzzWdM6iKE6AfM3CwTc82krGg6n/bQT3E/qbNfnfkEuLMc9gYkhjksdlBLcZIBX2MYYwY5jwAAAD//+ouIBcAAAAGSURBVAMAKEa2br9mWKwAAAAASUVORK5CYII=",
+        "rough": 0.85
+      },
+      {
+        "id": "walnut_dark",
+        "name": "Dark walnut",
+        "color": "#4e3626",
+        "pattern": "planks",
+        "noise": 0.2,
+        "prompt": "dark walnut beams and bed frame timber",
+        "tile": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACzklEQVR4AcSXwY4TMRBEXWV+gCN3BHwB8BUI/h+JI+IEZ7Sb4NfennQms8kmHDLaSnV3lZ32jDPW+uun9/tvnz8EalxrWYcTXz6+2xOnDya/Fm7j2u/37XG3a7snJk4MOf7wRDA+JLVuN0mNeqKtLknhkU45rV6CYfIGUqe5BM3xpTC19MCZw+hbYCw6/vGdp91Jp7Vux6q7J0tacung73asunv6uk9ZmmMlNXdrTHQ/+PvP3+2e8Ns3r9s94b8Pjw08PO4aIAbEFdRA1ojXSC15rW/lYw947IG5cdq4ut08NscIj/6oAYrsYOI10CrW+mbOTyLBYGL4HJjonH6NZlbzHOpEeMjhxDrPOowGiBPkFdTjEbCiNbpdvctjqj4MNa8xGtiqSUKKOZ23XJpFFDrjDQYnyAF6IrXMLzF+PPmdcDyCWiTudnTXfcroko7edrUmTU065W7HOEkMibPHEa0+6IzVAmJADFgFeQXDydEB8TngB/F4+CDZQtWIE+mlGWIYEK9BvQKd5rI25tRyW6RD3O2lziDpoEkz7p6e7uNHJU1d0smjlKbWPce4jevSgfSqh21MpkBbXd2K+i3sH7/+vOgwqj7iiv85zO5/GHFwbB0SWbukp+8SM08FfvJ4uB4bo6KtrqrdGjMlOx9OkEcDWYCjWBqi9hJIumijeUySlhP3qAFJYzc7fn7tyovfdh3CQmpe4/TSULyKMYP6FqsDtmL8W0hv91yI9PydYXycht1PL4ViRszJtji6H/41p5dVJrKWLCnucoxNE5wGGBG+FSxgC8zHdwF0U7gVTPDcWBYAuufd7fay8SQtw6IBJqpAzZwY1LzGaBWpJbOvEtTwsnoYjCYVO7/bwaNweD6jU0mRd09dOvZLU5cmd09f9zZL0ycp7oizO7oCbVzJIzz655N6Ag1kvsWXdO6IWTHATOGlyMbP+fGc0/nOfwAAAP//XAYeigAAAAZJREFUAwCZrzGpzVnD4wAAAABJRU5ErkJggg==",
+        "rough": 0.85
+      },
+      {
+        "id": "floor_planks",
+        "name": "Floor planks",
+        "color": "#5a3f2d",
+        "pattern": "planks",
+        "noise": 0.25,
+        "prompt": "worn dark walnut floorboards running front to back",
+        "tile": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADTklEQVR4AazXPXYTQRAE4O6NcUJGygHgCgTcgvs/MhITs/Q345ZH65Vl89Bzqaqrf2Z2NVrb249vX3b4/vXz4DMtdw/dd6/umN+2jIBPHz8MPtNy99B953UPce7XmvGG1589Yi80v6GlSvIJRVHNRWYUhTkYNm8MSaBX8IwyolmeD/Q59loIonjCDD29pr7NG0MSg9tpMRBDazzyRCXQGSoV/GY9YB1+gzcKGV1slwqBB6sW98bpM6zz5MfMGtI+D8ZHUD490FohrLECcS9OA/9fsWWt4g1nZn0TMjIbUXEc4iwP5HAueToqPmL1W+OMcQb+1P1xVZMdnMY8PM++eM21XlnNEfLttcZ7XJ4DW0ZdGdSu6g5sV+DfgvpbOf6dfNRrXv26w7m79cqr7MbPPAV1E0ferNbDeHoGTP3yfRzCLH+rNyh5+RGXPe6MoQ0FFlrBAz14Rfed1jNdw+ASFmxoXAfRVTIeLHQv1qx+zKkkbuiBsmOdLT/ugMQKxSs6x7MYGGRBbJAaeQx83BDr67h5bEBCwXEAT85C3UCDuOvV1JkdHxVfLNf9YnkbxWowf3wLVqMTGDpHa8CNjtU0eDRWRzd49OpvP3/9jvfClby351b9duv39Gu+K3kt//bcQ4wz4Lb8L7g792Y919STUPA/YFGH08HD4sZxPr+9cQjdUtCMgW6Ib6FrDO3D5RvQC9iMmrX/Ku5C3I2aDGyIYdRU0aq7Rg7EFsBQ5eNhLNfgtb7cAcVgp9jVAA20HAbaoDVHN2ziDPr4WO3VIWzTApJAAw12jkH9muuYdwv65LD62oD9ZGzDnTrGa9WMGV/XTS8uT/ioV3slLz5PfERGPYge60F0hIdTezR0/Mx+Xf/89RzPh81j/bLaa+axR3zEY9SD6KH+afg3uBufPr7sPfc/nK5TH4GjtI9du6L3IsYZ3+sflzmn45dcTn199kKpAGs9/U0Y49OK5bXlDHBjOtfvDiVYHr8GNaCmp9QdmFKCshgeGyUKNJS82ujTHusAy8SFZzTfzcspL708Fr48BxTBujtFvXBvkAdq2+setYbKqQGeuvbked1Td0AqI3NiK4bMrCuaXubUR1+8IjMjIiMzR69c5tSZ04+YLEf/BQAA///GA7M0AAAABklEQVQDAPz989/uM1/JAAAAAElFTkSuQmCC",
+        "rough": 0.9
+      },
+      {
+        "id": "plaster",
+        "name": "Plaster",
+        "color": "#77736a",
+        "pattern": "smooth",
+        "noise": 0.15,
+        "prompt": "warm grey lime plaster wall, soft and even",
+        "tile": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACaklEQVR4AezWsU4DMRAE0JMrkg7yd5QgKgoaCioK/jeky9EFPaM5LVSJr0NBGu16vDO7NpdL2sf76yl4erg/vb0+LwiPe3l+7HwiLvuJI/q23x+m43Hu2G42k7/t9ifaA9xudzvN89e02dz0iKOzL8KIvjEKmMuZplka4+xV7D8PddmHQ6g9V9+O89xPRODkokFAzkzOWFQjt7e7u53W6n/dAGMn1gQ0BLk9cNU4MASu4lJ9cwpmECOn1sg6zes+HnBr9csNOI2mwFhjXB1GU1xi8qxp4RJ9H4AREaNAYxyEU5fcVSfH1zr8ufo+AIETi8yAoRhOxIFaJ8UFODkNqBPDiThQG31ThDSxDSezlouEYA3qrWtUN6rvNxAzUzHSQK4haGCNN6AcB7g1+j4Ak5jJgWmGMQROYxFw9UU0ql8GiBkjzZ1UDmmsqbUBwslhVL8M4D0eE4aBW9AYNDWcHLwDUjeqb04UMGForZlcI7lBrEEOcrXBiL5/ChhVOKW15iJoEj5rsXLWEO4cffO/Vgi+WBhoJlYwxTu5aI9mrf76e+D6e6D5LHuowIMFHjQfPbkHTaz71oBbq19eRJ5yTYGxxrg6jKa4xORZ08Il+j4AIyJGgcY4CKcuuY9fcnytw5+r7wMQOLHIDBiK4UQcqHVSXICT04A6MZyIA7XR9zch0sQ2nMxaLhKCNfw1tVY3qu83wEQTUzFKriFoYA9vQDkOcGv0fQAmMZMD0wxjCJzGIuDqt+eofhkgZow0d1I5pLGm1gYIJ4dR/TKAr9KYMAzcgsagqeHk4B2QulH9//89kBvyr3N7dS3/BgAA//92H0c6AAAABklEQVQDAKJCsNhO0xcQAAAAAElFTkSuQmCC",
+        "rough": 1
+      },
+      {
+        "id": "brass",
+        "name": "Muted brass",
+        "color": "#8f7638",
+        "pattern": "metal",
+        "noise": 0.1,
+        "prompt": "Muted brass",
+        "tile": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAD2UlEQVR4AcTX3U5bVxAF4M0xPzGQqIpK075Jb/pcve0b9L5vGDWKqoTZJgFC59s5Y51YgThwEaSlmVlr1szeB9uY6Z+//rj7+8/f70SQL/EtrnQRll75t7gpNtdtfXLYPn26a+/j44jyJUovTh/u4qdnwyOn4cVdlF68Phz/1PLHITK0s/XRF+ibm1Y/lVfPv2837XWCHnkJsbSKfQ//VM0GQuQwkF+8XDc5yC2R007Xh8rtgXFABzmPHOQMchr/NB206fWbPpYgoOXPq1ws15hl63mTyIM5rJom9uT1RGo4wO/rj/RPdbKeBbMlHq1Iw9dgOuAAr6c4kW9f//pk1caLkMkwAyJvoxbdrvg+H1DEWSyPuR/3GP/EVLAYqq7Yc3ktEPVELnaI6hHxIF+iP+AfB3BTBhEih+8OUm8+3GxfDz2H6i1fRVzc48f39EXqPaPe8S5wKwNEsCyyqW6IU1/GdZP3NOun68WpRcDFV/w9fXRRP//2NYBkJESa5aK6p1HNXFHuBjH39rlHf8ycqO6zxrPrH7+CSAPRQA1MOBGclCbH9xwo5xHjCf5xgFpaAw2FPi+ynFZ9S01evB51YR//eA1E3qDnMoMicxHcvCdvoDpmDV/Liu/ZV7kI+vAP+bdPYHegWzPiDaoaF3kQsWCZPrWcXv34h/zjAAw9bxCLwYwGAt4Qw9U+auWgpvdH+scBDKkFsTiEfLlEDZfzMjkvPNa/fRsashyoLtQhqn53+XH8FfQkeEqXV88yll6cPhz/eAIIInKJnjfFQ+X0F+fHze/YHx1azE+NtkS/x6+n/ONdUAQychjIPVY5yGsZrV4jvIADvSDnkYP8a/7pzX9XP+z7QM8nNP2SXz6cTCG6jUcrOjW+bksHHOD1FCfyfY9/8gWRyTADIn8FatFjLL7naekizmJ5zP04etXiPv7xImQEi0G+RM/ltUDUE7nYIZZ9eFhy8v6AfxzASTWKEDl8d5Aa33NYpN4z6i1fRVykrh9XUON7+iL1nlHveBe4lUYRqrluiIvZJO9p1k/Xi1OLgIvspxev7umji3j69oMIyUiINMtFdU+jmrmi3A1i7u1zj/6YOVHdZ41n1z9+BZEGooEamHAiOClNju85UM4jxhP84wC1tAYaCn1eZDmt+paavHg96sI+/unZ0WHz2f7+8rpVLsLLF/m/X/K3t3dfaPiT41Vb8o/1T6vDg+az/fn5Uav86vqmvX13NWr8rxenn+vVweDoKzk80T/5/8zX7c2H27bJr91qOD87aiLgX/182p6fHQ/utzyQHErf3OMvfen3V5AX/gcAAP//GIhN0wAAAAZJREFUAwCDNmPd39p9lAAAAABJRU5ErkJggg==",
+        "metal": 1,
+        "rough": 0.4
+      }
+    ],
+    "order": {
+      "": [
+        "c40bbe45-331e-477c-94e9-ecca9fe1bf39"
+      ],
+      "c40bbe45-331e-477c-94e9-ecca9fe1bf39": [
+        "383be5d9-34cf-4331-8634-d489c2dd173e",
+        "62fe59f7-eca9-4bdd-87cf-9e137a89feeb",
+        "3a556cf8-cd04-4475-99cb-492ee452c496",
+        "861f5e31-0901-4aec-9c23-d9ed00df3034",
+        "25fae388-a3ad-4fdc-99fa-1fda6552ac5c",
+        "24a85c0f-3527-4db4-886e-e8721f452e5f",
+        "b67149d1-5916-4fee-9038-c5cf17fa6444",
+        "382f7212-5e3f-4f90-b5c5-062a22d12799",
+        "a0b22775-0a02-4918-8ca9-a9d0e9e3ced3",
+        "8eeefff9-8cd4-4e30-835f-fa2d3e78cc7c",
+        "b8a7f895-87c6-46e1-9d88-a423169a6337",
+        "3de21856-77c1-4fe3-92fc-45c757659476",
+        "0e509c08-a244-4ea9-8457-f692015837e1",
+        "0a1da347-eefb-4e26-928a-40a9618f62cc",
+        "78a767b6-36f6-46c8-8f4b-09cc2937618f",
+        "2217f348-bcd7-408c-bd2a-b38562e3a271",
+        "f6c8fbcd-9062-43c6-8a1a-0bc47fc3fd99",
+        "9aac6b9b-0286-4c37-8a4d-4e2ffffe878c",
+        "e3ae90a2-a698-4837-a77a-8df8889a82c4",
+        "fefddf04-e7d8-4113-a116-9612b478555e",
+        "02b33308-4081-4d6c-93cd-7adedd026440",
+        "792f5f07-cbda-42c7-a176-0e2efbd41073",
+        "983adc4b-84de-49c4-a07e-2081c34e8e01",
+        "a4682a1f-fb49-4f47-a972-40ed830c5bbb"
+      ]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "process_box_brass_gauge",
+  "name": "Gauge (brass)",
+  "description": "From animal_pen_gauge.png: the level gauge seen through the side slot (side_gauge kits).",
+  "material": {
+    "id": "gauge",
+    "name": "Gauge",
+    "color": "#2b3034",
+    "pattern": "glass",
+    "noise": 0,
+    "prompt": "dark gauge tube with tick marks",
+    "rough": 0.3,
+    "texture": "process_box_brass_gauge",
+    "use": "the level gauge seen through the side slot (side_gauge kits)"
+  },
+  "size": 16
+}

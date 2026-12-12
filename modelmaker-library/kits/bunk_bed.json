@@ -1,0 +1,1084 @@
+{
+  "id": "bunk_bed",
+  "name": "Walnut bunk bed",
+  "description": "A walnut bunk bed with a ladder, from the Villager Breeder: x 3-13, z 9.5-12.25, on a floor whose top is y 2.5. Lower bunk mattress top y 4.5 (muted red blanket), upper bunk mattress top y 9.5 (muted green) with a front guard rail, linen pillows and folds at the +x end (left as seen from the front), ladder at the -x end. It stops at z 12.25, in front of a glass_front_box's back shaft stub (z 12.5-14). Sized for villagers drawn at the pens' scale (6.4 px tall), who lie on it at night.",
+  "kind": "part",
+  "format": "java_block",
+  "density": 1,
+  "tags": [
+    "bed",
+    "bunk",
+    "villager"
+  ],
+  "bounds": {
+    "min": [
+      3,
+      2.5,
+      9.5
+    ],
+    "max": [
+      13,
+      10.5,
+      12.25
+    ]
+  },
+  "theme": "process_box",
+  "data": {
+    "groups": [
+      {
+        "id": "5ca44ff3-304d-4777-bb8e-6a9569e1e6f7",
+        "name": "bunk",
+        "parent": null,
+        "origin": [
+          8,
+          0,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "234f5163-32fb-4b09-b126-42bef0fe721e",
+        "name": "ladder",
+        "parent": null,
+        "origin": [
+          8,
+          0,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "cubes": [
+      {
+        "id": "11e79783-cc7e-4dd7-9f35-49e4cfe38a60",
+        "name": "post_front_west",
+        "parent": "5ca44ff3-304d-4777-bb8e-6a9569e1e6f7",
+        "from": [
+          3,
+          2.5,
+          10
+        ],
+        "to": [
+          4,
+          10.5,
+          11
+        ],
+        "origin": [
+          3.5,
+          6.5,
+          10.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut_dark",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "3ea5bf17-e47d-42cc-b3e8-7d515652530d",
+        "name": "post_back_west",
+        "parent": "5ca44ff3-304d-4777-bb8e-6a9569e1e6f7",
+        "from": [
+          3,
+          2.5,
+          11.25
+        ],
+        "to": [
+          4,
+          10.5,
+          12.25
+        ],
+        "origin": [
+          3.5,
+          6.5,
+          11.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut_dark",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "8d90be4b-fe49-4cd9-a49a-2b61dc0a59b4",
+        "name": "post_front_east",
+        "parent": "5ca44ff3-304d-4777-bb8e-6a9569e1e6f7",
+        "from": [
+          12,
+          2.5,
+          10
+        ],
+        "to": [
+          13,
+          10.5,
+          11
+        ],
+        "origin": [
+          12.5,
+          6.5,
+          10.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut_dark",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "8bf0c574-3e66-4572-aeca-092160cfa998",
+        "name": "post_back_east",
+        "parent": "5ca44ff3-304d-4777-bb8e-6a9569e1e6f7",
+        "from": [
+          12,
+          2.5,
+          11.25
+        ],
+        "to": [
+          13,
+          10.5,
+          12.25
+        ],
+        "origin": [
+          12.5,
+          6.5,
+          11.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut_dark",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "40159018-f708-453f-a85b-094910e937f5",
+        "name": "lower_rail_front",
+        "parent": "5ca44ff3-304d-4777-bb8e-6a9569e1e6f7",
+        "from": [
+          4,
+          3,
+          10
+        ],
+        "to": [
+          12,
+          3.5,
+          10.5
+        ],
+        "origin": [
+          8,
+          3.25,
+          10.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut_dark",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "b1c44a4a-ae46-4114-8a3e-a2a97948282d",
+        "name": "lower_rail_back",
+        "parent": "5ca44ff3-304d-4777-bb8e-6a9569e1e6f7",
+        "from": [
+          4,
+          3,
+          11.75
+        ],
+        "to": [
+          12,
+          3.5,
+          12.25
+        ],
+        "origin": [
+          8,
+          3.25,
+          12
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut_dark",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "1ebdb5b2-f1c2-4893-ade3-769fca41ae4c",
+        "name": "lower_mattress",
+        "parent": "5ca44ff3-304d-4777-bb8e-6a9569e1e6f7",
+        "from": [
+          4,
+          3.5,
+          10
+        ],
+        "to": [
+          12,
+          4.5,
+          12.25
+        ],
+        "origin": [
+          8,
+          4,
+          11.125
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "blanket_red",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "c6645fee-aa55-46d4-963a-0e112461c6f6",
+        "name": "lower_pillow",
+        "parent": "5ca44ff3-304d-4777-bb8e-6a9569e1e6f7",
+        "from": [
+          10,
+          4.5,
+          10.25
+        ],
+        "to": [
+          11.75,
+          5,
+          12
+        ],
+        "origin": [
+          10.875,
+          4.75,
+          11.125
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "pillow",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "edd4ecdc-0d1f-4d3e-ab24-fc577b90cfb1",
+        "name": "lower_fold",
+        "parent": "5ca44ff3-304d-4777-bb8e-6a9569e1e6f7",
+        "from": [
+          9.25,
+          4.5,
+          10
+        ],
+        "to": [
+          10,
+          4.75,
+          12.25
+        ],
+        "origin": [
+          9.625,
+          4.625,
+          11.125
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "pillow",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "fe6f9c2b-e2f4-4967-a047-05aae41910ef",
+        "name": "upper_rail_front",
+        "parent": "5ca44ff3-304d-4777-bb8e-6a9569e1e6f7",
+        "from": [
+          4,
+          8.25,
+          10
+        ],
+        "to": [
+          12,
+          8.75,
+          10.5
+        ],
+        "origin": [
+          8,
+          8.5,
+          10.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut_dark",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "4673d8a4-8550-462c-93b2-15c0289b2556",
+        "name": "upper_rail_back",
+        "parent": "5ca44ff3-304d-4777-bb8e-6a9569e1e6f7",
+        "from": [
+          4,
+          8.25,
+          11.75
+        ],
+        "to": [
+          12,
+          8.75,
+          12.25
+        ],
+        "origin": [
+          8,
+          8.5,
+          12
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut_dark",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "4fcaec4f-b717-4944-ac87-3cd3f992e90c",
+        "name": "upper_mattress",
+        "parent": "5ca44ff3-304d-4777-bb8e-6a9569e1e6f7",
+        "from": [
+          4,
+          8.75,
+          10
+        ],
+        "to": [
+          12,
+          9.5,
+          12.25
+        ],
+        "origin": [
+          8,
+          9.125,
+          11.125
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "blanket_green",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "1cff949d-9158-40ad-9f5a-05bb9dae7eb0",
+        "name": "upper_pillow",
+        "parent": "5ca44ff3-304d-4777-bb8e-6a9569e1e6f7",
+        "from": [
+          10,
+          9.5,
+          10.25
+        ],
+        "to": [
+          11.75,
+          10,
+          12
+        ],
+        "origin": [
+          10.875,
+          9.75,
+          11.125
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "pillow",
+        "faces": {
+          "north": {
+            "enabled": false
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "ad090b64-332b-4afc-be59-c85765dc52c7",
+        "name": "upper_fold",
+        "parent": "5ca44ff3-304d-4777-bb8e-6a9569e1e6f7",
+        "from": [
+          9.25,
+          9.5,
+          10.4
+        ],
+        "to": [
+          10,
+          9.75,
+          12.25
+        ],
+        "origin": [
+          9.625,
+          9.625,
+          11.325
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "pillow",
+        "faces": {
+          "north": {
+            "enabled": false
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "f45f8f1d-1eb1-481f-99c0-bd364ab946ac",
+        "name": "upper_guard",
+        "parent": "5ca44ff3-304d-4777-bb8e-6a9569e1e6f7",
+        "from": [
+          6.5,
+          9.5,
+          10
+        ],
+        "to": [
+          12,
+          10.25,
+          10.4
+        ],
+        "origin": [
+          9.25,
+          9.875,
+          10.2
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut_dark",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "4d6ba766-7a4f-4496-919c-bb3c0f5aea10",
+        "name": "ladder_rail_west",
+        "parent": "234f5163-32fb-4b09-b126-42bef0fe721e",
+        "from": [
+          3,
+          2.5,
+          9.5
+        ],
+        "to": [
+          3.5,
+          9.5,
+          10
+        ],
+        "origin": [
+          3.25,
+          6,
+          9.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "d602dc85-0193-4aed-80bc-534d7f125833",
+        "name": "ladder_rail_east",
+        "parent": "234f5163-32fb-4b09-b126-42bef0fe721e",
+        "from": [
+          5,
+          2.5,
+          9.5
+        ],
+        "to": [
+          5.5,
+          9.5,
+          10
+        ],
+        "origin": [
+          5.25,
+          6,
+          9.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "fe31dcb1-8633-433f-9b15-1c914aa102fb",
+        "name": "ladder_rung_1",
+        "parent": "234f5163-32fb-4b09-b126-42bef0fe721e",
+        "from": [
+          3.5,
+          4.5,
+          9.625
+        ],
+        "to": [
+          5,
+          5,
+          9.875
+        ],
+        "origin": [
+          4.25,
+          4.75,
+          9.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "aaa5a839-96b8-47be-8ee0-5bad63af95b3",
+        "name": "ladder_rung_2",
+        "parent": "234f5163-32fb-4b09-b126-42bef0fe721e",
+        "from": [
+          3.5,
+          6.5,
+          9.625
+        ],
+        "to": [
+          5,
+          7,
+          9.875
+        ],
+        "origin": [
+          4.25,
+          6.75,
+          9.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "5feb098a-7185-48ad-aef0-0f676159ed61",
+        "name": "ladder_rung_3",
+        "parent": "234f5163-32fb-4b09-b126-42bef0fe721e",
+        "from": [
+          3.5,
+          8.5,
+          9.625
+        ],
+        "to": [
+          5,
+          9,
+          9.875
+        ],
+        "origin": [
+          4.25,
+          8.75,
+          9.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      }
+    ],
+    "materials": [
+      {
+        "id": "walnut",
+        "name": "Walnut boards",
+        "color": "#634532",
+        "pattern": "planks",
+        "noise": 0.25,
+        "prompt": "dark walnut wainscot boards, vertical planks, fine grain",
+        "tile": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACJElEQVR4AcSXwU7cQAyGvR7Kua0qtap6QULqube+QU99lb5vpUpcKgQSAs6I2eDPzIRhE0hmkogof2yPx/a/kzg70T+/f3a/fpy+GVTs+P7tk7Tg9OtHWQJq6t19lLmI+72UkMYjRvJ0XtdXYG6euO+MgIEEC1DWqyLggV3nYq1LPYHdbp3a6YfUE8jllxJJ8W0EUnAIKi3IvwGpZxc30op/59cyBp7ycvzQPru87WvqyZcPsjbEVqjMeWiXvrZbwNpl8DABbORcMN9QT+CwgCXxk3FXZl7S/GkCaeLMtNXTpgnY/eyzbkBmmkBf3RTIAFPXOusIUDWvwkpE9PgoyEsIupMBQnr54Mt6o6Su/v1/JS+hfJlsoVN32Yvo83s5aUV6AWpgKVsR0u2olGJHSDW132SUmw30BRsO3v2vwepL9g+7ID/dWTJ7K1iNIQGK0WoAfWP0bZjvicvQdm9r9wbP2nCLNpvK6W248QpPpvdngA+E/IFBRNaR+BhDjtmM8S5AliCmtMfmkNMJRP/gsP2+tR+BsZDRfAQjvXXMfpyz91ZCB+4rWtdjko0/49k8y+UEslPyk59lcrCHS+pAkHAwWDHwRKAsav25NPEY6bGcTiCy5FaUzWNPHtsM95n0M425ni60nqv4AMahZMzQzzWdM6iKE6AfM3CwTc82krGg6n/bQT3E/qbNfnfkEuLMc9gYkhjksdlBLcZIBX2MYYwY5jwAAAD//+ouIBcAAAAGSURBVAMAKEa2br9mWKwAAAAASUVORK5CYII=",
+        "rough": 0.85
+      },
+      {
+        "id": "walnut_dark",
+        "name": "Dark walnut",
+        "color": "#4e3626",
+        "pattern": "planks",
+        "noise": 0.2,
+        "prompt": "dark walnut beams and bed frame timber",
+        "tile": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACzklEQVR4AcSXwY4TMRBEXWV+gCN3BHwB8BUI/h+JI+IEZ7Sb4NfennQms8kmHDLaSnV3lZ32jDPW+uun9/tvnz8EalxrWYcTXz6+2xOnDya/Fm7j2u/37XG3a7snJk4MOf7wRDA+JLVuN0mNeqKtLknhkU45rV6CYfIGUqe5BM3xpTC19MCZw+hbYCw6/vGdp91Jp7Vux6q7J0tacung73asunv6uk9ZmmMlNXdrTHQ/+PvP3+2e8Ns3r9s94b8Pjw08PO4aIAbEFdRA1ojXSC15rW/lYw947IG5cdq4ut08NscIj/6oAYrsYOI10CrW+mbOTyLBYGL4HJjonH6NZlbzHOpEeMjhxDrPOowGiBPkFdTjEbCiNbpdvctjqj4MNa8xGtiqSUKKOZ23XJpFFDrjDQYnyAF6IrXMLzF+PPmdcDyCWiTudnTXfcroko7edrUmTU065W7HOEkMibPHEa0+6IzVAmJADFgFeQXDydEB8TngB/F4+CDZQtWIE+mlGWIYEK9BvQKd5rI25tRyW6RD3O2lziDpoEkz7p6e7uNHJU1d0smjlKbWPce4jevSgfSqh21MpkBbXd2K+i3sH7/+vOgwqj7iiv85zO5/GHFwbB0SWbukp+8SM08FfvJ4uB4bo6KtrqrdGjMlOx9OkEcDWYCjWBqi9hJIumijeUySlhP3qAFJYzc7fn7tyovfdh3CQmpe4/TSULyKMYP6FqsDtmL8W0hv91yI9PydYXycht1PL4ViRszJtji6H/41p5dVJrKWLCnucoxNE5wGGBG+FSxgC8zHdwF0U7gVTPDcWBYAuufd7fay8SQtw6IBJqpAzZwY1LzGaBWpJbOvEtTwsnoYjCYVO7/bwaNweD6jU0mRd09dOvZLU5cmd09f9zZL0ycp7oizO7oCbVzJIzz655N6Ag1kvsWXdO6IWTHATOGlyMbP+fGc0/nOfwAAAP//XAYeigAAAAZJREFUAwCZrzGpzVnD4wAAAABJRU5ErkJggg==",
+        "rough": 0.85
+      },
+      {
+        "id": "blanket_red",
+        "name": "Red wool blanket",
+        "color": "#7d3a32",
+        "pattern": "cloth",
+        "noise": 0.2,
+        "prompt": "muted red wool blanket, soft weave",
+        "tile": "data:image/png;base64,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",
+        "rough": 1
+      },
+      {
+        "id": "blanket_green",
+        "name": "Green wool blanket",
+        "color": "#5a6a4e",
+        "pattern": "cloth",
+        "noise": 0.2,
+        "prompt": "muted sage green wool blanket, soft weave",
+        "tile": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACpklEQVR4AezWvYqUQRCF4eEL1EDEyzIy0chMQ0OvXMRATVaehncoG3dnmMHMheLU+anqpmd22ePD57cP6t2nNw8fv7xfPa7wqePpcNbMpctPHeeF+uP5i2ennz9+neC3r99PfnCIv3r98uzT5UKZyeVpfIhfmj+ELDFQGE7OtzTk4fDe+fMLzGWW/+0wuhzk6yGu7zL41HH+RD7tIEYm0gVCfeWFHIbz5xwNp+tDfTXnD+IMGbYc8oShKsenx0MZc3yIy0FVjk/H1wUQAUNMyKRBXA/jIf2e+T++A5ZaBi0OuxQt32VwWA7m83D41Px6gX1JvGVxaNnUHUDvMBifufR9fl1gF+fSltFaEpqjw3kYrbmQ1lxobl2gkCXEwiFfP6slND5+y/z6DliiHG6ZHloa0uJ6tfNb5tffAcvUPOwx7hCeuibvkrJKfp9fHwGzEmoI4oof16fpZ9HlaBBXk+vT1gsghUMhnymuV3JhOqTvKHfN/FHIEs8DLbMA5+srPj3Ol0+HOF+Or6/49Ph6AcRQYSEaLhyHMyeDh/J6OYhfml+/BZYYEjaIQ9wSnL+jzNTlaXIQvzT///+B9R3wjJ5sYs8Y8ivP6nlx/pyj4XR9qK/m/Po7MEOGLYcGhKEqx6fHQxlzfIjLQVWOT8fXBRABQ0zIpEFcD+Mh/Z7582+BRZZaBuOwS+nzXQaHM5/PS39qfr3AviTesji0bOoOoncYjM9c+j6/LrCLc2nLaC0JzdHhPIzWXEhrLjS3LlDIEmLhkK+f1RIaH79lfn0HLFEOt0wPLQ1pcb3a+S3z6++AZWoe9hh3CE9dk3dJWSW/z6+PgFkJNQRxxY/r0/Sz6HI0iKvJ9WnrBZDCoZDPFNcruTAd0neUu2b+n/8/4BIuU7ns/Bh+AwAA//9mg5InAAAABklEQVQDAK9fJnPOWKgSAAAAAElFTkSuQmCC",
+        "rough": 1
+      },
+      {
+        "id": "pillow",
+        "name": "Linen",
+        "color": "#a39d8b",
+        "pattern": "cloth",
+        "noise": 0.15,
+        "prompt": "muted cream linen pillow",
+        "tile": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADZElEQVR4AZzUsa6jVQwE4Oi2YLdI8Lb0VDTQUdFR8Uwg0XKhBn9H/0RWNtq9ykqzc2Y89jlxsvv26y8//Bf8/tvP93O8n378/u6p0zj1zc98+WTUaRzv7TZ//n7/d/6+3f74869b1de36GPOX9Hv7//cur46ubHvudRf6X/TbKiB3337zRlO83lAY+BH461f6f9kAy6BPdwlPIhfa1Op24AM9GyKH+ZBdF39bz1BhYSdIXrz9l2mF7bvDLtPht5++s8GFIQwPIZpdWzNMtHOQGOQC/Pp8GP//TcgpAmEsTCfDnu5GmxfnQd8/JH++1egyZDNLjPEMD6OrvkO6b6+QvxK/9mARjBws6H+6fGh5tLosHwg4xzueVxyvHrSfzbQExSAnPNJeYbWNNsI5gU9vbC180f7zwY0GAI575cbRqvvR3gYpEc9Z3ln+Fz/2YAhNZ9QGGgMfJc6Q4Y5Q88G5OvF/rOBniFeXDPEMJdgF7icdlbfuZ4+Obx9eb6eL/WfDQiCcIZhQzBf3SWY5qfOg/hyu85X52M69bMBJsSsaxM9nzA+rvFxL98jeMCna3K4V069xse9/LMB4VpFL+0J8YOaOh8bgtX6ytXU+T1aDqsHNXU+lsNq57/ivppqQopBj++M02x9NTm6n9Tlg2f1x/7zAC/RlGI0D6Jzqdz2U+fXPC5aBqKf9Z/fQF+fxK/XEDpNBtAY+NF461f6P9mAS2APdwkP4tf6pKl7vAz0fCh+mAfRdfWfH6FCws4QvXn7Luu5BLbvDLtPht5++s8GFIQwPIZpdWzNMtHOQGOQC/Pp8GP//TcgpAmEsTCfDnu5GmxfnQd8/JH++1egyZDNLjPEMD6OrvkO6Z6vIfxK/9mARjBos+H+6fCh5tLosHwg4xzueVxyvHrSfzbQExSAnPNJeYbWNNsI5gU9vbC180f7zwY0GAI575cbRqvvR3gYpEc9Z3ln+Fz/2YAhNZ9QGGgMfJc6Q4Y5Q88G5OvF/rOBniFeXDPEMJdgF7icdlbfuZ4+Obx9eb6eL/WfDQiCcIZhQzBf3SWY5qfOg/hyu85X52M69bMBJsSsaxM9nzA+rvFxL98jeMCna3K4V069xse9/LMB4VpFL+0J8YOaOh8bgtX6ytXU+T1aDqsHNXU+lsNq/wMAAP//tAaSUAAAAAZJREFUAwDYdiZx4SIsdAAAAABJRU5ErkJggg==",
+        "rough": 1
+      }
+    ],
+    "order": {
+      "": [
+        "5ca44ff3-304d-4777-bb8e-6a9569e1e6f7",
+        "234f5163-32fb-4b09-b126-42bef0fe721e"
+      ],
+      "5ca44ff3-304d-4777-bb8e-6a9569e1e6f7": [
+        "11e79783-cc7e-4dd7-9f35-49e4cfe38a60",
+        "3ea5bf17-e47d-42cc-b3e8-7d515652530d",
+        "8d90be4b-fe49-4cd9-a49a-2b61dc0a59b4",
+        "8bf0c574-3e66-4572-aeca-092160cfa998",
+        "40159018-f708-453f-a85b-094910e937f5",
+        "b1c44a4a-ae46-4114-8a3e-a2a97948282d",
+        "1ebdb5b2-f1c2-4893-ade3-769fca41ae4c",
+        "c6645fee-aa55-46d4-963a-0e112461c6f6",
+        "edd4ecdc-0d1f-4d3e-ab24-fc577b90cfb1",
+        "fe6f9c2b-e2f4-4967-a047-05aae41910ef",
+        "4673d8a4-8550-462c-93b2-15c0289b2556",
+        "4fcaec4f-b717-4944-ac87-3cd3f992e90c",
+        "1cff949d-9158-40ad-9f5a-05bb9dae7eb0",
+        "ad090b64-332b-4afc-be59-c85765dc52c7",
+        "f45f8f1d-1eb1-481f-99c0-bd364ab946ac"
+      ],
+      "234f5163-32fb-4b09-b126-42bef0fe721e": [
+        "4d6ba766-7a4f-4496-919c-bb3c0f5aea10",
+        "d602dc85-0193-4aed-80bc-534d7f125833",
+        "fe31dcb1-8633-433f-9b15-1c914aa102fb",
+        "aaa5a839-96b8-47be-8ee0-5bad63af95b3",
+        "5feb098a-7185-48ad-aef0-0f676159ed61"
+      ]
+    }
+  }
+}

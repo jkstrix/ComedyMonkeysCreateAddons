@@ -1,0 +1,18 @@
+{
+  "id": "process_box_brass_base",
+  "name": "Base (brass)",
+  "description": "From brass_animal_pen_bottom.png: the bottom face.",
+  "material": {
+    "id": "base",
+    "name": "Base",
+    "color": "#484742",
+    "pattern": "plate",
+    "noise": 0,
+    "prompt": "dark steel base plate with a brass rim",
+    "metal": 0.4,
+    "rough": 0.6,
+    "texture": "process_box_brass_base",
+    "use": "the bottom face"
+  },
+  "size": 16
+}

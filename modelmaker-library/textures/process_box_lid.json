@@ -1,0 +1,18 @@
+{
+  "id": "process_box_lid",
+  "name": "Lid (andesite)",
+  "description": "From andesite_casing.png (Create): the top face.",
+  "material": {
+    "id": "lid",
+    "name": "Lid",
+    "color": "#6b5e49",
+    "pattern": "planks",
+    "noise": 0,
+    "prompt": "Create andesite casing: andesite rim round dark oak boards",
+    "metal": 0,
+    "rough": 0.8,
+    "texture": "process_box_lid",
+    "use": "the top face"
+  },
+  "size": 16
+}

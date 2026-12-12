@@ -1,0 +1,17 @@
+{
+  "id": "process_box_lamp",
+  "name": "Status lamp (running) (andesite)",
+  "description": "From cobble_generator_lamp_running.png: the status lamp lens: cyan = running (it glows).",
+  "material": {
+    "id": "lamp",
+    "name": "Status lamp (running)",
+    "color": "#57949f",
+    "pattern": "glow",
+    "noise": 0,
+    "prompt": "small cyan lamp lens, lit",
+    "emissive": 1,
+    "texture": "process_box_lamp",
+    "use": "the status lamp lens: cyan = running (it glows)"
+  },
+  "size": 16
+}

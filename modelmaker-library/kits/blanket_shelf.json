@@ -1,0 +1,393 @@
+{
+  "id": "blanket_shelf",
+  "name": "Blanket shelf",
+  "description": "A small walnut wall shelf on two iron brackets with three folded wool blankets stacked on it (slate blue, muted green, ochre), from the Villager Nursery. Saved against the inside of a glass_front_box's east wall (+x, left as seen from the front): board x 12.25-13.75, y 11-11.5, z 8.5-11.5, blankets up to y 13, under the ceiling beams.",
+  "kind": "part",
+  "format": "java_block",
+  "density": 1,
+  "tags": [
+    "shelf",
+    "wool",
+    "villager"
+  ],
+  "bounds": {
+    "min": [
+      12.25,
+      10.25,
+      8.5
+    ],
+    "max": [
+      13.75,
+      13,
+      11.5
+    ]
+  },
+  "theme": "process_box",
+  "data": {
+    "groups": [
+      {
+        "id": "7b66cf5b-0189-4a3b-842d-824162665d83",
+        "name": "blanket_shelf",
+        "parent": null,
+        "origin": [
+          13,
+          11,
+          10
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "cubes": [
+      {
+        "id": "bb64f928-0aae-418a-901a-9a256c204ed6",
+        "name": "shelf_board",
+        "parent": "7b66cf5b-0189-4a3b-842d-824162665d83",
+        "from": [
+          12.25,
+          11,
+          8.5
+        ],
+        "to": [
+          13.75,
+          11.5,
+          11.5
+        ],
+        "origin": [
+          13,
+          11.25,
+          10
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "walnut",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "7ec30e47-2ded-4433-9327-af494becf3f0",
+        "name": "shelf_bracket_front",
+        "parent": "7b66cf5b-0189-4a3b-842d-824162665d83",
+        "from": [
+          13.25,
+          10.25,
+          9
+        ],
+        "to": [
+          13.75,
+          11,
+          9.25
+        ],
+        "origin": [
+          13.5,
+          10.625,
+          9.125
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "iron",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "f14e73d7-e1fa-4393-8c85-eaa4f19d71d1",
+        "name": "shelf_bracket_back",
+        "parent": "7b66cf5b-0189-4a3b-842d-824162665d83",
+        "from": [
+          13.25,
+          10.25,
+          10.75
+        ],
+        "to": [
+          13.75,
+          11,
+          11
+        ],
+        "origin": [
+          13.5,
+          10.625,
+          10.875
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "iron",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "b9ce2499-76cc-49a4-9645-928babc6e2b9",
+        "name": "folded_blanket_1",
+        "parent": "7b66cf5b-0189-4a3b-842d-824162665d83",
+        "from": [
+          12.4,
+          11.5,
+          8.9
+        ],
+        "to": [
+          13.65,
+          12,
+          11.1
+        ],
+        "origin": [
+          13.025,
+          11.75,
+          10
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "wool_blue",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "46cf834a-fb2b-4d50-8dd2-578de1fe2464",
+        "name": "folded_blanket_2",
+        "parent": "7b66cf5b-0189-4a3b-842d-824162665d83",
+        "from": [
+          12.45,
+          12,
+          8.95
+        ],
+        "to": [
+          13.6,
+          12.5,
+          11.05
+        ],
+        "origin": [
+          13.025,
+          12.25,
+          10
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "blanket_green",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "f773d12a-dd95-431f-9a55-2f120ba24ddd",
+        "name": "folded_blanket_3",
+        "parent": "7b66cf5b-0189-4a3b-842d-824162665d83",
+        "from": [
+          12.5,
+          12.5,
+          9
+        ],
+        "to": [
+          13.55,
+          13,
+          11
+        ],
+        "origin": [
+          13.025,
+          12.75,
+          10
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "wool_ochre",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      }
+    ],
+    "materials": [
+      {
+        "id": "walnut",
+        "name": "Walnut boards",
+        "color": "#634532",
+        "pattern": "planks",
+        "noise": 0.25,
+        "prompt": "dark walnut wainscot boards, vertical planks, fine grain",
+        "tile": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACJElEQVR4AcSXwU7cQAyGvR7Kua0qtap6QULqube+QU99lb5vpUpcKgQSAs6I2eDPzIRhE0hmkogof2yPx/a/kzg70T+/f3a/fpy+GVTs+P7tk7Tg9OtHWQJq6t19lLmI+72UkMYjRvJ0XtdXYG6euO+MgIEEC1DWqyLggV3nYq1LPYHdbp3a6YfUE8jllxJJ8W0EUnAIKi3IvwGpZxc30op/59cyBp7ycvzQPru87WvqyZcPsjbEVqjMeWiXvrZbwNpl8DABbORcMN9QT+CwgCXxk3FXZl7S/GkCaeLMtNXTpgnY/eyzbkBmmkBf3RTIAFPXOusIUDWvwkpE9PgoyEsIupMBQnr54Mt6o6Su/v1/JS+hfJlsoVN32Yvo83s5aUV6AWpgKVsR0u2olGJHSDW132SUmw30BRsO3v2vwepL9g+7ID/dWTJ7K1iNIQGK0WoAfWP0bZjvicvQdm9r9wbP2nCLNpvK6W248QpPpvdngA+E/IFBRNaR+BhDjtmM8S5AliCmtMfmkNMJRP/gsP2+tR+BsZDRfAQjvXXMfpyz91ZCB+4rWtdjko0/49k8y+UEslPyk59lcrCHS+pAkHAwWDHwRKAsav25NPEY6bGcTiCy5FaUzWNPHtsM95n0M425ni60nqv4AMahZMzQzzWdM6iKE6AfM3CwTc82krGg6n/bQT3E/qbNfnfkEuLMc9gYkhjksdlBLcZIBX2MYYwY5jwAAAD//+ouIBcAAAAGSURBVAMAKEa2br9mWKwAAAAASUVORK5CYII=",
+        "rough": 0.85
+      },
+      {
+        "id": "blanket_green",
+        "name": "Green wool blanket",
+        "color": "#5a6a4e",
+        "pattern": "cloth",
+        "noise": 0.2,
+        "prompt": "muted sage green wool blanket, soft weave",
+        "tile": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACpklEQVR4AezWvYqUQRCF4eEL1EDEyzIy0chMQ0OvXMRATVaehncoG3dnmMHMheLU+anqpmd22ePD57cP6t2nNw8fv7xfPa7wqePpcNbMpctPHeeF+uP5i2ennz9+neC3r99PfnCIv3r98uzT5UKZyeVpfIhfmj+ELDFQGE7OtzTk4fDe+fMLzGWW/+0wuhzk6yGu7zL41HH+RD7tIEYm0gVCfeWFHIbz5xwNp+tDfTXnD+IMGbYc8oShKsenx0MZc3yIy0FVjk/H1wUQAUNMyKRBXA/jIf2e+T++A5ZaBi0OuxQt32VwWA7m83D41Px6gX1JvGVxaNnUHUDvMBifufR9fl1gF+fSltFaEpqjw3kYrbmQ1lxobl2gkCXEwiFfP6slND5+y/z6DliiHG6ZHloa0uJ6tfNb5tffAcvUPOwx7hCeuibvkrJKfp9fHwGzEmoI4oof16fpZ9HlaBBXk+vT1gsghUMhnymuV3JhOqTvKHfN/FHIEs8DLbMA5+srPj3Ol0+HOF+Or6/49Ph6AcRQYSEaLhyHMyeDh/J6OYhfml+/BZYYEjaIQ9wSnL+jzNTlaXIQvzT///+B9R3wjJ5sYs8Y8ivP6nlx/pyj4XR9qK/m/Po7MEOGLYcGhKEqx6fHQxlzfIjLQVWOT8fXBRABQ0zIpEFcD+Mh/Z7582+BRZZaBuOwS+nzXQaHM5/PS39qfr3AviTesji0bOoOoncYjM9c+j6/LrCLc2nLaC0JzdHhPIzWXEhrLjS3LlDIEmLhkK+f1RIaH79lfn0HLFEOt0wPLQ1pcb3a+S3z6++AZWoe9hh3CE9dk3dJWSW/z6+PgFkJNQRxxY/r0/Sz6HI0iKvJ9WnrBZDCoZDPFNcruTAd0neUu2b+n/8/4BIuU7ns/Bh+AwAA//9mg5InAAAABklEQVQDAK9fJnPOWKgSAAAAAElFTkSuQmCC",
+        "rough": 1
+      },
+      {
+        "id": "iron",
+        "name": "Iron",
+        "color": "#3c424a",
+        "pattern": "metal",
+        "noise": 0.15,
+        "prompt": "Iron",
+        "tile": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEKUlEQVR4AdyX624bNxCFSXrPkSW7r9MCTYDe0qI39FfR93+B3lJbji3ZKr9hRlk5RmOpQH9U0NFcz5AcLndX7eWX3+8+/fzbHfLjF1/tAHbKT16+2r344rvwv/rh591n3/wU+eQ8BhyAH15K+Nhf//jLAR9/22425X67LbvdrsgO1FpLrQOTFHHZ5c3NOvzyu7yH+/sCaq3Fi0WgtVb41FoLfMZArq//2vPJJScylxcX6DG47AIBH5MCZ9MUcfyJzd1d+Pg5X60QMRgDEYMfzv7z8LDtvyXqEkvUWksjEYfsggSlf26ur2O2dKeb8WUiGccvuzA4Pvl9PiQm7MUSNSaIjYGUXRorpIUUyQCSlSCZIBJASn9K/PIYHJ0cZMY/xG8Ln5d2dlZWFx9FiyAuZ1tCMXlsC3pCdqjSIjq3OpHf7ja3sfebLpd9YHkUjur9h86wHbSaeHftv8Tgyb0DH+DDBXtyV+C3Lp/8yr1ov9DkMSFaC0Ee9pOkmXPqp2eejw7kQ35MgABc9XYiWTG+HBQfujwmhU1cHsXQ8c355IOMocvv8xsJ8ghwTrGzVVNfBYWR+IhRCODHBvLz+eTP+U0eq6BgBtATN+urUOkKcSYDcGLLx/Flx3FMfmwBBqAwRZklNoPr7bbQAXxAdpyauQ//1Dt2LH8/AdlxGihCsQSDZNF5LLcr8+TT+HENUIRVA3R5tHW5uiyv//gNV0AefvLkMSA6QSRAl0fec/jxMIIoj4KyC/stj5uP+hZMb1tL8QQc8rI78mn8RnGKUjBB2ymOP+PoxJHyWCExgI9Y4rl8ni37a4AirAZQCJvi2Ohg1W+38jhy2I9BLjiGH1sAiWIMCNAT2MSRXHj45dFudGIAnRyAnsAmjnzMr7WW6MCyPwNK/8ijMIT0dffBuWV1CWIgc+Xj+DyJG2QKyqO16BTNa4DJYANWkTZSdvk3fPc3qEZheQyOTmEkgyEZAAmIpT8lfvl0fpumQV71CywHWM62JAcghp6Qx0mQ3r0PXF+9ju06ht+227u4A/JchyiPwjkQW8J2EAPpRxKDJ/dF8D6wvCjubSWWIOef+LEFmTyXci86ex+gEJAPJzjnLJbLeLvGJz+PH++EFA6SFoi4E+Kj7Uic6PIoio1fHpNBx8d2IFkxPjhIfOjyIX/qd9i4D8gjwDmFkK0mATISHzEKAfzYQD6NT53//H2AxQAWEBPgZoABCOBkVdj/+/eBu9vbEu8DdAEDoNMJ5Hk/Vn/+/uvBlU1n6JA8brvo6XuK//h9grpwGEN2afzFou3u5zfxZr2O80zM/Y+LPN4NGChBkfXVVfyZQZcdHGpwCpDUlRZxc0JPLhKbvDb1o1BrjUI4werysjCJWmvcpGqtcCKn1hoD1TpisuM/JLzE6nLwIVEfCYjXOni1Dvk3AAAA//+pvTQ2AAAABklEQVQDABjdCyx3sgdVAAAAAElFTkSuQmCC",
+        "metal": 1,
+        "rough": 0.5
+      },
+      {
+        "id": "wool_blue",
+        "name": "Slate blue wool",
+        "color": "#3e4a5a",
+        "pattern": "cloth",
+        "noise": 0.05,
+        "prompt": "soft muted slate blue wool mattress pad, fine knit",
+        "tile": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACoUlEQVR4AezWu4oUURSF4aFABRGfx8REIyPBzMz3D0UENRjnK/2L3YcKio5HXLMu+1Ldmxp0e//p6+OHz98eV3738cuezZyW6w8yemV9MqhOy/mwvXj56uHP718P8cPTH/71m7dP6t9fXp2T8zSWTy7XR0N1Ws7TePv54zu9f4hd/P9RznoIP3nmtGU46E/POTmvhjefKBMrgKXQENYvC3xzsVmoxxyP9ZfjzQ+DoGn1M1fnA7/2r15vfZgP/JYxCMJYbfVqUK4HZFCO5bicp6H8+ACKhbQmDHIMNDgnlgW+uVhNjoGG5m9+C4SaDGuKZTwOfPX4nvn9HThbZqkXxgPP6nLQd1aXX5nfL2ARGLKMxjyNed8Q59V4DGvOz/xs/riAxrlsbbbMN8L6sBnM0zF9dX6/gCWGAu9hc4kaj9UxeOj0Mv7q/HEBQw231BI5r4Z5GufjNb8yf1xgbV6Xrb6HxvfO31zAEg8KLc9Xj+XzEjNXuzK/X+CseR3OT24u9mFoqI+G/GT5fgHCsCKNe+Hy6rRcncblmC/XR4NcnZbzNN4voMhgBTzPyauryXkayyeX66OhOi3nafz8/4HjHXCSzkkDHztXXga8nIYzP3N1PvDHP8cWgTDWuHo1KNcDMijHclzO01B+fADFQloTBjkGGubbLAd5c3E5Bj3Q/M1vgVCTYU2xjMeBrx7fM7+/A2fLLPUr44FndTnoO6vLr8zvF7AIDFlGY57GvG+I82o8hjXnZ342f1xA41y2NlvmG2F92Azm6Zi+Or9fwBJDgfewuUSNx+oYPHR6GX91/riAoYZbaomcV8M8jfPxml+ZPy6wNq/LVt9D43vnby5giQeFluerx/J5iZmrXZnfL3DWvA7nJzcX+zA01EdDfrL8LwAAAP//XzSb9AAAAAZJREFUAwBmlRs5pcT6OAAAAABJRU5ErkJggg=="
+      },
+      {
+        "id": "wool_ochre",
+        "name": "Ochre wool",
+        "color": "#7a6a3e",
+        "pattern": "cloth",
+        "noise": 0.05,
+        "prompt": "soft muted ochre wool mattress pad, fine knit",
+        "tile": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACwElEQVR4AaTUwYpTQRSE4RAUZlwJPo0LN76JS1fi0q3vK7hyBhRGvoY/dBqSyb0RDnVPddWp002c44+vn15+fv/8suK3Lx8HBzunUfXXkI8WptOrenh8fHh7eHr+e/Av/PX76fDu4c3hz/O/gfH69Cvu9R8bboCh8MP7R3AINcItRU83o3OFh/lC3CX/eAECZjf33XA9nrlh+s5DHjy973g9/pr/yEDEVAhO343x+nQz0tbT6RX9Lf6xADGTjeFa+EKcpV+Rzvla+Ev+8RtwyGRjz6WHOOhmheEUng4PcXv8Zy9gqCE2hvVCBFT4eanO8Xxb/GMBgzOHOCH6bgj1QgqlU/Eh7hb/aYHEhjOrblIYTOdcGFTxW/2nBYQ1xE3nofrCZt0atsc//g4Yblg3hEKhoaGlZp2e7h7/+F9gaMOEGbqim9Oo9fwe/3gBQ9UcWh96Cd+F+1Z6qPb4xwswV/NNcZ5XSHwhzpQeVunqX/OffoRCmDxnJqgXsr4APZ5H6SE9nx7q6S75xwLERNAQYjdhNgTv3BmshzgYr9/iH78BZsZwDrdE/LzMHNp5uMV/9hsw1CJuMKNv4S1DJyx0rvRwi3+8ABOzzX03XI8X3lB95yEPnt53vB5/zX/2GyikId0Y39AVaYXg6fRKf4t/LEDMZGO4Fr4QZ+lXpHO+Fv6Sf/wGHDLZ2HPpIQ66WWE4hafDQ9we/9kLGGqIjWG9EAEVfl6qczzfFv9YwODMIU6IvhtCvZBC6VR8iLvFf1ogseHMqpsUBtM5FwZV/Fb/aQFhDXHTeai+sFm3hu3xj78DhhvWDaFQaGhoqVmnp7vHP/4XGNowYYau6OY0aj2/xz9ewFA1h9aHXsJ34b6VHqo9/vECzNV8U5znFRJfiDOlh1W6+tf8px+hECbPmQnqhawvQI/nUXpIz6eHerpL/v8AAAD//z4c3sYAAAAGSURBVAMAz6F8wS8fZrUAAAAASUVORK5CYII="
+      }
+    ],
+    "order": {
+      "": [
+        "7b66cf5b-0189-4a3b-842d-824162665d83"
+      ],
+      "7b66cf5b-0189-4a3b-842d-824162665d83": [
+        "bb64f928-0aae-418a-901a-9a256c204ed6",
+        "7ec30e47-2ded-4433-9327-af494becf3f0",
+        "f14e73d7-e1fa-4393-8c85-eaa4f19d71d1",
+        "b9ce2499-76cc-49a4-9645-928babc6e2b9",
+        "46cf834a-fb2b-4d50-8dd2-578de1fe2464",
+        "f773d12a-dd95-431f-9a55-2f120ba24ddd"
+      ]
+    }
+  }
+}

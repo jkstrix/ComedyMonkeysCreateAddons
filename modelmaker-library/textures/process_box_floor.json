@@ -1,0 +1,18 @@
+{
+  "id": "process_box_floor",
+  "name": "Chamber floor (andesite)",
+  "description": "From cobble_generator_floor.png: the plain floor of the chamber.",
+  "material": {
+    "id": "floor",
+    "name": "Chamber floor",
+    "color": "#393e45",
+    "pattern": "grate",
+    "noise": 0,
+    "prompt": "dark checker-plate steel floor",
+    "metal": 0.5,
+    "rough": 0.6,
+    "texture": "process_box_floor",
+    "use": "the plain floor of the chamber"
+  },
+  "size": 16
+}

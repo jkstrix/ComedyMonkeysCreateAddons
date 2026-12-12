@@ -1,0 +1,616 @@
+{
+  "id": "baby_basket",
+  "name": "Wicker baby basket",
+  "description": "A low, wide wicker basket with a plaited rim, a handle at each end and a linen lining, from the Villager Breeder. It sits along the front of a glass_front_box chamber (x 3-13, z 1.75-3.75, on a floor whose top is y 2.5), behind the glass; the linen bed is at y 2.75, where the renderer's TrayItems lay waiting items (swaddled Baby Villagers). It replaces the family's iron front tray in cosy, villager-themed boxes.",
+  "kind": "part",
+  "format": "java_block",
+  "density": 1,
+  "tags": [
+    "basket",
+    "front",
+    "villager"
+  ],
+  "bounds": {
+    "min": [
+      2.875,
+      2.5,
+      1.625
+    ],
+    "max": [
+      13.125,
+      4.75,
+      3.875
+    ]
+  },
+  "theme": "process_box",
+  "data": {
+    "groups": [
+      {
+        "id": "67b66968-de1f-41f2-a7ab-0e3922ecd31e",
+        "name": "basket",
+        "parent": null,
+        "origin": [
+          8,
+          2.5,
+          2.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "cubes": [
+      {
+        "id": "63c14e54-fa1c-4170-8489-1f649b6bad22",
+        "name": "basket_lining",
+        "parent": "67b66968-de1f-41f2-a7ab-0e3922ecd31e",
+        "from": [
+          3.25,
+          2.5,
+          2
+        ],
+        "to": [
+          12.75,
+          2.75,
+          3.5
+        ],
+        "origin": [
+          8,
+          2.625,
+          2.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "pillow",
+        "faces": {
+          "north": {
+            "enabled": false
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "246e0602-05a1-4e74-943f-2839b354bb4a",
+        "name": "basket_wall_front",
+        "parent": "67b66968-de1f-41f2-a7ab-0e3922ecd31e",
+        "from": [
+          3,
+          2.5,
+          1.75
+        ],
+        "to": [
+          13,
+          3.75,
+          2
+        ],
+        "origin": [
+          8,
+          3.125,
+          1.875
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "wicker",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "9f09c2e3-13ae-4264-a00b-8b7a6741cddc",
+        "name": "basket_wall_back",
+        "parent": "67b66968-de1f-41f2-a7ab-0e3922ecd31e",
+        "from": [
+          3,
+          2.5,
+          3.5
+        ],
+        "to": [
+          13,
+          3.75,
+          3.75
+        ],
+        "origin": [
+          8,
+          3.125,
+          3.625
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "wicker",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "7524dcc5-38f9-4910-b228-fdbcbd8eaa92",
+        "name": "basket_end_west",
+        "parent": "67b66968-de1f-41f2-a7ab-0e3922ecd31e",
+        "from": [
+          3,
+          2.5,
+          2
+        ],
+        "to": [
+          3.25,
+          3.75,
+          3.5
+        ],
+        "origin": [
+          3.125,
+          3.125,
+          2.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "wicker",
+        "faces": {
+          "north": {
+            "enabled": false
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "f00c8c18-1439-4e43-b665-995e8e6e7cee",
+        "name": "basket_end_east",
+        "parent": "67b66968-de1f-41f2-a7ab-0e3922ecd31e",
+        "from": [
+          12.75,
+          2.5,
+          2
+        ],
+        "to": [
+          13,
+          3.75,
+          3.5
+        ],
+        "origin": [
+          12.875,
+          3.125,
+          2.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "wicker",
+        "faces": {
+          "north": {
+            "enabled": false
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "39c8c9bb-cd76-4f69-adeb-11dd991a5750",
+        "name": "basket_rim_front",
+        "parent": "67b66968-de1f-41f2-a7ab-0e3922ecd31e",
+        "from": [
+          2.875,
+          3.75,
+          1.625
+        ],
+        "to": [
+          13.125,
+          4,
+          2.125
+        ],
+        "origin": [
+          8,
+          3.875,
+          1.875
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "wicker_dark",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "f6feed9e-88a5-4d5f-82ad-6286d1475f06",
+        "name": "basket_rim_back",
+        "parent": "67b66968-de1f-41f2-a7ab-0e3922ecd31e",
+        "from": [
+          2.875,
+          3.75,
+          3.375
+        ],
+        "to": [
+          13.125,
+          4,
+          3.875
+        ],
+        "origin": [
+          8,
+          3.875,
+          3.625
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "wicker_dark",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "e17395b4-ccb3-4fd3-aa5a-9bfe77600cc0",
+        "name": "basket_rim_west",
+        "parent": "67b66968-de1f-41f2-a7ab-0e3922ecd31e",
+        "from": [
+          2.875,
+          3.75,
+          2.125
+        ],
+        "to": [
+          3.375,
+          4,
+          3.375
+        ],
+        "origin": [
+          3.125,
+          3.875,
+          2.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "wicker_dark",
+        "faces": {
+          "north": {
+            "enabled": false
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "2d743640-7ac3-40b5-b59b-8f9398a5d4e9",
+        "name": "basket_rim_east",
+        "parent": "67b66968-de1f-41f2-a7ab-0e3922ecd31e",
+        "from": [
+          12.625,
+          3.75,
+          2.125
+        ],
+        "to": [
+          13.125,
+          4,
+          3.375
+        ],
+        "origin": [
+          12.875,
+          3.875,
+          2.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "wicker_dark",
+        "faces": {
+          "north": {
+            "enabled": false
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "274416a5-b7cb-48bf-9eef-138675a3b8b9",
+        "name": "basket_handle_west",
+        "parent": "67b66968-de1f-41f2-a7ab-0e3922ecd31e",
+        "from": [
+          3,
+          4,
+          2.5
+        ],
+        "to": [
+          3.25,
+          4.75,
+          3
+        ],
+        "origin": [
+          3.125,
+          4.375,
+          2.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "wicker_dark",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "c0ee1656-a6a1-4a85-ad1e-c07719c7e4c4",
+        "name": "basket_handle_east",
+        "parent": "67b66968-de1f-41f2-a7ab-0e3922ecd31e",
+        "from": [
+          12.75,
+          4,
+          2.5
+        ],
+        "to": [
+          13,
+          4.75,
+          3
+        ],
+        "origin": [
+          12.875,
+          4.375,
+          2.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "wicker_dark",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      }
+    ],
+    "materials": [
+      {
+        "id": "pillow",
+        "name": "Linen",
+        "color": "#a39d8b",
+        "pattern": "cloth",
+        "noise": 0.15,
+        "prompt": "muted cream linen pillow",
+        "tile": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADZElEQVR4AZzUsa6jVQwE4Oi2YLdI8Lb0VDTQUdFR8Uwg0XKhBn9H/0RWNtq9ykqzc2Y89jlxsvv26y8//Bf8/tvP93O8n378/u6p0zj1zc98+WTUaRzv7TZ//n7/d/6+3f74869b1de36GPOX9Hv7//cur46ubHvudRf6X/TbKiB3337zRlO83lAY+BH461f6f9kAy6BPdwlPIhfa1Op24AM9GyKH+ZBdF39bz1BhYSdIXrz9l2mF7bvDLtPht5++s8GFIQwPIZpdWzNMtHOQGOQC/Pp8GP//TcgpAmEsTCfDnu5GmxfnQd8/JH++1egyZDNLjPEMD6OrvkO6b6+QvxK/9mARjBws6H+6fGh5tLosHwg4xzueVxyvHrSfzbQExSAnPNJeYbWNNsI5gU9vbC180f7zwY0GAI575cbRqvvR3gYpEc9Z3ln+Fz/2YAhNZ9QGGgMfJc6Q4Y5Q88G5OvF/rOBniFeXDPEMJdgF7icdlbfuZ4+Obx9eb6eL/WfDQiCcIZhQzBf3SWY5qfOg/hyu85X52M69bMBJsSsaxM9nzA+rvFxL98jeMCna3K4V069xse9/LMB4VpFL+0J8YOaOh8bgtX6ytXU+T1aDqsHNXU+lsNq57/ivppqQopBj++M02x9NTm6n9Tlg2f1x/7zAC/RlGI0D6Jzqdz2U+fXPC5aBqKf9Z/fQF+fxK/XEDpNBtAY+NF461f6P9mAS2APdwkP4tf6pKl7vAz0fCh+mAfRdfWfH6FCws4QvXn7Luu5BLbvDLtPht5++s8GFIQwPIZpdWzNMtHOQGOQC/Pp8GP//TcgpAmEsTCfDnu5GmxfnQd8/JH++1egyZDNLjPEMD6OrvkO6Z6vIfxK/9mARjBos+H+6fCh5tLosHwg4xzueVxyvHrSfzbQExSAnPNJeYbWNNsI5gU9vbC180f7zwY0GAI575cbRqvvR3gYpEc9Z3ln+Fz/2YAhNZ9QGGgMfJc6Q4Y5Q88G5OvF/rOBniFeXDPEMJdgF7icdlbfuZ4+Obx9eb6eL/WfDQiCcIZhQzBf3SWY5qfOg/hyu85X52M69bMBJsSsaxM9nzA+rvFxL98jeMCna3K4V069xse9/LMB4VpFL+0J8YOaOh8bgtX6ytXU+T1aDqsHNXU+lsNq/wMAAP//tAaSUAAAAAZJREFUAwDYdiZx4SIsdAAAAABJRU5ErkJggg==",
+        "rough": 1
+      },
+      {
+        "id": "wicker",
+        "name": "Wicker",
+        "color": "#8a7a4a",
+        "pattern": "cloth",
+        "noise": 0.35,
+        "prompt": "woven wicker basket weave, muted straw colour, tight diagonal weave",
+        "tile": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAElklEQVR4AYTWvU6VTRQF4MkUkijYaIw5lSRaaaONhYWJlTdgZ+MFUFt4AVb2dt6AN0FJAw1UkEB1Qgg0/CXQHN5nJ+tkQsOXb7ln9l577TUzL2j//fPr4t+fbwsRrOHXxpfFxo9PheTF5NTtxeD/3+9LHTWQG/Vw5RP7/OSiHRydNfHy+rbW9ueXN232Yq2gtr07L87T1ZUGbfoPfwr1/+rjR+3i6qbW+KAut/ZkpanTE+Xfv501sRN7/epZDRKhVKY/EAhp/PBuVhzGplIJEsGHl5NZxvWoB4zv7M1rWGr6GGOmIx5Pt6BIwB4YM0y0x3mz/rwxYo9PRF6fQQTVAnvmszdYH0NyTHdDnFJEIKYRMkwdNI51a4J6CYI+Q4Hhsc6wOh54mm5IgOA6NRnoVIiAo2aYGsgz7ZbAXj6wN/Dzx/Wm1542DeYdqBvCiQgKiASdQqM41tTliDNNEFypfIDnFkT9wHAOI18fIRFJIGQoIrcMiWoGxhhhA4lkoO8heXH/8LQF+vGcmhF99OojlADDEMXNrcPGDGJgoBxDTCfvyuXs5RkxSB7UaFob6hA48l3CG3FnzYghxCBreSKa5a09HaHkCOIZlL7o6sEba266a+JaISRE0AzJa2BSlHNK/dYBPjgUDbqgrs8Ng9tktp7AKSSRANEJNBrge5BT87b41sAQrhiOvCcU6TKkbq/XzYFaPYEhrlREAk2g0UnVgTD38mBNiFl1GtY0Ant5JxbpqTFTT8C5U4B1hJAMcAOG2btWdWs1kZA8jn5r5vU5qefAkxPN8ez6uwYCik6CIEfM2jBkVy8Pak6iT90J5QnqsRad1I+hW2NGXY1BvTj1i8gCJAm6KqIgD0yoqxk+CjKu5rTqgMOooQYyQweSN6s7uaRhYE1QkxoyIhBNjqCh+KnJ6QUG3ZqaK8cDe3PSW/8eiLC3ckVImhBBDpghgq9u7dRjTQ7cGKgxJBpKwyHcDF79KlY0yFu5PoXcAFMMyRmscRRxasJqdPBATt8INwKpi/V7wIJL4C5CRA0wEEckSETNOtzcCJ68A8mpBz5I0AvySwNODhqJgIHg1PZBrlbNSRlyU9aG4+UGrUGeDtgbLle/iCQ0gBuwD9IQcxmqrgZOxZS1upoBTmkIyIlM4og49REq2oA14riWy/MQBQLyuAbbW6tlgEhHxAU3DHrw68fQl+yEQECTnKvVTNyegJqIJ2+vT84arPUaZIh94Kkcxh63c+L6JMFAgn4ifIAGIQOuiKM5e0+HZxjgQPTU7IHuyOk2TmIoIPsOYBzEJB4Rp7MG/XK4AWPhWzMb0MVPb/1dgKQAiAYwIo/IGMgZ6KNTA3yC1oG9J6NjDfpAjlFcvcsfQ++FCNyLhhvqil2nBiDCEEGD5PBBjzyTnlAOcAyW048n3wnYGMCVJAEN2WuUBzUiTNl7U/0MgZ706ktNX2oOaK2/21hoBkR7jWLExr2/aNQMiHER5OmAW3WDnhaXNkQLtz5CC82ACHGoBvYaCbiBGFO7DzoBnjojov2oVR+hImGuFREfAn44MTbmUhNpGuxguJDcHQAAAP//B6H/gAAAAAZJREFUAwAAt7RCbgjI+wAAAABJRU5ErkJggg==",
+        "rough": 0.95,
+        "relief": 0.6
+      },
+      {
+        "id": "wicker_dark",
+        "name": "Wicker rim",
+        "color": "#6e5f3a",
+        "pattern": "cloth",
+        "noise": 0.3,
+        "prompt": "plaited wicker rim, darker muted straw",
+        "tile": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEfklEQVR4AVzWzUpcWxAF4JOdkHSIGhMMBAKBTDLPILNk6NyRI0fiCwg+gY/pRBAEQfFfbEU99leymo2Xu7qqVlWtqr3P6TZte/PfuLP1f2S31v+WLwYxfnd7dYRwG2t/xuT4eDbQE1+uhxzg2HZ1fTcsLU4Gdnr/MDw+jYVh9t/iwofhbXszHByez6KX/9XwYifv31X/95UF9PDt66eyPsIdnVxXDW16cny2ETJgeWkyaFBgGU3HpzfVKHd5NVVfAwz9/WullkbqJ4jXi+M7GF68t38yrzcD1DaFTqro/HJapzcQD2cXt1K1CEFLWZpg+liC+nrf0ng6IG8GEBU3H4qyqQSfkEFiMJAl1Fs1ltLj1pzKovxADehjQb24+UggYRkglGGE+E5kMc+ZVeexAR01NLIsLjmPLHPwIG4+BE7BGgZuBiyCJ6xWDIaLXad6sRq1hoJF1bAepRp5iF/fAoKKbOkUfKJgCWKgyckNIiwmpsci/EBMVw3w9ahNDVvvgCEKcnUasowmiwBRTRZk5fRaCsJ7B8Kr0aueLj51uEYUCNhOgSZX5qSKnJ5VY1GPixiOOI7P0tBLU4w3kBZd0MvK1e+ApCBQAImdyBI9J2eAgXxL0QExC+lxo/jErJ76FhBBKLAZOJnNcd5+nFMRVY93I4EYDKKlJv1iGl8+f6zfE9pq5ec/RAYQlwACTsgH2xrmJn7+WEYViBpATE9+FT1KObpgqHfMIjSqefZRLyEBIDDj6vefBUs4eXzWEI9FDx+njgW8gXJ8i7iZfrA6qEfA0ZAbsLFTJo51AwaLiavTC+pZObyBOL6X0un5gVrL1QJIhA2RfAPEhoqDXKErxsUaIvYoWP1AD2ix4HGqgVoAqdEtuG7X6SROq+j1o8Fnab4ayDL0+JZXRxP4QI+F+imWNJSIwaDIqYjhA00970aSc4D4rGcfXY+DFliOVdMU2RTcQqBBzkANrlADwVwhXx7k1KRH7BHQhSzqsFnUEi0JYqARwvM1uWqDiFkSz+97cG6HDQwBQ/U7mNuVFzcJJyIm6QRivCLNHom3WAy4WLeTmKCFEtPERUvOwcLTaK4NBJJOIHZKPgE5W0dYDHJuBohDxN2ag+jRS9OylglPo74FnEBDmlOomXBq5A0XW9LifNDPGuYQ6vg4PmshVu38ryGiR4o0ZWuDNXkkrHpLylswg/D62NTpdUN0U6emfoo9e8WAjJgTEHADoFGeiFo5vhxfDpJjxaCXrlkeGU6+bsAV5iRIyMZ8cErWKdwAnwhhlqgXGCyTmK82/V5mwEOzlWFOC4rBEDniIMfi4mdpS+VdcBh1iWkZlFtiAW+p+jehYQiFgT8m/J7nG4YHi4Cl5BwE+PIWAbEbiS8Gi9S3gAhCQeAkOEIsnm9Zm+PAlYOcGOLjxZbyq2h5OgGdeglTqBE0QQrZ8Ja1uTxYFIiJwWkNxYvdkHcF6ACeVlPseYWU6IEHXL+IuOeJGQAGs69r9OPY9M7/FiADRU6Qop53Ujk1eNbVplYcngVcnxcD7hkAAP//8yB9/wAAAAZJREFUAwALm2H5KKKrIAAAAABJRU5ErkJggg==",
+        "rough": 0.95,
+        "relief": 0.6
+      }
+    ],
+    "order": {
+      "": [
+        "67b66968-de1f-41f2-a7ab-0e3922ecd31e"
+      ],
+      "67b66968-de1f-41f2-a7ab-0e3922ecd31e": [
+        "63c14e54-fa1c-4170-8489-1f649b6bad22",
+        "246e0602-05a1-4e74-943f-2839b354bb4a",
+        "9f09c2e3-13ae-4264-a00b-8b7a6741cddc",
+        "7524dcc5-38f9-4910-b228-fdbcbd8eaa92",
+        "f00c8c18-1439-4e43-b665-995e8e6e7cee",
+        "39c8c9bb-cd76-4f69-adeb-11dd991a5750",
+        "f6feed9e-88a5-4d5f-82ad-6286d1475f06",
+        "e17395b4-ccb3-4fd3-aa5a-9bfe77600cc0",
+        "2d743640-7ac3-40b5-b59b-8f9398a5d4e9",
+        "274416a5-b7cb-48bf-9eef-138675a3b8b9",
+        "c0ee1656-a6a1-4a85-ad1e-c07719c7e4c4"
+      ]
+    }
+  }
+}

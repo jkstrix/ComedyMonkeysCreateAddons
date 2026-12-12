@@ -1,0 +1,702 @@
+{
+  "id": "glass_front_box",
+  "name": "Glass-front box (andesite)",
+  "description": "The andesite process-box shell, from the animal pen: a 2 px frame (top and bottom slabs, side walls), a glass window on the north face set 1.2 px in, plain side panels (0.5 px skins with the cobble generator's side, where the pen's gauge skins are), the plain steel chamber (the cobble generator's walls, floor and ceiling; the animal pen's stall lining is for the animal pen only), the back wall with the centred shaft socket, and the status lamp top-right of the front frame. The chamber (x 2-14, y 2-14, z 1.25-14) is empty: build the block's contents inside it. Swap side_panel_west/east for side_gauge for level gauges (the gauge skins take exactly the panels' place); add wireless_link on top for a wireless version.",
+  "kind": "block",
+  "format": "java_block",
+  "tags": [
+    "shell",
+    "glass-front",
+    "andesite"
+  ],
+  "bounds": {
+    "min": [
+      0,
+      0,
+      -0.25
+    ],
+    "max": [
+      16,
+      16,
+      16
+    ]
+  },
+  "theme": "process_box",
+  "data": {
+    "groups": [],
+    "cubes": [
+      {
+        "id": "mc-0-0",
+        "name": "top",
+        "parent": null,
+        "from": [
+          0,
+          14,
+          0
+        ],
+        "to": [
+          16,
+          16,
+          16
+        ],
+        "origin": [
+          0,
+          14,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "animal_pen_front",
+        "faces": {
+          "north": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAACCAYAAABR7VzxAAAAXklEQVR4ATyLTwtAMADFX25z0b4mxUEppXwvuS200NIOHPgadpzeag6/3r9eUpS5r5sq0PWtZ44wx43KnhrhnkiZQYgUarIYRg1z3D9qtlj0GdjMg3W/gmfHj3MvPgAAAP//Dg6FXwAAAAZJREFUAwD+m0Wby06sZwAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "east": {
+            "enabled": true,
+            "material": "animal_pen_side",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAACCAYAAABR7VzxAAAAT0lEQVR4ATyJMQqAMBAEj3xA8k0FLQRBEPyR2IkgiI1N/pOUCRPYFMOwO24Y+zwvU2Xb18wWbDXMjwXded/Zdf+V43zs/UKDrYZpWKQUrQAAAP//f9yj1wAAAAZJREFUAwA/hkeF2XhKxgAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "south": {
+            "enabled": true,
+            "material": "animal_pen_back",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAACCAYAAABR7VzxAAAAT0lEQVR4ATyJMQqAMBAEj3xA8k0FLQRBEPyR2IkgiI1N/pOUCRPYFMOwO24Y+zwvU2Xb18wWbDXMjwXded/Zdf+V43zs/UKDrYZpWKQUrQAAAP//f9yj1wAAAAZJREFUAwA/hkeF2XhKxgAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "west": {
+            "enabled": true,
+            "material": "animal_pen_side",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAACCAYAAABR7VzxAAAAT0lEQVR4ATyJMQqAMBAEj3xA8k0FLQRBEPyR2IkgiI1N/pOUCRPYFMOwO24Y+zwvU2Xb18wWbDXMjwXded/Zdf+V43zs/UKDrYZpWKQUrQAAAP//f9yj1wAAAAZJREFUAwA/hkeF2XhKxgAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "up": {
+            "enabled": true,
+            "material": "andesite_casing",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB7klEQVR4AVySu2sUYRTFj4P7yLqZWRcJiauFomAjYkQQFVGCYBEhQbA1IEIKS/8CLdIJIoggQgrBShuxEBFsTAofhTZWEh/RRXRhNslmZiOs+7vJHSZZON855z6+x50NJi5N9qauXskwfX3atLPn8MA9fPb8WC+o1ULtP3BQJ8+d0YWJcY2eOK4jx0aN8Wjyuxt7LIYHxGphqED93/DeEb28d1NPZm4Yv316V/OP7+jF/Vv6+PyhPr+a1adnD/R6dkbk5h7dVqv1p9+p9Q3CKDRT3RmpMRyZjkpGgofCigqVguBSqWKJen2XccDajttWQHE9qmqts6ZKuUhKeIBxRg9Gg5CC8sCAVtrLZrYubOgxNi1u77nVUrykcrmkIFld1Y6wagk/1czGkqRd5RtHoqLdlhkkSbp5BvTQAHeSLiTnQn8G3X/bLMaSzYAn/Pr+096dL6bIb5Rv9BryYNMTCDi82ZkZ+O3QPIFaGyICxKlULhWRGXOiz8BzPIcnZEP0r8DUvZhdaGBTtCPvsyHmk82/KzaPVrwsQI4Yp7rnCcSB/ZH4ppg07WixGSP1u92Rn4amCaaGgmwGbg5fvKZDY1OCwdDRce07fdmAJkYeNE5N0mYIFr790MKXr/rw7r3m38wZo/Mx18QBHiw2m/oPAAD//0P0hPEAAAAGSURBVAMARGUFv8qh95cAAAAASUVORK5CYII=",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "down": {
+            "enabled": true,
+            "material": "cobble_generator_ceiling",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA9ElEQVR4AXTRO2rEQBCEYSEU6FoOjAMHDnz/eygQ7PIN/MOwyxqK6np0M/Lu37//j/D18zfnvPhTtm/L33EcG7Du+0ZbfJ7nnPMU9lUw0h2yyL+uCw3IgNgbiJbNQINZD8zgID0+oZJghQJdHvOAHgd6pgVmIQa5zBzS44ClDLxqC56LHcLluvN/oCRQgOZXljnEtzN/BddAAcM6WwBerDMPZCqE1VPmx2aYn1CwLimskHk2BjtvL2CCxb7VHGR87Nh8AVPJZYEZK/IwD2jMGz8jERwSpDFtCafjcaCAqRhoWLWul/Fk4xMSjKDYjL1MD8rMTwAAAP//Kf4nDwAAAAZJREFUAwAeH9UpryMGuQAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          }
+        }
+      },
+      {
+        "id": "mc-0-1",
+        "name": "bottom",
+        "parent": null,
+        "from": [
+          0,
+          0,
+          0
+        ],
+        "to": [
+          16,
+          2,
+          16
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "animal_pen_front",
+        "faces": {
+          "north": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAACCAYAAABR7VzxAAAAW0lEQVR4AUyLMQqAMBAEj3TxG9pYSUAMahEQTeVfLARBEPy1KSNzIFgMO7fHmv3Y8nWfOSxrHkLU/DsddOOkfxzYgLG2kJQeaV0prqk08d7X6iR9nL18zs0GXgAAAP//UyRdUgAAAAZJREFUAwBZPS5ZNWS9+QAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "east": {
+            "enabled": true,
+            "material": "animal_pen_side",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAACCAYAAABR7VzxAAAAVUlEQVR4AZSJsQqAIBRFHy5htAUuQVMQtDS19APRBzQ1+gEOgiAI/rWOT66Tq8PhHu4R1hk+zou/X3cTomch5Ujvc9O6TKTmoS68Bf++qdrgAD3nRAUAAP//kxQq7QAAAAZJREFUAwAx7ihZEmNO+gAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "south": {
+            "enabled": true,
+            "material": "animal_pen_back",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAACCAYAAABR7VzxAAAAVUlEQVR4AZSJsQqAIBRFHy5htAUuQVMQtDS19APRBzQ1+gEOgiAI/rWOT66Tq8PhHu4R1hk+zou/X3cTomch5Ujvc9O6TKTmoS68Bf++qdrgAD3nRAUAAP//kxQq7QAAAAZJREFUAwAx7ihZEmNO+gAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "west": {
+            "enabled": true,
+            "material": "animal_pen_side",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAACCAYAAABR7VzxAAAAVUlEQVR4AZSJsQqAIBRFHy5htAUuQVMQtDS19APRBzQ1+gEOgiAI/rWOT66Tq8PhHu4R1hk+zou/X3cTomch5Ujvc9O6TKTmoS68Bf++qdrgAD3nRAUAAP//kxQq7QAAAAZJREFUAwAx7ihZEmNO+gAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "up": {
+            "enabled": true,
+            "material": "cobble_generator_floor",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABK0lEQVR4AVzT20oDQRCE4aEXFs/6LoIogqIgXvr+b+E5YWFJ+AYqDAk02/9UVc8BUi/vH7vb++ded4+vO+yrrGNf9fD01nU9XdX312ebpqn5nV9ctr/fn7auK2xX1zctOs/J6VnX53nuGf4icDMnbI2I9XRsmN4GhuE+YBQFsDCjAGamhbebf20rk5iJAsyY6qhhurXwsiz9GmWSIDHXiHkcTk9Yz4NrhAwzkIgZR+ZXdCetiEAvEJHRWlg/6vqKyKzCzAp7QBp2rbB3KDtHZA6bHvaYPN5ImBbubxAQJtopYVo44TD/4Q08WMzZidHADNPz0IXpBYQBQ8w5tjszCyq6k+j5+xsIWxjN1jKcphIWVLhfIeLxTtigURfE2ezwX2AmKJOxsMDIx/oeAAD//4KvfH0AAAAGSURBVAMAzfI1zlro1woAAAAASUVORK5CYII=",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "down": {
+            "enabled": true,
+            "material": "animal_pen_bottom",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABMElEQVR4AYySTUoDQRCFi2bEjAgSw4wMgivBheIBvIB4FQVdCIIgeCNxJ4Igbtx4EFHR4MYEHIjzNbymkow6IV93/byqVLo7HB0fTk7PTiIXl+cTfIGvHDtxdkE+9PsrdnP7GLm6vrP7h6cEvnLs5NjFaPRlYTj8ND6rg8I85Vo15fsc9vbOLmUWer2FaLQtWZalsLdTsDFCw9RXwrquDZSUrTzx8fjb5hpIiKANn2f6uQZtRbMxTZHnSxYYA8HH+5t15fXlmRKLtxCtZuFku6DbaUosTsD/wPFoxLaYP4M4AV0Q+iIvUtzH0ItAF5zfBLNxNaQGgibA6YJvyAWkp/xfMb8MXsf5padcVZX9RVEUBtLQKOcdsBzs79nG+rKVg8W4Y3uIb22WMYcN5Dm/HwAAAP//bOow1wAAAAZJREFUAwCjgLJ1/hWPjAAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          }
+        }
+      },
+      {
+        "id": "mc-0-2",
+        "name": "wall_back",
+        "parent": null,
+        "from": [
+          2,
+          2,
+          14
+        ],
+        "to": [
+          14,
+          14,
+          16
+        ],
+        "origin": [
+          2,
+          2,
+          14
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "cobble_generator_chamber",
+        "faces": {
+          "north": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAy0lEQVR4AVyRsQ7CMAxEo6ge6CexsDGwwAADSCz8/1yGVCp+l5q0qXS173y2kzZfbs8F3F+fBVwf7wUcT+cdx4OezYYESimpYk7xwMlLmeUxs5QRAhQij4jJNNQkqcG8E2YqDKSCud621BPkfmrP1bl56Q7BMZtvaZyp9U7m29B1JNb2ZorA1gF44GtDm0IjBRC5+XRyoh+p3n4cD3h22GqR+6WLvjFO1kYhOFPRg2sDIgKYpi9BQMdMRCdqAyKQy18UPPz/PDU2E38AAAD//yopz4QAAAAGSURBVAMAFq2D2f0RDOYAAAAASUVORK5CYII=",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": true,
+            "material": "animal_pen_back",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAA30lEQVR4AYyQuwrCQBBFh5A+oPgFPrCwEPGBYCEWFhb+r43YKiqWooUgiqhErZImEDkLM6RQNHDD3fvY2V2vNxilv9AfjlNAzpMvn+/7ArCTJBEA91TsNMusHR7hXW7Xi+P88DRnE+bLvRAsFkvSancdgiBwGp5NUMJOBGfTiSg264WUK1Usgx2J3U3NkCiK3BQkjuUxAYLwD9wdKOXyBXm9nh87eBjkXIEF2O+2Um+0pVKtGc6nI5bBCjwdO4VhKIRAHMeChqcNK/B0ehdCQEOrzUGpuIIGOaM5GZLV3wAAAP//Bip/kQAAAAZJREFUAwDRCXJ5E4tc8QAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "mc-0-3",
+        "name": "glass",
+        "parent": null,
+        "from": [
+          2,
+          2,
+          1.2
+        ],
+        "to": [
+          14,
+          14,
+          1.2
+        ],
+        "origin": [
+          2,
+          2,
+          1.2
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "animal_pen_glass",
+        "faces": {
+          "north": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAUklEQVR4AeyRMQoAIAhFy8O2RXsQEUF7tHXZ4out4gESRMH3RfzkJPraR1q1sABwicGrpAwp1XGsMDQ0WzZtBozkk9BY8wu0T8EvzE1fAvz8ugAAAP//xPwEIwAAAAZJREFUAwD1cBKMz9FacwAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAUklEQVR4AeyRMQoAIAhFy8O2RXsQEUF7tHXZ4out4gESRMH3RfzkJPraR1q1sABwicGrpAwp1XGsMDQ0WzZtBozkk9BY8wu0T8EvzE1fAvz8ugAAAP//xPwEIwAAAAZJREFUAwD1cBKMz9FacwAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "mc-0-4",
+        "name": "wall_west",
+        "parent": null,
+        "from": [
+          0.5,
+          2,
+          0
+        ],
+        "to": [
+          2,
+          14,
+          16
+        ],
+        "origin": [
+          0.5,
+          2,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "animal_pen_front",
+        "faces": {
+          "north": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAAMCAYAAABIvGxUAAAAUElEQVR4ASSMMQrAMAwDhYlN0gd16dYPdSj06XZIhhQ5GsQhxMl53ev9niWlFDDC6n0ioVbd0NoBUTNEOGSOgVx4zkXNyJBw30BhetQM9PwAAAD//5AgQfwAAAAGSURBVAMA0cQWPxTSE+QAAAAASUVORK5CYII=",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "east": {
+            "enabled": true,
+            "material": "cobble_generator_chamber",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAMCAYAAABr5z2BAAAA7klEQVR4AVyRsQ7CMAxEo6oe6CexsDGwwAADSCz8/1yGVCp+di8KRTrOPl9sJx2Op/N6fbzXy+0ZuL8+K0AD1PscH7p4KNvPbCyg1loSy1YpkZPUuoTHzBq3BhgEjIrF/SFp8/wtfw0wUbRtG2JgPpGtiOFEbhMNmAgwCPtcuniaDhFGA9tN5DBaOPxPEz30uxvUEA2UydgfVk0aHjSYQbsG+fIWd844zRlLh9FBNEAACLobsdBriplOPRrkOtXvN6LFd5cRgToDYOUwnmhAggEQA74xDNA5DKPD5g+P1hqQCBwC5m8Bp760zcjRwQ8AAP//IfK0aAAAAAZJREFUAwAqz6OXCF8chAAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "south": {
+            "enabled": true,
+            "material": "animal_pen_back",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAAMCAYAAABIvGxUAAAAQ0lEQVR4AWyLMQoAIAwDpSCoT3Fx8lMKfl1ctOBQqYW6GEgIOQK1FYopEzhnDQs42J+CuJmYh/TlfRC01pSiS+/jLgcAAP//eKBfMAAAAAZJREFUAwCuYgzoUuE/UAAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "west": {
+            "enabled": true,
+            "material": "animal_pen_gauge",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAMCAYAAABr5z2BAAAA2UlEQVR4AWyS0aoCMRBDS/Jy4YL4HSIICj74/x8kguDLqpzWtF1xIZuZTGY6u1S7w+kF9sfzitHA5dJ04l8elc/zXJYahUlkl9uDqCG1MGofQAJkQxUYN3+lyO6gIA+PEGbQRC430/W+FLSAGjEM+gC5NSCCmLb/a52aPLQ+gAZ5FGJkA+IZeJP3ARFmxvhrg9nTB8iu35qi3LaZN5Bdf2Y8sHgBToOD5NlAXh8QXx0gt9O6+MnlcQ8yMCy7bqM0heVxEmbuQWozUyOXPBoQvsE/kNcbxsOQNwAAAP//Amke4wAAAAZJREFUAwDnZXPhYMnj/wAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "mc-0-5",
+        "name": "wall_east",
+        "parent": null,
+        "from": [
+          14,
+          2,
+          0
+        ],
+        "to": [
+          15.5,
+          14,
+          16
+        ],
+        "origin": [
+          14,
+          2,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "animal_pen_front",
+        "faces": {
+          "north": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAAMCAYAAABIvGxUAAAAUUlEQVR4ATxLWwqAMAwLZSubR/LHPw+j4NWHP+3AwrQdGEgIedB5HWPd9kGlZDjIxRkmMyOMioB6f5BSmknmr/JXVLUufgKpytz8SWs3zAwvAAAA//9xfLMSAAAABklEQVQDAAXPFg15ZoNLAAAAAElFTkSuQmCC",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "east": {
+            "enabled": true,
+            "material": "animal_pen_gauge",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAMCAYAAABr5z2BAAAA2UlEQVR4AWyS0aoCMRBDS/Jy4YL4HSIICj74/x8kguDLqpzWtF1xIZuZTGY6u1S7w+kF9sfzitHA5dJ04l8elc/zXJYahUlkl9uDqCG1MGofQAJkQxUYN3+lyO6gIA+PEGbQRC430/W+FLSAGjEM+gC5NSCCmLb/a52aPLQ+gAZ5FGJkA+IZeJP3ARFmxvhrg9nTB8iu35qi3LaZN5Bdf2Y8sHgBToOD5NlAXh8QXx0gt9O6+MnlcQ8yMCy7bqM0heVxEmbuQWozUyOXPBoQvsE/kNcbxsOQNwAAAP//Amke4wAAAAZJREFUAwDnZXPhYMnj/wAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "south": {
+            "enabled": true,
+            "material": "animal_pen_back",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAAMCAYAAABIvGxUAAAAQElEQVR4AWTMMQoAIAwDQBGE1v85OfoAB8Gn24JDxVYEMdMRSHzKRVqv4t2Jgnk6BUAwIEYD0TD8zX7Q1cXzswAAAP//QQyjigAAAAZJREFUAwAMuhCCfQlfTQAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "west": {
+            "enabled": true,
+            "material": "cobble_generator_chamber",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAMCAYAAABr5z2BAAAA7klEQVR4AVyRsQ7CMAxEo6oe6CexsDGwwAADSCz8/1yGVCp+di8KRTrOPl9sJx2Op/N6fbzXy+0ZuL8+K0AD1PscH7p4KNvPbCyg1loSy1YpkZPUuoTHzBq3BhgEjIrF/SFp8/wtfw0wUbRtG2JgPpGtiOFEbhMNmAgwCPtcuniaDhFGA9tN5DBaOPxPEz30uxvUEA2UydgfVk0aHjSYQbsG+fIWd844zRlLh9FBNEAACLobsdBriplOPRrkOtXvN6LFd5cRgToDYOUwnmhAggEQA74xDNA5DKPD5g+P1hqQCBwC5m8Bp760zcjRwQ8AAP//IfK0aAAAAAZJREFUAwAqz6OXCF8chAAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "mc-0-6",
+        "name": "side_panel_west",
+        "parent": null,
+        "from": [
+          0,
+          2,
+          0
+        ],
+        "to": [
+          0.5,
+          14,
+          16
+        ],
+        "origin": [
+          0,
+          2,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "animal_pen_front",
+        "faces": {
+          "north": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAMCAYAAACji9dXAAAAMUlEQVR4AVzKMQoAIAzF0E9AsF7WQfDotuCgHcVMGR5j9oMyIraotQizJtzXeyn0uQsAAP//5nnNWwAAAAZJREFUAwDZWQ5wQNXU8AAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": true,
+            "material": "animal_pen_back",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAMCAYAAACji9dXAAAANUlEQVR4AUyJMQoAIAwDQ0CwPlXBrxcXW3BQKQ5mCMcdW6+bOScQd9+5r+eiihTQbIJBqgMHAAD//w66IbkAAAAGSURBVAMAG64LW/3Rmi0AAAAASUVORK5CYII=",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "west": {
+            "enabled": true,
+            "material": "andesite_cobble_generator_side",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAMCAYAAABr5z2BAAABAUlEQVR4AWxRuwrCQBBcjggaOyVF9A9srOwsxMLCws7K0k5BC8FfFLQT/QFRUxoLH5hAZI5MuFwSmNzM7tzu3p1arhZJp9tL+sNxKQajSWl8Opsnm+06UdVqRczPcRxTShzHOW0LZQfKNrAoV+75fiMpFIDJ930x4Xme1nZxTF8oQJPr1iUMQ3m93gJ+Ph3ZOFtrNVcUxmAE3cnv9xupkJt5JD+fd/4I7I4kEUU/0sKF6glwDjjs6q1WG2ENk8MHIKEnQBUIu/thv5Pb9aIBDg8AHwAOKFQBMREEgTSaXgH0cAJoxQnMIBJloIcT4AHU4/HUXga1SH/ckMrsEhnH/f0BAAD//4V09zwAAAAGSURBVAMA8Al3vep7ZkYAAAAASUVORK5CYII=",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "mc-0-7",
+        "name": "side_panel_east",
+        "parent": null,
+        "from": [
+          15.5,
+          2,
+          0
+        ],
+        "to": [
+          16,
+          14,
+          16
+        ],
+        "origin": [
+          15.5,
+          2,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "animal_pen_front",
+        "faces": {
+          "north": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAMCAYAAACji9dXAAAANUlEQVR4AUyJMQoAIAwDQ0CwPlXBrxcXW3BQKQ5mCMcdW6+bOScQd9+5r+eiihTQbIJBqgMHAAD//w66IbkAAAAGSURBVAMAG64LW/3Rmi0AAAAASUVORK5CYII=",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "east": {
+            "enabled": true,
+            "material": "andesite_cobble_generator_side",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAMCAYAAABr5z2BAAABAUlEQVR4AWxRuwrCQBBcjggaOyVF9A9srOwsxMLCws7K0k5BC8FfFLQT/QFRUxoLH5hAZI5MuFwSmNzM7tzu3p1arhZJp9tL+sNxKQajSWl8Opsnm+06UdVqRczPcRxTShzHOW0LZQfKNrAoV+75fiMpFIDJ930x4Xme1nZxTF8oQJPr1iUMQ3m93gJ+Ph3ZOFtrNVcUxmAE3cnv9xupkJt5JD+fd/4I7I4kEUU/0sKF6glwDjjs6q1WG2ENk8MHIKEnQBUIu/thv5Pb9aIBDg8AHwAOKFQBMREEgTSaXgH0cAJoxQnMIBJloIcT4AHU4/HUXga1SH/ckMrsEhnH/f0BAAD//4V09zwAAAAGSURBVAMA8Al3vep7ZkYAAAAASUVORK5CYII=",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "south": {
+            "enabled": true,
+            "material": "animal_pen_back",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAMCAYAAACji9dXAAAAMUlEQVR4AVzKMQoAIAzF0E9AsF7WQfDotuCgHcVMGR5j9oMyIraotQizJtzXeyn0uQsAAP//5nnNWwAAAAZJREFUAwDZWQ5wQNXU8AAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "mc-0-8",
+        "name": "lamp",
+        "parent": null,
+        "from": [
+          2.25,
+          14.25,
+          -0.25
+        ],
+        "to": [
+          3.75,
+          15.75,
+          0
+        ],
+        "origin": [
+          2.25,
+          14.25,
+          -0.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "cobble_generator_lamp",
+        "faces": {
+          "north": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAvklEQVR4AZSOOw7CMBBEjVsQN0ApUnD/41BQUCMoENSQt9JYa3sVnCiTye587JxWnmk+f8GKJXUFBAQFNcPaiauCyCCjuPWUAi+cpjl57A/HBKISK2jDMsLPxx0yRCVWYOry4dSFyuvDWvoSdlUBCyEKS/Oc/fUljIbJdjcYDeuwfLtedhq2hsl2N1DZKFcFn/frb671WAFXUbI1aA97TRkrQNSCf4wR0ID3loJWYI7gw+hVAQsMAjPQDDN7/AAAAP//ztiLqQAAAAZJREFUAwBgq2rxDcFvSwAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "east": {
+            "enabled": true,
+            "material": "cobble_generator_steel",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAACCAYAAACZgbYnAAAAE0lEQVR4AWKycfL6z/T500cGAAAAAP//qkWJQQAAAAZJREFUAwAU2ASitjfI7gAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": true,
+            "material": "cobble_generator_steel",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAACCAYAAACZgbYnAAAAE0lEQVR4AWKycfL6z/T500cGAAAAAP//qkWJQQAAAAZJREFUAwAU2ASitjfI7gAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "up": {
+            "enabled": true,
+            "material": "cobble_generator_steel",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAYAAAD0In+KAAAAD0lEQVR4AWKycfL6D8IAAAAA//+IB3z5AAAABklEQVQDAA3JA5F2U+5tAAAAAElFTkSuQmCC",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "down": {
+            "enabled": true,
+            "material": "cobble_generator_steel",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAYAAAD0In+KAAAAEUlEQVR4AWLSN7H+b+Pk9R8AAAD//+IPFh4AAAAGSURBVAMADKUDZ9v87GUAAAAASUVORK5CYII=",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          }
+        }
+      }
+    ],
+    "materials": [
+      {
+        "id": "animal_pen_front",
+        "name": "animal_pen_front",
+        "color": "#494d51",
+        "pattern": "smooth",
+        "noise": 0,
+        "prompt": ""
+      },
+      {
+        "id": "animal_pen_side",
+        "name": "animal_pen_side",
+        "color": "#4f4e4e",
+        "pattern": "smooth",
+        "noise": 0,
+        "prompt": ""
+      },
+      {
+        "id": "animal_pen_back",
+        "name": "animal_pen_back",
+        "color": "#494e52",
+        "pattern": "smooth",
+        "noise": 0,
+        "prompt": ""
+      },
+      {
+        "id": "andesite_casing",
+        "name": "andesite_casing",
+        "color": "#6b5e49",
+        "pattern": "smooth",
+        "noise": 0,
+        "prompt": ""
+      },
+      {
+        "id": "cobble_generator_ceiling",
+        "name": "cobble_generator_ceiling",
+        "color": "#454b53",
+        "pattern": "smooth",
+        "noise": 0,
+        "prompt": ""
+      },
+      {
+        "id": "cobble_generator_floor",
+        "name": "cobble_generator_floor",
+        "color": "#393e45",
+        "pattern": "smooth",
+        "noise": 0,
+        "prompt": ""
+      },
+      {
+        "id": "animal_pen_bottom",
+        "name": "animal_pen_bottom",
+        "color": "#494e52",
+        "pattern": "smooth",
+        "noise": 0,
+        "prompt": ""
+      },
+      {
+        "id": "cobble_generator_chamber",
+        "name": "cobble_generator_chamber",
+        "color": "#4d535b",
+        "pattern": "smooth",
+        "noise": 0,
+        "prompt": ""
+      },
+      {
+        "id": "animal_pen_glass",
+        "name": "animal_pen_glass",
+        "color": "#77878e",
+        "pattern": "smooth",
+        "noise": 0,
+        "prompt": ""
+      },
+      {
+        "id": "animal_pen_gauge",
+        "name": "animal_pen_gauge",
+        "color": "#2b3034",
+        "pattern": "smooth",
+        "noise": 0,
+        "prompt": ""
+      },
+      {
+        "id": "andesite_cobble_generator_side",
+        "name": "andesite_cobble_generator_side",
+        "color": "#4b5055",
+        "pattern": "smooth",
+        "noise": 0,
+        "prompt": ""
+      },
+      {
+        "id": "cobble_generator_lamp",
+        "name": "cobble_generator_lamp",
+        "color": "#262b30",
+        "pattern": "smooth",
+        "noise": 0,
+        "prompt": ""
+      },
+      {
+        "id": "cobble_generator_steel",
+        "name": "cobble_generator_steel",
+        "color": "#3b4149",
+        "pattern": "smooth",
+        "noise": 0,
+        "prompt": ""
+      }
+    ],
+    "order": {
+      "": [
+        "mc-0-0",
+        "mc-0-1",
+        "mc-0-2",
+        "mc-0-3",
+        "mc-0-4",
+        "mc-0-5",
+        "mc-0-6",
+        "mc-0-7",
+        "mc-0-8"
+      ]
+    }
+  }
+}

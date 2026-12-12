@@ -1,0 +1,18 @@
+{
+  "id": "process_box_brass_back",
+  "name": "Back with shaft socket (brass)",
+  "description": "From brass_animal_pen_back.png: the back face: the centred 4x4 shaft socket that takes rotational power.",
+  "material": {
+    "id": "back",
+    "name": "Back with shaft socket",
+    "color": "#494841",
+    "pattern": "plate",
+    "noise": 0,
+    "prompt": "dark steel back plate, brass rim, a centred round shaft socket with four bolts",
+    "metal": 0.5,
+    "rough": 0.55,
+    "texture": "process_box_brass_back",
+    "use": "the back face: the centred 4x4 shaft socket that takes rotational power"
+  },
+  "size": 16
+}

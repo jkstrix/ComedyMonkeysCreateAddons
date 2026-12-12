@@ -1,0 +1,18 @@
+{
+  "id": "process_box_brass_frame",
+  "name": "Frame (brass)",
+  "description": "From brass_animal_pen_front.png: the 2 px front frame around the window (front face of the top, bottom and side walls).",
+  "material": {
+    "id": "frame",
+    "name": "Frame",
+    "color": "#484740",
+    "pattern": "metal",
+    "noise": 0,
+    "prompt": "Create-style brass frame: a 2 px rim of {tier} round a dark steel window recess",
+    "metal": 0.3,
+    "rough": 0.6,
+    "texture": "process_box_brass_frame",
+    "use": "the 2 px front frame around the window (front face of the top, bottom and side walls)"
+  },
+  "size": 16
+}

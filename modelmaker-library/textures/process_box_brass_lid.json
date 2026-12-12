@@ -1,0 +1,18 @@
+{
+  "id": "process_box_brass_lid",
+  "name": "Lid (brass)",
+  "description": "From brass_animal_pen_top.png: the top face.",
+  "material": {
+    "id": "lid",
+    "name": "Lid",
+    "color": "#4a3722",
+    "pattern": "planks",
+    "noise": 0,
+    "prompt": "dark walnut lid boards in a brass rim",
+    "metal": 0,
+    "rough": 0.8,
+    "texture": "process_box_brass_lid",
+    "use": "the top face"
+  },
+  "size": 16
+}

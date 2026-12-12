@@ -1,0 +1,468 @@
+{
+  "id": "wireless_link_powered",
+  "name": "Wireless link (powered)",
+  "description": "Sits on the lid of a glass_front_box (y 16 up): two Create redstone-link frequency pads at the front (red at x 3.5-7.5, blue at x 8.5-12.5, z 3.5-7.5, 1 px tall) and a cross-plane antenna at the back-right corner (x 11-14, z 11-14, up to y 26) with a plate at y 22. Textures are Create's redstone_antenna and redstone_bridge, so it is the same on the andesite and brass tiers. The block grows to 26 px tall: give the blockstate a full-cube collision box. Powered state (lit antenna): use it in the _powered model of the block.",
+  "kind": "part",
+  "format": "java_block",
+  "density": 2,
+  "tags": [
+    "wireless",
+    "top",
+    "shared",
+    "powered"
+  ],
+  "bounds": {
+    "min": [
+      3.5,
+      16,
+      3.5
+    ],
+    "max": [
+      15,
+      26,
+      15
+    ]
+  },
+  "theme": "process_box",
+  "data": {
+    "groups": [],
+    "cubes": [
+      {
+        "id": "mc-0-13",
+        "name": "antenna_a",
+        "parent": null,
+        "from": [
+          11,
+          16,
+          12
+        ],
+        "to": [
+          14,
+          26,
+          13
+        ],
+        "origin": [
+          11,
+          16,
+          12
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "redstone_antenna_powered",
+        "faces": {
+          "north": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAMAAAAKCAYAAABxJ+R3AAAAWElEQVR4AUSKsQ2AQAwDTWgpkNiFVaBjNjp6eragpUYCiQVC/hN/8S7iO8UCzw8kL0hA2hZESws0+7wimrNjGhGhnNcbDMrQd1VIfvi5n88RZWZmVVSVkgEAAP//UY+6VAAAAAZJREFUAwAbWBaMq0O+JAAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              3,
+              10
+            ]
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAMAAAAKCAYAAABxJ+R3AAAAWElEQVR4AUSKsQ2AQAwDTWgpkNiFVaBjNjp6eragpUYCiQVC/hN/8S7iO8UCzw8kL0hA2hZESws0+7wimrNjGhGhnNcbDMrQd1VIfvi5n88RZWZmVVSVkgEAAP//UY+6VAAAAAZJREFUAwAbWBaMq0O+JAAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              3,
+              10
+            ]
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAMAAAABCAYAAAAb4BS0AAAAEklEQVR4AWJiAAJzLfH/QIoBAAAA//94rwzUAAAABklEQVQDAAiKAXo2v3S0AAAAAElFTkSuQmCC",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              3,
+              1
+            ]
+          }
+        }
+      },
+      {
+        "id": "mc-0-14",
+        "name": "antenna_b",
+        "parent": null,
+        "from": [
+          12,
+          16,
+          11
+        ],
+        "to": [
+          13,
+          26,
+          14
+        ],
+        "origin": [
+          12,
+          16,
+          11
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "redstone_antenna_powered",
+        "faces": {
+          "north": {
+            "enabled": false
+          },
+          "east": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAMAAAAKCAYAAABxJ+R3AAAAWElEQVR4AUSKsQ2AQAwDTWgpkNiFVaBjNjp6eragpUYCiQVC/hN/8S7iO8UCzw8kL0hA2hZESws0+7wimrNjGhGhnNcbDMrQd1VIfvi5n88RZWZmVVSVkgEAAP//UY+6VAAAAAZJREFUAwAbWBaMq0O+JAAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              3,
+              10
+            ]
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAMAAAAKCAYAAABxJ+R3AAAAWElEQVR4AUSKsQ2AQAwDTWgpkNiFVaBjNjp6eragpUYCiQVC/hN/8S7iO8UCzw8kL0hA2hZESws0+7wimrNjGhGhnNcbDMrQd1VIfvi5n88RZWZmVVSVkgEAAP//UY+6VAAAAAZJREFUAwAbWBaMq0O+JAAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              3,
+              10
+            ]
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "mc-0-15",
+        "name": "antenna_tip",
+        "parent": null,
+        "from": [
+          12,
+          24,
+          12
+        ],
+        "to": [
+          13,
+          25,
+          13
+        ],
+        "origin": [
+          12,
+          24,
+          12
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "redstone_antenna_powered",
+        "faces": {
+          "north": {
+            "enabled": false
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4AWL6syL+PwAAAP//g4LhpQAAAAZJREFUAwAHtAMFsqWiVwAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              1,
+              1
+            ]
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "mc-0-16",
+        "name": "antenna_plate",
+        "parent": null,
+        "from": [
+          10,
+          22,
+          10
+        ],
+        "to": [
+          15,
+          22,
+          15
+        ],
+        "origin": [
+          10,
+          22,
+          10
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "redstone_antenna_powered",
+        "faces": {
+          "north": {
+            "enabled": false
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAaElEQVR4ARyLsQqDMBRFT15TOkuthf5CfiH/P3cJLoJkcVAxcVARFDVeuMO9hyNc8d4fzrm710TSsceBvfyz9i0JyhQjfV2hxoDuGkIIyKE1OstZ3l+2zy/ZiDFGvfKCLSuYH0+steoEAAD//6Z4NWsAAAAGSURBVAMAefctG7qRci4AAAAASUVORK5CYII=",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              5,
+              5
+            ]
+          },
+          "down": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAaElEQVR4ARyLsQqDMBRFT15TOkuthf5CfiH/P3cJLoJkcVAxcVARFDVeuMO9hyNc8d4fzrm710TSsceBvfyz9i0JyhQjfV2hxoDuGkIIyKE1OstZ3l+2zy/ZiDFGvfKCLSuYH0+steoEAAD//6Z4NWsAAAAGSURBVAMAefctG7qRci4AAAAASUVORK5CYII=",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              5,
+              5
+            ]
+          }
+        }
+      },
+      {
+        "id": "mc-0-17",
+        "name": "pad_red",
+        "parent": null,
+        "from": [
+          3.5,
+          16,
+          3.5
+        ],
+        "to": [
+          7.5,
+          17,
+          7.5
+        ],
+        "origin": [
+          3.5,
+          16,
+          3.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "redstone_bridge",
+        "faces": {
+          "north": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAABCAYAAAD5PA/NAAAAD0lEQVR4AWJycHX+j4wBAAAA///MS2AGAAAABklEQVQDADgrBx91rIkTAAAAAElFTkSuQmCC",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              4,
+              1
+            ]
+          },
+          "east": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAABCAYAAAD5PA/NAAAAD0lEQVR4AWJycHX+j4wBAAAA///MS2AGAAAABklEQVQDADgrBx91rIkTAAAAAElFTkSuQmCC",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              4,
+              1
+            ]
+          },
+          "south": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAABCAYAAAD5PA/NAAAAD0lEQVR4AWJycHX+j4wBAAAA///MS2AGAAAABklEQVQDADgrBx91rIkTAAAAAElFTkSuQmCC",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              4,
+              1
+            ]
+          },
+          "west": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAABCAYAAAD5PA/NAAAAD0lEQVR4AWJycHX+j4wBAAAA///MS2AGAAAABklEQVQDADgrBx91rIkTAAAAAElFTkSuQmCC",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              4,
+              1
+            ]
+          },
+          "up": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAAUElEQVR4AQBEALv/Apqknf+apJ3/mqSd/4KHhP8C6OPnAOOJngD9j54A7u7sAAIAAAAAGgYAAOb6AAAAAAAAAu7u7ADZQjUA80g1APDu7wAAAAD//wM1togAAAAGSURBVAMAs14fJsDQAsMAAAAASUVORK5CYII=",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              4,
+              4
+            ]
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "mc-0-18",
+        "name": "pad_blue",
+        "parent": null,
+        "from": [
+          8.5,
+          16,
+          3.5
+        ],
+        "to": [
+          12.5,
+          17,
+          7.5
+        ],
+        "origin": [
+          8.5,
+          16,
+          3.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "redstone_bridge",
+        "faces": {
+          "north": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAABCAYAAAD5PA/NAAAAD0lEQVR4AWJycHX+j4wBAAAA///MS2AGAAAABklEQVQDADgrBx91rIkTAAAAAElFTkSuQmCC",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              4,
+              1
+            ]
+          },
+          "east": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAABCAYAAAD5PA/NAAAAD0lEQVR4AWJycHX+j4wBAAAA///MS2AGAAAABklEQVQDADgrBx91rIkTAAAAAElFTkSuQmCC",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              4,
+              1
+            ]
+          },
+          "south": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAABCAYAAAD5PA/NAAAAD0lEQVR4AWJycHX+j4wBAAAA///MS2AGAAAABklEQVQDADgrBx91rIkTAAAAAElFTkSuQmCC",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              4,
+              1
+            ]
+          },
+          "west": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAABCAYAAAD5PA/NAAAAD0lEQVR4AWJycHX+j4wBAAAA///MS2AGAAAABklEQVQDADgrBx91rIkTAAAAAElFTkSuQmCC",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              4,
+              1
+            ]
+          },
+          "up": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAAUElEQVR4AQBEALv/Apqknf+apJ3/mqSd/4KHhP8C6OPnALa1DgC5zSkA7u7sAAIAAAAAAxgbAP3o5QAAAAAAAu7u7AAdBKoAIBzFAPDu7wAAAAD//92ZOGUAAAAGSURBVAMAksYeJjJFEpEAAAAASUVORK5CYII=",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              4,
+              4
+            ]
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      }
+    ],
+    "materials": [
+      {
+        "id": "redstone_antenna_powered",
+        "name": "redstone_antenna_powered",
+        "color": "#a38279",
+        "pattern": "smooth",
+        "noise": 0,
+        "prompt": ""
+      },
+      {
+        "id": "redstone_bridge",
+        "name": "redstone_bridge",
+        "color": "#655643",
+        "pattern": "smooth",
+        "noise": 0,
+        "prompt": ""
+      }
+    ],
+    "order": {
+      "": [
+        "mc-0-13",
+        "mc-0-14",
+        "mc-0-15",
+        "mc-0-16",
+        "mc-0-17",
+        "mc-0-18"
+      ]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "process_box_panel",
+  "name": "Side panel (andesite)",
+  "description": "From andesite_cobble_generator_side.png: plain side panels: dark steel with a 1 px inset square.",
+  "material": {
+    "id": "panel",
+    "name": "Side panel",
+    "color": "#4b5055",
+    "pattern": "plate",
+    "noise": 0,
+    "prompt": "dark blued steel side panel, andesite rim, a small inset square plate in the middle",
+    "metal": 0.5,
+    "rough": 0.55,
+    "texture": "process_box_panel",
+    "use": "plain side panels: dark steel with a 1 px inset square"
+  },
+  "size": 16
+}

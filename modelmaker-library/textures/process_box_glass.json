@@ -1,0 +1,18 @@
+{
+  "id": "process_box_glass",
+  "name": "Window glass (andesite)",
+  "description": "From animal_pen_glass.png: the front window, 1.2 px in: almost clear, 2 glint texels per 12.",
+  "material": {
+    "id": "glass",
+    "name": "Window glass",
+    "color": "#77878e",
+    "pattern": "glass",
+    "noise": 0,
+    "prompt": "clear glass with a short diagonal glint top-left",
+    "opacity": 0.35,
+    "rough": 0.05,
+    "texture": "process_box_glass",
+    "use": "the front window, 1.2 px in: almost clear, 2 glint texels per 12"
+  },
+  "size": 16
+}

@@ -1,0 +1,18 @@
+{
+  "id": "process_box_brass_panel",
+  "name": "Side panel (brass)",
+  "description": "From brass_cobble_generator_side.png: plain side panels: dark steel with a 1 px inset square.",
+  "material": {
+    "id": "panel",
+    "name": "Side panel",
+    "color": "#515047",
+    "pattern": "plate",
+    "noise": 0,
+    "prompt": "dark blued steel side panel, brass rim, a small inset square plate in the middle",
+    "metal": 0.5,
+    "rough": 0.55,
+    "texture": "process_box_brass_panel",
+    "use": "plain side panels: dark steel with a 1 px inset square"
+  },
+  "size": 16
+}

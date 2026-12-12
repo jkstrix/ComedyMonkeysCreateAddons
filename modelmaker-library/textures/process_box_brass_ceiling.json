@@ -1,0 +1,18 @@
+{
+  "id": "process_box_brass_ceiling",
+  "name": "Chamber ceiling (brass)",
+  "description": "From cobble_generator_ceiling.png: the underside of the lid inside the chamber.",
+  "material": {
+    "id": "ceiling",
+    "name": "Chamber ceiling",
+    "color": "#454b53",
+    "pattern": "plate",
+    "noise": 0,
+    "prompt": "dark steel ceiling plate",
+    "metal": 0.5,
+    "rough": 0.6,
+    "texture": "process_box_brass_ceiling",
+    "use": "the underside of the lid inside the chamber"
+  },
+  "size": 16
+}

@@ -1,0 +1,18 @@
+{
+  "id": "process_box_base",
+  "name": "Base (andesite)",
+  "description": "From animal_pen_bottom.png: the bottom face.",
+  "material": {
+    "id": "base",
+    "name": "Base",
+    "color": "#494e52",
+    "pattern": "plate",
+    "noise": 0,
+    "prompt": "dark steel base plate with a andesite rim",
+    "metal": 0.4,
+    "rough": 0.6,
+    "texture": "process_box_base",
+    "use": "the bottom face"
+  },
+  "size": 16
+}

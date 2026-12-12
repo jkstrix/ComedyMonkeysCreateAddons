@@ -1,0 +1,18 @@
+{
+  "id": "process_box_fitting",
+  "name": "Brass fitting (andesite)",
+  "description": "From animal_pen_brass.png: taps, small fittings and trims on both tiers.",
+  "material": {
+    "id": "fitting",
+    "name": "Brass fitting",
+    "color": "#9e8340",
+    "pattern": "metal",
+    "noise": 0,
+    "prompt": "polished brass fitting",
+    "metal": 1,
+    "rough": 0.35,
+    "texture": "process_box_fitting",
+    "use": "taps, small fittings and trims on both tiers"
+  },
+  "size": 16
+}

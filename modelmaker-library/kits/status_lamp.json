@@ -1,0 +1,119 @@
+{
+  "id": "status_lamp",
+  "name": "Status lamp",
+  "description": "The 1.5 px square status lamp on the front frame, top-right as you face it ([2.25,14.25,-0.25]-[3.75,15.75,0]), standing 0.25 px proud of the frame. Unlit lens; the renderer draws the state on top with the overlay models cobble_generator_lamp_off / _running / _full (a 0-thickness north face at z -0.5). Cyan = running. Shared by the andesite and brass tiers.",
+  "kind": "part",
+  "format": "java_block",
+  "tags": [
+    "lamp",
+    "front",
+    "shared"
+  ],
+  "bounds": {
+    "min": [
+      2.25,
+      14.25,
+      -0.25
+    ],
+    "max": [
+      3.75,
+      15.75,
+      0
+    ]
+  },
+  "theme": "process_box",
+  "data": {
+    "groups": [],
+    "cubes": [
+      {
+        "id": "mc-0-6",
+        "name": "lamp",
+        "parent": null,
+        "from": [
+          2.25,
+          14.25,
+          -0.25
+        ],
+        "to": [
+          3.75,
+          15.75,
+          0
+        ],
+        "origin": [
+          2.25,
+          14.25,
+          -0.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "cobble_generator_lamp",
+        "faces": {
+          "north": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAvklEQVR4AZSOOw7CMBBEjVsQN0ApUnD/41BQUCMoENSQt9JYa3sVnCiTye587JxWnmk+f8GKJXUFBAQFNcPaiauCyCCjuPWUAi+cpjl57A/HBKISK2jDMsLPxx0yRCVWYOry4dSFyuvDWvoSdlUBCyEKS/Oc/fUljIbJdjcYDeuwfLtedhq2hsl2N1DZKFcFn/frb671WAFXUbI1aA97TRkrQNSCf4wR0ID3loJWYI7gw+hVAQsMAjPQDDN7/AAAAP//ztiLqQAAAAZJREFUAwBgq2rxDcFvSwAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "east": {
+            "enabled": true,
+            "material": "cobble_generator_steel",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAACCAYAAACZgbYnAAAAE0lEQVR4AWKycfL6z/T500cGAAAAAP//qkWJQQAAAAZJREFUAwAU2ASitjfI7gAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": true,
+            "material": "cobble_generator_steel",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAACCAYAAACZgbYnAAAAE0lEQVR4AWKycfL6z/T500cGAAAAAP//qkWJQQAAAAZJREFUAwAU2ASitjfI7gAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "up": {
+            "enabled": true,
+            "material": "cobble_generator_steel",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAYAAAD0In+KAAAAD0lEQVR4AWKycfL6D8IAAAAA//+IB3z5AAAABklEQVQDAA3JA5F2U+5tAAAAAElFTkSuQmCC",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "down": {
+            "enabled": true,
+            "material": "cobble_generator_steel",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAYAAAD0In+KAAAAEUlEQVR4AWLSN7H+b+Pk9R8AAAD//+IPFh4AAAAGSURBVAMADKUDZ9v87GUAAAAASUVORK5CYII=",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          }
+        }
+      }
+    ],
+    "materials": [
+      {
+        "id": "cobble_generator_lamp",
+        "name": "cobble_generator_lamp",
+        "color": "#262b30",
+        "pattern": "smooth",
+        "noise": 0,
+        "prompt": ""
+      },
+      {
+        "id": "cobble_generator_steel",
+        "name": "cobble_generator_steel",
+        "color": "#3b4149",
+        "pattern": "smooth",
+        "noise": 0,
+        "prompt": ""
+      }
+    ],
+    "order": {
+      "": [
+        "mc-0-6"
+      ]
+    }
+  }
+}

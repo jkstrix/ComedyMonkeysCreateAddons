@@ -1,0 +1,479 @@
+{
+  "id": "hanging_lantern",
+  "name": "Hanging iron lantern",
+  "description": "A small iron oil lantern on a short chain (1.5 x 3 x 1.5 px), from the Villager Breeder: cap, base, four corner bars and a muted amber flame block. The flame is its own group (lantern_light, PBR emissive) so a renderer can light it only in some states (the Breeder lights it at night). Hang it with the chain's top against the underside of a beam or ceiling (saved hanging from y 13.5 at x 3.75-5.25, z 7.25-8.75).",
+  "kind": "part",
+  "format": "java_block",
+  "density": 1,
+  "tags": [
+    "lantern",
+    "light",
+    "emissive",
+    "villager"
+  ],
+  "bounds": {
+    "min": [
+      3.75,
+      10.5,
+      7.25
+    ],
+    "max": [
+      5.25,
+      13.5,
+      8.75
+    ]
+  },
+  "theme": "process_box",
+  "data": {
+    "groups": [
+      {
+        "id": "a3abeb9e-55ca-410e-915f-d0f7594a1900",
+        "name": "lantern",
+        "parent": null,
+        "origin": [
+          4.5,
+          13.5,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "d4a86c12-9b33-44f6-935a-303722870167",
+        "name": "lantern_light",
+        "parent": "a3abeb9e-55ca-410e-915f-d0f7594a1900",
+        "origin": [
+          4.5,
+          11.5,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "cubes": [
+      {
+        "id": "aa052617-a42c-4af0-b546-e8994fbc8daa",
+        "name": "lantern_chain",
+        "parent": "a3abeb9e-55ca-410e-915f-d0f7594a1900",
+        "from": [
+          4.375,
+          12.75,
+          7.875
+        ],
+        "to": [
+          4.625,
+          13.5,
+          8.125
+        ],
+        "origin": [
+          4.5,
+          13.125,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "iron",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "1df1ecd3-5eea-4440-8a0e-6062d946315f",
+        "name": "lantern_cap",
+        "parent": "a3abeb9e-55ca-410e-915f-d0f7594a1900",
+        "from": [
+          3.75,
+          12.25,
+          7.25
+        ],
+        "to": [
+          5.25,
+          12.75,
+          8.75
+        ],
+        "origin": [
+          4.5,
+          12.5,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "iron",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "7e446f9b-5e89-4d14-8040-c5b33fc2c283",
+        "name": "lantern_bar_nw",
+        "parent": "a3abeb9e-55ca-410e-915f-d0f7594a1900",
+        "from": [
+          3.75,
+          10.75,
+          7.25
+        ],
+        "to": [
+          4,
+          12.25,
+          7.5
+        ],
+        "origin": [
+          3.875,
+          11.5,
+          7.375
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "iron",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "39453668-4e8f-43fa-bf21-b742cf63507c",
+        "name": "lantern_bar_ne",
+        "parent": "a3abeb9e-55ca-410e-915f-d0f7594a1900",
+        "from": [
+          5,
+          10.75,
+          7.25
+        ],
+        "to": [
+          5.25,
+          12.25,
+          7.5
+        ],
+        "origin": [
+          5.125,
+          11.5,
+          7.375
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "iron",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "ac85567d-5a38-4775-97e3-55873054096d",
+        "name": "lantern_bar_sw",
+        "parent": "a3abeb9e-55ca-410e-915f-d0f7594a1900",
+        "from": [
+          3.75,
+          10.75,
+          8.5
+        ],
+        "to": [
+          4,
+          12.25,
+          8.75
+        ],
+        "origin": [
+          3.875,
+          11.5,
+          8.625
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "iron",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "8dcb4f5c-8187-44b5-9bb5-acd2c556c619",
+        "name": "lantern_bar_se",
+        "parent": "a3abeb9e-55ca-410e-915f-d0f7594a1900",
+        "from": [
+          5,
+          10.75,
+          8.5
+        ],
+        "to": [
+          5.25,
+          12.25,
+          8.75
+        ],
+        "origin": [
+          5.125,
+          11.5,
+          8.625
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "iron",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "4eeae6a1-67ea-4694-9da4-3c020ba84279",
+        "name": "lantern_base",
+        "parent": "a3abeb9e-55ca-410e-915f-d0f7594a1900",
+        "from": [
+          3.75,
+          10.5,
+          7.25
+        ],
+        "to": [
+          5.25,
+          10.75,
+          8.75
+        ],
+        "origin": [
+          4.5,
+          10.625,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "iron",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "587e19c1-3b29-44ca-abed-79506fee54cd",
+        "name": "lantern_flame",
+        "parent": "d4a86c12-9b33-44f6-935a-303722870167",
+        "from": [
+          4,
+          10.75,
+          7.5
+        ],
+        "to": [
+          5,
+          12.25,
+          8.5
+        ],
+        "origin": [
+          4.5,
+          11.5,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "lantern_glow",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      }
+    ],
+    "materials": [
+      {
+        "id": "iron",
+        "name": "Iron",
+        "color": "#3c424a",
+        "pattern": "metal",
+        "noise": 0.15,
+        "prompt": "Iron",
+        "tile": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEKUlEQVR4AdyX624bNxCFSXrPkSW7r9MCTYDe0qI39FfR93+B3lJbji3ZKr9hRlk5RmOpQH9U0NFcz5AcLndX7eWX3+8+/fzbHfLjF1/tAHbKT16+2r344rvwv/rh591n3/wU+eQ8BhyAH15K+Nhf//jLAR9/22425X67LbvdrsgO1FpLrQOTFHHZ5c3NOvzyu7yH+/sCaq3Fi0WgtVb41FoLfMZArq//2vPJJScylxcX6DG47AIBH5MCZ9MUcfyJzd1d+Pg5X60QMRgDEYMfzv7z8LDtvyXqEkvUWksjEYfsggSlf26ur2O2dKeb8WUiGccvuzA4Pvl9PiQm7MUSNSaIjYGUXRorpIUUyQCSlSCZIBJASn9K/PIYHJ0cZMY/xG8Ln5d2dlZWFx9FiyAuZ1tCMXlsC3pCdqjSIjq3OpHf7ja3sfebLpd9YHkUjur9h86wHbSaeHftv8Tgyb0DH+DDBXtyV+C3Lp/8yr1ov9DkMSFaC0Ee9pOkmXPqp2eejw7kQ35MgABc9XYiWTG+HBQfujwmhU1cHsXQ8c355IOMocvv8xsJ8ghwTrGzVVNfBYWR+IhRCODHBvLz+eTP+U0eq6BgBtATN+urUOkKcSYDcGLLx/Flx3FMfmwBBqAwRZklNoPr7bbQAXxAdpyauQ//1Dt2LH8/AdlxGihCsQSDZNF5LLcr8+TT+HENUIRVA3R5tHW5uiyv//gNV0AefvLkMSA6QSRAl0fec/jxMIIoj4KyC/stj5uP+hZMb1tL8QQc8rI78mn8RnGKUjBB2ymOP+PoxJHyWCExgI9Y4rl8ni37a4AirAZQCJvi2Ohg1W+38jhy2I9BLjiGH1sAiWIMCNAT2MSRXHj45dFudGIAnRyAnsAmjnzMr7WW6MCyPwNK/8ijMIT0dffBuWV1CWIgc+Xj+DyJG2QKyqO16BTNa4DJYANWkTZSdvk3fPc3qEZheQyOTmEkgyEZAAmIpT8lfvl0fpumQV71CywHWM62JAcghp6Qx0mQ3r0PXF+9ju06ht+227u4A/JchyiPwjkQW8J2EAPpRxKDJ/dF8D6wvCjubSWWIOef+LEFmTyXci86ex+gEJAPJzjnLJbLeLvGJz+PH++EFA6SFoi4E+Kj7Uic6PIoio1fHpNBx8d2IFkxPjhIfOjyIX/qd9i4D8gjwDmFkK0mATISHzEKAfzYQD6NT53//H2AxQAWEBPgZoABCOBkVdj/+/eBu9vbEu8DdAEDoNMJ5Hk/Vn/+/uvBlU1n6JA8brvo6XuK//h9grpwGEN2afzFou3u5zfxZr2O80zM/Y+LPN4NGChBkfXVVfyZQZcdHGpwCpDUlRZxc0JPLhKbvDb1o1BrjUI4werysjCJWmvcpGqtcCKn1hoD1TpisuM/JLzE6nLwIVEfCYjXOni1Dvk3AAAA//+pvTQ2AAAABklEQVQDABjdCyx3sgdVAAAAAElFTkSuQmCC",
+        "metal": 1,
+        "rough": 0.5
+      },
+      {
+        "id": "lantern_glow",
+        "name": "Lantern glow",
+        "color": "#d99a4a",
+        "pattern": "glow",
+        "noise": 0.1,
+        "prompt": "warm muted amber oil lamp flame behind glass",
+        "emissive": 0.85
+      }
+    ],
+    "order": {
+      "": [
+        "a3abeb9e-55ca-410e-915f-d0f7594a1900"
+      ],
+      "a3abeb9e-55ca-410e-915f-d0f7594a1900": [
+        "d4a86c12-9b33-44f6-935a-303722870167",
+        "aa052617-a42c-4af0-b546-e8994fbc8daa",
+        "1df1ecd3-5eea-4440-8a0e-6062d946315f",
+        "7e446f9b-5e89-4d14-8040-c5b33fc2c283",
+        "39453668-4e8f-43fa-bf21-b742cf63507c",
+        "ac85567d-5a38-4775-97e3-55873054096d",
+        "8dcb4f5c-8187-44b5-9bb5-acd2c556c619",
+        "4eeae6a1-67ea-4694-9da4-3c020ba84279"
+      ],
+      "d4a86c12-9b33-44f6-935a-303722870167": [
+        "587e19c1-3b29-44ca-abed-79506fee54cd"
+      ]
+    }
+  }
+}

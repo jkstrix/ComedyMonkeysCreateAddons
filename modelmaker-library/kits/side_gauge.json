@@ -1,0 +1,664 @@
+{
+  "id": "side_gauge",
+  "name": "Side gauge (andesite)",
+  "description": "The animal pen's vertical level gauges, one on each side: a 0.5 px skin (x 0-0.5 and 15.5-16, y 2-14) with a 2 px slot at z 7-9 showing the gauge face of the wall behind, and a brass drain tap at the foot. To use it on glass_front_box: delete side_panel_west and side_panel_east (unlock: true, only when asked), then insert this kit. For one side only, delete the other side's skin and tap after inserting (unlocked).",
+  "kind": "part",
+  "format": "java_block",
+  "tags": [
+    "side",
+    "gauge",
+    "andesite"
+  ],
+  "bounds": {
+    "min": [
+      0,
+      2,
+      0
+    ],
+    "max": [
+      16,
+      14,
+      16
+    ]
+  },
+  "theme": "process_box",
+  "data": {
+    "groups": [],
+    "cubes": [
+      {
+        "id": "mc-0-5",
+        "name": "skin_west_front",
+        "parent": null,
+        "from": [
+          0,
+          2,
+          0
+        ],
+        "to": [
+          0.5,
+          14,
+          7
+        ],
+        "origin": [
+          0,
+          2,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "animal_pen_front",
+        "faces": {
+          "north": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAMCAYAAACji9dXAAAAMUlEQVR4AVzKMQoAIAzF0E9AsF7WQfDotuCgHcVMGR5j9oMyIraotQizJtzXeyn0uQsAAP//5nnNWwAAAAZJREFUAwDZWQ5wQNXU8AAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": true,
+            "material": "animal_pen_dark",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAMCAYAAACji9dXAAAAN0lEQVR4AUyJMQoAIAwDQ8AqKH7BwcH//07bQYs4mCl3x9bHZi4V1DVB+Cgx/ejqhfvMFAxBcAAAAP//zoBitwAAAAZJREFUAwBhsgqRjsWaLgAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "west": {
+            "enabled": true,
+            "material": "animal_pen_side",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAMCAYAAACulacQAAAAgUlEQVR4AYyOOQqAMBBFhyGKSyMew8ZGOytLa0+h4EE8rEvhggZiCDqMS2HI8pPw3gzWTaWiOFVZXtxWWyYKHccCPoQQdEVKZ5BSngng9fmfXNedNJwa5u2u5fUCzwbqllOXCl3XM5lT5kFvuCyzPr4nkU9t6OuafT8a7Kntpg0OAAAA//+HPI0SAAAABklEQVQDAOjCKxUsL1kVAAAAAElFTkSuQmCC",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "mc-0-6",
+        "name": "skin_west_back",
+        "parent": null,
+        "from": [
+          0,
+          2,
+          9
+        ],
+        "to": [
+          0.5,
+          14,
+          16
+        ],
+        "origin": [
+          0,
+          2,
+          9
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "animal_pen_dark",
+        "faces": {
+          "north": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAMCAYAAACji9dXAAAAJklEQVR4AYzKoREAAAjDwF5nQWDYfzcqgGOCRkQ9I2uIy57UeLwAAAD//zDKoWMAAAAGSURBVAMAbfIEgTe9lbwAAAAASUVORK5CYII=",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": true,
+            "material": "animal_pen_back",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAMCAYAAACji9dXAAAANUlEQVR4AUyJMQoAIAwDQ0CwPlXBrxcXW3BQKQ5mCMcdW6+bOScQd9+5r+eiihTQbIJBqgMHAAD//w66IbkAAAAGSURBVAMAG64LW/3Rmi0AAAAASUVORK5CYII=",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "west": {
+            "enabled": true,
+            "material": "animal_pen_side",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAMCAYAAACulacQAAAAkklEQVR4AXSQPQqEMBCFQ8guKltssxfYA3gCK0t7K0sPYCFYeFgvYGMhKhqIvJGHP2hgMsn73gyZ6DoJXRQnp0iz3JVV4fQ3eKunpbthFmaMkcxtmhalebHW8ijZ8147FOWw+X6ww2vbcRw2CHBtK5X/30cRwIRAd6ls2l5RgAkBiJDXHgUaBfITKNJ4OydNmHMFAAD//6sfUugAAAAGSURBVAMAz3g3uw4aZuYAAAAASUVORK5CYII=",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "mc-0-7",
+        "name": "skin_west_top",
+        "parent": null,
+        "from": [
+          0,
+          13,
+          7
+        ],
+        "to": [
+          0.5,
+          14,
+          9
+        ],
+        "origin": [
+          0,
+          13,
+          7
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "animal_pen_side",
+        "faces": {
+          "north": {
+            "enabled": false
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAYAAAD0In+KAAAAEUlEQVR4AWLqCjH5Pyfe6j8AAAD//60hyQYAAAAGSURBVAMAEeoESObZAkQAAAAASUVORK5CYII=",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": true,
+            "material": "animal_pen_dark",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAACCAYAAACZgbYnAAAAEklEQVR4AWJS0dD9z8TAwMAAAAAA//+1IlOOAAAABklEQVQDAAnhAX1U5aKzAAAAAElFTkSuQmCC",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          }
+        }
+      },
+      {
+        "id": "mc-0-8",
+        "name": "skin_west_foot",
+        "parent": null,
+        "from": [
+          0,
+          2,
+          7
+        ],
+        "to": [
+          0.5,
+          3,
+          9
+        ],
+        "origin": [
+          0,
+          2,
+          7
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "animal_pen_side",
+        "faces": {
+          "north": {
+            "enabled": false
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAYAAAD0In+KAAAAD0lEQVR4AWLqCjH5D8IAAAAA///FdgzbAAAABklEQVQDABF1BCUjleBsAAAAAElFTkSuQmCC",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "up": {
+            "enabled": true,
+            "material": "animal_pen_dark",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAACCAYAAACZgbYnAAAAEklEQVR4AWJS0dD9z8TAwMAAAAAA//+1IlOOAAAABklEQVQDAAnhAX1U5aKzAAAAAElFTkSuQmCC",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "mc-0-9",
+        "name": "tap_west",
+        "parent": null,
+        "from": [
+          0.1,
+          3,
+          7.55
+        ],
+        "to": [
+          0.5,
+          3.7,
+          8.45
+        ],
+        "origin": [
+          0.1,
+          3,
+          7.55
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "animal_pen_brass",
+        "faces": {
+          "north": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4AWLa0O/6HwAAAP//u3Es1wAAAAZJREFUAwAGBQKGoy+yzgAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "east": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAYAAAD0In+KAAAAEUlEQVR4AWKa0+Twv7/M4j8AAAD//0xQj6IAAAAGSURBVAMAFBEEnOkoeIoAAAAASUVORK5CYII=",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "south": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4AWLa0O/6HwAAAP//u3Es1wAAAAZJREFUAwAGBQKGoy+yzgAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "west": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAYAAAD0In+KAAAAEUlEQVR4AWKa0+Twv7/M4j8AAAD//0xQj6IAAAAGSURBVAMAFBEEnOkoeIoAAAAASUVORK5CYII=",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "up": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAACCAYAAACZgbYnAAAAE0lEQVR4AWKa0+Twn+nzlx8MAAAAAP//63SlBAAAAAZJREFUAwAaBgVB8eclZAAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "down": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAACCAYAAACZgbYnAAAAE0lEQVR4AWKa0+Twn+nzlx8MAAAAAP//63SlBAAAAAZJREFUAwAaBgVB8eclZAAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          }
+        }
+      },
+      {
+        "id": "mc-0-11",
+        "name": "skin_east_front",
+        "parent": null,
+        "from": [
+          15.5,
+          2,
+          0
+        ],
+        "to": [
+          16,
+          14,
+          7
+        ],
+        "origin": [
+          15.5,
+          2,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "animal_pen_front",
+        "faces": {
+          "north": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAMCAYAAACji9dXAAAANUlEQVR4AUyJMQoAIAwDQ0CwPlXBrxcXW3BQKQ5mCMcdW6+bOScQd9+5r+eiihTQbIJBqgMHAAD//w66IbkAAAAGSURBVAMAG64LW/3Rmi0AAAAASUVORK5CYII=",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "east": {
+            "enabled": true,
+            "material": "animal_pen_side",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAMCAYAAACulacQAAAAkklEQVR4AXSQPQqEMBCFQ8guKltssxfYA3gCK0t7K0sPYCFYeFgvYGMhKhqIvJGHP2hgMsn73gyZ6DoJXRQnp0iz3JVV4fQ3eKunpbthFmaMkcxtmhalebHW8ijZ8147FOWw+X6ww2vbcRw2CHBtK5X/30cRwIRAd6ls2l5RgAkBiJDXHgUaBfITKNJ4OydNmHMFAAD//6sfUugAAAAGSURBVAMAz3g3uw4aZuYAAAAASUVORK5CYII=",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "south": {
+            "enabled": true,
+            "material": "animal_pen_dark",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAMCAYAAACji9dXAAAAJklEQVR4AYzKoREAAAjDwF5nQWDYfzcqgGOCRkQ9I2uIy57UeLwAAAD//zDKoWMAAAAGSURBVAMAbfIEgTe9lbwAAAAASUVORK5CYII=",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "mc-0-12",
+        "name": "skin_east_back",
+        "parent": null,
+        "from": [
+          15.5,
+          2,
+          9
+        ],
+        "to": [
+          16,
+          14,
+          16
+        ],
+        "origin": [
+          15.5,
+          2,
+          9
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "animal_pen_dark",
+        "faces": {
+          "north": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAMCAYAAACji9dXAAAAN0lEQVR4AUyJMQoAIAwDQ8AqKH7BwcH//07bQYs4mCl3x9bHZi4V1DVB+Cgx/ejqhfvMFAxBcAAAAP//zoBitwAAAAZJREFUAwBhsgqRjsWaLgAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "east": {
+            "enabled": true,
+            "material": "animal_pen_side",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAAMCAYAAACulacQAAAAgUlEQVR4AYyOOQqAMBBFhyGKSyMew8ZGOytLa0+h4EE8rEvhggZiCDqMS2HI8pPw3gzWTaWiOFVZXtxWWyYKHccCPoQQdEVKZ5BSngng9fmfXNedNJwa5u2u5fUCzwbqllOXCl3XM5lT5kFvuCyzPr4nkU9t6OuafT8a7Kntpg0OAAAA//+HPI0SAAAABklEQVQDAOjCKxUsL1kVAAAAAElFTkSuQmCC",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "south": {
+            "enabled": true,
+            "material": "animal_pen_back",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAMCAYAAACji9dXAAAAMUlEQVR4AVzKMQoAIAzF0E9AsF7WQfDotuCgHcVMGR5j9oMyIraotQizJtzXeyn0uQsAAP//5nnNWwAAAAZJREFUAwDZWQ5wQNXU8AAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "mc-0-13",
+        "name": "skin_east_top",
+        "parent": null,
+        "from": [
+          15.5,
+          13,
+          7
+        ],
+        "to": [
+          16,
+          14,
+          9
+        ],
+        "origin": [
+          15.5,
+          13,
+          7
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "animal_pen_side",
+        "faces": {
+          "north": {
+            "enabled": false
+          },
+          "east": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAYAAAD0In+KAAAAEUlEQVR4AWLqCjH5Pyfe6j8AAAD//60hyQYAAAAGSURBVAMAEeoESObZAkQAAAAASUVORK5CYII=",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": true,
+            "material": "animal_pen_dark",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAACCAYAAACZgbYnAAAAEklEQVR4AWJS0dD9z8TAwMAAAAAA//+1IlOOAAAABklEQVQDAAnhAX1U5aKzAAAAAElFTkSuQmCC",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          }
+        }
+      },
+      {
+        "id": "mc-0-14",
+        "name": "skin_east_foot",
+        "parent": null,
+        "from": [
+          15.5,
+          2,
+          7
+        ],
+        "to": [
+          16,
+          3,
+          9
+        ],
+        "origin": [
+          15.5,
+          2,
+          7
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "animal_pen_side",
+        "faces": {
+          "north": {
+            "enabled": false
+          },
+          "east": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAYAAAD0In+KAAAAD0lEQVR4AWLqCjH5D8IAAAAA///FdgzbAAAABklEQVQDABF1BCUjleBsAAAAAElFTkSuQmCC",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": true,
+            "material": "animal_pen_dark",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAACCAYAAACZgbYnAAAAEklEQVR4AWJS0dD9z8TAwMAAAAAA//+1IlOOAAAABklEQVQDAAnhAX1U5aKzAAAAAElFTkSuQmCC",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "mc-0-15",
+        "name": "tap_east",
+        "parent": null,
+        "from": [
+          15.5,
+          3,
+          7.55
+        ],
+        "to": [
+          15.9,
+          3.7,
+          8.45
+        ],
+        "origin": [
+          15.5,
+          3,
+          7.55
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "animal_pen_brass",
+        "faces": {
+          "north": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4AWLa0O/6HwAAAP//u3Es1wAAAAZJREFUAwAGBQKGoy+yzgAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "east": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAYAAAD0In+KAAAAEUlEQVR4AWKa0+Twv7/M4j8AAAD//0xQj6IAAAAGSURBVAMAFBEEnOkoeIoAAAAASUVORK5CYII=",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "south": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4AWLa0O/6HwAAAP//u3Es1wAAAAZJREFUAwAGBQKGoy+yzgAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "west": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAYAAAD0In+KAAAAEUlEQVR4AWKa0+Twv7/M4j8AAAD//0xQj6IAAAAGSURBVAMAFBEEnOkoeIoAAAAASUVORK5CYII=",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "up": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAACCAYAAACZgbYnAAAAEklEQVR4AWKa0+Twn4mBgYEBAAAA//9Q0n9eAAAABklEQVQDABFuAmKNBN9IAAAAAElFTkSuQmCC",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          },
+          "down": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAACCAYAAACZgbYnAAAAEklEQVR4AWKa0+Twn4mBgYEBAAAA//9Q0n9eAAAABklEQVQDABFuAmKNBN9IAAAAAElFTkSuQmCC",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true
+          }
+        }
+      }
+    ],
+    "materials": [
+      {
+        "id": "animal_pen_front",
+        "name": "animal_pen_front",
+        "color": "#494d51",
+        "pattern": "smooth",
+        "noise": 0,
+        "prompt": ""
+      },
+      {
+        "id": "animal_pen_side",
+        "name": "animal_pen_side",
+        "color": "#4f4e4e",
+        "pattern": "smooth",
+        "noise": 0,
+        "prompt": ""
+      },
+      {
+        "id": "animal_pen_back",
+        "name": "animal_pen_back",
+        "color": "#494e52",
+        "pattern": "smooth",
+        "noise": 0,
+        "prompt": ""
+      },
+      {
+        "id": "animal_pen_dark",
+        "name": "animal_pen_dark",
+        "color": "#24282d",
+        "pattern": "smooth",
+        "noise": 0,
+        "prompt": ""
+      },
+      {
+        "id": "animal_pen_brass",
+        "name": "animal_pen_brass",
+        "color": "#9e8340",
+        "pattern": "smooth",
+        "noise": 0,
+        "prompt": ""
+      }
+    ],
+    "order": {
+      "": [
+        "mc-0-5",
+        "mc-0-6",
+        "mc-0-7",
+        "mc-0-8",
+        "mc-0-9",
+        "mc-0-11",
+        "mc-0-12",
+        "mc-0-13",
+        "mc-0-14",
+        "mc-0-15"
+      ]
+    }
+  }
+}

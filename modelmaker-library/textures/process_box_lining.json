@@ -1,0 +1,18 @@
+{
+  "id": "process_box_lining",
+  "name": "Chamber lining (andesite)",
+  "description": "From cobble_generator_chamber.png: the chamber walls inside: plain steel (the animal pen keeps its own walnut stall lining; no other block uses it).",
+  "material": {
+    "id": "lining",
+    "name": "Chamber lining",
+    "color": "#4d535b",
+    "pattern": "plate",
+    "noise": 0,
+    "prompt": "plain dark steel chamber wall plates",
+    "metal": 0.5,
+    "rough": 0.6,
+    "texture": "process_box_lining",
+    "use": "the chamber walls inside: plain steel (the animal pen keeps its own walnut stall lining; no other block uses it)"
+  },
+  "size": 16
+}
