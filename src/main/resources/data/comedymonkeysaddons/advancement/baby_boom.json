@@ -1,0 +1,31 @@
+{
+  "parent": "comedymonkeysaddons:bottled_animal",
+  "display": {
+    "icon": {
+      "id": "comedymonkeysaddons:baby_villager"
+    },
+    "title": {
+      "translate": "advancements.comedymonkeysaddons.baby_boom"
+    },
+    "description": {
+      "translate": "advancements.comedymonkeysaddons.baby_boom.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "comedymonkeysaddons:action",
+      "conditions": {
+        "action": "villager_breeder_baby"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

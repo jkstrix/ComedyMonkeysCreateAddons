@@ -1,0 +1,16 @@
+{
+  "values": {
+    "minecraft:bread": {
+      "points": 4
+    },
+    "minecraft:carrot": {
+      "points": 1
+    },
+    "minecraft:potato": {
+      "points": 1
+    },
+    "minecraft:beetroot": {
+      "points": 1
+    }
+  }
+}

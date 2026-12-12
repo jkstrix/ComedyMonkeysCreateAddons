@@ -84,6 +84,9 @@ public final class CMConfig {
 		public final ModConfigSpec.IntValue penWoolSeconds;
 		public final ModConfigSpec.IntValue penEggSeconds;
 		public final ModConfigSpec.IntValue penMilkPerMinute;
+		public final ModConfigSpec.IntValue breederStress;
+		public final ModConfigSpec.IntValue breederFoodPerBaby;
+		public final ModConfigSpec.IntValue nurseryStress;
 		public final ModConfigSpec.IntValue andesiteCageCapacity, brassCageCapacity, netheriteCageCapacity;
 		public final ModConfigSpec.IntValue andesiteCageSeconds, brassCageSeconds, witherCageSeconds;
 		public final ModConfigSpec.DoubleValue andesiteCageStress, brassCageStress, netheriteCageStress;
@@ -365,6 +368,28 @@ public final class CMConfig {
 				.comment("Milk each cow or goat gives a minute, in millibuckets.")
 				.translation("comedymonkeysaddons.configuration.penMilkPerMinute")
 				.defineInRange("milkPerMinute", 125, 0, 100000);
+			builder.pop();
+
+			builder.comment("Villager Breeder: two parent villagers make a Baby Villager item with vanilla's breeding wait (6,000",
+					"ticks after each birth, which no setting changes), only while they're awake, fed and turning.")
+				.push("villagerBreeder");
+			breederStress = builder
+				.comment("Stress the Villager Breeder puts on the network, in SU, whatever the speed (asleep too).")
+				.translation("comedymonkeysaddons.configuration.breederStress")
+				.defineInRange("stress", 256, 0, 65536);
+			breederFoodPerBaby = builder
+				.comment("Food points each baby uses, as vanilla parents eat to breed (Bread 4, Carrot, Potato or Beetroot 1).")
+				.translation("comedymonkeysaddons.configuration.breederFoodPerBaby")
+				.defineInRange("foodPerBaby", 24, 1, 1024);
+			builder.pop();
+
+			builder.comment("Villager Nursery: grows Baby Villager items into Villager items in vanilla's 20 minutes (which no",
+					"setting changes), every baby at once, only while it turns.")
+				.push("villagerNursery");
+			nurseryStress = builder
+				.comment("Stress the Villager Nursery puts on the network, in SU, whatever the speed, while a baby grows.")
+				.translation("comedymonkeysaddons.configuration.nurseryStress")
+				.defineInRange("stress", 256, 0, 65536);
 			builder.pop();
 
 			builder.comment("Monster Cages: hold one captured monster and bring in more of it, each eating Monster Chow. Faster",

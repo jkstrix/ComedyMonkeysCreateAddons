@@ -109,6 +109,10 @@ public class ComedyMonkeysCreateAddons {
 		modBus.addListener(com.comedymonkey.createaddons.gametest.SchematicannonGameTests::register);
 		modBus.addListener(com.comedymonkey.createaddons.gametest.BatteryGameTests::register);
 		modBus.addListener(com.comedymonkey.createaddons.gametest.TankGameTests::register);
+		modBus.addListener(com.comedymonkey.createaddons.gametest.VillagerBreederGameTests::register);
+		modBus.addListener(com.comedymonkey.createaddons.gametest.VillagerNurseryGameTests::register);
+		// the Villager Breeder's foods and their points
+		modBus.addListener(com.comedymonkey.createaddons.content.breeder.BreederFood::register);
 		modBus.addListener(com.comedymonkey.createaddons.gametest.VillagerWorkstationGameTests::register);
 		modBus.addListener(com.comedymonkey.createaddons.gametest.CagePerformanceGameTests::register);
 		modBus.addListener(com.comedymonkey.createaddons.gametest.CageFieldGameTests::register);
@@ -229,6 +233,12 @@ public class ComedyMonkeysCreateAddons {
 			(be, side) -> be.isFlooded() && !isBack(be.getBlockState(), side) ? be.getWaterHandler() : null);
 		event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ModBlockEntities.MONSTER_CAGE.get(),
 			(be, side) -> be.isNetherite() && !isBack(be.getBlockState(), side) ? be.getEnergy() : null);
+		// Parents and food in, babies out, on every side but the back (villager breeder spec D43)
+		event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.VILLAGER_BREEDER.get(),
+			(be, side) -> isBack(be.getBlockState(), side) ? null : be.getAutomationHandler());
+		// Babies in, grown Villagers out, on every side but the back (villager nursery spec D5, D11)
+		event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.VILLAGER_NURSERY.get(),
+			(be, side) -> isBack(be.getBlockState(), side) ? null : be.getAutomationHandler());
 		// Fish Food in and drops out from any side; water on every side but the back
 		event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.FISH_TANK.get(),
 			(be, side) -> be.getAutomationHandler());
@@ -401,6 +411,10 @@ public class ComedyMonkeysCreateAddons {
 			registerCreateTooltip(ModItems.AUTO_HARVESTER.get());
 			registerCreateTooltip(ModItems.ANIMAL_PEN.get());
 			registerCreateTooltip(ModItems.BRASS_ANIMAL_PEN.get());
+			registerCreateTooltip(ModItems.VILLAGER_BREEDER.get());
+			registerCreateTooltip(ModItems.VILLAGER_NURSERY.get());
+			registerCreateTooltip(ModItems.BABY_VILLAGER.get());
+			registerCreateTooltip(ModItems.VILLAGER.get());
 			registerCreateTooltip(ModItems.CUCKOO_CLOCK.get());
 			registerCreateTooltip(ModItems.TRADE_BOT.get());
 			registerCreateTooltip(ModItems.HELPER_BOT.get());
@@ -455,6 +469,8 @@ public class ComedyMonkeysCreateAddons {
 			ModDisplaySources.bindBlocks();
 			// Dispensers catch and release with the jars and the Capture Bottle
 			com.comedymonkey.createaddons.content.cage.CatcherDispensing.register();
+			// Dispensers do nothing with Baby Villager and Villager items: only a player lets one out (D43)
+			com.comedymonkey.createaddons.content.breeder.VillagerItem.registerDispensing();
 
 			// Upgraded chests keep their oversized stacks, and Wellsprings keep generating, on Create contraptions
 			ModMountedStorage.bindBlocks();

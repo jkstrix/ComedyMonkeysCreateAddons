@@ -396,6 +396,12 @@ public class AnimalPenBlockEntity extends KineticBlockEntity implements Clearabl
 					player.displayClientMessage(lang().translate("gui.animal_pen.fish_tank_needed").component(), true);
 				return true;
 			}
+			// Villagers go to a Villager Breeder
+			if (BottledAnimalItem.typeOf(stack) == net.minecraft.world.entity.EntityType.VILLAGER) {
+				if (!client)
+					player.displayClientMessage(lang().translate("gui.animal_pen.villager_breeder_needed").component(), true);
+				return true;
+			}
 			if (!client)
 				setCaptive(stack.split(1));
 			return true;
@@ -1141,6 +1147,7 @@ public class AnimalPenBlockEntity extends KineticBlockEntity implements Clearabl
 		@Override
 		public boolean isItemValid(int slot, ItemStack stack) {
 			return stack.getItem() instanceof BottledAnimalItem && BottledAnimalItem.typeOf(stack) != null
+				&& BottledAnimalItem.typeOf(stack) != net.minecraft.world.entity.EntityType.VILLAGER
 				&& !com.comedymonkey.createaddons.content.tank.TankRules.livesInTank(stack, level);
 		}
 	}

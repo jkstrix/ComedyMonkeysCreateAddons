@@ -40,6 +40,10 @@ public final class FarmDisplaySources {
 				return cage.hasMonster() ? cage.getHorde().copy() : cage.getStatus().copy();
 			if (context.getSourceBlockEntity() instanceof FishTankBlockEntity tank)
 				return tank.hasCreature() ? tank.getSchool().copy() : tank.getStatus().copy();
+			if (context.getSourceBlockEntity() instanceof com.comedymonkey.createaddons.content.breeder.VillagerBreederBlockEntity breeder)
+				return breeder.getBabiesLine().copy();
+			if (context.getSourceBlockEntity() instanceof com.comedymonkey.createaddons.content.breeder.VillagerNurseryBlockEntity nursery)
+				return nursery.getCountLine().copy();
 			return EMPTY_LINE;
 		}
 	}
@@ -52,6 +56,10 @@ public final class FarmDisplaySources {
 				return cage.getStatus().copy();
 			if (context.getSourceBlockEntity() instanceof FishTankBlockEntity tank)
 				return tank.getStatus().copy();
+			if (context.getSourceBlockEntity() instanceof com.comedymonkey.createaddons.content.breeder.VillagerBreederBlockEntity breeder)
+				return breeder.getStatus().copy();
+			if (context.getSourceBlockEntity() instanceof com.comedymonkey.createaddons.content.breeder.VillagerNurseryBlockEntity nursery)
+				return nursery.getStatus().copy();
 			return EMPTY_LINE;
 		}
 	}

@@ -60,6 +60,9 @@ public final class MachineVisuals {
 		visual(ModBlockEntities.AUTO_HARVESTER, AutoHarvesterRenderer::parts, false);
 		visual(ModBlockEntities.WELLSPRING, WellspringRenderer::parts, false);
 		visual(ModBlockEntities.ANIMAL_PEN, AnimalPenRenderer::parts, false);
+		// the Villager Breeder's parents, babies and lantern stay with its renderer
+		visual(ModBlockEntities.VILLAGER_BREEDER, com.comedymonkey.createaddons.client.VillagerBreederRenderer::parts, false);
+		visual(ModBlockEntities.VILLAGER_NURSERY, com.comedymonkey.createaddons.client.VillagerNurseryRenderer::parts, false);
 		// the cages' and tanks' water and the Netherite shield stay with their renderers (translucent)
 		visual(ModBlockEntities.MONSTER_CAGE, com.comedymonkey.createaddons.client.MonsterCageRenderer::parts, false);
 		visual(ModBlockEntities.FISH_TANK, com.comedymonkey.createaddons.client.FishTankRenderer::parts, false);

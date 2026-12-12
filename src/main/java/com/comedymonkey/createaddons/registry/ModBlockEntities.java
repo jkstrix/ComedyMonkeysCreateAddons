@@ -99,6 +99,14 @@ public final class ModBlockEntities {
 				ModBlocks.BRASS_FLOODED_MONSTER_CAGE.get(), ModBlocks.NETHERITE_MONSTER_CAGE.get()).build(null));
 
 	@SuppressWarnings("DataFlowIssue")
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.comedymonkey.createaddons.content.breeder.VillagerBreederBlockEntity>> VILLAGER_BREEDER =
+		BLOCK_ENTITY_TYPES.register("villager_breeder",
+			() -> BlockEntityType.Builder.of(com.comedymonkey.createaddons.content.breeder.VillagerBreederBlockEntity::new, ModBlocks.VILLAGER_BREEDER.get()).build(null));
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.comedymonkey.createaddons.content.breeder.VillagerNurseryBlockEntity>> VILLAGER_NURSERY =
+		BLOCK_ENTITY_TYPES.register("villager_nursery",
+			() -> BlockEntityType.Builder.of(com.comedymonkey.createaddons.content.breeder.VillagerNurseryBlockEntity::new, ModBlocks.VILLAGER_NURSERY.get()).build(null));
+
+	@SuppressWarnings("DataFlowIssue")
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.comedymonkey.createaddons.content.tank.FishTankBlockEntity>> FISH_TANK =
 		BLOCK_ENTITY_TYPES.register("fish_tank",
 			() -> BlockEntityType.Builder.of(com.comedymonkey.createaddons.content.tank.FishTankBlockEntity::new, ModBlocks.FISH_TANK.get(), ModBlocks.BRASS_FISH_TANK.get()).build(null));

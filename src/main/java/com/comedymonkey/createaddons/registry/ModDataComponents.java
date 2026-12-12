@@ -41,6 +41,20 @@ public final class ModDataComponents {
 		builder -> builder.persistent(com.mojang.serialization.Codec.intRange(0, Integer.MAX_VALUE)).networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.VAR_INT));
 
 	/**
+	 * On a Baby Villager or Villager item: its villager type (the biome look), by id. One that isn't registered (a removed
+	 * mod's) reads as Plains (villager breeder spec D18).
+	 */
+	public static final Supplier<DataComponentType<net.minecraft.resources.ResourceLocation>> VILLAGER_TYPE = DATA_COMPONENTS.registerComponentType("villager_type",
+		builder -> builder.persistent(net.minecraft.resources.ResourceLocation.CODEC).networkSynchronized(net.minecraft.resources.ResourceLocation.STREAM_CODEC));
+
+	/**
+	 * On a Villager item that has been a Villager Breeder's parent: ticks left of its breeding wait, as a villager keeps
+	 * it in its age (vanilla's 6,000 after a birth), so taking a pair out and back in never skips it (spec D22, D30).
+	 */
+	public static final Supplier<DataComponentType<Integer>> BREEDING_WAIT = DATA_COMPONENTS.registerComponentType("breeding_wait",
+		builder -> builder.persistent(com.mojang.serialization.Codec.intRange(0, Integer.MAX_VALUE)).networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.VAR_INT));
+
+	/**
 	 * The most FE a Battery item can say it holds, whatever the config: the highest either the Battery's or an Industrial
 	 * Battery block's capacity can be set to (a block of a tower carries its share, up to that).
 	 */

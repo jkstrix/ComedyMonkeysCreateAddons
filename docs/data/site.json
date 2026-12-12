@@ -1,6 +1,6 @@
 {
   "modName": "ComedyMonkey's Create Addons",
-  "version": "2.8.0",
+  "version": "2.9.0",
   "minecraft": "1.21.1",
   "create": "6.0.10",
   "neoforge": "21.1.248",
@@ -64,7 +64,7 @@
       "accent": "& machinery",
       "text": "Stone from nothing, herds in a single block, lava turned into grid power, and a clockwork shopkeeper who sells your goods to villagers. Every machine here is taught from the first block to full automation."
     },
-    "latest": ["clockwork-jetpack", "jetpack-winding-station", "clockwork-tubes", "clockwork-dynamo", "electric-lights", "light-assembly", "ruin-sleeper", "clockwork-ruins", "spring-engine", "helper-bot", "fish-tank", "monster-cage", "netherite-monster-cage", "battery", "fluid-lines", "power-lines"],
+    "latest": ["villager-breeder", "villager-nursery", "clockwork-jetpack", "jetpack-winding-station", "clockwork-tubes", "clockwork-dynamo", "electric-lights", "light-assembly", "ruin-sleeper", "clockwork-ruins", "spring-engine", "helper-bot", "fish-tank", "monster-cage", "netherite-monster-cage", "battery", "fluid-lines", "power-lines"],
     "featuredMachines": ["pressure-crucible", "geothermal-turbine", "magma-engine", "auto-harvester", "animal-pen", "cobblestone-generator", "electric-motor", "cuckoo-clock"],
     "featuredBlocks": ["upgraded-chest", "fluid-lines", "power-lines", "flight-instruments"],
     "featuredMobs": ["trade-bot", "helper-bot", "contained-wither", "armed-drowned", "blue-axolotl"],
@@ -77,6 +77,8 @@
       ]
     },
     "notes": [
+      { "date": "2026-12-12", "title": "2.9.0: villagers on tap", "body": "The [[villager-breeder]] has Baby Villager items from two captured parents, and the [[villager-nursery]] grows them up into jobless Villagers, at vanilla pace and all as items. The [[capture-bottle]] catches villagers now." },
+      { "date": "2026-11-30", "title": "2.8.1: glows for shader renderers", "body": "Glowing parts tell shader renderers they glow, [[electric-lights|Electric Lights]] glow by their brightness step, and the mod's screens show up in Dailies recordings." },
       { "date": "2026-11-10", "title": "2.8.0: the Pointed Dripstone Generator", "body": "A one-block dripstone cave: the [[pointed-dripstone-generator]] grows four Pointed Dripstone at a time and hammers them off, one every 5 seconds at 256 RPM." },
       { "date": "2026-11-10", "title": "2.7.1: washing copper", "body": "Bulk washing ages copper a stage at a time. Encased [[fluid-lines|Fluid Lines]] and [[power-lines|Power Lines]] light like the block hiding them, and goggles show hidden lines whole while you hold a line." },
       { "date": "2026-11-06", "title": "2.7.0: the Trade Master", "body": "[[trade-bot|Trade Bot]], upgraded: he keeps the chests on your Create network stocked from Factory Gauges on Trade Boards. The Schematicannon prints the mod's blocks as you built them, and the [[clockwork-jetpack]] gets its advancements." },
@@ -112,7 +114,7 @@
         "Catch an animal in a [[capture-bottle]] and start an [[animal-pen]]",
         "Pull items down a line of [[clockwork-tubes|Clockwork Tubes]]"
       ],
-      "entries": ["upgrade-template", "cobblestone-generator", "chest-upgrades", "auto-harvester", "animal-pen", "monster-cage", "fluid-lines", "incinerator", "string-tangler", "stone-infuser", "clockwork-tubes", "helper-bot"]
+      "entries": ["upgrade-template", "cobblestone-generator", "chest-upgrades", "auto-harvester", "animal-pen", "villager-breeder", "villager-nursery", "monster-cage", "fluid-lines", "incinerator", "string-tangler", "stone-infuser", "clockwork-tubes", "helper-bot"]
     },
     {
       "id": "mid", "title": "Mid game", "era": "the brass age",

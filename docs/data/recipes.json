@@ -5663,6 +5663,121 @@
   ]
  },
  {
+  "id": "comedymonkeysaddons:villager_breeder",
+  "type": "crafting_shaped",
+  "machine": "minecraft",
+  "grid": [
+   [
+    {
+     "item": "create:andesite_alloy",
+     "count": 1
+    },
+    {
+     "item": "minecraft:bell",
+     "count": 1
+    },
+    {
+     "item": "create:andesite_alloy",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": null,
+     "tag": "minecraft:beds",
+     "count": 1
+    },
+    {
+     "item": "create:andesite_casing",
+     "count": 1
+    },
+    {
+     "item": null,
+     "tag": "minecraft:beds",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "create:andesite_alloy",
+     "count": 1
+    },
+    {
+     "item": "minecraft:hay_block",
+     "count": 1
+    },
+    {
+     "item": "create:andesite_alloy",
+     "count": 1
+    }
+   ]
+  ],
+  "outputs": [
+   {
+    "item": "comedymonkeysaddons:villager_breeder",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "id": "comedymonkeysaddons:villager_nursery",
+  "type": "crafting_shaped",
+  "machine": "minecraft",
+  "grid": [
+   [
+    {
+     "item": "create:andesite_alloy",
+     "count": 1
+    },
+    {
+     "item": "minecraft:lantern",
+     "count": 1
+    },
+    {
+     "item": "create:andesite_alloy",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": null,
+     "tag": "minecraft:wool",
+     "count": 1
+    },
+    {
+     "item": "create:andesite_casing",
+     "count": 1
+    },
+    {
+     "item": null,
+     "tag": "minecraft:wool",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "create:andesite_alloy",
+     "count": 1
+    },
+    {
+     "item": null,
+     "tag": "minecraft:beds",
+     "count": 1
+    },
+    {
+     "item": "create:andesite_alloy",
+     "count": 1
+    }
+   ]
+  ],
+  "outputs": [
+   {
+    "item": "comedymonkeysaddons:villager_nursery",
+    "count": 1
+   }
+  ]
+ },
+ {
   "id": "comedymonkeysaddons:washing/brass_fluid_line",
   "type": "splashing",
   "machine": "create",

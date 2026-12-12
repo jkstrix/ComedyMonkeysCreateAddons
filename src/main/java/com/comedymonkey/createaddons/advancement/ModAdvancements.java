@@ -45,6 +45,10 @@ public final class ModAdvancements {
 	public static final String PEN_CULL = "pen_cull";
 	public static final String PEN_FULL = "pen_full";
 	public static final String BRASS_PEN_FULL = "brass_pen_full";
+	/** A baby from a Villager Breeder ("Baby Boom"). */
+	public static final String VILLAGER_BREEDER_BABY = "villager_breeder_baby";
+	/** A Baby Villager grown up in a Villager Nursery ("All Grown Up"). */
+	public static final String VILLAGER_NURSERY_ADULT = "villager_nursery_adult";
 	public static final String CAGE_MONSTER = "cage_monster";
 	public static final String CAGE_WITHER = "cage_wither";
 	/** A blue axolotl born in a Fish Tank (1 in 1,200). */

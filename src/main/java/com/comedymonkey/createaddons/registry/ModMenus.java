@@ -39,6 +39,11 @@ public final class ModMenus {
 	public static final DeferredHolder<MenuType<?>, MenuType<com.comedymonkey.createaddons.content.cage.MonsterCageMenu>> MONSTER_CAGE =
 		MENUS.register("monster_cage", () -> IMenuTypeExtension.create(com.comedymonkey.createaddons.content.cage.MonsterCageMenu::new));
 
+	public static final DeferredHolder<MenuType<?>, MenuType<com.comedymonkey.createaddons.content.breeder.VillagerBreederMenu>> VILLAGER_BREEDER =
+		MENUS.register("villager_breeder", () -> IMenuTypeExtension.create(com.comedymonkey.createaddons.content.breeder.VillagerBreederMenu::new));
+	public static final DeferredHolder<MenuType<?>, MenuType<com.comedymonkey.createaddons.content.breeder.VillagerNurseryMenu>> VILLAGER_NURSERY =
+		MENUS.register("villager_nursery", () -> IMenuTypeExtension.create(com.comedymonkey.createaddons.content.breeder.VillagerNurseryMenu::new));
+
 	public static final DeferredHolder<MenuType<?>, MenuType<com.comedymonkey.createaddons.content.tank.FishTankMenu>> FISH_TANK =
 		MENUS.register("fish_tank", () -> IMenuTypeExtension.create(com.comedymonkey.createaddons.content.tank.FishTankMenu::new));
 

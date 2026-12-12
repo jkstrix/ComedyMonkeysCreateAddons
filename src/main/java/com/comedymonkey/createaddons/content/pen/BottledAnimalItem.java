@@ -40,7 +40,7 @@ public class BottledAnimalItem extends Item {
 		CompoundTag tag = new CompoundTag();
 		animal.saveWithoutId(tag);
 		tag.putString("id", EntityType.getKey(animal.getType()).toString());
-		for (String key : new String[] {"Pos", "Motion", "Rotation", "UUID", "leash", "Leash", "FallDistance", "Fire", "OnGround"})
+		for (String key : new String[] {"Pos", "Motion", "Rotation", "UUID", "leash", "Leash", "FallDistance", "Fire", "OnGround", "SleepingX", "SleepingY", "SleepingZ"})
 			tag.remove(key);
 		ItemStack stack = new ItemStack(ModItems.BOTTLED_ANIMAL.get());
 		stack.set(DataComponents.ENTITY_DATA, CustomData.of(tag));
@@ -70,6 +70,7 @@ public class BottledAnimalItem extends Item {
 		if (type == null || type.is(AnimalCapture.BLACKLIST))
 			return Optional.empty();
 		return EntityType.create(data.copyTag(), level).filter(entity -> entity instanceof Animal
+			|| entity instanceof net.minecraft.world.entity.npc.Villager
 			|| com.comedymonkey.createaddons.content.tank.TankRules.isTankCreature(entity));
 	}
 

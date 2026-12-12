@@ -729,14 +729,14 @@
   {
     "id": "one-block-farming",
     "name": "One-Block Farming",
-    "summary": "The Auto Harvester, Animal Pens, Monster Cages and Fish Tanks: whole farms in one block, sharing one set of rules for power, culling, output and automation.",
+    "summary": "The Auto Harvester, Animal Pens, Monster Cages, Fish Tanks and the Villager Breeder and Nursery: whole farms in one block, sharing one set of rules for power, culling, output and automation.",
     "image": "renders/animal-pen.png",
     "tags": [
       "farming"
     ],
     "stage": "early",
     "teach": {
-      "what": "Four families of farm block. The [[auto-harvester]] grows and harvests one plant; the [[animal-pen]] breeds a herd from one bottled animal; the [[monster-cage]] brings in a horde of one jarred monster; the [[fish-tank]] breeds a school underwater. Each is a Create-style box with the real creatures or plant behind the glass.",
+      "what": "Four families of farm block. The [[auto-harvester]] grows and harvests one plant; the [[animal-pen]] breeds a herd from one bottled animal; the [[monster-cage]] brings in a horde of one jarred monster; the [[fish-tank]] breeds a school underwater. Each is a Create-style box with the real creatures or plant behind the glass. The [[villager-breeder]] and [[villager-nursery]] do it for villagers: babies from two parents, raised into jobless adults, all as items.",
       "why": "They replace sprawling farms with one block each, safely, with vanilla drops and vanilla rates, and every step can be automated with Create parts.",
       "when": "The Harvester, Animal Pen, Monster Cage and Fish Tank are all early to mid game (andesite alloy and Andesite Casing); their Brass versions follow with Mechanical Crafting.",
       "interacts": "Their drops feed the rest of the base: string and slime for the [[string-tangler]], wheat for [[monster-chow|Monster Chow]] and [[fish-food|Fish Food]], milk, wool, eggs, ink and fish. Enchantments speed them up: [[bountiful]], [[fruitful]] and [[monstrous]].",
@@ -810,6 +810,22 @@
                   "[[fish-food]] and water",
                   "4 / 16 SU per RPM while working",
                   "[[fruitful]]"
+                ],
+                [
+                  "[[villager-breeder]]",
+                  "2 parents; 6 babies",
+                  "Two bottled villagers",
+                  "Bread or vegetables",
+                  "256 SU at any speed",
+                  "None"
+                ],
+                [
+                  "[[villager-nursery]]",
+                  "6 babies or grown Villagers",
+                  "Baby Villagers",
+                  "Nothing",
+                  "256 SU at any speed",
+                  "None"
                 ]
               ]
             }
@@ -929,7 +945,9 @@
       "iron-jar",
       "monster-chow",
       "fish-food",
-      "enchantments"
+      "enchantments",
+      "villager-breeder",
+      "villager-nursery"
     ]
   },
   {

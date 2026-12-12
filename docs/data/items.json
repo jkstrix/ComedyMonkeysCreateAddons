@@ -1236,32 +1236,33 @@
       "comedymonkeysaddons:capture_bottle",
       "comedymonkeysaddons:bottled_animal"
     ],
-    "summary": "A copper-capped bottle that catches one animal, fish, squid or axolotl, to start an Animal Pen or a Fish Tank.",
+    "summary": "A copper-capped bottle that catches one animal, villager, fish, squid or axolotl, to start an Animal Pen, a Villager Breeder or a Fish Tank.",
     "tags": [
       "tool",
       "farming"
     ],
     "stage": "early",
     "teach": {
-      "what": "Use it on an animal that breeds (modded ones too), or on cod, salmon, tropical fish, pufferfish, squid, glow squid or an axolotl, and it's caught: the Bottled Animal shows it standing inside and keeps its colour, name and variant.",
+      "what": "Use it on an animal that breeds (modded ones too), a villager, or on cod, salmon, tropical fish, pufferfish, squid, glow squid or an axolotl, and it's caught: the Bottled Animal shows it standing inside and keeps its colour, name and variant.",
       "why": "One bottled animal is all an [[animal-pen]] or [[fish-tank]] needs to start a whole herd or school.",
       "when": "Your first step into one-block farming. It costs a copper nugget and a glass bottle.",
-      "interacts": "Use the full bottle on a pen or tank to move the creature in. Animals go in [[animal-pen|Animal Pens]], water creatures in [[fish-tank|Fish Tanks]]; monsters need an [[iron-jar]] instead. Deployers and Dispensers can catch and release with it.",
+      "interacts": "Use the full bottle on a pen or tank to move the creature in. Animals go in [[animal-pen|Animal Pens]], villagers in a [[villager-breeder]], water creatures in [[fish-tank|Fish Tanks]]; monsters need an [[iron-jar]] instead. Deployers and Dispensers can catch and release with it.",
       "mistakes": [
         "Trying to catch a monster. The Capture Bottle refuses it, with a hint: monsters need an [[iron-jar]].",
         "Putting a bottled fish or axolotl in an Animal Pen. Pens refuse water creatures and point you to the Fish Tank.",
         "Trying to take someone else's tamed pet: it can't be caught.",
-        "Using an empty bottle on a tank to get a creature back out. That's done from the tank's Wrench screen, which also culls the rest into the output."
+        "Using an empty bottle on a tank to get a creature back out. That's done from the tank's Wrench screen, which also culls the rest into the output.",
+        "Catching a villager while someone is trading with it: the bottle waits until the trade is done. Wandering traders and zombie villagers can't be caught."
       ]
     },
     "specs": [
       [
         "Catches",
-        "Animals that breed, fish, squid, glow squid, axolotls"
+        "Animals that breed, villagers, fish, squid, glow squid, axolotls"
       ],
       [
         "Refuses",
-        "Monsters, tadpoles, dolphins, other players' pets"
+        "Monsters, tadpoles, dolphins, wandering traders, zombie villagers, other players' pets"
       ],
       [
         "Stacks",
@@ -1273,7 +1274,8 @@
     ],
     "uses": [
       "Use it on a creature to catch it; use the full bottle on the ground to let it out again and get the bottle back.",
-      "Use a Bottled Animal on an empty [[animal-pen]] or [[fish-tank]] to start it."
+      "Use a Bottled Animal on an empty [[animal-pen]] or [[fish-tank]] to start it.",
+      "Use a bottled villager on a [[villager-breeder]] to make it a parent; it comes back out unchanged."
     ],
     "tips": [
       "Name an animal before you bottle it: the name and variant carry into the pen's window."
@@ -1283,9 +1285,107 @@
     ],
     "related": [
       "animal-pen",
+      "villager-breeder",
       "fish-tank",
       "iron-jar",
       "one-block-farming"
+    ]
+  },
+  {
+    "id": "baby-villager",
+    "name": "Baby Villager",
+    "registry": [
+      "comedymonkeysaddons:baby_villager"
+    ],
+    "summary": "A swaddled baby villager from a Villager Breeder, as an item: let it out, or raise it in a Villager Nursery.",
+    "tags": [
+      "villagers",
+      "farming"
+    ],
+    "stage": "early",
+    "requires": [
+      "villager-breeder"
+    ],
+    "teach": {
+      "what": "A baby villager wrapped up as an item, its swaddle in its biome's colours. Used on a block by a player, it lets the baby out there.",
+      "why": "Villagers you can carry: babies travel on belts, in chests, packages and trains, and come out where you want them.",
+      "when": "Your first [[villager-breeder]] makes them.",
+      "interacts": "Let out, a baby grows up in 20 minutes and takes a job. A [[villager-nursery]] grows it into a [[villager-item|Villager]] item instead.",
+      "mistakes": [
+        "Waiting for it to grow up in a chest. As an item it never grows: only once it's let out, or in a Nursery.",
+        "Giving it to a Deployer or Dispenser. Only a player can let one out."
+      ]
+    },
+    "specs": [
+      [
+        "Stacks",
+        "1"
+      ],
+      [
+        "Look",
+        "Shown in its tooltip: Plains, Desert, Jungle, Savanna, Snowy, Swamp or Taiga"
+      ]
+    ],
+    "obtain": [
+      "Born in a [[villager-breeder]]."
+    ],
+    "uses": [
+      "Use it on a block to let out a baby villager of its biome type, as a spawn egg does.",
+      "Put it in a [[villager-nursery]] to grow it into a jobless [[villager-item|Villager]] item."
+    ],
+    "related": [
+      "villager-breeder",
+      "villager-nursery",
+      "villager-item"
+    ]
+  },
+  {
+    "id": "villager-item",
+    "name": "Villager",
+    "registry": [
+      "comedymonkeysaddons:villager"
+    ],
+    "summary": "A grown-up villager with no job yet, rolled up in a bedroll: let it out like a spawn egg, or make it a parent.",
+    "tags": [
+      "villagers",
+      "farming"
+    ],
+    "stage": "early",
+    "requires": [
+      "villager-nursery"
+    ],
+    "teach": {
+      "what": "A jobless adult villager as an item, wrapped to the chin in a bedroll in its biome's colours. Used on a block by a player, it lets the villager out there, like a spawn egg, ready to take a workstation.",
+      "why": "New villagers for a trading hall, a [[trade-bot|Trade Bot]] or a [[trade-master|Trade Master]], delivered by belt, train or package.",
+      "when": "From your first [[villager-nursery]].",
+      "interacts": "It can be a parent in a [[villager-breeder]], and comes back out as the same item. Once let out, only a [[capture-bottle]] picks the villager back up.",
+      "mistakes": [
+        "Trying to turn a villager back into this item. Once it's out, only a Capture Bottle catches it, as a bottled villager.",
+        "Giving it to a Deployer or Dispenser. Only a player can let one out."
+      ]
+    },
+    "specs": [
+      [
+        "Stacks",
+        "1"
+      ],
+      [
+        "Job",
+        "None, until it finds a workstation"
+      ]
+    ],
+    "obtain": [
+      "Grown from a [[baby-villager]] in a [[villager-nursery]]."
+    ],
+    "uses": [
+      "Use it on a block to let out a jobless adult villager.",
+      "Use it on a [[villager-breeder]] to make it a parent; it keeps its breeding wait when it comes back out."
+    ],
+    "related": [
+      "villager-nursery",
+      "villager-breeder",
+      "baby-villager",
+      "capture-bottle"
     ]
   },
   {

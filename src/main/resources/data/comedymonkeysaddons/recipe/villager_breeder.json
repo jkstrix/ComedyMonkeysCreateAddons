@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ABA",
+    "DCD",
+    "AHA"
+  ],
+  "key": {
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "B": {
+      "item": "minecraft:bell"
+    },
+    "D": {
+      "tag": "minecraft:beds"
+    },
+    "C": {
+      "item": "create:andesite_casing"
+    },
+    "H": {
+      "item": "minecraft:hay_block"
+    }
+  },
+  "result": {
+    "id": "comedymonkeysaddons:villager_breeder"
+  }
+}

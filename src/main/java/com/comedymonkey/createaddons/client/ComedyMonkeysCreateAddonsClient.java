@@ -230,6 +230,8 @@ public class ComedyMonkeysCreateAddonsClient {
 		event.register(ModMenus.ANIMAL_PEN.get(), AnimalPenScreen::new);
 		event.register(ModMenus.MONSTER_CAGE.get(), MonsterCageScreen::new);
 		event.register(ModMenus.FISH_TANK.get(), FishTankScreen::new);
+		event.register(ModMenus.VILLAGER_BREEDER.get(), VillagerBreederScreen::new);
+		event.register(ModMenus.VILLAGER_NURSERY.get(), VillagerNurseryScreen::new);
 		event.register(ModMenus.POINTED_DRIPSTONE_GENERATOR.get(), PointedDripstoneGeneratorScreen::new);
 	}
 
@@ -247,6 +249,8 @@ public class ComedyMonkeysCreateAddonsClient {
 		event.registerBlockEntityRenderer(ModBlockEntities.ANIMAL_PEN.get(), AnimalPenRenderer::new);
 		event.registerBlockEntityRenderer(ModBlockEntities.MONSTER_CAGE.get(), MonsterCageRenderer::new);
 		event.registerBlockEntityRenderer(ModBlockEntities.FISH_TANK.get(), FishTankRenderer::new);
+		event.registerBlockEntityRenderer(ModBlockEntities.VILLAGER_BREEDER.get(), VillagerBreederRenderer::new);
+		event.registerBlockEntityRenderer(ModBlockEntities.VILLAGER_NURSERY.get(), VillagerNurseryRenderer::new);
 		event.registerBlockEntityRenderer(ModBlockEntities.MAGMA_ENGINE.get(), MagmaEngineRenderer::new);
 		event.registerBlockEntityRenderer(ModBlockEntities.ELECTRIC_MOTOR.get(), ElectricRenderers.Motor::new);
 		event.registerBlockEntityRenderer(ModBlockEntities.CLOCKWORK_DYNAMO.get(), ElectricRenderers.Dynamo::new);
@@ -308,6 +312,8 @@ public class ComedyMonkeysCreateAddonsClient {
 		event.register(AnimalPenRenderer.MILK);
 		MonsterCageRenderer.registerModels(event);
 		FishTankRenderer.registerModels(event);
+		VillagerBreederRenderer.registerModels(event);
+		VillagerNurseryRenderer.registerModels(event);
 		event.register(MonsterJarRenderer.IRON);
 		event.register(MonsterJarRenderer.NETHERITE);
 		CuckooClockRenderer.registerModels(event);
@@ -418,6 +424,10 @@ public class ComedyMonkeysCreateAddonsClient {
 		// a Battery's item lights its tubes to its charge, in quarters
 		event.enqueueWork(() -> ItemProperties.register(ModItems.BATTERY.get(), ComedyMonkeysCreateAddons.asResource("charge"),
 			(stack, level, entity, seed) -> com.comedymonkey.createaddons.content.electric.BatteryItem.fill(stack)));
+		// Baby Villager and Villager items wear their type's look (0 Plains .. 0.6 Taiga)
+		for (var villager : java.util.List.of(ModItems.BABY_VILLAGER, ModItems.VILLAGER))
+			event.enqueueWork(() -> ItemProperties.register(villager.get(), ComedyMonkeysCreateAddons.asResource("villager_type"),
+				(stack, level, entity, seed) -> com.comedymonkey.createaddons.content.breeder.VillagerItem.lookIndex(stack) / 10f));
 		event.enqueueWork(() -> ItemProperties.register(ModItems.UPGRADED_BARREL.get(),
 			ComedyMonkeysCreateAddons.asResource("tier"),
 			(stack, level, entity, seed) -> UpgradedBarrelItem.tierOf(stack).ordinal() / 10f));

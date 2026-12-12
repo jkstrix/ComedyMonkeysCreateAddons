@@ -112,6 +112,10 @@ public class CMJeiPlugin implements IModPlugin {
 		info(registration, "floodlight", ModItems.LIGHTS.get(com.comedymonkey.createaddons.content.light.LightKind.FLOODLIGHT).get());
 		info(registration, "warning_beacon", ModItems.LIGHTS.get(com.comedymonkey.createaddons.content.light.LightKind.WARNING_BEACON).get());
 		info(registration, "festoon_lights", ModItems.FESTOON_LIGHTS.get());
+		// the Villager Breeder's babies come from no recipe, and are let out by hand
+		info(registration, "villager_breeder", ModItems.VILLAGER_BREEDER.get());
+		info(registration, "villager_nursery", ModItems.VILLAGER_NURSERY.get());
+		info(registration, "baby_villager", ModItems.BABY_VILLAGER.get(), ModItems.VILLAGER.get());
 		// the Clockwork Jetpack: its keys and flight aren't in any recipe
 		info(registration, "clockwork_jetpack", ModItems.CLOCKWORK_JETPACK.get(), ModItems.NETHERITE_CLOCKWORK_JETPACK.get());
 		info(registration, "jetpack_winding_station", ModItems.JETPACK_WINDING_STATION.get());

@@ -71,6 +71,14 @@ public final class ModItems {
 	/** Catches the Wither, for the Netherite cage only. Fireproof. */
 	public static final DeferredItem<com.comedymonkey.createaddons.content.cage.MonsterJarItem> NETHERITE_JAR = ITEMS.register("netherite_jar",
 		() -> new com.comedymonkey.createaddons.content.cage.MonsterJarItem(new Item.Properties().stacksTo(16).fireResistant(), true));
+	public static final DeferredItem<BlockItem> VILLAGER_BREEDER = ITEMS.registerSimpleBlockItem(ModBlocks.VILLAGER_BREEDER);
+	public static final DeferredItem<BlockItem> VILLAGER_NURSERY = ITEMS.registerSimpleBlockItem(ModBlocks.VILLAGER_NURSERY);
+	/** A newborn villager from a Villager Breeder, of its parents' type; a player lets it out. One a stack. */
+	public static final DeferredItem<com.comedymonkey.createaddons.content.breeder.VillagerItem> BABY_VILLAGER = ITEMS.register("baby_villager",
+		() -> new com.comedymonkey.createaddons.content.breeder.VillagerItem(new Item.Properties().stacksTo(1), true));
+	/** A jobless adult villager, of its type; a player lets it out, or it's a Villager Breeder's parent. One a stack. */
+	public static final DeferredItem<com.comedymonkey.createaddons.content.breeder.VillagerItem> VILLAGER = ITEMS.register("villager",
+		() -> new com.comedymonkey.createaddons.content.breeder.VillagerItem(new Item.Properties().stacksTo(1), false));
 	public static final DeferredItem<BlockItem> FISH_TANK = ITEMS.registerSimpleBlockItem(ModBlocks.FISH_TANK);
 	public static final DeferredItem<BlockItem> BRASS_FISH_TANK = ITEMS.registerSimpleBlockItem(ModBlocks.BRASS_FISH_TANK);
 	/** What the Fish Tanks' creatures eat; it breeds axolotls, and fish follow it. */

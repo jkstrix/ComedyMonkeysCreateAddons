@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Villager Nursery</title>
+<meta name="claude:search" content="A one-minute quick read of the Villager Nursery, a shaft-powered Minecraft Create machine that grows Baby Villager items into jobless adult Villager items at vanilla's twenty-minute pace. It shows the core loop as a drawn machine diagram and steps, key numbers, the six shared slots, does and doesn't rules, what-if answers and readiness bars, in a muted industrial palette. Also a game design spec summary or feature one-pager.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e6e6e1,#1a1a18);--sf:light-dark(#f2f2ee,#23231f);--fg:light-dark(#22231f,#e4e2da);--mu:light-dark(#5f6058,#a09e94);--ln:light-dark(#c9c8c0,#393832);
+--ac:light-dark(#8a6626,#c9a058);--acs:light-dark(#e9dcc0,#3a3222);--iron:light-dark(#4a4d50,#3a3c3e);--iron2:light-dark(#5d6164,#4b4e51);
+--robe:light-dark(#6b4a33,#8a6448);--ok:light-dark(#4c7a46,#84b07c);--warn:light-dark(#a3712a,#d4a35a);--wool:light-dark(#8f8a7e,#9e998c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 "IBM Plex Sans","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1000px;margin:0 auto;padding:28px 16px 56px;display:grid;gap:44px}
+h1,h2,h3{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:600;margin:0;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(2.4rem,7vw,3.4rem);font-weight:700}
+h2{font-size:1.75rem}
+h3{font-size:1.15rem}
+p{margin:0}
+section{display:grid;gap:16px}
+.sub{color:var(--mu);max-width:62ch}
+.band{height:10px;border-radius:2px;background:linear-gradient(90deg,var(--iron) 0 55%,var(--bg) 55% 57%,var(--ac) 57% 78%,var(--bg) 78% 80%,var(--wool) 80% 100%)}
+header{display:grid;gap:14px}
+.pitch{font-size:1.15rem;max-width:60ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:.85rem;font-weight:500;padding:6px 10px;border-radius:3px;border:1px solid var(--ln);background:var(--sf)}
+.chip.ok{border-color:var(--ok);color:var(--ok)}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.pic{background:var(--sf);border:1px solid var(--ln);border-radius:4px;padding:10px}
+.pic svg{display:block;width:100%;height:auto}
+.idiot{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.idiot li{padding:6px 0 6px 14px;border-left:3px solid var(--ac);font-weight:500}
+.loop{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;counter-reset:s}
+.loop li{counter-increment:s;display:grid;gap:6px;align-content:start;padding:14px;background:var(--sf);border:1px solid var(--ln);border-radius:3px}
+.loop li::before{content:counter(s);font:600 1.4rem/1 "Saira Condensed",sans-serif;color:var(--ac)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:4px;overflow:hidden}
+.nums div{background:var(--sf);padding:14px 16px;display:grid;gap:2px}
+.nums b{font:600 1.7rem/1.1 "Saira Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.nums span{color:var(--mu);font-size:.85rem}
+.slots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.slot{background:var(--sf);border:1px solid var(--ln);border-radius:3px;padding:10px;display:grid;gap:8px;align-content:start}
+.slot b{font:600 1rem/1.1 "Saira Condensed",sans-serif}
+.slot span{color:var(--mu);font-size:.82rem}
+.slot .t{height:8px;background:var(--ln);border-radius:2px;overflow:hidden}
+.slot .t i{display:block;height:100%;background:var(--ac)}
+.slot.adult{border-color:var(--ok)}
+.slot.adult b{color:var(--ok)}
+@media(max-width:600px){.slots{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:3px;padding:14px 16px;display:grid;gap:8px;align-content:start}
+.card ul{margin:0;padding-left:18px;display:grid;gap:5px}
+.card.do h3{color:var(--ok)}
+.card.dont h3{color:var(--warn)}
+.qa{display:grid;gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:4px;overflow:hidden}
+.qa div{background:var(--sf);padding:12px 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:4px 18px}
+@media(max-width:600px){.qa div{grid-template-columns:minmax(0,1fr)}}
+.qa b{font-weight:600}
+.qa span{color:var(--mu)}
+.score{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3em;gap:12px;align-items:center}
+.row .t{height:10px;background:var(--ln);border-radius:2px;overflow:hidden}
+.row .t i{display:block;height:100%;background:var(--ac)}
+.row small{grid-column:2/4;color:var(--mu);font-size:.85rem;margin-top:-6px}
+.row b{font-variant-numeric:tabular-nums;text-align:end}
+.row.all b,.row.all span{font-weight:700}
+footer{color:var(--mu);font-size:.88rem;border-top:1px solid var(--ln);padding-top:14px}
+code{font-size:.9em}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="band"></div>
+  <h1>Villager Nursery</h1>
+  <p class="pitch">The Villager Breeder's partner: <b>Baby Villager</b> items go in, and with a shaft turning they grow up at vanilla's pace, 20 minutes, all at once. Out come jobless adult <b>Villager</b> items, and hoppers take only the grown ones.</p>
+  <div class="chips">
+    <span class="chip ok">Design 95% ready</span>
+    <span class="chip">Mid game, beside the Breeder</span>
+    <span class="chip">One block · 256 SU</span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="pic" aria-label="The Nursery: Baby Villagers come in by chute from above, a shaft turns in the back, and grown Villagers leave through a hopper below">
+    <svg viewBox="0 0 520 310" role="img">
+      <rect x="0" y="270" width="520" height="40" fill="var(--bg)"/>
+      <!-- chute in from above -->
+      <rect x="244" y="0" width="52" height="56" fill="var(--iron2)"/>
+      <g transform="translate(257 12)"><rect width="26" height="30" rx="4" fill="var(--sf)" stroke="var(--ac)" stroke-width="2"/><rect x="6" y="5" width="14" height="12" rx="2" fill="#c49a7a"/><rect x="5" y="17" width="16" height="9" rx="2" fill="var(--wool)"/></g>
+      <text x="308" y="30" font-size="13" fill="var(--fg)">Baby Villagers in</text>
+      <text x="308" y="47" font-size="13" fill="var(--mu)">chute, hopper or hand</text>
+      <!-- shaft -->
+      <rect x="370" y="140" width="70" height="22" fill="var(--iron2)"/>
+      <rect x="370" y="140" width="70" height="7" fill="var(--ln)" opacity=".5"/>
+      <text x="405" y="182" text-anchor="middle" font-size="13" fill="var(--mu)">shaft · 256 SU</text>
+      <!-- box -->
+      <rect x="170" y="56" width="200" height="176" fill="var(--iron)" rx="3"/>
+      <rect x="170" y="56" width="200" height="12" fill="var(--iron2)"/>
+      <rect x="166" y="52" width="12" height="184" fill="var(--ac)" opacity=".55"/>
+      <rect x="362" y="52" width="12" height="184" fill="var(--ac)" opacity=".55"/>
+      <rect x="192" y="84" width="156" height="128" fill="var(--bg)" opacity=".18" rx="2"/>
+      <!-- six slots: four growing babies, two adults -->
+      <g id="six"></g>
+      <text x="270" y="226" text-anchor="middle" font-size="13" fill="var(--bg)">6 slots, all growing at once</text>
+      <!-- hopper out below -->
+      <path d="M236 236h68l-14 22h-40z" fill="var(--iron2)"/>
+      <rect x="258" y="258" width="24" height="14" fill="var(--iron2)"/>
+      <g transform="translate(330 248)"><rect width="26" height="34" rx="4" fill="var(--sf)" stroke="var(--ok)" stroke-width="2"/><rect x="6" y="4" width="14" height="13" rx="2" fill="#c49a7a"/><rect x="10" y="10" width="5" height="9" fill="#a67c5e"/><rect x="4" y="18" width="18" height="12" rx="2" fill="var(--robe)"/></g>
+      <text x="364" y="264" font-size="13" fill="var(--fg)">Villagers out</text>
+      <text x="364" y="281" font-size="13" fill="var(--mu)">adults only</text>
+    </svg>
+  </div>
+  <div>
+    <h2>If you read nothing else</h2>
+    <ul class="idiot" id="idiot"></ul>
+  </div>
+</section>
+
+<section>
+  <h2>How it runs</h2>
+  <ol class="loop">
+    <li>A Breeder's babies drop in by chute or hopper, or a player puts them in.</li>
+    <li>Turn a shaft in the back. 256 SU, any speed.</li>
+    <li>Every baby inside grows on its own clock, right through the night.</li>
+    <li>After 20 minutes each one is a jobless adult Villager, same biome look.</li>
+    <li>A hopper or chute takes the adults out, or a player does in the screen.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Six slots, shared</h2>
+  <p class="sub">Babies and adults use the same six slots. A baby becomes a Villager in its own slot, so adults left waiting take room from new babies. A hopper underneath only ever takes the grown ones.</p>
+  <div class="slots" id="slots"></div>
+</section>
+
+<section>
+  <h2>The numbers</h2>
+  <div class="nums">
+    <div><b>20 min</b><span>vanilla growing-up time, never faster</span></div>
+    <div><b>6</b><span>slots for babies and adults together</span></div>
+    <div><b>18</b><span>adults an hour at most, all six growing</span></div>
+    <div><b>256 SU</b><span>fixed while a baby grows; 0 otherwise</span></div>
+    <div><b>0</b><span>food: vanilla babies need none</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Rules</h2>
+  <div class="two">
+    <div class="card do"><h3>Does</h3><ul id="does"></ul></div>
+    <div class="card dont"><h3>Doesn't</h3><ul id="donts"></ul></div>
+  </div>
+</section>
+
+<section>
+  <h2>What if…?</h2>
+  <div class="qa" id="qa"></div>
+</section>
+
+<section>
+  <h2>Still to come</h2>
+  <div class="two">
+    <div class="card"><h3>Nothing left to decide</h3><p>Every question is answered (three rounds, 2026-12-12). Recipe: Lantern, Wool, Andesite Casing, a Bed and Andesite Alloy. Advancement: "All Grown Up".</p></div>
+    <div class="card"><h3>Next: the look</h3><p>An art brief and a ModelMaker preview: a farm-family box with the babies visible inside, drawn asleep at night. Then the code, alongside the Breeder.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>How ready is the design?</h2>
+  <div class="score" id="sc"></div>
+</section>
+
+<footer>Full spec: <code>design/specs/villager-nursery.md</code>. Partner of the Villager Breeder (<code>design/specs/villager-breeder.md</code>). Next: the art brief.</footer>
+</div>
+
+<script>
+{
+const list=(id,items)=>document.getElementById(id).innerHTML=items.map(t=>`<li>${t}</li>`).join('');
+list('idiot',["Babies in, grown Villagers out.","Twenty minutes, vanilla's time, never faster.","Shaft in the back, 256 SU, any speed.","All babies inside grow at once.","Six slots for babies and adults together.","Hoppers and chutes take only adults.","Right-click opens it like a chest.","A baby taken out early starts over.","Keeps growing at night, drawn asleep.","No growing while unloaded or moving."]);
+list('does',["Grow every baby inside at once, each on its own 20-minute clock","Keep growing through the night (they're drawn asleep)","Keep each baby's biome look in the adult","Take babies from chutes, hoppers, funnels, arms and hands","Let automation take out only grown Villagers","Open like a chest on right-click","Feed goggles, the comparator and Display Links"]);
+list('donts',["Grow faster: no faster shaft, no food, no enchantment, no config","Grow anything while stopped, overstressed, moving or unloaded","Take Villager items, Capture Bottles or anything but babies","Let a hopper pull a baby back out","Keep a half-grown baby's growth when it's taken out","Need food: vanilla babies don't eat to grow"]);
+
+const slots=[["Baby",0.8],["Baby",0.55],["Baby",0.3],["Baby",0.05],["Villager",1],["Villager",1]];
+document.getElementById('slots').innerHTML=slots.map(([k,v])=>k==="Villager"
+  ?`<div class="slot adult"><b>Villager</b><span>grown · a hopper can take it</span><div class="t"><i style="width:100%"></i></div></div>`
+  :`<div class="slot"><b>Baby</b><span>${Math.round(v*20)} of 20 min</span><div class="t"><i style="width:${v*100}%"></i></div></div>`).join('');
+
+const six=document.getElementById('six');
+six.innerHTML=slots.map(([k],i)=>{const x=200+(i%3)*50,y=94+Math.floor(i/3)*58,adult=k==="Villager";
+  return `<g transform="translate(${x} ${y})"><rect width="40" height="48" rx="3" fill="var(--sf)" stroke="${adult?'var(--ok)':'var(--ln)'}" stroke-width="2"/><rect x="11" y="${adult?6:12}" width="18" height="${adult?16:14}" rx="2" fill="#c49a7a"/><rect x="9" y="${adult?24:27}" width="22" height="${adult?18:12}" rx="2" fill="${adult?'var(--robe)':'var(--wool)'}"/></g>`}).join('');
+
+const qa=[
+["The shaft stops?","Growing pauses; each baby keeps how far it got."],
+["All six slots hold adults?","No new baby fits until some are taken out."],
+["I take a half-grown baby out?","It comes out a fresh newborn and starts over."],
+["I break it?","It drops itself, babies as fresh newborns, adults as Villagers."],
+["The chunk unloads?","Nothing grows, and there's no catch-up."],
+["It's on a contraption?","It rides along without growing; everything inside is kept."],
+["A hopper sits under a Nursery of babies?","It takes nothing until one has grown."],
+["I offer it a Villager or a Capture Bottle?","Refused, with a hint."],
+["Night falls?","They keep growing, drawn asleep. In the Nether and End the look follows the Overworld clock."],
+["Two players open it at once?","One shared inventory, like a chest."]
+];
+document.getElementById('qa').innerHTML=qa.map(([q,a])=>`<div><b>${q}</b><span>${a}</span></div>`).join('');
+
+const sc=[
+["Gameplay",100,"Every rule decided"],
+["World integration",100,"Night, dimensions, unloading and moving decided"],
+["Balance",95,"Matches vanilla; Nurseries per Breeder farm to confirm in play"],
+["Progression",95,"Placed beside the Breeder; Ponder and JEI wording to write"],
+["Automation",100,"In, out and refusals decided"],
+["Edge cases",95,"The night look depends on the art brief"],
+["Overall",95,"The lowest area sets it"]
+];
+document.getElementById('sc').innerHTML=sc.map(([n,v,r],i)=>`<div class="row${i===sc.length-1?' all':''}"><span>${n}</span><div class="t"><i style="width:${v}%"></i></div><b>${v}%</b><small>${r}</small></div>`).join('');
+}
+</script>
+</body>
+</html>

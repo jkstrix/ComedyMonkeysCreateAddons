@@ -259,6 +259,20 @@
         ]
       },
       {
+        "id": "villagers",
+        "title": "Villagers",
+        "body": [
+          "Catch two grown-up villagers with [[capture-bottle|Capture Bottles]] (any job will do) and use them on a [[villager-breeder]]. Feed it bread or vegetables and turn the shaft: after vanilla's 5-minute breeding wait the two court for a moment and a swaddled [[baby-villager]] turns up in the basket. They sleep at night, so expect about two a day.",
+          {
+            "list": [
+              "A **chute** under the Breeder carries the babies to a [[villager-nursery]], whose six cradles grow them into jobless [[villager-item|Villager]] items in 20 minutes.",
+              "A **hopper** under the Nursery takes only the grown ones: off to your trading hall, a [[trade-bot|Trade Bot]] or more Breeders.",
+              "Use a Villager item on a block to let it out, like a spawn egg. Once it's out, only a Capture Bottle picks it back up."
+            ]
+          }
+        ]
+      },
+      {
         "id": "cages",
         "title": "Monster Cages",
         "body": [

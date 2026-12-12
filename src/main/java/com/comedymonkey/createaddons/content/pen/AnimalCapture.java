@@ -22,6 +22,8 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
  * to get it as a Bottled Animal. Done in the interact event so it comes before the animal's own use (a horse would
  * otherwise be mounted). Someone else's tamed animal (pets, and horses, donkeys, llamas and camels) can't be taken,
  * nor one that is being ridden, and the entity type tag {@code comedymonkeysaddons:pen_blacklist} rules out any others.
+ * Villagers too, adults and babies, kept whole (job, trades, level, name), for the Villager Breeder; never wandering
+ * traders or zombie villagers, which aren't villagers to the game (villager breeder spec D12, D20).
  */
 public final class AnimalCapture {
 	public static final TagKey<EntityType<?>> BLACKLIST =
@@ -34,6 +36,8 @@ public final class AnimalCapture {
 		if (target != null && !(target instanceof Animal) && target.isAlive() && !target.isVehicle()
 			&& com.comedymonkey.createaddons.content.tank.TankRules.isTankCreature(target))
 			return true;
+		if (target instanceof net.minecraft.world.entity.npc.Villager villager)
+			return villager.isAlive() && !villager.isVehicle() && !villager.isTrading() && !villager.getType().is(BLACKLIST);
 		if (!(target instanceof Animal animal) || !animal.isAlive() || animal.getType().is(BLACKLIST) || animal.isVehicle())
 			return false;
 		// Horses and the like aren't TamableAnimals, but they have owners too
@@ -59,6 +63,17 @@ public final class AnimalCapture {
 
 	/** Takes the animal out of the world into a bottle (by hand or a Dispenser). */
 	public static ItemStack bottle(net.minecraft.world.level.Level level, net.minecraft.world.entity.Entity animal) {
+		// A villager gets out of bed and gives up its bed, job site and meeting point first, as dying would: a
+		// discarded entity keeps them claimed for good
+		if (animal instanceof net.minecraft.world.entity.npc.Villager villager) {
+			if (villager.isSleeping())
+				villager.stopSleeping();
+			for (var memory : java.util.List.of(net.minecraft.world.entity.ai.memory.MemoryModuleType.HOME,
+				net.minecraft.world.entity.ai.memory.MemoryModuleType.JOB_SITE,
+				net.minecraft.world.entity.ai.memory.MemoryModuleType.POTENTIAL_JOB_SITE,
+				net.minecraft.world.entity.ai.memory.MemoryModuleType.MEETING_POINT))
+				villager.releasePoi(memory);
+		}
 		ItemStack bottle = BottledAnimalItem.of(animal);
 		// A removed animal never ticks its lead again, so it would just vanish
 		if (animal instanceof net.minecraft.world.entity.Leashable leashable && leashable.isLeashed())

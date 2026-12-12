@@ -1,5 +1,94 @@
 [
   {
+    "version": "2.9.0",
+    "from": "2.8.1",
+    "date": "2026-12-12",
+    "title": "Villagers on tap",
+    "summary": "Two new farm blocks for villagers: the [[villager-breeder]] has Baby Villager items from two captured parents, and the [[villager-nursery]] grows them up into jobless Villagers, all at vanilla pace and all as items.",
+    "highlights": [
+      "villager-breeder",
+      "villager-nursery",
+      "baby-villager",
+      "villager-item"
+    ],
+    "sections": [
+      {
+        "title": "Villager Breeder",
+        "icon": "star",
+        "body": [
+          "A tiny villager cottage in a Create box. Put two grown-up villagers in, feed it bread or vegetables and turn a shaft: once vanilla's breeding wait is over, the two court under little hearts and a swaddled Baby Villager turns up in the basket.",
+          {
+            "list": [
+              "**Vanilla's pace:** 5 minutes after each baby, 24 food points a baby (Bread 4, Carrot, Potato or Beetroot 1). Nothing speeds it up.",
+              "**They sleep at night**, in a bunk bed under a little lantern, and babies are only born by day: about two a Minecraft day.",
+              "**256 SU at any speed**, asleep too. Hoppers, chutes and funnels put parents and food in and take babies out.",
+              "**Parents come back unchanged**, trades and all, and each keeps its own breeding wait.",
+              "Its advancement is \"Baby Boom\"."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Villager Nursery",
+        "icon": "star",
+        "body": [
+          "Six walnut cradles that rock while there's a baby in them. Put Baby Villagers in and turn a shaft: every baby grows up in vanilla's 20 minutes, all at once, day and night, into a jobless Villager item in its cradle.",
+          {
+            "list": [
+              "**Six cradles in all**, for babies and grown Villagers together.",
+              "**Hoppers and chutes take out only the grown ones**, so a chute from a Breeder and a hopper underneath make villagers from bread, hands-free.",
+              "**256 SU at any speed** while a baby grows. A baby taken out early starts over.",
+              "It shares a Ponder entry with the Breeder. Its advancement is \"All Grown Up\"."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Villagers as items",
+        "icon": "check",
+        "body": [
+          {
+            "list": [
+              "**Baby Villager** and **Villager** (jobless adult) items, each in its biome's colours. A player lets one out by using it on a block, like a spawn egg; Deployers and Dispensers can't. They never grow up while they're items.",
+              "**The [[capture-bottle]] catches villagers**, keeping them whole (job, trades, level, name). It frees the villager's bed and workstation, and won't take one in the middle of a trade.",
+              "Animal Pens refuse villagers, with a hint to use a Villager Breeder."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": "2.8.1",
+    "from": "2.8.0",
+    "date": "2026-11-30",
+    "title": "Glows for shader renderers",
+    "summary": "Glowing parts tell shader renderers they glow, and the mod's screens show up in Dailies recordings.",
+    "highlights": [],
+    "sections": [
+      {
+        "title": "Glowing parts",
+        "icon": "bolt",
+        "body": [
+          {
+            "list": [
+              "**Glowing parts declare their light**, so renderers with their own lighting light them properly: even glows in the model, and lava and other partial glows in LabPBR maps, only while the block is lit.",
+              "**[[electric-lights|Electric Lights]] glow by their brightness step**, and the High-Bay Lamp's reflector glows only while it's on.",
+              "The stone generators' lava pool is part of the block now, and the [[fluid-wellspring]] draws glowing fluids full-bright."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Dailies recordings",
+        "icon": "check",
+        "body": [
+          "With Dailies installed, the mod's windows, screens and overlays go into its recordings and play back in first person: the machines' windows, the motors' and Dynamo's settings, the jetpack's wind gauge and what villagers show through the goggles."
+        ]
+      }
+    ]
+  },
+  {
     "version": "2.8.0",
     "from": "2.7.1",
     "date": "2026-11-10",

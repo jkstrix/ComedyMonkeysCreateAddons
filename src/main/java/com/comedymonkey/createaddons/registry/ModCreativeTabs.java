@@ -54,6 +54,13 @@ public final class ModCreativeTabs {
 				output.accept(ModItems.ANIMAL_PEN.get());
 				output.accept(ModItems.BRASS_ANIMAL_PEN.get());
 				output.accept(ModItems.CAPTURE_BOTTLE.get());
+				output.accept(ModItems.VILLAGER_BREEDER.get());
+				output.accept(ModItems.VILLAGER_NURSERY.get());
+				// a baby and an adult of each type with its own look
+				for (var item : java.util.List.of(ModItems.BABY_VILLAGER, ModItems.VILLAGER))
+					for (String type : com.comedymonkey.createaddons.content.breeder.VillagerItem.TYPES)
+						output.accept(com.comedymonkey.createaddons.content.breeder.VillagerItem.of(item.get(),
+							net.minecraft.core.registries.BuiltInRegistries.VILLAGER_TYPE.get(net.minecraft.resources.ResourceLocation.withDefaultNamespace(type))));
 				output.accept(ModItems.MONSTER_CAGE.get());
 				output.accept(ModItems.BRASS_MONSTER_CAGE.get());
 				output.accept(ModItems.FLOODED_MONSTER_CAGE.get());

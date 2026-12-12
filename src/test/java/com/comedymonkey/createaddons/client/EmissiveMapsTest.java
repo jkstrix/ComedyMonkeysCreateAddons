@@ -27,9 +27,12 @@ import com.comedymonkey.createaddons.testutil.ModResourceFiles;
 import com.google.gson.JsonObject;
 
 /**
- * The LabPBR emissive maps ({@code NAME_s.png} beside a block texture, design/emissive): each is a valid map of its
- * texture, a face with one declares no light of its own (bar the lights' lenses, which need it to draw full-bright), and
- * nothing shown while a block is switched off has one. The lights' lenses glow by their brightness step.
+ * The LabPBR specular maps ({@code NAME_s.png} beside a block texture). Two kinds: glow-only maps made by
+ * design/emissive (RGB (0,10,0), alpha the glow), and full material maps exported from ModelMaker with a normal map
+ * ({@code NAME_n.png}) beside them, whose RGB carries smoothness, F0 or metal and porosity and which may glow nowhere
+ * (the user, 2026-12-12: "keep the pbr"). Either way the alpha is LabPBR emission. A face whose texture glows declares no
+ * light of its own (bar the lights' lenses, which need it to draw full-bright), and nothing shown while a block is
+ * switched off glows. The lights' lenses glow by their brightness step.
  */
 class EmissiveMapsTest {
 	private static final String NS = ComedyMonkeysCreateAddons.MOD_ID;
@@ -56,11 +59,29 @@ class EmissiveMapsTest {
 		}
 	}
 
-	/** Every texture with a map, as a model names it ("comedymonkeysaddons:block/light/glow_white"). */
+	/** A full material map: one with a normal map beside it (as ModelMaker exports them). */
+	private static boolean isMaterialMap(Path map) {
+		String name = map.getFileName().toString();
+		return Files.exists(map.resolveSibling(name.substring(0, name.length() - "_s.png".length()) + "_n.png"));
+	}
+
+	/** Whether a map gives off light anywhere (alpha below 255). */
+	private static boolean glows(Path map) {
+		BufferedImage m = image(map);
+		for (int y = 0; y < m.getHeight(); y++)
+			for (int x = 0; x < m.getWidth(); x++)
+				if (m.getRGB(x, y) >>> 24 < 255)
+					return true;
+		return false;
+	}
+
+	/** Every texture whose map glows, as a model names it ("comedymonkeysaddons:block/light/glow_white"). */
 	private static Set<String> mapped() {
 		Path textures = dir("assets", NS, "textures", "block");
 		Set<String> out = new HashSet<>();
 		for (Path map : files(textures, "_s.png")) {
+			if (!glows(map))
+				continue;
 			String rel = textures.relativize(map).toString().replace('\\', '/');
 			out.add(NS + ":block/" + rel.substring(0, rel.length() - "_s.png".length()));
 		}
@@ -82,16 +103,19 @@ class EmissiveMapsTest {
 			assertEquals(frame, m.getWidth(), name);
 			assertEquals(Files.exists(texture.resolveSibling(texture.getFileName() + ".mcmeta")) ? frame : t.getHeight(), m.getHeight(), name);
 			assertTrue(m.getColorModel().hasAlpha(), name + " has no alpha");
+			boolean material = isMaterialMap(map);
 			int glowing = 0;
 			for (int y = 0; y < m.getHeight(); y++)
 				for (int x = 0; x < m.getWidth(); x++) {
 					int argb = m.getRGB(x, y), a = argb >>> 24;
-					assertEquals(0x000A00, argb & 0xFFFFFF, name + " RGB at " + x + "," + y);
+					if (!material)
+						assertEquals(0x000A00, argb & 0xFFFFFF, name + " RGB at " + x + "," + y);
 					assertTrue(a == 255 || (a >= 120 && a <= 254), name + " alpha " + a + " at " + x + "," + y);
 					if (a < 255)
 						glowing++;
 				}
-			assertTrue(glowing > 0, name + " glows nowhere");
+			// a glow-only map that glows nowhere is a mistake; a material map needn't glow
+			assertTrue(material || glowing > 0, name + " glows nowhere");
 		}
 	}
 

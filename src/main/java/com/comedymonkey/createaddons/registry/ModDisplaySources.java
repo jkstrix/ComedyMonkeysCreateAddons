@@ -70,6 +70,11 @@ public final class ModDisplaySources {
 				ModBlocks.BRASS_FISH_TANK))
 			DisplaySource.BY_BLOCK.add(wet.get(), FARM_WATER.get());
 		DisplaySource.BY_BLOCK.add(ModBlocks.NETHERITE_MONSTER_CAGE.get(), CAGE_CONTAINMENT.get());
+		// the Villager Breeder: babies waiting, and what it's doing (spec D33)
+		DisplaySource.BY_BLOCK.add(ModBlocks.VILLAGER_BREEDER.get(), FARM_COUNT.get());
+		DisplaySource.BY_BLOCK.add(ModBlocks.VILLAGER_BREEDER.get(), FARM_STATUS.get());
+		DisplaySource.BY_BLOCK.add(ModBlocks.VILLAGER_NURSERY.get(), FARM_COUNT.get());
+		DisplaySource.BY_BLOCK.add(ModBlocks.VILLAGER_NURSERY.get(), FARM_STATUS.get());
 		// a line with a Meter on it
 		for (var line : java.util.List.of(ModBlocks.COPPER_FLUID_LINE, ModBlocks.BRASS_FLUID_LINE, ModBlocks.COPPER_POWER_LINE, ModBlocks.BRASS_POWER_LINE)) {
 			DisplaySource.BY_BLOCK.add(line.get(), LINE_METER_FLOW.get());

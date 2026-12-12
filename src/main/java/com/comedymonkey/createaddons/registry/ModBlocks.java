@@ -173,6 +173,13 @@ public final class ModBlocks {
 	public static final DeferredBlock<AnimalPenBlock> BRASS_ANIMAL_PEN = BLOCKS.register("brass_animal_pen",
 		() -> new AnimalPenBlock(BlockBehaviour.Properties.ofFullCopy(BRASS_COBBLE_GENERATOR.get()).lightLevel(state -> 0), true));
 
+	/** Two parent villagers who make Baby Villager items from food, at a fixed stress (design/specs/villager-breeder.md). */
+	public static final DeferredBlock<com.comedymonkey.createaddons.content.breeder.VillagerBreederBlock> VILLAGER_BREEDER = BLOCKS.register("villager_breeder",
+		() -> new com.comedymonkey.createaddons.content.breeder.VillagerBreederBlock(BlockBehaviour.Properties.ofFullCopy(AUTO_HARVESTER.get())));
+	/** Grows Baby Villager items into Villager items in six rocking cradles (design/specs/villager-nursery.md). */
+	public static final DeferredBlock<com.comedymonkey.createaddons.content.breeder.VillagerNurseryBlock> VILLAGER_NURSERY = BLOCKS.register("villager_nursery",
+		() -> new com.comedymonkey.createaddons.content.breeder.VillagerNurseryBlock(BlockBehaviour.Properties.ofFullCopy(AUTO_HARVESTER.get())));
+
 	/** Keeps one jarred monster and brings in more of it, each eating Monster Chow. */
 	public static final DeferredBlock<MonsterCageBlock> MONSTER_CAGE = BLOCKS.register("monster_cage",
 		() -> new MonsterCageBlock(BlockBehaviour.Properties.ofFullCopy(AUTO_HARVESTER.get()), CageTier.ANDESITE, false));

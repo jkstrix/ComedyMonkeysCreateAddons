@@ -1846,6 +1846,206 @@
     ]
   },
   {
+    "id": "villager-breeder",
+    "name": "Villager Breeder",
+    "registry": [
+      "comedymonkeysaddons:villager_breeder"
+    ],
+    "summary": "Two captured villagers in a little cottage who have Baby Villager items, at vanilla pace, on bread and vegetables.",
+    "tags": [
+      "farming",
+      "villagers"
+    ],
+    "stage": "early",
+    "requires": [
+      "capture-bottle"
+    ],
+    "teach": {
+      "what": "A tiny villager cottage in a Create box. Put two grown-up villagers in (in [[capture-bottle|Capture Bottles]], or as [[villager-item|Villager]] items), feed it bread or vegetables and turn a shaft: once vanilla's breeding wait is over, the two court under little hearts and a swaddled [[baby-villager]] turns up in the basket at the front.",
+      "why": "A steady supply of new villagers for trading halls, the [[trade-bot|Trade Bot]] and the [[trade-master|Trade Master]], without a door-and-bed breeder full of loose villagers. Babies come out as items, so belts, funnels, packages and trains move them.",
+      "when": "Early to mid game: Andesite Casing, andesite alloy, a Bell, two Beds and a Hay Bale. Pair it with a [[villager-nursery]] to grow the babies up.",
+      "interacts": "Hoppers, chutes, funnels and arms put parents and food in and take babies out on every side but the back. A [[villager-nursery]] grows its babies into jobless Villagers, which can be parents here too.",
+      "mistakes": [
+        "Expecting it to breed at night. The parents sleep from dusk to dawn, as vanilla villagers do, and a baby that's ready waits for the morning.",
+        "Looking for a way to speed it up. There's none: no enchantment, no faster shaft, no setting. More babies means more Breeders.",
+        "Putting in a baby. Babies, Baby Villager items, wandering traders and zombie villagers can't be parents.",
+        "Trying to let babies out with a Deployer or Dispenser. Only a player can; machines just move the items."
+      ]
+    },
+    "stats": [
+      {
+        "label": "Stress",
+        "value": "256",
+        "unit": "SU at any speed",
+        "gauge": 0.0625
+      },
+      {
+        "label": "Babies",
+        "value": "2",
+        "unit": "a Minecraft day"
+      }
+    ],
+    "specs": [
+      [
+        "Breeding wait",
+        "5 minutes after each baby, as in vanilla"
+      ],
+      [
+        "Food",
+        "24 points a baby: Bread 4, Carrot, Potato or Beetroot 1"
+      ],
+      [
+        "Courting",
+        "About 14 seconds, under hearts"
+      ],
+      [
+        "Asleep",
+        "Dusk to dawn, by the Overworld's clock"
+      ],
+      [
+        "Slots",
+        "2 parents, 2 food, 6 babies"
+      ],
+      [
+        "Baby's look",
+        "Either parent's biome type, 50/50"
+      ]
+    ],
+    "power": {
+      "kind": "rotation",
+      "stress": "256 SU at any speed, asleep too; none without both parents, food for a baby and room",
+      "speed": "Any; it only needs to turn"
+    },
+    "inputs": [
+      "Two grown-up villagers, any job (nitwits too), in [[capture-bottle|Capture Bottles]] or as [[villager-item|Villager]] items.",
+      "Bread, Carrots, Potatoes or Beetroots: 24 food points a baby.",
+      "A shaft turning in the back."
+    ],
+    "outputs": [
+      "One [[baby-villager]] item per birth, with no job and the look of one parent's biome. Six wait in the basket."
+    ],
+    "throughput": [
+      "After each baby both parents wait vanilla's 5 minutes; the wait counts down day and night, turning or not.",
+      "Babies are only born by day, so about 2 a Minecraft day (6 an hour on average) from each Breeder."
+    ],
+    "rules": [
+      "The parents come back out exactly as they went in: job, trades, level and name. Each keeps its own breeding wait, so swapping parents never skips it.",
+      "Right-click opens it like a chest; using a bottled villager, a Villager item or food on it puts it straight in.",
+      "A Baby Villager never grows up as an item, in the Breeder or any chest. A player lets it out by using it on a block, or a [[villager-nursery]] raises it.",
+      "Goggles show the parents, the wait and the food; a comparator reads how full the basket is; Display Links show the babies and the status.",
+      "No enchantment goes on it."
+    ],
+    "tips": [
+      "Feed it Bread: six loaves make a baby.",
+      "A chute under the basket and a [[villager-nursery]] under that make villagers from bread, hands-free."
+    ],
+    "facts": [
+      "Its first baby earns Baby Boom: \"Nobody needed a door\".",
+      "At night the parents climb into a bunk bed under a little lantern."
+    ],
+    "related": [
+      "villager-nursery",
+      "baby-villager",
+      "villager-item",
+      "capture-bottle",
+      "animal-pen",
+      "trade-bot"
+    ]
+  },
+  {
+    "id": "villager-nursery",
+    "name": "Villager Nursery",
+    "registry": [
+      "comedymonkeysaddons:villager_nursery"
+    ],
+    "summary": "Six rocking cradles where Baby Villager items grow up into jobless Villagers, at vanilla pace.",
+    "tags": [
+      "farming",
+      "villagers"
+    ],
+    "stage": "early",
+    "requires": [
+      "villager-breeder"
+    ],
+    "teach": {
+      "what": "The [[villager-breeder]]'s partner. Put [[baby-villager|Baby Villagers]] in its six cradles and turn a shaft: every baby grows up in vanilla's 20 minutes, all at once, and becomes a jobless [[villager-item|Villager]] item in its cradle.",
+      "why": "Grown villagers without letting a single baby loose, catching it again and waiting in a field. The whole chain from Breeder to trading hall stays as items.",
+      "when": "Alongside your first Villager Breeder: Andesite Casing, andesite alloy, a Lantern, two Wool and a Bed.",
+      "interacts": "A chute from a [[villager-breeder]] feeds it babies; a hopper or chute underneath takes only the grown Villagers, for a trading hall, a [[trade-bot|Trade Bot]] or more Breeders.",
+      "mistakes": [
+        "Leaving grown Villagers in it. Babies and grown ones share the six cradles, so a Nursery full of grown Villagers takes no more babies.",
+        "Taking a baby out to check on it. A baby taken out before it has grown starts over.",
+        "Expecting a faster shaft to help. It grows at vanilla's pace at any speed, and stops while the shaft does."
+      ]
+    },
+    "stats": [
+      {
+        "label": "Stress",
+        "value": "256",
+        "unit": "SU at any speed",
+        "gauge": 0.0625
+      },
+      {
+        "label": "Up to",
+        "value": "18",
+        "unit": "Villagers an hour"
+      }
+    ],
+    "specs": [
+      [
+        "Growing up",
+        "20 minutes, as in vanilla"
+      ],
+      [
+        "Cradles",
+        "6, for babies and grown Villagers together"
+      ],
+      [
+        "Grows",
+        "Every baby at once, day and night"
+      ],
+      [
+        "Feed",
+        "Nothing: vanilla babies don't eat to grow"
+      ]
+    ],
+    "power": {
+      "kind": "rotation",
+      "stress": "256 SU at any speed while a baby grows; none when empty or holding only grown Villagers",
+      "speed": "Any; it only needs to turn"
+    },
+    "inputs": [
+      "[[baby-villager|Baby Villagers]], by hand or from hoppers, chutes, funnels and arms, on every side but the back.",
+      "A shaft turning in the back."
+    ],
+    "outputs": [
+      "Jobless [[villager-item|Villager]] items, one per baby, with the baby's biome look. Hoppers and chutes take only these."
+    ],
+    "throughput": [
+      "Each baby grows on its own clock, 20 minutes from when it went in: six in at once come out together.",
+      "Nothing grows while it's unloaded or riding a contraption, and there's no catch-up."
+    ],
+    "rules": [
+      "Only Baby Villagers go in: grown Villagers and Capture Bottles are refused, with a hint.",
+      "Right-click opens it like a chest, each baby with a bar for its growth and its time left.",
+      "A cradle rocks only while it holds a baby; a grown Villager shows as a packed bedroll in its cradle.",
+      "It makes no sound at all.",
+      "Goggles show what's growing; a comparator reads how many are grown; Display Links show the count and the status."
+    ],
+    "tips": [
+      "One Nursery keeps up with several Breeders: they make about 6 babies an hour each, it raises up to 18."
+    ],
+    "facts": [
+      "Its first grown Villager earns All Grown Up: \"They grow up so fast\"."
+    ],
+    "related": [
+      "villager-breeder",
+      "baby-villager",
+      "villager-item",
+      "capture-bottle"
+    ]
+  },
+  {
     "id": "monster-cage",
     "name": "Monster Cage",
     "registry": [

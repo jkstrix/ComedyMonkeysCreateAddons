@@ -126,6 +126,11 @@ public class CMPonderPlugin implements PonderPlugin {
 			.addStoryBoard("auto_harvester", FarmScenes::harvester);
 		helper.forComponents(ModBlocks.ANIMAL_PEN.getId(), ModBlocks.BRASS_ANIMAL_PEN.getId(), ModItems.CAPTURE_BOTTLE.getId())
 			.addStoryBoard("animal_pen", FarmScenes::animalPen);
+		// the Villager Breeder and Nursery share one entry (user, 2026-12-12): breeding, then raising
+		helper.forComponents(ModBlocks.VILLAGER_BREEDER.getId(), ModBlocks.VILLAGER_NURSERY.getId(), ModItems.BABY_VILLAGER.getId(),
+				ModItems.VILLAGER.getId())
+			.addStoryBoard("villager_breeder", FarmScenes::villagerBreeder)
+			.addStoryBoard("villager_nursery", FarmScenes::villagerNursery);
 		// the Monster Cages: the dry ones and the jar, the Flooded ones, the Netherite one; then the Fish Tanks
 		helper.forComponents(ModBlocks.MONSTER_CAGE.getId(), ModBlocks.BRASS_MONSTER_CAGE.getId(), ModItems.IRON_JAR.getId(),
 				ModItems.MONSTER_CHOW.getId())
@@ -179,6 +184,8 @@ public class CMPonderPlugin implements PonderPlugin {
 			.add(ModBlocks.AUTO_HARVESTER.getId())
 			.add(ModBlocks.ANIMAL_PEN.getId())
 			.add(ModBlocks.BRASS_ANIMAL_PEN.getId())
+			.add(ModBlocks.VILLAGER_BREEDER.getId())
+			.add(ModBlocks.VILLAGER_NURSERY.getId())
 			.add(ModBlocks.MONSTER_CAGE.getId())
 			.add(ModBlocks.BRASS_MONSTER_CAGE.getId())
 			.add(ModBlocks.FLOODED_MONSTER_CAGE.getId())

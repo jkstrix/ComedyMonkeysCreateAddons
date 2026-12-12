@@ -1,0 +1,41 @@
+{
+  "parent": "comedymonkeysaddons:item/villager_plains",
+  "overrides": [
+    {
+      "predicate": {
+        "comedymonkeysaddons:villager_type": 0.1
+      },
+      "model": "comedymonkeysaddons:item/villager_desert"
+    },
+    {
+      "predicate": {
+        "comedymonkeysaddons:villager_type": 0.2
+      },
+      "model": "comedymonkeysaddons:item/villager_jungle"
+    },
+    {
+      "predicate": {
+        "comedymonkeysaddons:villager_type": 0.3
+      },
+      "model": "comedymonkeysaddons:item/villager_savanna"
+    },
+    {
+      "predicate": {
+        "comedymonkeysaddons:villager_type": 0.4
+      },
+      "model": "comedymonkeysaddons:item/villager_snow"
+    },
+    {
+      "predicate": {
+        "comedymonkeysaddons:villager_type": 0.5
+      },
+      "model": "comedymonkeysaddons:item/villager_swamp"
+    },
+    {
+      "predicate": {
+        "comedymonkeysaddons:villager_type": 0.6
+      },
+      "model": "comedymonkeysaddons:item/villager_taiga"
+    }
+  ]
+}

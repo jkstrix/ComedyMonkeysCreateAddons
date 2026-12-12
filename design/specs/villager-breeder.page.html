@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Villager Breeder</title>
+<meta name="claude:search" content="A one-minute quick read of the Villager Breeder, a shaft-powered Minecraft Create machine that breeds Baby Villager items from two captured parents. It shows the core loop as a drawn machine diagram and steps, key numbers, a day-and-night timeline of births, does and doesn't rules, what-if answers and readiness bars, in a muted industrial palette. Also a game design spec summary or feature one-pager.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e6e6e1,#1a1a18);--sf:light-dark(#f2f2ee,#23231f);--fg:light-dark(#22231f,#e4e2da);--mu:light-dark(#5f6058,#a09e94);--ln:light-dark(#c9c8c0,#393832);
+--ac:light-dark(#8a6626,#c9a058);--acs:light-dark(#e9dcc0,#3a3222);--iron:light-dark(#4a4d50,#3a3c3e);--iron2:light-dark(#5d6164,#4b4e51);
+--robe:light-dark(#6b4a33,#8a6448);--ok:light-dark(#4c7a46,#84b07c);--warn:light-dark(#a3712a,#d4a35a);--food:light-dark(#9b7a3a,#c8a35c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 "IBM Plex Sans","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1000px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-right,0px)) 56px max(16px,env(safe-area-inset-left,0px));display:grid;gap:44px}
+h1,h2,h3{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:600;margin:0;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(2.4rem,7vw,3.4rem);font-weight:700}
+h2{font-size:1.75rem}
+h3{font-size:1.15rem}
+p{margin:0}
+section{display:grid;gap:16px}
+.sub{color:var(--mu);max-width:62ch}
+.band{height:10px;border-radius:2px;background:linear-gradient(90deg,var(--iron) 0 55%,var(--bg) 55% 57%,var(--ac) 57% 78%,var(--bg) 78% 80%,var(--robe) 80% 100%)}
+header{display:grid;gap:14px}
+.pitch{font-size:1.15rem;max-width:60ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:.85rem;font-weight:500;padding:6px 10px;border-radius:3px;border:1px solid var(--ln);background:var(--sf)}
+.chip.ok{border-color:var(--ok);color:var(--ok)}
+.chip.warn{border-color:var(--warn);color:var(--warn)}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.pic{background:var(--sf);border:1px solid var(--ln);border-radius:4px;padding:10px}
+.pic svg{display:block;width:100%;height:auto}
+.idiot{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.idiot li{padding:6px 0 6px 14px;border-left:3px solid var(--ac);font-weight:500}
+.loop{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;counter-reset:s}
+.loop li{counter-increment:s;display:grid;gap:6px;align-content:start;padding:14px;background:var(--sf);border:1px solid var(--ln);border-radius:3px}
+.loop li::before{content:counter(s);font:600 1.4rem/1 "Saira Condensed",sans-serif;color:var(--ac)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:4px;overflow:hidden}
+.nums div{background:var(--sf);padding:14px 16px;display:grid;gap:2px}
+.nums b{font:600 1.7rem/1.1 "Saira Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.nums span{color:var(--mu);font-size:.85rem}
+.day{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ln);border-radius:4px;overflow:hidden}
+.day>div{position:relative;padding:12px 14px 44px;font-weight:600}
+.day .sun{background:var(--acs)}
+.day .moon{background:var(--iron);color:#e4e2da}
+.day i{position:absolute;bottom:10px;margin-left:14px;font-style:normal;font-weight:500;font-size:.85rem;padding-left:10px;border-left:3px solid var(--ac)}
+.day .moon i{border-color:#e4e2da}
+.calc{background:var(--sf);border:1px solid var(--ln);border-radius:4px;display:grid}
+.calc .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--ln)}
+.calc button{font:600 1rem "Saira Condensed",sans-serif;min-height:44px;min-width:64px;padding:0 14px;border:1px solid var(--ln);border-radius:3px;background:var(--bg);color:var(--fg);cursor:pointer}
+.calc button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--sf)}
+.calc button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.calc .nums{border:0;border-radius:0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:3px;padding:14px 16px;display:grid;gap:8px;align-content:start}
+.card ul{margin:0;padding-left:18px;display:grid;gap:5px}
+.card.do h3{color:var(--ok)}
+.card.dont h3{color:var(--warn)}
+.qa{display:grid;gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:4px;overflow:hidden}
+.qa div{background:var(--sf);padding:12px 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:4px 18px}
+@media(max-width:600px){.qa div{grid-template-columns:minmax(0,1fr)}}
+.qa b{font-weight:600}
+.qa span{color:var(--mu)}
+.open{border-left:4px solid var(--warn)}
+.score{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3em;gap:12px;align-items:center}
+.row .t{height:10px;background:var(--ln);border-radius:2px;overflow:hidden}
+.row .t i{display:block;height:100%;background:var(--ac)}
+.row small{grid-column:2/4;color:var(--mu);font-size:.85rem;margin-top:-6px}
+.row b{font-variant-numeric:tabular-nums;text-align:end}
+.row.all b,.row.all span{font-weight:700}
+footer{color:var(--mu);font-size:.88rem;border-top:1px solid var(--ln);padding-top:14px}
+code{font-size:.9em}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="band"></div>
+  <h1>Villager Breeder</h1>
+  <p class="pitch">A shaft-powered Create box that breeds villagers: two parents in, food in, one <b>Baby Villager</b> item out after vanilla's five-minute cooldown, about twice a day. The parents sleep at night, and nothing speeds it up.</p>
+  <div class="chips">
+    <span class="chip ok">Design 95% ready</span>
+    <span class="chip">Early–mid game</span>
+    <span class="chip">One tier · 256 SU</span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="pic" aria-label="The Breeder: two bottled parents and food go in, a shaft turns in the back, and Baby Villager items come out onto a belt">
+    <svg viewBox="0 0 520 300" role="img">
+      <rect x="0" y="252" width="520" height="48" fill="var(--bg)"/>
+      <!-- shaft -->
+      <rect x="370" y="128" width="70" height="22" fill="var(--iron2)"/>
+      <rect x="370" y="128" width="70" height="7" fill="var(--ln)" opacity=".5"/>
+      <text x="405" y="170" text-anchor="middle" font-size="13" fill="var(--mu)">shaft · 256 SU</text>
+      <!-- box -->
+      <rect x="170" y="62" width="200" height="190" fill="var(--iron)" rx="3"/>
+      <rect x="170" y="62" width="200" height="12" fill="var(--iron2)"/>
+      <rect x="166" y="58" width="12" height="198" fill="var(--ac)" opacity=".55"/>
+      <rect x="362" y="58" width="12" height="198" fill="var(--ac)" opacity=".55"/>
+      <rect x="192" y="92" width="156" height="118" fill="var(--bg)" opacity=".18" rx="2"/>
+      <!-- two parents -->
+      <g fill="var(--robe)"><rect x="214" y="130" width="34" height="60" rx="3"/><rect x="292" y="130" width="34" height="60" rx="3"/></g>
+      <g fill="#c49a7a"><rect x="216" y="104" width="30" height="28" rx="2"/><rect x="294" y="104" width="30" height="28" rx="2"/></g>
+      <g fill="#a67c5e"><rect x="228" y="116" width="6" height="14"/><rect x="306" y="116" width="6" height="14"/></g>
+      <path d="M270 116c-6-8-16-2-8 8l8 7 8-7c8-10-2-16-8-8z" fill="var(--ac)"/>
+      <rect x="192" y="206" width="156" height="8" fill="var(--food)" opacity=".7"/>
+      <text x="270" y="240" text-anchor="middle" font-size="13" fill="var(--bg)">two parents</text>
+      <!-- inputs -->
+      <g font-size="13" fill="var(--fg)">
+        <rect x="24" y="76" width="26" height="36" rx="6" fill="none" stroke="var(--mu)" stroke-width="2"/><rect x="31" y="66" width="12" height="10" fill="var(--mu)"/>
+        <rect x="58" y="76" width="26" height="36" rx="6" fill="none" stroke="var(--mu)" stroke-width="2"/><rect x="65" y="66" width="12" height="10" fill="var(--mu)"/>
+        <text x="20" y="132">2 bottled parents</text>
+        <rect x="24" y="168" width="58" height="22" rx="10" fill="var(--food)"/>
+        <text x="20" y="210">24 food points</text>
+        <text x="20" y="228" fill="var(--mu)">6 Bread or 24 veg</text>
+      </g>
+      <path d="M128 100h34M128 180h34" stroke="var(--mu)" stroke-width="3" marker-end="url(#a)"/>
+      <!-- output -->
+      <rect x="380" y="232" width="140" height="20" fill="var(--iron2)"/>
+      <g fill="var(--ln)"><rect x="392" y="238" width="16" height="8"/><rect x="426" y="238" width="16" height="8"/><rect x="460" y="238" width="16" height="8"/><rect x="494" y="238" width="16" height="8"/></g>
+      <g transform="translate(420 196)"><rect width="26" height="30" rx="4" fill="var(--sf)" stroke="var(--ac)" stroke-width="2"/><rect x="6" y="5" width="14" height="12" rx="2" fill="#c49a7a"/><rect x="5" y="17" width="16" height="9" rx="2" fill="var(--robe)"/></g>
+      <text x="446" y="276" text-anchor="middle" font-size="13" fill="var(--fg)">Baby Villager · 1 per 5 min</text>
+      <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mu)"/></marker></defs>
+    </svg>
+  </div>
+  <div>
+    <h2>If you read nothing else</h2>
+    <ul class="idiot">
+      <li>Two bottled villagers in, babies out.</li>
+      <li>Feed bread or veg: 24 food points per baby.</li>
+      <li>Shaft in the back, 256 SU, any speed.</li>
+      <li>Vanilla 5-minute cooldown; asleep at night; no speed-ups.</li>
+      <li>Babies are items: belts, funnels, packages, trains.</li>
+      <li>Right-click opens it; hoppers and chutes automate it.</li>
+      <li>Babies never grow as items; let out, 20 minutes.</li>
+      <li>Biome look comes from a parent.</li>
+      <li>Items don't stack; the Capture Bottle stays separate.</li>
+      <li>Full or hungry: it waits, nothing lost.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>How it runs</h2>
+  <ol class="loop">
+    <li>Catch two adult villagers in Capture Bottles. Any job works.</li>
+    <li>Put both bottles in the Breeder. They stay as the parents.</li>
+    <li>Feed it Bread, Carrots, Potatoes or Beetroots, and turn the shaft.</li>
+    <li>After vanilla's 5-minute cooldown, one Baby Villager item drops into the output. At night they sleep and the birth waits for dawn.</li>
+    <li>Ship it anywhere by hopper, chute or train. A player lets it out; it grows up and finds a workstation.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>The numbers</h2>
+  <div class="nums">
+    <div><b>5 min</b><span>vanilla cooldown, counts day and night</span></div><div><b>2</b><span>babies per Minecraft day</span></div>
+    <div><b>24</b><span>food points per baby</span></div>
+    <div><b>256 SU</b><span>fixed, asleep too; 0 when idle</span></div>
+    <div><b>2 / 6</b><span>food / output slots</span></div>
+    <div><b>1</b><span>stack size of the new items</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>A day in the Breeder</h2>
+  <p class="sub">The cooldown never stops, but babies are only born while the parents are awake. Nothing speeds it up: more babies means more Breeders.</p>
+  <div class="day" role="img" aria-label="A Minecraft day: a birth at dawn, another 5 minutes later, the next cooldown ends at bedtime and that birth waits for dawn">
+    <div class="sun"><span>Awake · 10 min</span><i style="left:0">Birth</i><i style="left:50%">Birth</i></div>
+    <div class="moon"><span>Asleep · 10 min</span><i style="left:0">Cooldown done; waits for dawn</i></div>
+  </div>
+  <div class="nums">
+    <div><b>2</b><span>babies a Minecraft day</span></div>
+    <div><b>6</b><span>babies an hour, on average</span></div>
+    <div><b>36</b><span>Bread an hour (or 144 veg)</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Rules</h2>
+  <div class="two">
+    <div class="card do"><h3>Does</h3><ul>
+      <li>Take any two adult villagers, nitwits too, in bottles or as Villager items</li>
+      <li>Give each baby either parent's type, 50/50</li>
+      <li>Return parents unchanged, trades and all</li>
+      <li>Count vanilla's cooldown day and night, and wait to give birth until it's fed, powered, awake and has room</li>
+      <li>Sleep at night, vanilla hours, and pause until dawn</li><li>Open like a chest on right-click: 2 parents, 2 food, 6 output</li><li>Feed goggles, the comparator and Display Links</li>
+    </ul></div>
+    <div class="card dont"><h3>Doesn't</h3><ul>
+      <li>Take babies, wandering traders or zombie villagers as parents</li>
+      <li>Copy trades, XP, names or gossip into babies</li>
+      <li>Speed up: no faster shaft, no Fruitful, no config</li>
+      <li>Grow babies up, in it or in any storage (a later raising block will)</li>
+      <li>Let the Capture Bottle make or take the new items</li>
+      <li>Do anything when hit with a sword</li><li>Let Deployers or Dispensers release babies</li>
+    </ul></div>
+  </div>
+</section>
+
+<section>
+  <h2>What if…?</h2>
+  <div class="qa" id="qa"></div>
+</section>
+
+<section>
+  <h2>Still to come</h2>
+  <div class="two">
+    <div class="card"><h3>Nothing left to decide</h3><p>Every question is answered. Look approved and in the mod; sounds are just vanilla villager noises. Next: the code.</p></div>
+    <div class="card"><h3>Coming in its own spec</h3><p>The <b>raising block</b>, which turns Baby Villagers into jobless adult Villager items. Those can be parents here too.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>How ready is the design?</h2>
+  <div class="score" id="sc"></div>
+</section>
+
+<footer>Full spec: <code>design/specs/villager-breeder.md</code>. Look approved and exported (2026-12-12); vanilla villager sounds only. Next: the code.</footer>
+</div>
+
+<script>
+{
+const qa=[
+["The output is full?","The birth waits; the cooldown keeps counting. Babies are never thrown out."],
+["It runs out of food?","It pauses. Food is used only when a baby is born."],
+["I break it?","It drops itself, both parents in their bottles, the food and the waiting babies."],
+["The chunk unloads?","Nothing breeds, and there's no catch-up."],
+["It's on a contraption?","It rides along without working; everything inside is kept."],
+["I take a parent out?","Its bottle comes back. With one parent left, it stops."],
+["A baby item lands in lava?","The villager is lost."],
+["A Deployer or Dispenser holds a baby?","Nothing happens: only a player lets babies out."],["A baby sits in a chest for a week?","It's still a newborn. Items never grow up."],
+["Night falls?","The parents sleep and it pauses, still drawing 256 SU. In the Nether and End they follow the Overworld clock, as vanilla."],["Rain or Peaceful?","No effect."],
+["Iron golems or raids?","Parents inside aren't mobs: no golems, no raids."]
+];
+document.getElementById('qa').innerHTML=qa.map(([q,a])=>`<div><b>${q}</b><span>${a}</span></div>`).join('');
+
+
+const sc=[
+["Gameplay",100,"Every rule decided, sleep included"],
+["World integration",100,"Day, night, dimensions and edge cases decided"],
+["Balance",95,"Matches vanilla breeders; check the night halving in play-testing"],
+["Progression",95,"The raising block's place waits for its own spec"],
+["Automation",100,"Every input and output path decided"],
+["Edge cases",100,"All decided"],
+["Overall",95,"The lowest area sets it; look done, sounds vanilla"]
+];
+document.getElementById('sc').innerHTML=sc.map(([n,v,r],i)=>`<div class="row${i===sc.length-1?' all':''}"><span>${n}</span><div class="t"><i style="width:${v}%"></i></div><b>${v}%</b><small>${r}</small></div>`).join('');
+}
+</script>
+</body>
+</html>
