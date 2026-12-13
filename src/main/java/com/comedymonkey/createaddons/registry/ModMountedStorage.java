@@ -35,12 +35,14 @@ public final class ModMountedStorage {
 	public static void bindBlocks() {
 		MountedItemStorageType.REGISTRY.register(ModBlocks.UPGRADED_CHEST.get(), UPGRADED_CHEST.get());
 		MountedItemStorageType.REGISTRY.register(ModBlocks.UPGRADED_BARREL.get(), UPGRADED_CHEST.get());
+		MountedItemStorageType.REGISTRY.register(ModBlocks.CRAFTING_BARREL.get(), UPGRADED_CHEST.get());
 		// Chest upgrades can be used on chests and barrels riding contraptions (other clicks still open them)
 		var upgradeOnContraption = new ContraptionUpgradeInteraction();
 		MovingInteractionBehaviour.REGISTRY.register(Blocks.CHEST, upgradeOnContraption);
 		MovingInteractionBehaviour.REGISTRY.register(Blocks.BARREL, upgradeOnContraption);
 		MovingInteractionBehaviour.REGISTRY.register(ModBlocks.UPGRADED_CHEST.get(), upgradeOnContraption);
 		MovingInteractionBehaviour.REGISTRY.register(ModBlocks.UPGRADED_BARREL.get(), upgradeOnContraption);
+		MovingInteractionBehaviour.REGISTRY.register(ModBlocks.CRAFTING_BARREL.get(), upgradeOnContraption);
 		// Wellsprings carry their tank on contraptions and keep generating while they move
 		MountedFluidStorageType.REGISTRY.register(ModBlocks.WELLSPRING.get(), WELLSPRING.get());
 		MovementBehaviour.REGISTRY.register(ModBlocks.WELLSPRING.get(), new WellspringMovementBehaviour());

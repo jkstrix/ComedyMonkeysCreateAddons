@@ -34,6 +34,7 @@ public final class ModCreativeTabs {
 				output.accept(ModItems.GOLD_CHEST_UPGRADE.get());
 				output.accept(ModItems.DIAMOND_CHEST_UPGRADE.get());
 				output.accept(ModItems.NETHERITE_CHEST_UPGRADE.get());
+				output.accept(ModItems.CRAFTING_BARREL.get());
 				output.accept(ModItems.ANDESITE_COBBLE_GENERATOR.get());
 				output.accept(ModItems.WIRELESS_ANDESITE_COBBLE_GENERATOR.get());
 				output.accept(ModItems.BRASS_COBBLE_GENERATOR.get());

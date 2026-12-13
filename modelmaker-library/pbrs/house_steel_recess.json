@@ -1,0 +1,13 @@
+{
+  "id": "house_steel_recess",
+  "name": "Dark steel, recess",
+  "description": "The same painted steel in shadowed recesses and girder webs: a coating (LabPBR dielectric F0 40), rougher, flatter",
+  "use": "recesses, inner faces, girder webs (#2f343b and darker). User picked painted over bare iron, 2026-12-13 (Launch Track)",
+  "values": {
+    "metal": 0,
+    "rough": 0.67,
+    "relief": 0.25
+  },
+  "labF0": 40,
+  "pattern": "metal"
+}

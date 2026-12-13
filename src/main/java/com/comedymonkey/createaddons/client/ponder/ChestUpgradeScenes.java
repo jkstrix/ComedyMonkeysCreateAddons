@@ -1,6 +1,9 @@
 package com.comedymonkey.createaddons.client.ponder;
 
 import com.comedymonkey.createaddons.content.chest.ChestTier;
+import com.comedymonkey.createaddons.content.chest.CraftingBarrelBlock;
+import com.comedymonkey.createaddons.content.chest.CraftingBarrelBlockEntity;
+import com.comedymonkey.createaddons.content.chest.CraftingBarrelTier;
 import com.comedymonkey.createaddons.content.chest.UpgradedBarrelBlock;
 import com.comedymonkey.createaddons.content.chest.UpgradedChestBlock;
 import com.comedymonkey.createaddons.registry.ModBlocks;
@@ -166,7 +169,45 @@ public final class ChestUpgradeScenes {
 			.attachKeyFrame();
 		scene.idle(100);
 
+		// The Crafting Barrel, in the barrel's place, with a pickaxe recipe left in its grid
+		scene.world().setBlock(barrel, ModBlocks.CRAFTING_BARREL.get().defaultBlockState()
+			.setValue(CraftingBarrelBlock.FACING, Direction.SOUTH), true);
+		scene.world().modifyBlockEntityNBT(util.select().position(barrel), CraftingBarrelBlockEntity.class,
+			nbt -> nbt.put("Grid", pickaxeGrid()));
+		scene.idle(15);
+		// text_10
+		scene.overlay().showText(100)
+			.text("A Crafting Barrel takes them too. Its crafting grid keeps the recipe left in it, laid out on top, and refills from the barrel")
+			.pointAt(barrelTop)
+			.placeNearTarget()
+			.attachKeyFrame();
+		scene.idle(40);
+		scene.overlay().showControls(barrelTop, Pointing.DOWN, 30)
+			.rightClick()
+			.withItem(new ItemStack(ModItems.COPPER_CHEST_UPGRADE.get()));
+		scene.idle(10);
+		scene.world().modifyBlock(barrel, state -> state.setValue(CraftingBarrelBlock.TIER, CraftingBarrelTier.COPPER), false);
+		scene.idle(60);
+
 		scene.markAsFinished();
+	}
+
+	/** A Crafting Barrel's saved grid holding an iron pickaxe recipe (three ingots over two sticks). */
+	private static net.minecraft.nbt.CompoundTag pickaxeGrid() {
+		net.minecraft.nbt.ListTag items = new net.minecraft.nbt.ListTag();
+		String[] grid = { "iron_ingot", "iron_ingot", "iron_ingot", null, "stick", null, null, "stick", null };
+		for (int slot = 0; slot < grid.length; slot++) {
+			if (grid[slot] == null)
+				continue;
+			net.minecraft.nbt.CompoundTag item = new net.minecraft.nbt.CompoundTag();
+			item.putByte("Slot", (byte) slot);
+			item.putString("id", "minecraft:" + grid[slot]);
+			item.putInt("count", 1);
+			items.add(item);
+		}
+		net.minecraft.nbt.CompoundTag tag = new net.minecraft.nbt.CompoundTag();
+		tag.put("Items", items);
+		return tag;
 	}
 
 	private static void upgradeChestTo(SceneBuilder scene, BlockPos chest, Vec3 top, ChestTier tier, Item upgrade) {

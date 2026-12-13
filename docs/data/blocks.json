@@ -304,6 +304,155 @@
     ]
   },
   {
+    "id": "crafting-barrel",
+    "name": "Crafting Barrel",
+    "registry": [
+      "comedymonkeysaddons:crafting_barrel"
+    ],
+    "summary": "A barrel with a crafting grid on its lid. The grid keeps its recipe when you close it, shows it on top, and refills itself from the barrel after every craft.",
+    "tags": [
+      "storage",
+      "chest upgrades"
+    ],
+    "stage": "early",
+    "teach": {
+      "what": "A barrel and a crafting table in one block. Lay a recipe in its 3x3 grid and it stays there when you close the screen, lying on top of the block. Each time you take the result, the grid tops itself back up from the barrel, then from your inventory.",
+      "why": "No more shuffling materials from a chest into a crafting table. Keep the planks, ingots or slabs you craft with most in the barrel, leave the recipe in the grid, and click away.",
+      "when": "From day one: it is made from a Barrel and a Crafting Table. The [[chest-upgrades]] make its barrel bigger as your base grows.",
+      "interacts": "Funnels, hoppers, arms and Pipez reach the barrel, never the grid: [[upgraded-barrel|Upgraded Barrel]] rules, every face. It rides contraptions with its storage and its recipe still drawn on top, and Carry On carries it whole. JEI's \"+\" fills the grid from the barrel, then from you.",
+      "mistakes": [
+        "Shift-clicking the result crafts one grid's worth, then refills and stops. Shift-click again for the next lot: it never drains the barrel on its own.",
+        "The refill only takes exactly the same item: a named or enchanted ingredient isn't swapped for a plain one, or the other way round.",
+        "Automation can't put items into the grid. For automated crafting, use Create's Mechanical Crafters."
+      ]
+    },
+    "specs": [
+      [
+        "Grid",
+        "3x3, kept when closed, shown on top"
+      ],
+      [
+        "Refills from",
+        "The barrel, then your inventory"
+      ],
+      [
+        "Slots",
+        "27, or 54 from Diamond up"
+      ],
+      [
+        "Facing",
+        "Always upright, turned towards you"
+      ],
+      [
+        "Breaks into",
+        "A Crafting Barrel, its upgrade, its storage and its grid"
+      ]
+    ],
+    "variants": [
+      {
+        "id": "copper",
+        "name": "Copper Crafting Barrel",
+        "summary": "The Copper tier of chest upgrade on a Crafting Barrel.",
+        "specs": [
+          [
+            "Items per slot (64-stack items)",
+            "128 per slot (x2)"
+          ],
+          [
+            "Slots",
+            "27"
+          ]
+        ]
+      },
+      {
+        "id": "iron",
+        "name": "Iron Crafting Barrel",
+        "summary": "The Iron tier of chest upgrade on a Crafting Barrel.",
+        "specs": [
+          [
+            "Items per slot (64-stack items)",
+            "256 per slot (x4)"
+          ],
+          [
+            "Slots",
+            "27"
+          ]
+        ]
+      },
+      {
+        "id": "gold",
+        "name": "Gold Crafting Barrel",
+        "summary": "The Gold tier of chest upgrade on a Crafting Barrel.",
+        "specs": [
+          [
+            "Items per slot (64-stack items)",
+            "512 per slot (x8)"
+          ],
+          [
+            "Slots",
+            "27"
+          ]
+        ]
+      },
+      {
+        "id": "diamond",
+        "name": "Diamond Crafting Barrel",
+        "summary": "The Diamond tier of chest upgrade on a Crafting Barrel.",
+        "specs": [
+          [
+            "Items per slot (64-stack items)",
+            "512 per slot (x8)"
+          ],
+          [
+            "Slots",
+            "54"
+          ]
+        ]
+      },
+      {
+        "id": "netherite",
+        "name": "Netherite Crafting Barrel",
+        "summary": "The Netherite tier of chest upgrade on a Crafting Barrel.",
+        "specs": [
+          [
+            "Items per slot (64-stack items)",
+            "1,024 per slot (x16)"
+          ],
+          [
+            "Slots",
+            "54"
+          ]
+        ]
+      }
+    ],
+    "uses": [
+      "A crafting corner that remembers its recipe: torches, sticks, slabs, ingots into blocks.",
+      "A storage barrel fed by a funnel, with the recipe you make from its contents on top.",
+      "A recipe on show: anyone walking past sees what the barrel is for."
+    ],
+    "mechanics": [
+      "Right-click anywhere opens one screen: the barrel's storage, the grid and its result, and your inventory.",
+      "Taking a result tops each used grid slot back up to what it held, from the barrel first, then your inventory. Crafting remainders (an empty bucket) stay in their slot.",
+      "Shift-click crafts as many as the grid already holds, into your inventory, then refills once.",
+      "The cross button in the band clears the grid into the barrel, then your inventory. Sort, quick-move buttons and mouse-wheel moves work on the storage.",
+      "Several players share one live grid. Goggles show the tier, how full the barrel is and what the grid makes.",
+      "Chest upgrades work as on any barrel. Taking the upgrade out leaves a plain Crafting Barrel; the grid is never touched."
+    ],
+    "automation": [
+      "Funnels, hoppers, arms and Pipez fill and empty the barrel only, from every face; comparators read it too.",
+      "Keeps its storage and its recipe on Create contraptions, and can be upgraded while moving.",
+      "[[trade-bot|Trade Bot]] and [[helper-bot|Helper Bot]] use it like a barrel."
+    ],
+    "tips": [
+      "Leave a full stack in each grid slot and shift-click: you get a stack's worth of crafts in one click, and the grid refills ready for the next."
+    ],
+    "related": [
+      "upgraded-barrel",
+      "chest-upgrades",
+      "upgraded-chest"
+    ]
+  },
+  {
     "id": "fluid-lines",
     "name": "Fluid Lines",
     "registry": [

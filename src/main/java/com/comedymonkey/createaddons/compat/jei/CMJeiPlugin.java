@@ -113,6 +113,7 @@ public class CMJeiPlugin implements IModPlugin {
 		info(registration, "warning_beacon", ModItems.LIGHTS.get(com.comedymonkey.createaddons.content.light.LightKind.WARNING_BEACON).get());
 		info(registration, "festoon_lights", ModItems.FESTOON_LIGHTS.get());
 		// the Villager Breeder's babies come from no recipe, and are let out by hand
+		info(registration, "crafting_barrel", ModItems.CRAFTING_BARREL.get());
 		info(registration, "villager_breeder", ModItems.VILLAGER_BREEDER.get());
 		info(registration, "villager_nursery", ModItems.VILLAGER_NURSERY.get());
 		info(registration, "baby_villager", ModItems.BABY_VILLAGER.get(), ModItems.VILLAGER.get());
@@ -135,5 +136,12 @@ public class CMJeiPlugin implements IModPlugin {
 		registration.addRecipeCatalyst(ModItems.PRESSURE_CRUCIBLE.get(), CrucibleCategory.TYPE);
 		registration.addRecipeCatalyst(ModItems.STRING_TANGLER.get(), TwoInputCategory.type(MachineKind.TANGLING));
 		registration.addRecipeCatalyst(ModItems.STONE_INFUSER.get(), TwoInputCategory.type(MachineKind.INFUSING));
+		registration.addRecipeCatalyst(ModItems.CRAFTING_BARREL.get(), mezz.jei.api.constants.RecipeTypes.CRAFTING);
+	}
+
+	/** The Crafting Barrel's grid takes JEI's "+", from the barrel first, then the player. */
+	@Override
+	public void registerRecipeTransferHandlers(mezz.jei.api.registration.IRecipeTransferRegistration registration) {
+		registration.addRecipeTransferHandler(new CraftingBarrelTransferInfo());
 	}
 }

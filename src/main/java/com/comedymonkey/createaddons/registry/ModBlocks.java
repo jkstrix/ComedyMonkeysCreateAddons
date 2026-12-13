@@ -2,6 +2,7 @@ package com.comedymonkey.createaddons.registry;
 
 import com.comedymonkey.createaddons.ComedyMonkeysCreateAddons;
 import com.comedymonkey.createaddons.content.chest.UpgradedBarrelBlock;
+import com.comedymonkey.createaddons.content.chest.CraftingBarrelBlock;
 import com.comedymonkey.createaddons.content.clock.CuckooClockBlock;
 import com.comedymonkey.createaddons.content.clock.CuckooClockWeightsBlock;
 import com.comedymonkey.createaddons.content.cobblegen.CobbleGeneratorBlock;
@@ -66,6 +67,13 @@ public final class ModBlocks {
 	/** Never placed directly: made by using a chest upgrade on a vanilla barrel. */
 	public static final DeferredBlock<UpgradedBarrelBlock> UPGRADED_BARREL = BLOCKS.register("upgraded_barrel",
 		() -> new UpgradedBarrelBlock(BlockBehaviour.Properties.of()
+			.mapColor(MapColor.WOOD)
+			.strength(2.5f)
+			.sound(SoundType.WOOD)));
+
+	/** A barrel with a crafting grid on top; takes the chest upgrades (crafting barrel spec). */
+	public static final DeferredBlock<CraftingBarrelBlock> CRAFTING_BARREL = BLOCKS.register("crafting_barrel",
+		() -> new CraftingBarrelBlock(BlockBehaviour.Properties.of()
 			.mapColor(MapColor.WOOD)
 			.strength(2.5f)
 			.sound(SoundType.WOOD)));

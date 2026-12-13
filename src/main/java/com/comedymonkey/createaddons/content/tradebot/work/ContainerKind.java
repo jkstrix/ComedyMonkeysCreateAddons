@@ -57,7 +57,8 @@ public enum ContainerKind {
 		// upgraded chests and barrels open like the vanilla ones
 		if (state.getBlock() instanceof ChestBlock || state.getBlock() instanceof UpgradedChestBlock)
 			return high ? CHEST_HIGH : CHEST;
-		if (state.getBlock() instanceof BarrelBlock || state.getBlock() instanceof UpgradedBarrelBlock)
+		if (state.getBlock() instanceof BarrelBlock || state.getBlock() instanceof UpgradedBarrelBlock
+			|| state.getBlock() instanceof com.comedymonkey.createaddons.content.chest.CraftingBarrelBlock)
 			return BARREL;
 		return BLIND;
 	}

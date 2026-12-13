@@ -2,18 +2,25 @@ package com.comedymonkey.createaddons.content.chest;
 
 import java.util.List;
 
+import org.jetbrains.annotations.Nullable;
+
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-/** An upgraded chest or barrel: a container whose stack size and slot count come from its tier. */
+/**
+ * An upgraded chest or barrel, or a Crafting Barrel: a container whose stack size and slot count come from its tier.
+ */
 public interface UpgradedStorage extends Container {
+	/** Its chest upgrade; null only for a plain Crafting Barrel, which has none (a vanilla barrel's 27 slots, x1). */
+	@Nullable
 	ChestTier getTier();
 
 	default int multiplier() {
-		return getTier().multiplier();
+		ChestTier tier = getTier();
+		return tier == null ? 1 : tier.multiplier();
 	}
 
 	NonNullList<ItemStack> getItems();

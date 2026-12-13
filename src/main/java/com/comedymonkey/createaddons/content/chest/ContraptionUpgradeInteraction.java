@@ -74,10 +74,11 @@ public class ContraptionUpgradeInteraction extends MovingInteractionBehaviour {
 		ChestTier tier = upgradeItem.getTier();
 
 		boolean chest = state.is(Blocks.CHEST) || state.is(ModBlocks.UPGRADED_CHEST.get());
+		boolean crafting = state.getBlock() instanceof CraftingBarrelBlock;
 		ChestTier current = state.getBlock() instanceof TieredStorageBlock tiered ? tiered.tierOf(state) : null;
 		if (current != null && !tier.isAbove(current)) {
 			player.displayClientMessage(Component.translatable(ComedyMonkeysCreateAddons.MOD_ID + ".chest.already_tier",
-				chest ? current.chestName() : current.barrelName()).withStyle(ChatFormatting.GOLD), true);
+				name(current, chest, crafting)).withStyle(ChatFormatting.GOLD), true);
 			return true;
 		}
 
@@ -96,7 +97,7 @@ public class ContraptionUpgradeInteraction extends MovingInteractionBehaviour {
 			MountedItemStorage old = contraption.getStorage().getAllItemStorages().get(part);
 			if (old != null && !fits(old, tier)) {
 				player.displayClientMessage(Component.translatable(ComedyMonkeysCreateAddons.MOD_ID + ".chest.too_full_for_tier",
-					chest ? tier.chestName() : tier.barrelName()).withStyle(ChatFormatting.RED), true);
+					name(tier, chest, crafting)).withStyle(ChatFormatting.RED), true);
 				return true;
 			}
 		}
@@ -127,6 +128,12 @@ public class ContraptionUpgradeInteraction extends MovingInteractionBehaviour {
 					.setValue(UpgradedChestBlock.TIER, tier);
 				type = ModBlockEntities.UPGRADED_CHEST.get();
 				nbt.putBoolean("HoldsUpgrade", current != null ? holdsUpgrade(partInfo) : part.equals(localPos));
+			} else if (crafting) {
+				// Same block, new tier; its data (the grid, drawn on top) rides along unchanged
+				upgraded = partState.setValue(CraftingBarrelBlock.TIER, CraftingBarrelTier.of(tier));
+				type = ModBlockEntities.CRAFTING_BARREL.get();
+				if (partInfo.nbt() != null)
+					nbt = partInfo.nbt().copy();
 			} else {
 				upgraded = ModBlocks.UPGRADED_BARREL.get().defaultBlockState()
 					.setValue(UpgradedBarrelBlock.FACING, partState.getValue(BarrelBlock.FACING))
@@ -170,7 +177,7 @@ public class ContraptionUpgradeInteraction extends MovingInteractionBehaviour {
 			player.getInventory().placeItemBackInInventory(new ItemStack(current.upgradeItem()));
 		player.level().playSound(null, entity.blockPosition(), SoundEvents.SMITHING_TABLE_USE, SoundSource.BLOCKS, 0.6f, 1.2f);
 		player.displayClientMessage(Component.translatable(ComedyMonkeysCreateAddons.MOD_ID + ".chest.upgraded",
-			chest ? tier.chestName() : tier.barrelName(), tier.multiplier()).withStyle(ChatFormatting.GOLD), true);
+			name(tier, chest, crafting), tier.multiplier()).withStyle(ChatFormatting.GOLD), true);
 		if (player instanceof ServerPlayer)
 			ModAdvancements.award(player, chest ? ModAdvancements.CHEST_UPGRADE : ModAdvancements.BARREL_UPGRADE,
 				new ItemStack(tier.upgradeItem()), tier.ordinal());
@@ -215,6 +222,10 @@ public class ContraptionUpgradeInteraction extends MovingInteractionBehaviour {
 		if (container instanceof UpgradedChestMountedStorage.MountedView view)
 			return storages.contains(view.storage());
 		return container instanceof StorageInteractionWrapper;
+	}
+
+	private static Component name(ChestTier tier, boolean chest, boolean crafting) {
+		return crafting ? CraftingBarrelTier.of(tier).displayName() : chest ? tier.chestName() : tier.barrelName();
 	}
 
 	private static boolean fits(MountedItemStorage storage, ChestTier tier) {

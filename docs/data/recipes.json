@@ -869,6 +869,27 @@
   ]
  },
  {
+  "id": "comedymonkeysaddons:crafting_barrel",
+  "type": "crafting_shapeless",
+  "machine": "minecraft",
+  "inputs": [
+   {
+    "item": "minecraft:barrel",
+    "count": 1
+   },
+   {
+    "item": "minecraft:crafting_table",
+    "count": 1
+   }
+  ],
+  "outputs": [
+   {
+    "item": "comedymonkeysaddons:crafting_barrel",
+    "count": 1
+   }
+  ]
+ },
+ {
   "id": "comedymonkeysaddons:cuckoo_clock",
   "type": "crafting_shaped",
   "machine": "minecraft",

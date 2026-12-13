@@ -1,0 +1,12 @@
+{
+  "id": "house_rubber",
+  "name": "Rubber",
+  "description": "Matte rubber and carbon: no shine, almost flat",
+  "use": "tyres, buffers, rollers, insulators (#26272a-#323337)",
+  "values": {
+    "metal": 0,
+    "rough": 0.9,
+    "relief": 0.15
+  },
+  "pattern": "rubber"
+}

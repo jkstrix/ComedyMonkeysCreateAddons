@@ -19,6 +19,12 @@ public enum ChestTier implements StringRepresentable {
 
 	public static final Codec<ChestTier> CODEC = StringRepresentable.fromEnum(ChestTier::values);
 
+	/** The tier with this ordinal, or null for -1 or anything out of range (screens: a plain Crafting Barrel). */
+	@org.jetbrains.annotations.Nullable
+	public static ChestTier byIndex(int index) {
+		return index >= 0 && index < values().length ? values()[index] : null;
+	}
+
 	private final String name;
 
 	ChestTier(String name) {

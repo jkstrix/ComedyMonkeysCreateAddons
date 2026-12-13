@@ -265,14 +265,18 @@ public final class ChestUpgrades {
 		return true;
 	}
 
-	/** Opens the right chest screen for a container: 3 or 6 rows, or the 12x9 one for a diamond double chest. */
-	static void openChestMenu(ServerPlayer player, Container container, Component name, int multiplier, ChestTier tier) {
+	/**
+	 * Opens the right chest screen for a container: 3 or 6 rows, or the 12x9 one for a diamond double chest. A null
+	 * tier (a plain Crafting Barrel's storage on a contraption) gets the untinted band.
+	 */
+	static void openChestMenu(ServerPlayer player, Container container, Component name, int multiplier,
+							  @org.jetbrains.annotations.Nullable ChestTier tier) {
 		int size = container.getContainerSize();
 		if (size > LargeUpgradedChestMenu.SLOTS / 2) {
 			player.openMenu(new SimpleMenuProvider((id, inventory, p) -> new LargeUpgradedChestMenu(id, inventory, container,
 				tier), name), buf -> {
 				buf.writeVarInt(multiplier);
-				buf.writeVarInt(tier.ordinal());
+				buf.writeVarInt(tier == null ? -1 : tier.ordinal());
 			});
 			return;
 		}
@@ -280,7 +284,7 @@ public final class ChestUpgrades {
 		player.openMenu(new SimpleMenuProvider((id, inventory, p) -> new UpgradedChestMenu(id, inventory, container, rows,
 			tier), name), buf -> {
 			buf.writeVarInt(multiplier);
-			buf.writeVarInt(tier.ordinal());
+			buf.writeVarInt(tier == null ? -1 : tier.ordinal());
 			buf.writeVarInt(rows);
 		});
 	}

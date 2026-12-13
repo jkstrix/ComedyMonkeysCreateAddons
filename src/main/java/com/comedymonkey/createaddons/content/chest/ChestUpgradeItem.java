@@ -17,6 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * <ul>
  *     <li>on a vanilla chest or barrel: turns it into an upgraded chest or barrel of this tier</li>
  *     <li>on an upgraded chest of a lower tier: upgrades it and hands back the old upgrade</li>
+ *     <li>on a Crafting Barrel: a plain one takes this tier; a lower tier rises as above</li>
  *     <li>sneaking on an upgraded chest: opens its upgrade GUI</li>
  * </ul>
  */
@@ -56,6 +57,8 @@ public class ChestUpgradeItem extends Item {
 			ChestUpgrades.upgradeVanillaChest(level, pos, state, tier, player, stack);
 		else if (vanillaBarrel)
 			BarrelUpgrades.upgradeVanillaBarrel(level, pos, state, tier, player, stack);
+		else if (state.getBlock() instanceof CraftingBarrelBlock)
+			CraftingBarrelUpgrades.upgrade(level, pos, state, tier, player, stack);
 		else if (state.getBlock() instanceof UpgradedBarrelBlock)
 			BarrelUpgrades.upgradeTier(level, pos, state, tier, player, stack);
 		else

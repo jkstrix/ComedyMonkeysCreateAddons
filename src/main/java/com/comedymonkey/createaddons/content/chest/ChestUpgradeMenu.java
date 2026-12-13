@@ -55,7 +55,7 @@ public final class ChestUpgradeMenu extends AbstractContainerMenu {
 		BlockState state = level.getBlockState(pos);
 		if (state.getBlock() instanceof TieredStorageBlock block) {
 			halves = block.parts(level, pos, state).size();
-			upgradeContainer.setItem(0, new ItemStack(block.tierOf(state).upgradeItem()));
+			upgradeContainer.setItem(0, upgradeOf(block.tierOf(state)));
 		} else {
 			halves = 1;
 		}
@@ -79,7 +79,12 @@ public final class ChestUpgradeMenu extends AbstractContainerMenu {
 		return halves;
 	}
 
-	/** Current tier (null if the block is no longer upgraded). */
+	/** The upgrade item for a tier; nothing for a plain Crafting Barrel, which takes upgrades but holds none. */
+	private static ItemStack upgradeOf(@Nullable ChestTier tier) {
+		return tier == null ? ItemStack.EMPTY : new ItemStack(tier.upgradeItem());
+	}
+
+	/** Current tier (null if the block is no longer upgraded, or is a plain Crafting Barrel). */
 	@Nullable
 	public ChestTier getTier() {
 		BlockState state = level.getBlockState(pos);
@@ -122,7 +127,7 @@ public final class ChestUpgradeMenu extends AbstractContainerMenu {
 			return;
 		BlockState state = level.getBlockState(pos);
 		ItemStack current = state.getBlock() instanceof TieredStorageBlock block
-			? new ItemStack(block.tierOf(state).upgradeItem()) : ItemStack.EMPTY;
+			? upgradeOf(block.tierOf(state)) : ItemStack.EMPTY;
 		if (!ItemStack.isSameItem(current, upgradeContainer.getItem(0)))
 			upgradeContainer.setItem(0, current);
 	}
@@ -143,11 +148,14 @@ public final class ChestUpgradeMenu extends AbstractContainerMenu {
 		if (level.isClientSide || !(level.getBlockState(pos).getBlock() instanceof TieredStorageBlock block))
 			return;
 		ItemStack stack = upgradeContainer.getItem(0);
-		if (stack.isEmpty())
-			block.revertToVanilla(level, pos);
+		if (stack.isEmpty()) {
+			// A plain Crafting Barrel's empty slot was never an upgrade to take out
+			if (block.tierOf(level.getBlockState(pos)) != null)
+				block.revertToVanilla(level, pos);
+		}
 		else if (stack.getItem() instanceof ChestUpgradeItem upgrade) {
 			block.setTier(level, pos, upgrade.getTier());
-			ModAdvancements.award(player, block instanceof UpgradedBarrelBlock
+			ModAdvancements.award(player, block instanceof UpgradedBarrelBlock || block instanceof CraftingBarrelBlock
 				? ModAdvancements.BARREL_UPGRADE : ModAdvancements.CHEST_UPGRADE, stack, upgrade.getTier().ordinal());
 		}
 	}

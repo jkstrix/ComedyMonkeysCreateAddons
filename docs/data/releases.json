@@ -4,9 +4,10 @@
     "from": "2.9.0",
     "date": "2026-12-12",
     "title": "Stupid far",
-    "summary": "The [[spring-catapult]]: a cheap andesite launch ramp, wound by any rotation, that throws you thousands of blocks if you wear wings.",
+    "summary": "The [[spring-catapult]]: a cheap andesite launch ramp, wound by any rotation, that throws you thousands of blocks if you wear wings. And the [[crafting-barrel]]: a barrel with a crafting grid on its lid that keeps its recipe and refills itself.",
     "highlights": [
-      "spring-catapult"
+      "spring-catapult",
+      "crafting-barrel"
     ],
     "sections": [
       {
@@ -22,6 +23,22 @@
               "**Sit on the shuttle**, or click the cradle with a boat to set one on it, facing down the ramp.",
               "Goggles show the charge, aim, angle and speed; a comparator reads the charge; a Ponder scene shows the whole build.",
               "Land 3,000 blocks away for the challenge **Stupid Far**."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Crafting Barrel",
+        "icon": "star",
+        "body": [
+          "A barrel and a crafting table in one block, made from a Barrel and a Crafting Table.",
+          {
+            "list": [
+              "**The recipe stays put**: items left in the 3x3 grid stay there when you close it, lying on top of the block for everyone to see.",
+              "**It refills itself**: each time you take the result, the grid tops back up from the barrel, then from your inventory. Shift-click crafts a whole grid's worth.",
+              "**It takes the [[chest-upgrades]]**, Copper to Netherite, like the [[upgraded-barrel|Upgraded Barrel]]: more items per slot, and 54 slots from Diamond up.",
+              "Funnels, hoppers, arms and Pipez fill the barrel, never the grid. It rides contraptions with its recipe still on top.",
+              "Several players share one grid; JEI's \"+\" fills it; goggles show what the grid makes."
             ]
           }
         ]

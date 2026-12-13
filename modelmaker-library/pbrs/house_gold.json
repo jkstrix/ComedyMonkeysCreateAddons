@@ -1,0 +1,13 @@
+{
+  "id": "house_gold",
+  "name": "Gold",
+  "description": "Polished gold trim: bright warm highlights. The barrels use it with their own colour as F0 and rough 0.45 (maps.config.js), as LabPBR's gold went olive",
+  "use": "Gold-tier bands, rims and caps",
+  "values": {
+    "metal": 1,
+    "rough": 0.35,
+    "relief": 0.25
+  },
+  "labF0": 231,
+  "pattern": "metal"
+}

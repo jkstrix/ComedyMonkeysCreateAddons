@@ -1,0 +1,12 @@
+{
+  "id": "house_worked_iron",
+  "name": "Worked iron",
+  "description": "Bare worked iron: metal (LabPBR iron), brighter highlights than the dark steel, nearly flat",
+  "use": "rails, springs, rollers, bare iron parts (#8a8c86 family)",
+  "values": {
+    "metal": 1,
+    "rough": 0.4,
+    "relief": 0.2
+  },
+  "pattern": "metal"
+}

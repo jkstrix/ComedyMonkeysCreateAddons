@@ -1,0 +1,12 @@
+{
+  "id": "house_paint",
+  "name": "Painted band",
+  "description": "Painted marking: dielectric, a soft sheen, flat",
+  "use": "hazard bands and painted markings",
+  "values": {
+    "metal": 0,
+    "rough": 0.65,
+    "relief": 0.1
+  },
+  "pattern": "smooth"
+}

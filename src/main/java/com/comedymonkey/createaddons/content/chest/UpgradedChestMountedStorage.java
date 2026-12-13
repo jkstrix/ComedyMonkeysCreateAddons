@@ -2,6 +2,7 @@ package com.comedymonkey.createaddons.content.chest;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.function.Predicate;
 
 import org.jetbrains.annotations.Nullable;
@@ -36,7 +37,8 @@ import net.minecraft.world.phys.Vec3;
 /**
  * An upgraded chest riding on a Create contraption. Keeps its multiplied stack limit for anything that deposits into
  * the contraption (drills, harvesters, portable storage interfaces...), saves oversized stacks safely, and opens the
- * upgraded chest screen when a player right-clicks it on the moving contraption.
+ * upgraded chest screen when a player right-clicks it on the moving contraption. Also carries upgraded barrels and
+ * Crafting Barrels (whose storage opens on its own while moving; the grid rides along in the block's data).
  */
 public class UpgradedChestMountedStorage extends MountedItemStorage {
 	private record Entry(int slot, ItemStack item, int count) {
@@ -48,14 +50,16 @@ public class UpgradedChestMountedStorage extends MountedItemStorage {
 	}
 
 	public static final MapCodec<UpgradedChestMountedStorage> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-		ChestTier.CODEC.fieldOf("tier").forGetter(s -> s.tier),
+		// Absent for a plain Crafting Barrel (27 slots, x1)
+		ChestTier.CODEC.optionalFieldOf("tier").forGetter(s -> Optional.ofNullable(s.tier)),
 		Entry.CODEC.listOf().fieldOf("items").forGetter(UpgradedChestMountedStorage::entries)
 	).apply(i, UpgradedChestMountedStorage::fromEntries));
 
+	@Nullable
 	private final ChestTier tier;
 	private final NonNullList<ItemStack> items;
 
-	UpgradedChestMountedStorage(ChestTier tier, NonNullList<ItemStack> items) {
+	UpgradedChestMountedStorage(@Nullable ChestTier tier, NonNullList<ItemStack> items) {
 		super(ModMountedStorage.UPGRADED_CHEST.get());
 		this.tier = tier;
 		this.items = items;
@@ -65,12 +69,12 @@ public class UpgradedChestMountedStorage extends MountedItemStorage {
 		return new UpgradedChestMountedStorage(chest.getTier(), ChestStacks.copy(chest.getItems()));
 	}
 
-	private static UpgradedChestMountedStorage fromEntries(ChestTier tier, List<Entry> entries) {
-		NonNullList<ItemStack> items = NonNullList.withSize(tier.slots(), ItemStack.EMPTY);
+	private static UpgradedChestMountedStorage fromEntries(Optional<ChestTier> tier, List<Entry> entries) {
+		NonNullList<ItemStack> items = NonNullList.withSize(tier.map(ChestTier::slots).orElse(ChestStacks.SLOTS), ItemStack.EMPTY);
 		for (Entry entry : entries)
 			if (entry.slot() >= 0 && entry.slot() < items.size())
 				items.set(entry.slot(), entry.item().copyWithCount(Math.max(1, entry.count())));
-		return new UpgradedChestMountedStorage(tier, items);
+		return new UpgradedChestMountedStorage(tier.orElse(null), items);
 	}
 
 	private List<Entry> entries() {
@@ -84,7 +88,7 @@ public class UpgradedChestMountedStorage extends MountedItemStorage {
 	}
 
 	private int multiplier() {
-		return tier.multiplier();
+		return tier == null ? 1 : tier.multiplier();
 	}
 
 	/** Back on the ground: hand the contents to the re-placed chest. */
@@ -144,10 +148,11 @@ public class UpgradedChestMountedStorage extends MountedItemStorage {
 		Predicate<Player> stillValid = p -> contraption.entity.isAlive()
 			&& p.distanceToSqr(contraption.entity.toGlobalVector(localCenter, 0)) < 8 * 8;
 		BlockState state = info.state();
-		boolean barrel = state.getBlock() instanceof UpgradedBarrelBlock;
+		boolean crafting = state.getBlock() instanceof CraftingBarrelBlock;
+		boolean barrel = crafting || state.getBlock() instanceof UpgradedBarrelBlock;
 		Container mine = new MountedView(stillValid, () -> playSound(level, contraption, localCenter, false, barrel));
 		Container container = mine;
-		Component name = barrel ? tier.barrelName() : tier.chestName();
+		Component name = crafting ? CraftingBarrelTier.of(tier).displayName() : barrel ? tier.barrelName() : tier.chestName();
 
 		// Half of a double chest: open both halves together, like a placed double chest
 		if (state.hasProperty(UpgradedChestBlock.TYPE) && state.getValue(UpgradedChestBlock.TYPE) != ChestType.SINGLE) {

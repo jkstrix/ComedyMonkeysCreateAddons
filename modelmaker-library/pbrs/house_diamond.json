@@ -1,0 +1,13 @@
+{
+  "id": "house_diamond",
+  "name": "Diamond (gem)",
+  "description": "Cut diamond: a polished gem, not a metal; sharp highlights, no relief",
+  "use": "diamond inlays and studs (the Diamond Crafting Barrel's corner studs)",
+  "values": {
+    "metal": 0,
+    "rough": 0.1,
+    "relief": 0
+  },
+  "labF0": 44,
+  "pattern": "smooth"
+}

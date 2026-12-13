@@ -33,15 +33,17 @@ public final class LargeUpgradedChestMenu extends AbstractContainerMenu implemen
 	public static final int HEIGHT = CHEST_Y + ROWS * 18 + 4;
 
 	private final Container container;
-	/** Client side only (for the screen's colour): the chest's tier. */
+	/** Client side only (for the screen's colour): the chest's tier (null: untinted). */
+	@org.jetbrains.annotations.Nullable
 	private final ChestTier tier;
 
 	public LargeUpgradedChestMenu(int containerId, Inventory inventory, RegistryFriendlyByteBuf extraData) {
 		this(containerId, inventory, new UpgradedChestMenu.ClientChestContainer(SLOTS, extraData.readVarInt()),
-			ChestTier.values()[extraData.readVarInt()]);
+			ChestTier.byIndex(extraData.readVarInt()));
 	}
 
-	public LargeUpgradedChestMenu(int containerId, Inventory inventory, Container container, ChestTier tier) {
+	public LargeUpgradedChestMenu(int containerId, Inventory inventory, Container container,
+								  @org.jetbrains.annotations.Nullable ChestTier tier) {
 		super(ModMenus.LARGE_UPGRADED_CHEST.get(), containerId);
 		checkContainerSize(container, SLOTS);
 		this.container = container;
@@ -54,6 +56,7 @@ public final class LargeUpgradedChestMenu extends AbstractContainerMenu implemen
 		MenuLayout.addPlayerInventory(this::addSlot, inventory, MenuLayout.inventoryLeft(WIDTH), MenuLayout.inventoryTop(HEIGHT));
 	}
 
+	@org.jetbrains.annotations.Nullable
 	public ChestTier getTier() {
 		return tier;
 	}

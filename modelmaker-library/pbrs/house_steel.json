@@ -1,0 +1,13 @@
+{
+  "id": "house_steel",
+  "name": "Dark steel",
+  "description": "Painted / blued dark blue-grey steel: a coating, not bare metal (LabPBR dielectric F0 40), soft sheen, shallow plate seams",
+  "use": "bodies and frames of Create-era machines (visual-language: dark blue-grey steel #2f343b-#4a5059). User picked painted over bare iron, 2026-12-13 (Catapult Base)",
+  "values": {
+    "metal": 0,
+    "rough": 0.55,
+    "relief": 0.35
+  },
+  "labF0": 40,
+  "pattern": "plate"
+}

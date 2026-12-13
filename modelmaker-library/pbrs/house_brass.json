@@ -1,0 +1,12 @@
+{
+  "id": "house_brass",
+  "name": "Brass",
+  "description": "Muted brass: metal tinted by its own colour (LabPBR albedo metal), satin",
+  "use": "trims, rims, bands, cogs (#7e6832-#b08f45)",
+  "values": {
+    "metal": 1,
+    "rough": 0.4,
+    "relief": 0.25
+  },
+  "pattern": "metal"
+}

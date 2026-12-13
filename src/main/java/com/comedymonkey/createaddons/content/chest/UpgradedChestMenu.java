@@ -34,20 +34,22 @@ import net.minecraft.world.item.ItemStack;
 public class UpgradedChestMenu extends ChestMenu implements UpgradedChestView, QuickTransferMenu {
 	public static final int WIDTH = 176;
 	private final int chestSlots;
-	/** Client side only (for the screen's colour): the chest's tier. */
+	/** Client side only (for the screen's colour): the chest's tier, null for a plain Crafting Barrel's storage. */
+	@org.jetbrains.annotations.Nullable
 	private final ChestTier tier;
 
 	/** Client side: multiplier, tier and row count come from the open-menu packet, so slot limits match the server. */
 	public UpgradedChestMenu(int containerId, Inventory inventory, RegistryFriendlyByteBuf extraData) {
-		this(containerId, inventory, extraData.readVarInt(), ChestTier.values()[extraData.readVarInt()], extraData.readVarInt());
+		this(containerId, inventory, extraData.readVarInt(), ChestTier.byIndex(extraData.readVarInt()), extraData.readVarInt());
 	}
 
-	private UpgradedChestMenu(int containerId, Inventory inventory, int multiplier, ChestTier tier, int rows) {
+	private UpgradedChestMenu(int containerId, Inventory inventory, int multiplier, @org.jetbrains.annotations.Nullable ChestTier tier, int rows) {
 		this(containerId, inventory, new ClientChestContainer(rows * 9, multiplier), rows, tier);
 	}
 
 	/** {@code rows} is 3 or 6. */
-	public UpgradedChestMenu(int containerId, Inventory inventory, Container container, int rows, ChestTier tier) {
+	public UpgradedChestMenu(int containerId, Inventory inventory, Container container, int rows,
+							 @org.jetbrains.annotations.Nullable ChestTier tier) {
 		super(ModMenus.UPGRADED_CHEST.get(), containerId, inventory, container, rows);
 		this.tier = tier;
 		chestSlots = rows * 9;
@@ -73,6 +75,7 @@ public class UpgradedChestMenu extends ChestMenu implements UpgradedChestView, Q
 		return 22 + rows * 18;
 	}
 
+	@org.jetbrains.annotations.Nullable
 	public ChestTier getTier() {
 		return tier;
 	}

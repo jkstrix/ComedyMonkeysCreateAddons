@@ -3,6 +3,7 @@ package com.comedymonkey.createaddons.registry;
 import com.comedymonkey.createaddons.ComedyMonkeysCreateAddons;
 import com.comedymonkey.createaddons.content.clock.CuckooClockBlockEntity;
 import com.comedymonkey.createaddons.content.chest.UpgradedBarrelBlockEntity;
+import com.comedymonkey.createaddons.content.chest.CraftingBarrelBlockEntity;
 import com.comedymonkey.createaddons.content.chest.UpgradedChestBlockEntity;
 import com.comedymonkey.createaddons.content.cobblegen.CobbleGeneratorBlockEntity;
 import com.comedymonkey.createaddons.content.crucible.PressureCrucibleBlockEntity;
@@ -48,6 +49,11 @@ public final class ModBlockEntities {
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<UpgradedBarrelBlockEntity>> UPGRADED_BARREL =
 		BLOCK_ENTITY_TYPES.register("upgraded_barrel",
 			() -> BlockEntityType.Builder.of(UpgradedBarrelBlockEntity::new, ModBlocks.UPGRADED_BARREL.get()).build(null));
+
+	@SuppressWarnings("DataFlowIssue")
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CraftingBarrelBlockEntity>> CRAFTING_BARREL =
+		BLOCK_ENTITY_TYPES.register("crafting_barrel",
+			() -> BlockEntityType.Builder.of(CraftingBarrelBlockEntity::new, ModBlocks.CRAFTING_BARREL.get()).build(null));
 
 	@SuppressWarnings("DataFlowIssue")
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PressureCrucibleBlockEntity>> PRESSURE_CRUCIBLE =

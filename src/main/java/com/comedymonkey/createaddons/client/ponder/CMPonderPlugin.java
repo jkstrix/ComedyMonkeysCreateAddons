@@ -77,7 +77,8 @@ public class CMPonderPlugin implements PonderPlugin {
 				ModItems.DIAMOND_CHEST_UPGRADE.getId(),
 				ModItems.NETHERITE_CHEST_UPGRADE.getId(),
 				ModItems.UPGRADED_CHEST.getId(),
-				ModItems.UPGRADED_BARREL.getId())
+				ModItems.UPGRADED_BARREL.getId(),
+				ModItems.CRAFTING_BARREL.getId())
 			.addStoryBoard("chest_upgrades", ChestUpgradeScenes::upgrades);
 
 		helper.forComponents(

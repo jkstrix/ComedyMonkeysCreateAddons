@@ -1,0 +1,12 @@
+{
+  "id": "house_andesite",
+  "name": "Andesite",
+  "description": "Matte andesite: stone, no shine, gentle grain relief",
+  "use": "andesite panels and trims (#6b6e6a-#8a8c86)",
+  "values": {
+    "metal": 0,
+    "rough": 0.85,
+    "relief": 0.4
+  },
+  "pattern": "stone"
+}

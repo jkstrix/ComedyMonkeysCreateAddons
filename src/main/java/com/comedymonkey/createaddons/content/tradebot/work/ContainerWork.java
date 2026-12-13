@@ -283,7 +283,8 @@ public class ContainerWork implements BotWork {
 			for (BlockPos half : loadedHalves(level, pos, state))
 				if (level.getBlockEntity(half) instanceof UpgradedChestBlockEntity chest)
 					chest.swingLid(open);
-		} else if ((state.getBlock() instanceof BarrelBlock || state.getBlock() instanceof UpgradedBarrelBlock)
+		} else if ((state.getBlock() instanceof BarrelBlock || state.getBlock() instanceof UpgradedBarrelBlock
+			|| state.getBlock() instanceof com.comedymonkey.createaddons.content.chest.CraftingBarrelBlock)
 			&& state.hasProperty(BarrelBlock.OPEN) && state.getValue(BarrelBlock.OPEN) != open)
 			level.setBlock(pos, state.setValue(BarrelBlock.OPEN, open), 3);
 	}

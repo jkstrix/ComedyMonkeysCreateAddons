@@ -1,0 +1,12 @@
+{
+  "id": "house_walnut",
+  "name": "Walnut",
+  "description": "Oiled dark walnut: wood, a faint sheen, plank seams recessed",
+  "use": "decks, shuttles, containers, handles (#4e3626-#6f4d36)",
+  "values": {
+    "metal": 0,
+    "rough": 0.7,
+    "relief": 0.4
+  },
+  "pattern": "planks"
+}

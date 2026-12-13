@@ -1,0 +1,35 @@
+{
+  "parent": "comedymonkeysaddons:item/crafting_barrel_plain",
+  "overrides": [
+    {
+      "predicate": {
+        "comedymonkeysaddons:tier": 0.05
+      },
+      "model": "comedymonkeysaddons:item/crafting_barrel_copper"
+    },
+    {
+      "predicate": {
+        "comedymonkeysaddons:tier": 0.15000000000000002
+      },
+      "model": "comedymonkeysaddons:item/crafting_barrel_iron"
+    },
+    {
+      "predicate": {
+        "comedymonkeysaddons:tier": 0.25
+      },
+      "model": "comedymonkeysaddons:item/crafting_barrel_gold"
+    },
+    {
+      "predicate": {
+        "comedymonkeysaddons:tier": 0.35000000000000003
+      },
+      "model": "comedymonkeysaddons:item/crafting_barrel_diamond"
+    },
+    {
+      "predicate": {
+        "comedymonkeysaddons:tier": 0.45
+      },
+      "model": "comedymonkeysaddons:item/crafting_barrel_netherite"
+    }
+  ]
+}

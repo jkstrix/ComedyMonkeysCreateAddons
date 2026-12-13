@@ -99,6 +99,7 @@ public class ComedyMonkeysCreateAddons {
 		modBus.addListener(TradeBotGameTests::register);
 		modBus.addListener(com.comedymonkey.createaddons.gametest.TradeMasterGameTests::register);
 		modBus.addListener(com.comedymonkey.createaddons.gametest.StorageGameTests::register);
+		modBus.addListener(com.comedymonkey.createaddons.gametest.CraftingBarrelGameTests::register);
 		modBus.addListener(com.comedymonkey.createaddons.gametest.MachineGameTests::register);
 		modBus.addListener(com.comedymonkey.createaddons.gametest.DynamoGameTests::register);
 		modBus.addListener(com.comedymonkey.createaddons.gametest.TubeGameTests::register);
@@ -211,6 +212,9 @@ public class ComedyMonkeysCreateAddons {
 			(be, side) -> be.getAutomationHandler());
 		event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.UPGRADED_BARREL.get(),
 			(be, side) -> be.getItemHandler());
+		// A Crafting Barrel's storage only, from every side: the grid belongs to players (crafting barrel spec D12)
+		event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.CRAFTING_BARREL.get(),
+			(be, side) -> be.getItemHandler());
 		// Cobblestone out of the generators, from any side
 		event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.COBBLE_GENERATOR.get(),
 			(be, side) -> be.getOutputHandler());
@@ -312,6 +316,10 @@ public class ComedyMonkeysCreateAddons {
 			(payload, context) -> context.enqueueWork(() -> ClientContraptionSync.handle(payload)));
 		// The Sort button on upgraded chests and barrels
 		event.registrar("1").playToServer(SortChestPayload.TYPE, SortChestPayload.STREAM_CODEC, SortChestPayload::handle);
+		// The Crafting Barrel's clear-grid button
+		event.registrar("1").playToServer(com.comedymonkey.createaddons.network.ClearCraftingGridPayload.TYPE,
+			com.comedymonkey.createaddons.network.ClearCraftingGridPayload.STREAM_CODEC,
+			com.comedymonkey.createaddons.network.ClearCraftingGridPayload::handle);
 		event.registrar("1").playToServer(QuickTransferPayload.TYPE, QuickTransferPayload.STREAM_CODEC,
 			QuickTransferPayload::handle);
 		// The Electric Motor's settings screen
@@ -387,6 +395,7 @@ public class ComedyMonkeysCreateAddons {
 			registerCreateTooltip(ModItems.GOLD_CHEST_UPGRADE.get());
 			registerCreateTooltip(ModItems.DIAMOND_CHEST_UPGRADE.get());
 			registerCreateTooltip(ModItems.NETHERITE_CHEST_UPGRADE.get());
+			registerCreateTooltip(ModItems.CRAFTING_BARREL.get());
 			registerCreateTooltip(ModItems.PRESSURE_CRUCIBLE.get());
 			registerCreateTooltip(ModItems.EMERALD_DUST.get());
 			registerCreateTooltip(ModItems.NETHERITE_DUST.get());

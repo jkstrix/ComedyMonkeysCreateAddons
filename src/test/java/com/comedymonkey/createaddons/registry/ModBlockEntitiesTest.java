@@ -46,6 +46,7 @@ class ModBlockEntitiesTest {
 			ModBlocks.WELLSPRING.get(), ModBlockEntities.WELLSPRING.get(),
 			ModBlocks.UPGRADED_CHEST.get(), ModBlockEntities.UPGRADED_CHEST.get(),
 			ModBlocks.UPGRADED_BARREL.get(), ModBlockEntities.UPGRADED_BARREL.get(),
+			ModBlocks.CRAFTING_BARREL.get(), ModBlockEntities.CRAFTING_BARREL.get(),
 			ModBlocks.INCINERATOR.get(), ModBlockEntities.INCINERATOR.get(),
 			ModBlocks.GEOTHERMAL_CASING.get(), ModBlockEntities.GEOTHERMAL_CASING.get());
 		pairs.forEach((block, type) -> assertTrue(type.isValid(block.defaultBlockState()),

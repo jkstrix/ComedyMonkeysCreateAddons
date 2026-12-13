@@ -1,0 +1,13 @@
+{
+  "id": "house_dark_iron",
+  "name": "Dark iron bands",
+  "description": "Dark iron or steel bands: metal with their own dark colour as F0, so they shine without turning silver",
+  "use": "Diamond-tier bands and lock fittings on every barrel tier. The plain Crafting Barrel's hoops use it as bare iron (F0 230, rough 0.5)",
+  "values": {
+    "metal": 1,
+    "rough": 0.4,
+    "relief": 0.25
+  },
+  "labF0": 255,
+  "pattern": "metal"
+}

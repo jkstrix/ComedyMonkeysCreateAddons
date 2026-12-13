@@ -1,0 +1,13 @@
+{
+  "id": "house_netherite",
+  "name": "Netherite",
+  "description": "Dark netherite plate: metal with its own colour as F0, satin",
+  "use": "Netherite-tier bands, rims and plates",
+  "values": {
+    "metal": 1,
+    "rough": 0.45,
+    "relief": 0.25
+  },
+  "labF0": 255,
+  "pattern": "metal"
+}

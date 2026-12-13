@@ -60,17 +60,35 @@ class EmissiveMapsTest {
 	}
 
 	/**
-	 * Material maps kept for their shine alone, their normal maps taken away (the user, 2026-12-12, of the Spring
-	 * Catapult: "take away the bump map just leave the shinyness").
+	 * A full material map: one with a normal map beside it (ModelMaker and design/pbr write both). The Spring Catapult
+	 * lost its normal maps on 2026-12-12 and got them back on 2026-12-13, remade by design/pbr and approved piece by piece.
 	 */
-	private static final List<String> SHINE_ONLY = List.of("catapult_base", "launch_track", "spring_cradle", "spring_catapult_");
-
-	/** A full material map: one with a normal map beside it (as ModelMaker exports them), or one kept for its shine. */
 	private static boolean isMaterialMap(Path map) {
 		String name = map.getFileName().toString(), texture = name.substring(0, name.length() - "_s.png".length());
-		if (SHINE_ONLY.stream().anyMatch(s -> s.endsWith("_") ? texture.startsWith(s) : texture.equals(s)))
-			return true;
 		return Files.exists(map.resolveSibling(texture + "_n.png"));
+	}
+
+	/**
+	 * A LabPBR normal map ({@code NAME_n.png}): one frame of its texture, with a specular map beside it, and its alpha
+	 * (height) never 0, which LabPBR reads as "no height" and some shaders as a hole.
+	 */
+	@Test
+	void everyNormalMapIsAValidMapOfItsTexture() {
+		Path textures = dir("assets", NS, "textures", "block");
+		for (Path map : files(textures, "_n.png")) {
+			String name = map.getFileName().toString(), base = name.substring(0, name.length() - "_n.png".length());
+			Path texture = map.resolveSibling(base + ".png");
+			assertTrue(Files.exists(texture), map + " has no texture");
+			assertTrue(Files.exists(map.resolveSibling(base + "_s.png")), map + " has no specular map");
+			BufferedImage t = image(texture), m = image(map);
+			int frame = t.getWidth();
+			assertEquals(frame, m.getWidth(), name);
+			assertEquals(Files.exists(texture.resolveSibling(base + ".png.mcmeta")) ? frame : t.getHeight(), m.getHeight(), name);
+			assertTrue(m.getColorModel().hasAlpha(), name + " has no alpha");
+			for (int y = 0; y < m.getHeight(); y++)
+				for (int x = 0; x < m.getWidth(); x++)
+					assertTrue(m.getRGB(x, y) >>> 24 >= 1, name + " height 0 at " + x + "," + y);
+		}
 	}
 
 	/** Whether a map gives off light anywhere (alpha below 255). */

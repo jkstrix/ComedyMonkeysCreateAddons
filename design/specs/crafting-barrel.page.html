@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crafting Barrel</title>
+<meta name="claude:search" content="A one-minute quick read of the Crafting Barrel, a Minecraft Create add-on block that is a barrel with a crafting grid on top. The grid keeps its recipe, shows it on the block and refills from the barrel after each craft. It shows a drawn block, the core loop as steps, the upgrade tiers, does and doesn't rules, what-if answers and readiness bars, in a muted industrial palette. Also a game design spec summary or feature one-pager.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e6e6e1,#1a1a18);--sf:light-dark(#f2f2ee,#23231f);--fg:light-dark(#22231f,#e4e2da);--mu:light-dark(#5f6058,#a09e94);--ln:light-dark(#c9c8c0,#393832);
+--ac:light-dark(#8a6626,#c9a058);--iron:light-dark(#4a4d50,#3a3c3e);--iron2:light-dark(#5d6164,#4b4e51);
+--wood:light-dark(#6e5236,#6a4f35);--wood2:light-dark(#86663f,#7d5f3f);--ok:light-dark(#4c7a46,#84b07c);--warn:light-dark(#a3712a,#d4a35a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 "IBM Plex Sans","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1000px;margin:0 auto;padding:28px 16px 56px;display:grid;gap:44px}
+h1,h2,h3{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:600;margin:0;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(2.4rem,7vw,3.4rem);font-weight:700}
+h2{font-size:1.75rem}
+h3{font-size:1.15rem}
+p{margin:0}
+section{display:grid;gap:16px}
+.sub{color:var(--mu);max-width:62ch}
+.band{height:10px;border-radius:2px;background:linear-gradient(90deg,var(--wood) 0 55%,var(--bg) 55% 57%,var(--ac) 57% 78%,var(--bg) 78% 80%,var(--iron2) 80% 100%)}
+header{display:grid;gap:14px}
+.pitch{font-size:1.15rem;max-width:60ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:.85rem;font-weight:500;padding:6px 10px;border-radius:3px;border:1px solid var(--ln);background:var(--sf)}
+.chip.ok{border-color:var(--ok);color:var(--ok)}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.pic{background:var(--sf);border:1px solid var(--ln);border-radius:4px;padding:10px}
+.pic svg{display:block;width:100%;height:auto}
+.idiot{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.idiot li{padding:6px 0 6px 14px;border-left:3px solid var(--ac);font-weight:500}
+.loop{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;counter-reset:s}
+.loop li{counter-increment:s;display:grid;gap:6px;align-content:start;padding:14px;background:var(--sf);border:1px solid var(--ln);border-radius:3px}
+.loop li::before{content:counter(s);font:600 1.4rem/1 "Saira Condensed",sans-serif;color:var(--ac)}
+.tiers{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.tier{background:var(--sf);border:1px solid var(--ln);border-radius:3px;padding:10px;display:grid;gap:6px;align-content:start}
+.tier b{font:600 1.05rem/1.1 "Saira Condensed",sans-serif}
+.tier span{color:var(--mu);font-size:.82rem}
+.tier i{display:block;height:6px;border-radius:2px}
+@media(max-width:600px){.tiers{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:3px;padding:14px 16px;display:grid;gap:8px;align-content:start}
+.card ul{margin:0;padding-left:18px;display:grid;gap:5px}
+.card.do h3{color:var(--ok)}
+.card.dont h3{color:var(--warn)}
+.qa{display:grid;gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:4px;overflow:hidden}
+.qa div{background:var(--sf);padding:12px 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:4px 18px}
+@media(max-width:600px){.qa div{grid-template-columns:minmax(0,1fr)}}
+.qa b{font-weight:600}
+.qa span{color:var(--mu)}
+.score{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3em;gap:12px;align-items:center}
+.row .t{height:10px;background:var(--ln);border-radius:2px;overflow:hidden}
+.row .t i{display:block;height:100%;background:var(--ac)}
+.row small{grid-column:2/4;color:var(--mu);font-size:.85rem;margin-top:-6px}
+.row b{font-variant-numeric:tabular-nums;text-align:end}
+.row.all b,.row.all span{font-weight:700}
+footer{color:var(--mu);font-size:.88rem;border-top:1px solid var(--ln);padding-top:14px}
+code{font-size:.9em}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="band"></div>
+  <h1>Crafting Barrel</h1>
+  <p class="pitch">A barrel with a crafting grid on its lid. Lay a recipe once: it <b>stays in the grid</b>, you can <b>see it on top</b> of the block, and after every craft the grid <b>refills itself</b> from the barrel, then from you. Chest upgrades make the barrel bigger.</p>
+  <div class="chips">
+    <span class="chip ok">Design 90% ready</span>
+    <span class="chip">Early game · Barrel + Crafting Table</span>
+    <span class="chip">Takes chest upgrades</span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="pic" aria-label="The Crafting Barrel: a barrel with nine items lying on a 3 by 3 grid on top; an arrow shows the barrel refilling the grid and the result going to the player">
+    <svg viewBox="0 0 520 320" role="img">
+      <!-- top face (grid) -->
+      <path d="M150 90 L270 40 L390 90 L270 140 Z" fill="var(--wood2)" stroke="var(--iron)" stroke-width="3"/>
+      <g id="grid"></g>
+      <!-- barrel body -->
+      <path d="M150 90 L270 140 L270 290 L150 240 Z" fill="var(--wood)"/>
+      <path d="M390 90 L270 140 L270 290 L390 240 Z" fill="var(--wood2)" opacity=".85"/>
+      <path d="M150 120 L270 170 L390 120" fill="none" stroke="var(--ac)" stroke-width="7" opacity=".8"/>
+      <path d="M150 210 L270 260 L390 210" fill="none" stroke="var(--ac)" stroke-width="7" opacity=".8"/>
+      <path d="M150 90 L270 140 L390 90 M270 140 V290" fill="none" stroke="var(--iron)" stroke-width="3"/>
+      <!-- refill arrow -->
+      <path d="M100 250 C60 200 70 120 140 100" fill="none" stroke="var(--ok)" stroke-width="3" marker-end="url(#ah)"/>
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker></defs>
+      <text x="14" y="285" font-size="13" fill="var(--fg)">refills the grid</text>
+      <text x="14" y="302" font-size="13" fill="var(--mu)">barrel first, then you</text>
+      <text x="400" y="40" font-size="13" fill="var(--fg)">the recipe stays</text>
+      <text x="400" y="57" font-size="13" fill="var(--mu)">and shows on top</text>
+      <text x="400" y="200" font-size="13" fill="var(--fg)">storage</text>
+      <text x="400" y="217" font-size="13" fill="var(--mu)">27 slots, upgradable</text>
+    </svg>
+  </div>
+  <div>
+    <h2>If you read nothing else</h2>
+    <ul class="idiot" id="idiot"></ul>
+  </div>
+</section>
+
+<section>
+  <h2>How you use it</h2>
+  <ol class="loop">
+    <li>Craft it from a Barrel and a Crafting Table, and put it down: it always sits upright, facing you.</li>
+    <li>Fill the barrel with what you craft a lot, by hand or by funnel.</li>
+    <li>Lay a recipe in the grid, or press JEI's "+".</li>
+    <li>Take the result. The grid refills from the barrel, then from you.</li>
+    <li>Close it. The recipe stays, shown on top, ready for next time.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Upgrades, as on any barrel</h2>
+  <p class="sub">Use a chest upgrade on it. A higher tier hands the old upgrade back; taking the upgrade out leaves a plain Crafting Barrel. The grid is never touched.</p>
+  <div class="tiers" id="tiers"></div>
+</section>
+
+<section>
+  <h2>Rules</h2>
+  <div class="two">
+    <div class="card do"><h3>Does</h3><ul id="does"></ul></div>
+    <div class="card dont"><h3>Doesn't</h3><ul id="donts"></ul></div>
+  </div>
+</section>
+
+<section>
+  <h2>What if…?</h2>
+  <div class="qa" id="qa"></div>
+</section>
+
+<section>
+  <h2>Still to come</h2>
+  <div class="two">
+    <div class="card"><h3>Nothing left to decide</h3><p>Two rounds on 2026-12-13 answered everything; the last round took the recommended defaults.</p></div>
+    <div class="card"><h3>Next: the look</h3><p>An art brief and a ModelMaker preview: a barrel with a flat 3x3 top for the items, plus a tier look for plain and five upgrades, in the upgraded-barrel family.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>How ready is the design?</h2>
+  <div class="score" id="sc"></div>
+</section>
+
+<footer>Full spec: <code>design/specs/crafting-barrel.md</code>. Tier rules: <code>design/dossiers/upgraded-chest.md</code>. Next: the art brief.</footer>
+</div>
+
+<script>
+{
+const list=(id,items)=>document.getElementById(id).innerHTML=items.map(t=>`<li>${t}</li>`).join('');
+list('idiot',["Barrel below, crafting grid on top.","Crafted from Barrel plus Crafting Table.","Recipe stays in the grid when closed.","You can see the recipe on top.","Taking a result refills the grid.","Refill: barrel first, then your inventory.","Shift-click makes one grid's worth, no more.","Funnels reach storage only, never the grid.","Chest upgrades make the barrel bigger.","Always upright, faces you."]);
+list('does',["Keep the grid's items when the screen closes","Draw the grid's items lying on top of the block","Refill the grid after each craft, barrel first, then you","Share one live grid between players","Take chest upgrades, Copper to Netherite","Let funnels, chutes and arms use its storage","Ride contraptions, with the recipe still drawn on top","Clear the grid into the barrel with one button"]);
+list('donts',["Craft by itself: refilling only fills the grid","Make more than one grid's worth per shift-click","Let automation touch the grid or the result","Face sideways or upside down","Change any vanilla recipe or amount","Count the grid on a comparator"]);
+
+const tiers=[["Plain","27 slots · x1","var(--wood2)"],["Copper","27 · x2","#9a6a4f"],["Iron","27 · x4","#8a8c8e"],["Gold","27 · x8","#a8893e"],["Diamond","54 · x8","#5f8f8c"],["Netherite","54 · x16 · blast-proof","#4a4446"]];
+document.getElementById('tiers').innerHTML=tiers.map(([n,d,c])=>`<div class="tier"><i style="background:${c}"></i><b>${n}</b><span>${d}</span></div>`).join('');
+
+const items=["#c9a874","#c9a874","#c9a874","","#8a8c8e","","","#8a8c8e",""];
+document.getElementById('grid').innerHTML=items.map((c,i)=>{
+  if(!c)return'';const gx=i%3,gy=Math.floor(i/3);
+  const cx=270+(gx-gy)*40,cy=56.7+(gx+gy)*16.7;
+  return `<path d="M${cx-18} ${cy} L${cx} ${cy-8} L${cx+18} ${cy} L${cx} ${cy+8}Z" fill="${c}" stroke="var(--iron)" stroke-width="1.5"/>`}).join('');
+
+const qa=[
+["The barrel runs out of an ingredient?","It refills from you; if you're out too, that slot stays empty."],
+["I shift-click the result?","It crafts what the grid holds, refills once and stops."],
+["Two players craft at once?","One shared grid; the server crafts one at a time."],
+["A recipe leaves a bucket behind?","It goes into the emptied slot, otherwise to you."],
+["I break it?","It drops itself, its upgrade, its storage and its grid."],
+["It's on a contraption?","Storage works as mounted storage; the recipe is still drawn on top."],
+["I take the upgrade out?","It becomes a plain Crafting Barrel, if the stacks fit."],
+["I pick it up with Carry On?","Storage and grid come along intact."],
+["An ingredient is named or enchanted?","Refill only uses exactly matching items."],
+["The chunk unloads?","Nothing ticks; everything's saved."]
+];
+document.getElementById('qa').innerHTML=qa.map(([q,a])=>`<div><b>${q}</b><span>${a}</span></div>`).join('');
+
+const sc=[
+["Gameplay",100,"Every rule decided"],
+["World integration",95,"How the items sit on top is for the art stage"],
+["Balance",95,"Pure convenience; the shift-click cap to confirm in play"],
+["Progression",100,"Uses the existing upgrade chain"],
+["Automation",100,"Storage only, decided"],
+["Edge cases",90,"Deployer upgrades depend on what barrels already allow"],
+["Overall",90,"The lowest area sets it"]
+];
+document.getElementById('sc').innerHTML=sc.map(([n,v,r],i)=>`<div class="row${i===sc.length-1?' all':''}"><span>${n}</span><div class="t"><i style="width:${v}%"></i></div><b>${v}%</b><small>${r}</small></div>`).join('');
+}
+</script>
+</body>
+</html>

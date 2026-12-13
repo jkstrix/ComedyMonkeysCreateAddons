@@ -227,6 +227,7 @@ public class ComedyMonkeysCreateAddonsClient {
 		event.register(ModMenus.UPGRADED_CHEST.get(), UpgradedChestScreen::new);
 		event.register(ModMenus.LARGE_UPGRADED_CHEST.get(), LargeUpgradedChestScreen::new);
 		event.register(ModMenus.CHEST_UPGRADE.get(), ChestUpgradeScreen::new);
+		event.register(ModMenus.CRAFTING_BARREL.get(), CraftingBarrelScreen::new);
 		event.register(ModMenus.AUTO_HARVESTER.get(), AutoHarvesterScreen::new);
 		event.register(ModMenus.ANIMAL_PEN.get(), AnimalPenScreen::new);
 		event.register(ModMenus.MONSTER_CAGE.get(), MonsterCageScreen::new);
@@ -242,6 +243,7 @@ public class ComedyMonkeysCreateAddonsClient {
 		event.registerBlockEntityRenderer(ModBlockEntities.POWER_LINE.get(), com.comedymonkey.createaddons.client.line.PowerLineRenderer::new);
 		event.registerBlockEntityRenderer(ModBlockEntities.LINE_POST.get(), com.comedymonkey.createaddons.client.line.LinePostRenderer::new);
 		event.registerBlockEntityRenderer(ModBlockEntities.UPGRADED_CHEST.get(), UpgradedChestRenderer::new);
+		event.registerBlockEntityRenderer(ModBlockEntities.CRAFTING_BARREL.get(), CraftingBarrelRenderer::new);
 		event.registerBlockEntityRenderer(ModBlockEntities.PRESSURE_CRUCIBLE.get(), PressureCrucibleRenderer::new);
 		event.registerBlockEntityRenderer(ModBlockEntities.COBBLE_GENERATOR.get(), CobbleGeneratorRenderer::new);
 		event.registerBlockEntityRenderer(ModBlockEntities.POINTED_DRIPSTONE_GENERATOR.get(), PointedDripstoneGeneratorRenderer::new);
@@ -435,6 +437,10 @@ public class ComedyMonkeysCreateAddonsClient {
 		event.enqueueWork(() -> ItemProperties.register(ModItems.UPGRADED_BARREL.get(),
 			ComedyMonkeysCreateAddons.asResource("tier"),
 			(stack, level, entity, seed) -> UpgradedBarrelItem.tierOf(stack).ordinal() / 10f));
+		// Crafting Barrel item: 0 plain, 0.1 copper .. 0.5 netherite
+		event.enqueueWork(() -> ItemProperties.register(ModItems.CRAFTING_BARREL.get(),
+			ComedyMonkeysCreateAddons.asResource("tier"),
+			(stack, level, entity, seed) -> com.comedymonkey.createaddons.content.chest.CraftingBarrelItem.tierOf(stack).ordinal() / 10f));
 
 		// a Clockwork Jetpack in the Curios Jetpack slot
 		if (ModList.get().isLoaded(ComedyMonkeysCreateAddons.CURIOS_ID))

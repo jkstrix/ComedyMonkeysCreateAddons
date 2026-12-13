@@ -1,0 +1,184 @@
+{
+  "variants": {
+    "facing=north,open=false,tier=plain": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_plain"
+    },
+    "facing=north,open=false,tier=copper": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_copper"
+    },
+    "facing=north,open=false,tier=iron": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_iron"
+    },
+    "facing=north,open=false,tier=gold": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_gold"
+    },
+    "facing=north,open=false,tier=diamond": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_diamond"
+    },
+    "facing=north,open=false,tier=netherite": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_netherite"
+    },
+    "facing=north,open=true,tier=plain": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_plain_open"
+    },
+    "facing=north,open=true,tier=copper": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_copper_open"
+    },
+    "facing=north,open=true,tier=iron": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_iron_open"
+    },
+    "facing=north,open=true,tier=gold": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_gold_open"
+    },
+    "facing=north,open=true,tier=diamond": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_diamond_open"
+    },
+    "facing=north,open=true,tier=netherite": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_netherite_open"
+    },
+    "facing=east,open=false,tier=plain": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_plain",
+      "y": 90
+    },
+    "facing=east,open=false,tier=copper": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_copper",
+      "y": 90
+    },
+    "facing=east,open=false,tier=iron": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_iron",
+      "y": 90
+    },
+    "facing=east,open=false,tier=gold": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_gold",
+      "y": 90
+    },
+    "facing=east,open=false,tier=diamond": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_diamond",
+      "y": 90
+    },
+    "facing=east,open=false,tier=netherite": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_netherite",
+      "y": 90
+    },
+    "facing=east,open=true,tier=plain": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_plain_open",
+      "y": 90
+    },
+    "facing=east,open=true,tier=copper": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_copper_open",
+      "y": 90
+    },
+    "facing=east,open=true,tier=iron": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_iron_open",
+      "y": 90
+    },
+    "facing=east,open=true,tier=gold": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_gold_open",
+      "y": 90
+    },
+    "facing=east,open=true,tier=diamond": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_diamond_open",
+      "y": 90
+    },
+    "facing=east,open=true,tier=netherite": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_netherite_open",
+      "y": 90
+    },
+    "facing=south,open=false,tier=plain": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_plain",
+      "y": 180
+    },
+    "facing=south,open=false,tier=copper": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_copper",
+      "y": 180
+    },
+    "facing=south,open=false,tier=iron": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_iron",
+      "y": 180
+    },
+    "facing=south,open=false,tier=gold": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_gold",
+      "y": 180
+    },
+    "facing=south,open=false,tier=diamond": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_diamond",
+      "y": 180
+    },
+    "facing=south,open=false,tier=netherite": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_netherite",
+      "y": 180
+    },
+    "facing=south,open=true,tier=plain": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_plain_open",
+      "y": 180
+    },
+    "facing=south,open=true,tier=copper": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_copper_open",
+      "y": 180
+    },
+    "facing=south,open=true,tier=iron": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_iron_open",
+      "y": 180
+    },
+    "facing=south,open=true,tier=gold": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_gold_open",
+      "y": 180
+    },
+    "facing=south,open=true,tier=diamond": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_diamond_open",
+      "y": 180
+    },
+    "facing=south,open=true,tier=netherite": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_netherite_open",
+      "y": 180
+    },
+    "facing=west,open=false,tier=plain": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_plain",
+      "y": 270
+    },
+    "facing=west,open=false,tier=copper": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_copper",
+      "y": 270
+    },
+    "facing=west,open=false,tier=iron": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_iron",
+      "y": 270
+    },
+    "facing=west,open=false,tier=gold": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_gold",
+      "y": 270
+    },
+    "facing=west,open=false,tier=diamond": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_diamond",
+      "y": 270
+    },
+    "facing=west,open=false,tier=netherite": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_netherite",
+      "y": 270
+    },
+    "facing=west,open=true,tier=plain": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_plain_open",
+      "y": 270
+    },
+    "facing=west,open=true,tier=copper": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_copper_open",
+      "y": 270
+    },
+    "facing=west,open=true,tier=iron": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_iron_open",
+      "y": 270
+    },
+    "facing=west,open=true,tier=gold": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_gold_open",
+      "y": 270
+    },
+    "facing=west,open=true,tier=diamond": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_diamond_open",
+      "y": 270
+    },
+    "facing=west,open=true,tier=netherite": {
+      "model": "comedymonkeysaddons:block/crafting_barrel_netherite_open",
+      "y": 270
+    }
+  }
+}

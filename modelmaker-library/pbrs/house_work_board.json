@@ -1,0 +1,12 @@
+{
+  "id": "house_work_board",
+  "name": "Work board (ash)",
+  "description": "Light ash work surface: wood, faint sheen from use, grooves recessed",
+  "use": "the Crafting Barrel's work board (#8f887a-#9f9888, grooves #4e4a42)",
+  "values": {
+    "metal": 0,
+    "rough": 0.7,
+    "relief": 0.3
+  },
+  "pattern": "planks"
+}

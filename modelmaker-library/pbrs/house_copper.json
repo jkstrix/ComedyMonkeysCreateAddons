@@ -1,0 +1,12 @@
+{
+  "id": "house_copper",
+  "name": "Copper",
+  "description": "House copper: metal, satin",
+  "use": "windings, contacts, pipes, aerials (#7a4a2e-#b87a4e)",
+  "values": {
+    "metal": 1,
+    "rough": 0.45,
+    "relief": 0.25
+  },
+  "pattern": "metal"
+}

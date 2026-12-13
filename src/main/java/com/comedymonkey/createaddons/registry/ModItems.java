@@ -4,6 +4,7 @@ import com.comedymonkey.createaddons.ComedyMonkeysCreateAddons;
 import com.comedymonkey.createaddons.content.chest.ChestTier;
 import com.comedymonkey.createaddons.content.chest.ChestUpgradeItem;
 import com.comedymonkey.createaddons.content.chest.UpgradedBarrelItem;
+import com.comedymonkey.createaddons.content.chest.CraftingBarrelItem;
 import com.comedymonkey.createaddons.content.chest.UpgradedChestItem;
 import com.comedymonkey.createaddons.content.line.Fitting;
 import com.comedymonkey.createaddons.content.line.FittingItem;
@@ -41,6 +42,10 @@ public final class ModItems {
 	/** Pick-block / carried form of an upgraded barrel (tier in its block-state component). */
 	public static final DeferredItem<UpgradedBarrelItem> UPGRADED_BARREL = ITEMS.register("upgraded_barrel",
 		() -> new UpgradedBarrelItem(ModBlocks.UPGRADED_BARREL.get(), new Item.Properties()));
+
+	/** The Crafting Barrel (an upgraded one keeps its tier in its block-state component). */
+	public static final DeferredItem<CraftingBarrelItem> CRAFTING_BARREL = ITEMS.register("crafting_barrel",
+		() -> new CraftingBarrelItem(ModBlocks.CRAFTING_BARREL.get(), new Item.Properties()));
 
 	public static final DeferredItem<BlockItem> PRESSURE_CRUCIBLE = ITEMS.registerSimpleBlockItem(ModBlocks.PRESSURE_CRUCIBLE);
 
