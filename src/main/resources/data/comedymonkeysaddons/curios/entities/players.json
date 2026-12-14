@@ -4,6 +4,7 @@
   ],
   "slots": [
     "head",
-    "jetpack"
+    "jetpack",
+    "back"
   ]
 }

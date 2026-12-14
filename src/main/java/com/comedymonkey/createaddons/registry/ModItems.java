@@ -279,6 +279,42 @@ public final class ModItems {
 	public static final DeferredItem<SequencedAssemblyItem> INCOMPLETE_IRON_CHEST_UPGRADE = incomplete("iron_chest_upgrade");
 	public static final DeferredItem<SequencedAssemblyItem> INCOMPLETE_GOLD_CHEST_UPGRADE = incomplete("gold_chest_upgrade");
 	public static final DeferredItem<SequencedAssemblyItem> INCOMPLETE_DIAMOND_CHEST_UPGRADE = incomplete("diamond_chest_upgrade");
+	/** Stack Upgrade II on its way through sequenced assembly (D52). */
+	public static final DeferredItem<SequencedAssemblyItem> INCOMPLETE_STACK_UPGRADE_2 = incomplete("stack_upgrade_2");
+
+	// The Backpack (backpack spec): five tiers, the Netherite one fireproof (D49), worn in the chest slot without Curios
+	public static final DeferredItem<com.comedymonkey.createaddons.content.backpack.BackpackItem> BACKPACK = backpack(ModBlocks.BACKPACK, com.comedymonkey.createaddons.content.backpack.BackpackTier.PLAIN);
+	public static final DeferredItem<com.comedymonkey.createaddons.content.backpack.BackpackItem> ANDESITE_BACKPACK = backpack(ModBlocks.ANDESITE_BACKPACK, com.comedymonkey.createaddons.content.backpack.BackpackTier.ANDESITE);
+	public static final DeferredItem<com.comedymonkey.createaddons.content.backpack.BackpackItem> COPPER_BACKPACK = backpack(ModBlocks.COPPER_BACKPACK, com.comedymonkey.createaddons.content.backpack.BackpackTier.COPPER);
+	public static final DeferredItem<com.comedymonkey.createaddons.content.backpack.BackpackItem> BRASS_BACKPACK = backpack(ModBlocks.BRASS_BACKPACK, com.comedymonkey.createaddons.content.backpack.BackpackTier.BRASS);
+	public static final DeferredItem<com.comedymonkey.createaddons.content.backpack.BackpackItem> NETHERITE_BACKPACK = backpack(ModBlocks.NETHERITE_BACKPACK, com.comedymonkey.createaddons.content.backpack.BackpackTier.NETHERITE);
+
+	private static DeferredItem<com.comedymonkey.createaddons.content.backpack.BackpackItem> backpack(
+		net.neoforged.neoforge.registries.DeferredBlock<com.comedymonkey.createaddons.content.backpack.BackpackBlock> block,
+		com.comedymonkey.createaddons.content.backpack.BackpackTier tier) {
+		return ITEMS.register(block.getId().getPath(), () -> {
+			Item.Properties properties = new Item.Properties().stacksTo(1);
+			if (tier.fireproof())
+				properties.fireResistant();
+			return new com.comedymonkey.createaddons.content.backpack.BackpackItem(block.get(), tier, properties);
+		});
+	}
+
+	/** The Upgrade Base every backpack upgrade is built on (D52). */
+	public static final DeferredItem<Item> UPGRADE_BASE = ITEMS.registerSimpleItem("upgrade_base");
+
+	/** The backpack upgrades, by kind (D34). */
+	public static final java.util.Map<com.comedymonkey.createaddons.content.backpack.UpgradeKind,
+		DeferredItem<com.comedymonkey.createaddons.content.backpack.BackpackUpgradeItem>> BACKPACK_UPGRADES = backpackUpgrades();
+
+	private static java.util.Map<com.comedymonkey.createaddons.content.backpack.UpgradeKind,
+		DeferredItem<com.comedymonkey.createaddons.content.backpack.BackpackUpgradeItem>> backpackUpgrades() {
+		java.util.Map<com.comedymonkey.createaddons.content.backpack.UpgradeKind, DeferredItem<com.comedymonkey.createaddons.content.backpack.BackpackUpgradeItem>> map =
+			new java.util.EnumMap<>(com.comedymonkey.createaddons.content.backpack.UpgradeKind.class);
+		for (com.comedymonkey.createaddons.content.backpack.UpgradeKind kind : com.comedymonkey.createaddons.content.backpack.UpgradeKind.values())
+			map.put(kind, ITEMS.register(kind.itemId(), () -> new com.comedymonkey.createaddons.content.backpack.BackpackUpgradeItem(kind, new Item.Properties())));
+		return java.util.Collections.unmodifiableMap(map);
+	}
 
 	private static DeferredItem<SequencedAssemblyItem> incomplete(String name) {
 		return ITEMS.register("incomplete_" + name, () -> new SequencedAssemblyItem(new Item.Properties().stacksTo(1)));

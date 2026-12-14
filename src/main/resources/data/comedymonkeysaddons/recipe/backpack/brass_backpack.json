@@ -1,0 +1,21 @@
+{
+  "type": "comedymonkeysaddons:backpack_tier",
+  "category": "equipment",
+  "pattern": [
+    "III",
+    "IBI",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "item": "create:brass_ingot"
+    },
+    "B": {
+      "item": "comedymonkeysaddons:copper_backpack"
+    }
+  },
+  "result": {
+    "id": "comedymonkeysaddons:brass_backpack",
+    "count": 1
+  }
+}

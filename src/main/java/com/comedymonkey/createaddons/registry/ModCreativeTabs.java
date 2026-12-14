@@ -35,6 +35,10 @@ public final class ModCreativeTabs {
 				output.accept(ModItems.DIAMOND_CHEST_UPGRADE.get());
 				output.accept(ModItems.NETHERITE_CHEST_UPGRADE.get());
 				output.accept(ModItems.CRAFTING_BARREL.get());
+				for (com.comedymonkey.createaddons.content.backpack.BackpackTier tier : com.comedymonkey.createaddons.content.backpack.BackpackTier.values())
+					output.accept(tier.item());
+				output.accept(ModItems.UPGRADE_BASE.get());
+				ModItems.BACKPACK_UPGRADES.values().forEach(upgrade -> output.accept(upgrade.get()));
 				output.accept(ModItems.ANDESITE_COBBLE_GENERATOR.get());
 				output.accept(ModItems.WIRELESS_ANDESITE_COBBLE_GENERATOR.get());
 				output.accept(ModItems.BRASS_COBBLE_GENERATOR.get());

@@ -1,0 +1,151 @@
+{
+	"parent": "block/block",
+	"render_type": "minecraft:cutout",
+	"ambientocclusion": false,
+	"textures": {
+		"0": "comedymonkeysaddons:block/backpack/worn",
+		"particle": "comedymonkeysaddons:block/backpack/worn"
+	},
+	"elements": [
+		{
+			"name": "beacon_bezel",
+			"from": [
+				2.5,
+				23.5,
+				6.5
+			],
+			"to": [
+				4.25,
+				23.75,
+				8.25
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						9.5,
+						7.75,
+						10,
+						8
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"east": {
+					"uv": [
+						10,
+						7.75,
+						10.5,
+						8
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"south": {
+					"uv": [
+						10.5,
+						7.75,
+						11,
+						8
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"west": {
+					"uv": [
+						11,
+						7.75,
+						11.5,
+						8
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"up": {
+					"uv": [
+						13,
+						5.75,
+						13.5,
+						6.25
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"down": {
+					"uv": [
+						13.5,
+						5.75,
+						14,
+						6.25
+					],
+					"texture": "#0",
+					"tintindex": 0
+				}
+			}
+		},
+		{
+			"name": "beacon_cap",
+			"from": [
+				2.875,
+				24.25,
+				6.875
+			],
+			"to": [
+				3.875,
+				24.5,
+				7.875
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4.5,
+						8.5,
+						4.75,
+						8.75
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"east": {
+					"uv": [
+						4.75,
+						8.5,
+						5,
+						8.75
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"south": {
+					"uv": [
+						5,
+						8.5,
+						5.25,
+						8.75
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"west": {
+					"uv": [
+						5.25,
+						8.5,
+						5.5,
+						8.75
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"up": {
+					"uv": [
+						5.5,
+						8.5,
+						5.75,
+						8.75
+					],
+					"texture": "#0",
+					"tintindex": 0
+				}
+			}
+		}
+	]
+}

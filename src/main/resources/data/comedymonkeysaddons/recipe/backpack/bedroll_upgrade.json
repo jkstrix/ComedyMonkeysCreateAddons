@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "comedymonkeysaddons:upgrade_base"
+    },
+    {
+      "tag": "minecraft:beds"
+    }
+  ],
+  "result": {
+    "id": "comedymonkeysaddons:bedroll_upgrade",
+    "count": 1
+  }
+}

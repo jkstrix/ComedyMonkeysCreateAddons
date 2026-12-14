@@ -2518,7 +2518,7 @@
         "id": "backpacks",
         "title": "With a backpack",
         "body": [
-          "It has its own Curios slot, so a backpack stays on in the back slot. Worn together, the jetpack is built into the backpack: the drum stands through the pack's face, the fans hang underneath, and the wings fold away inside it.",
+          "It has its own Curios slot, so a [[backpack]] stays on in the back slot, and both are worn together.",
           {
             "warning": "A Copper Backtank or Create's own Jetpack can't be worn with it. One put in the chest pops back into your inventory."
           }
@@ -2550,6 +2550,536 @@
         "src": "renders/clockwork-jetpack-wings.png",
         "caption": "Flight mode: the wings out, three blocks tip to tip"
       }
+    ]
+  },
+  {
+    "id": "backpack",
+    "name": "Backpack",
+    "registry": [
+      "comedymonkeysaddons:backpack",
+      "comedymonkeysaddons:andesite_backpack",
+      "comedymonkeysaddons:copper_backpack",
+      "comedymonkeysaddons:brass_backpack",
+      "comedymonkeysaddons:netherite_backpack"
+    ],
+    "summary": "A leather backpack you can make on day one: carry it, wear it on your back or set it down, wrap it in Andesite, Copper, Brass and Netherite for more room, and fit it with [[backpack-upgrades|upgrades]].",
+    "tags": [
+      "equipment",
+      "storage"
+    ],
+    "stage": "early",
+    "teach": {
+      "what": "Extra storage that goes everywhere with you: 27 slots to start, 108 at Netherite. It works from your inventory, from your back (the Curios back slot, or the chest without Curios) or set down as a block.",
+      "why": "Room for a long trip from the first day, and a home for the [[backpack-upgrades]]: a magnet, auto-feeding, a crafting grid, a tool belt, tanks, a bedroll and a light.",
+      "when": "Right away: leather, string and a chest. Each tier after that costs a ring of Create metal.",
+      "interacts": "Its filters are Create's List and Attribute Filters. The Magnet leaves alone what belts, fans, funnels and chutes are working on. With a [[clockwork-jetpack]] on, both are worn together.",
+      "mistakes": [
+        "Copying a backpack in creative: the copy opens empty, since the contents belong to the pack, not the item.",
+        "Trying to put a backpack inside a backpack: it's refused at any depth.",
+        "Expecting a tier to give bigger stacks: tiers add slots. Bigger stacks come from the Stack Upgrades."
+      ]
+    },
+    "stats": [
+      {
+        "label": "Slots",
+        "value": "27–108",
+        "unit": "by tier",
+        "gauge": 1
+      },
+      {
+        "label": "Upgrades",
+        "value": "2–8",
+        "unit": "slots by tier",
+        "gauge": 0.6
+      }
+    ],
+    "specs": [
+      [
+        "Worn",
+        "Curios back slot (the chest without Curios)"
+      ],
+      [
+        "Open",
+        "Right-click it in hand, click it set down, or press B"
+      ],
+      [
+        "Set down",
+        "Sneak-right-click a surface; sneak-right-click it with an empty hand to pick it up and put it on"
+      ],
+      [
+        "Dye",
+        "Any dye in a crafting grid with the pack"
+      ],
+      [
+        "Keys",
+        "B open; Toggle Magnet and Swap Hotbar, unbound until you bind them"
+      ]
+    ],
+    "variants": [
+      {
+        "id": "plain",
+        "name": "Backpack",
+        "registry": [
+          "comedymonkeysaddons:backpack"
+        ],
+        "summary": "Leather and string round a chest. Three rows, two upgrade slots.",
+        "specs": [
+          [
+            "Slots",
+            "27"
+          ],
+          [
+            "Upgrade slots",
+            "2"
+          ],
+          [
+            "Each tank",
+            "4 buckets"
+          ]
+        ]
+      },
+      {
+        "id": "andesite",
+        "name": "Andesite Backpack",
+        "registry": [
+          "comedymonkeysaddons:andesite_backpack"
+        ],
+        "summary": "Wrapped in Andesite Alloy, with gunmetal hardware. Five rows.",
+        "specs": [
+          [
+            "Slots",
+            "45"
+          ],
+          [
+            "Upgrade slots",
+            "3"
+          ],
+          [
+            "Each tank",
+            "8 buckets"
+          ]
+        ]
+      },
+      {
+        "id": "copper",
+        "name": "Copper Backpack",
+        "registry": [
+          "comedymonkeysaddons:copper_backpack"
+        ],
+        "summary": "Wrapped in Copper ingots. Seven rows, and the first tier that takes a Lava Tank.",
+        "specs": [
+          [
+            "Slots",
+            "63"
+          ],
+          [
+            "Upgrade slots",
+            "4"
+          ],
+          [
+            "Each tank",
+            "16 buckets"
+          ]
+        ]
+      },
+      {
+        "id": "brass",
+        "name": "Brass Backpack",
+        "registry": [
+          "comedymonkeysaddons:brass_backpack"
+        ],
+        "summary": "Wrapped in Brass ingots. Nine rows and six upgrade slots.",
+        "specs": [
+          [
+            "Slots",
+            "81"
+          ],
+          [
+            "Upgrade slots",
+            "6"
+          ],
+          [
+            "Each tank",
+            "32 buckets"
+          ]
+        ]
+      },
+      {
+        "id": "netherite",
+        "name": "Netherite Backpack",
+        "registry": [
+          "comedymonkeysaddons:netherite_backpack"
+        ],
+        "summary": "A Netherite Ingot at a smithing table. Twelve columns wide, eight upgrade slots, and it doesn't burn.",
+        "specs": [
+          [
+            "Slots",
+            "108"
+          ],
+          [
+            "Upgrade slots",
+            "8"
+          ],
+          [
+            "Each tank",
+            "64 buckets"
+          ]
+        ]
+      }
+    ],
+    "obtain": [
+      "The Backpack: a chest in the middle of leather, with string either side of the top.",
+      "Each tier up: the pack in the middle of a ring of 8 Andesite Alloy, then Copper Ingots, then Brass Ingots. It keeps everything inside and every upgrade.",
+      "Netherite: the Brass Backpack, a Netherite Upgrade Smithing Template and a Netherite Ingot at a smithing table."
+    ],
+    "uses": [
+      "Storage that travels: everything inside stays with the pack, worn, carried or set down.",
+      "A base for the [[backpack-upgrades]], which work while it's worn or carried, and its Magnet while it's set down too."
+    ],
+    "sections": [
+      {
+        "id": "screen",
+        "title": "The screen",
+        "body": [
+          "The storage fills the middle, with the upgrade column down the side. Each upgrade has a switch beside it to turn it off without taking it out, and the ones with settings have a tab that opens a panel next to the pack.",
+          {
+            "list": [
+              "The panel you left open opens again next time, for each pack.",
+              "Quick-move buttons and the mouse wheel move items one at a time, as on every screen in the mod.",
+              "Taking out an upgrade that holds things (tools, the crafting grid, a filter, buckets) empties them into the pack, or onto the floor if there's no room."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "wearing",
+        "title": "Wearing it",
+        "body": [
+          "Worn, it shows on your back with its tier's hardware, and with a Bedroll strapped under it, the LED Light clipped on, and a Create Wrench hanging from its loop when the Tool Holder holds one. Curios' render toggle hides it.",
+          "Press **B** to open the pack on your back, or else the first one you carry. Nobody can open a pack someone else is wearing."
+        ]
+      },
+      {
+        "id": "placed",
+        "title": "Setting it down",
+        "body": [
+          "Sneak-right-click a surface to set it down facing you; it can sit underwater. Anyone can open a pack that's been set down, as a chest. Its Magnet keeps sweeping up stray items round it every half second.",
+          "Sneak-right-click it with an empty hand to pick it up: it goes straight onto your back if that slot is free.",
+          {
+            "fact": "The Netherite Backpack set down shrugs off explosions, and the item floats in lava like Netherite gear."
+          }
+        ]
+      }
+    ],
+    "related": [
+      "backpack-upgrades",
+      "clockwork-jetpack"
+    ],
+    "gallery": [
+      {
+        "src": "renders/backpack-worn.png",
+        "caption": "Worn, with a Bedroll, the LED Light and a Wrench in the Tool Holder"
+      }
+    ]
+  },
+  {
+    "id": "backpack-upgrades",
+    "name": "Backpack Upgrades",
+    "registry": [
+      "comedymonkeysaddons:upgrade_base",
+      "comedymonkeysaddons:magnet_upgrade",
+      "comedymonkeysaddons:feeding_upgrade",
+      "comedymonkeysaddons:crafting_upgrade",
+      "comedymonkeysaddons:tool_holder_upgrade",
+      "comedymonkeysaddons:water_tank_upgrade",
+      "comedymonkeysaddons:lava_tank_upgrade",
+      "comedymonkeysaddons:stack_upgrade_1",
+      "comedymonkeysaddons:stack_upgrade_2",
+      "comedymonkeysaddons:incomplete_stack_upgrade_2",
+      "comedymonkeysaddons:refill_upgrade",
+      "comedymonkeysaddons:deposit_upgrade",
+      "comedymonkeysaddons:void_upgrade",
+      "comedymonkeysaddons:compacting_upgrade",
+      "comedymonkeysaddons:bedroll_upgrade",
+      "comedymonkeysaddons:led_light_upgrade"
+    ],
+    "summary": "Thirteen upgrades for the [[backpack]], each made from an Upgrade Base and a Create part: a magnet, auto-feeding, a crafting grid, a tool belt, water and lava tanks, bigger stacks, refill, deposit, void, compacting, a bedroll and a light.",
+    "tags": [
+      "upgrade",
+      "storage"
+    ],
+    "stage": "early",
+    "requires": [
+      "backpack"
+    ],
+    "teach": {
+      "what": "Cards that go in a backpack's upgrade slots. One of each kind per pack; each has an on/off switch, and those with settings get a panel.",
+      "why": "They turn a bag into a kit: it picks things up, feeds you, crafts, swaps your tools and carries your fluids.",
+      "when": "From the start: the Upgrade Base is Andesite Alloy round a piece of leather.",
+      "interacts": "Magnet, Feeding, Deposit, Void and Compacting take a Create List or Attribute Filter in their panel. The Magnet is Create-safe: it never takes what belts, depots, fans, funnels and chutes are working on.",
+      "mistakes": [
+        "A Void Upgrade with no filter voids nothing: give it a filter of what to destroy.",
+        "The Lava Tank only fits a Copper Backpack or better.",
+        "Stack Upgrade I and II count as one kind: a pack takes one or the other."
+      ]
+    },
+    "specs": [
+      [
+        "Per pack",
+        "One of each kind; a slot each"
+      ],
+      [
+        "Filters",
+        "Create List and Attribute Filters"
+      ],
+      [
+        "Switch off",
+        "The switch beside the slot, without taking it out"
+      ]
+    ],
+    "variants": [
+      {
+        "id": "upgrade-base",
+        "name": "Upgrade Base",
+        "registry": [
+          "comedymonkeysaddons:upgrade_base_upgrade"
+        ],
+        "summary": "The blank every upgrade starts from: 8 Andesite Alloy round a leather."
+      },
+      {
+        "id": "magnet",
+        "name": "Magnet Upgrade",
+        "registry": [
+          "comedymonkeysaddons:magnet_upgrade"
+        ],
+        "summary": "Pulls dropped items within 5 blocks into the pack, those its filter allows (empty: everything). It leaves alone what you just dropped and what Create's machines are working on. With it on, what you walk over goes into the pack first.",
+        "specs": [
+          [
+            "Range",
+            "5 blocks (config)"
+          ],
+          [
+            "Made from",
+            "Upgrade Base, 2 Iron Sheets, Redstone"
+          ]
+        ]
+      },
+      {
+        "id": "feeding",
+        "name": "Feeding Upgrade",
+        "registry": [
+          "comedymonkeysaddons:feeding_upgrade"
+        ],
+        "summary": "Eats from the pack once a whole bite fits, so nothing is wasted. Below 3 hearts it eats the best healing food it has, then waits while that food's Regeneration works. Without a filter it eats only safe food, never rotten flesh, spider eyes or chorus fruit; with one, the filter decides.",
+        "specs": [
+          [
+            "Made from",
+            "Upgrade Base, Andesite Funnel, Golden Carrot"
+          ]
+        ]
+      },
+      {
+        "id": "crafting",
+        "name": "Crafting Upgrade",
+        "registry": [
+          "comedymonkeysaddons:crafting_upgrade"
+        ],
+        "summary": "A 3x3 grid in a panel by the pack. It keeps its recipe and refills from the pack each time you take the result, like the [[crafting-barrel]].",
+        "specs": [
+          [
+            "Made from",
+            "Upgrade Base, Crafting Table"
+          ]
+        ]
+      },
+      {
+        "id": "tool-holder",
+        "name": "Tool Holder Upgrade",
+        "registry": [
+          "comedymonkeysaddons:tool_holder_upgrade"
+        ],
+        "summary": "Six tool slots and a Wrench loop. Start breaking a block or hit a mob with a tool or an empty hand, and the best tool or weapon swaps into your hand (Silk Touch for glass and ice, Fortune for ores, never one about to break); two seconds after you stop, what you held comes back. Sneak and scroll to cycle them by hand.",
+        "specs": [
+          [
+            "Slots",
+            "6 + the Wrench"
+          ],
+          [
+            "Made from",
+            "Upgrade Base, Brass Hand, Leather"
+          ]
+        ]
+      },
+      {
+        "id": "water-tank",
+        "name": "Water Tank Upgrade",
+        "registry": [
+          "comedymonkeysaddons:water_tank_upgrade"
+        ],
+        "summary": "Holds water, poured in and out with buckets in its panel. It fills itself a bucket every 30 seconds while you stand in rain or water.",
+        "specs": [
+          [
+            "Holds",
+            "4 to 64 buckets by tier"
+          ],
+          [
+            "Made from",
+            "Upgrade Base, Fluid Tank"
+          ]
+        ]
+      },
+      {
+        "id": "lava-tank",
+        "name": "Lava Tank Upgrade",
+        "registry": [
+          "comedymonkeysaddons:lava_tank_upgrade"
+        ],
+        "summary": "Holds lava, poured in and out with buckets in its panel. Copper Backpack or better.",
+        "specs": [
+          [
+            "Holds",
+            "16 to 64 buckets by tier"
+          ],
+          [
+            "Made from",
+            "Upgrade Base, Fluid Tank, 4 Copper Sheets"
+          ]
+        ]
+      },
+      {
+        "id": "stack-1",
+        "name": "Stack Upgrade I",
+        "registry": [
+          "comedymonkeysaddons:stack_upgrade_1"
+        ],
+        "summary": "Every slot of the pack holds twice a normal stack: 128 of most items.",
+        "specs": [
+          [
+            "Stacks",
+            "×2"
+          ],
+          [
+            "Made from",
+            "Upgrade Base, 4 Iron Sheets, Chest"
+          ]
+        ]
+      },
+      {
+        "id": "stack-2",
+        "name": "Stack Upgrade II",
+        "registry": [
+          "comedymonkeysaddons:stack_upgrade_2"
+        ],
+        "summary": "Four times a normal stack: 256 of most items. Made from Stack Upgrade I on a sequenced assembly line. Taking it out is refused while the stacks wouldn't fit.",
+        "specs": [
+          [
+            "Stacks",
+            "×4"
+          ],
+          [
+            "Made from",
+            "Stack Upgrade I: deploy a Brass Sheet, deploy a Precision Mechanism, press"
+          ]
+        ]
+      },
+      {
+        "id": "refill",
+        "name": "Refill Upgrade",
+        "registry": [
+          "comedymonkeysaddons:refill_upgrade"
+        ],
+        "summary": "When the stack in your hand runs out, a matching one moves in from the pack; when a tool breaks, the same kind takes its place.",
+        "specs": [
+          [
+            "Made from",
+            "Upgrade Base, Chute"
+          ]
+        ]
+      },
+      {
+        "id": "deposit",
+        "name": "Deposit Upgrade",
+        "registry": [
+          "comedymonkeysaddons:deposit_upgrade"
+        ],
+        "summary": "Sneak-click a chest, barrel or vault with the pack in hand to unload what that container already holds, or what the filter allows.",
+        "specs": [
+          [
+            "Made from",
+            "Upgrade Base, Brass Funnel"
+          ]
+        ]
+      },
+      {
+        "id": "void",
+        "name": "Void Upgrade",
+        "registry": [
+          "comedymonkeysaddons:void_upgrade"
+        ],
+        "summary": "Destroys items its filter allows as they come into the pack. No filter, nothing is destroyed.",
+        "specs": [
+          [
+            "Made from",
+            "Upgrade Base, Lava Bucket, 2 Iron Sheets"
+          ]
+        ]
+      },
+      {
+        "id": "compacting",
+        "name": "Compacting Upgrade",
+        "registry": [
+          "comedymonkeysaddons:compacting_upgrade"
+        ],
+        "summary": "Whenever something comes in, squeezes every matching stack in the pack into blocks, but only with recipes that craft straight back (nuggets into ingots into blocks, wheat into hay bales): sand never becomes sandstone. The filter narrows which items.",
+        "specs": [
+          [
+            "Made from",
+            "Upgrade Base, Mechanical Press"
+          ]
+        ]
+      },
+      {
+        "id": "bedroll",
+        "name": "Bedroll Upgrade",
+        "registry": [
+          "comedymonkeysaddons:bedroll_upgrade"
+        ],
+        "summary": "Strapped under the pack. Its Sleep button lies you down where you stand, at night or in a storm with no monsters near, on solid ground. It never moves your spawn, and never works in the Nether or the End.",
+        "specs": [
+          [
+            "Made from",
+            "Upgrade Base, any Bed"
+          ]
+        ]
+      },
+      {
+        "id": "led-light",
+        "name": "LED Light Upgrade",
+        "registry": [
+          "comedymonkeysaddons:led_light_upgrade"
+        ],
+        "summary": "Clipped to the pack: worn, it lights your way like a held lantern (a torch or lantern in your hand takes over); set down, it lights the room. Right-click a dye onto it to colour its light (one dye each time).",
+        "specs": [
+          [
+            "Light",
+            "Level 15"
+          ],
+          [
+            "Made from",
+            "Upgrade Base, Light Strip"
+          ]
+        ]
+      }
+    ],
+    "obtain": [
+      "Each upgrade is an Upgrade Base crafted with a Create part, except Stack Upgrade II, which is Stack Upgrade I on a sequenced assembly line."
+    ],
+    "uses": [
+      "Put one in an upgrade slot of a [[backpack]]. It works while the pack is worn or carried; the Magnet and the LED Light work while it's set down too."
+    ],
+    "related": [
+      "backpack",
+      "crafting-barrel"
     ]
   }
 ]

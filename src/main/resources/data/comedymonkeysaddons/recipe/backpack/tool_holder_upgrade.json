@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "comedymonkeysaddons:upgrade_base"
+    },
+    {
+      "item": "create:brass_hand"
+    },
+    {
+      "item": "minecraft:leather"
+    }
+  ],
+  "result": {
+    "id": "comedymonkeysaddons:tool_holder_upgrade",
+    "count": 1
+  }
+}

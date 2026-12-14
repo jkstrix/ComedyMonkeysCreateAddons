@@ -1,0 +1,311 @@
+{
+	"parent": "block/block",
+	"render_type": "minecraft:cutout",
+	"ambientocclusion": false,
+	"textures": {
+		"0": "comedymonkeysaddons:block/backpack/worn",
+		"particle": "comedymonkeysaddons:block/backpack/worn"
+	},
+	"elements": [
+		{
+			"name": "rail_right",
+			"from": [
+				4.5,
+				14,
+				3.25
+			],
+			"to": [
+				5,
+				23.5,
+				3.75
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						9.5,
+						0,
+						9.75,
+						2.5
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"east": {
+					"uv": [
+						9.75,
+						0,
+						10,
+						2.5
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"south": {
+					"uv": [
+						10,
+						0,
+						10.25,
+						2.5
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"west": {
+					"uv": [
+						10.25,
+						0,
+						10.5,
+						2.5
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"up": {
+					"uv": [
+						9.5,
+						8,
+						9.75,
+						8.25
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"down": {
+					"uv": [
+						9.75,
+						8,
+						10,
+						8.25
+					],
+					"texture": "#0",
+					"tintindex": 0
+				}
+			}
+		},
+		{
+			"name": "rail_left",
+			"from": [
+				-5,
+				14,
+				3.25
+			],
+			"to": [
+				-4.5,
+				23.5,
+				3.75
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						11,
+						0,
+						11.25,
+						2.5
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"east": {
+					"uv": [
+						11.25,
+						0,
+						11.5,
+						2.5
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"south": {
+					"uv": [
+						11.5,
+						0,
+						11.75,
+						2.5
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"west": {
+					"uv": [
+						11.75,
+						0,
+						12,
+						2.5
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"up": {
+					"uv": [
+						0.5,
+						8.25,
+						0.75,
+						8.5
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"down": {
+					"uv": [
+						0.75,
+						8.25,
+						1,
+						8.5
+					],
+					"texture": "#0",
+					"tintindex": 0
+				}
+			}
+		},
+		{
+			"name": "handle_anchor_right",
+			"from": [
+				2,
+				23.5,
+				5.25
+			],
+			"to": [
+				2.75,
+				23.85,
+				6.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						11.25,
+						8.5,
+						11.5,
+						8.75
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"east": {
+					"uv": [
+						7.5,
+						8,
+						8,
+						8.25
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"south": {
+					"uv": [
+						11.5,
+						8.5,
+						11.75,
+						8.75
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"west": {
+					"uv": [
+						8,
+						8,
+						8.5,
+						8.25
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"up": {
+					"uv": [
+						13.5,
+						6.25,
+						13.75,
+						6.75
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"down": {
+					"uv": [
+						13.75,
+						6.25,
+						14,
+						6.75
+					],
+					"texture": "#0",
+					"tintindex": 0
+				}
+			}
+		},
+		{
+			"name": "handle_anchor_left",
+			"from": [
+				-2.75,
+				23.5,
+				5.25
+			],
+			"to": [
+				-2,
+				23.85,
+				6.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						11.75,
+						8.5,
+						12,
+						8.75
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"east": {
+					"uv": [
+						8.5,
+						8,
+						9,
+						8.25
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"south": {
+					"uv": [
+						12,
+						8.5,
+						12.25,
+						8.75
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"west": {
+					"uv": [
+						9,
+						8,
+						9.5,
+						8.25
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"up": {
+					"uv": [
+						14,
+						6.25,
+						14.25,
+						6.75
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"down": {
+					"uv": [
+						14.25,
+						6.25,
+						14.5,
+						6.75
+					],
+					"texture": "#0",
+					"tintindex": 0
+				}
+			}
+		}
+	]
+}

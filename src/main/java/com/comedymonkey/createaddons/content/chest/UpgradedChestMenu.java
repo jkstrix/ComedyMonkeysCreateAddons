@@ -191,7 +191,7 @@ public class UpgradedChestMenu extends ChestMenu implements UpgradedChestView, Q
 	 * Number-key swaps would otherwise move a whole oversized stack into the hotbar. Moves at most a normal stack,
 	 * and only into an empty hotbar slot. Returns true if it handled the click.
 	 */
-	static boolean handleOversizedSwap(AbstractContainerMenu menu, int slotId, int button, ClickType clickType,
+	public static boolean handleOversizedSwap(AbstractContainerMenu menu, int slotId, int button, ClickType clickType,
 									   Player player, int chestSlots) {
 		if (clickType != ClickType.SWAP || slotId < 0 || slotId >= chestSlots)
 			return false;

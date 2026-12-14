@@ -252,5 +252,12 @@ public final class ModBlockEntities {
 		BLOCK_ENTITY_TYPES.register("geothermal_controller",
 			() -> BlockEntityType.Builder.of(GeothermalControllerBlockEntity::new, ModBlocks.GEOTHERMAL_CONTROLLER.get()).build(null));
 
+	@SuppressWarnings("DataFlowIssue")
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.comedymonkey.createaddons.content.backpack.BackpackBlockEntity>> BACKPACK =
+		BLOCK_ENTITY_TYPES.register("backpack",
+			() -> BlockEntityType.Builder.of(com.comedymonkey.createaddons.content.backpack.BackpackBlockEntity::new,
+				ModBlocks.BACKPACK.get(), ModBlocks.ANDESITE_BACKPACK.get(), ModBlocks.COPPER_BACKPACK.get(),
+				ModBlocks.BRASS_BACKPACK.get(), ModBlocks.NETHERITE_BACKPACK.get()).build(null));
+
 	private ModBlockEntities() {}
 }

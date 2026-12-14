@@ -57,6 +57,9 @@ public class ComedyMonkeysCreateAddonsClient {
 		net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(VillagerGoggles::onClientTick);
 		net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.comedymonkey.createaddons.client.catapult.CatapultGhost::onClientTick);
 		modBus.addListener(net.neoforged.neoforge.client.event.EntityRenderersEvent.AddLayers.class, com.comedymonkey.createaddons.client.jetpack.JetpackLayer::addLayers);
+		modBus.addListener(net.neoforged.neoforge.client.event.EntityRenderersEvent.AddLayers.class, com.comedymonkey.createaddons.client.backpack.BackpackLayer::addLayers);
+		modBus.addListener(com.comedymonkey.createaddons.client.backpack.BackpackClient::registerKeys);
+		com.comedymonkey.createaddons.client.backpack.BackpackClient.register();
 		net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.comedymonkey.createaddons.client.jetpack.JetpackClient::onClientTick);
 		net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.comedymonkey.createaddons.client.jetpack.JetpackClient::onPlayerTick);
 		net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.comedymonkey.createaddons.client.jetpack.JetpackClient::onLogout);
@@ -151,6 +154,11 @@ public class ComedyMonkeysCreateAddonsClient {
 		// light pass fails there, shader pack or not), nor with Colorful Lighting (which colours their light itself)
 		if (com.comedymonkey.createaddons.compat.veil.VeilFlywheelOutputs.colouredLight())
 			com.comedymonkey.createaddons.compat.veil.LightGlow.install(modBus);
+		// the Backpack's LED Light Upgrade: with Aetheris, a carried light it lights the world with (as a lantern in hand)
+		com.comedymonkey.createaddons.compat.aetheris.AetherisLights.register(modBus);
+		// and a Veil light on whoever wears one (backpack spec D85), where Aetheris isn't lighting them
+		if (com.comedymonkey.createaddons.compat.veil.VeilFlywheelOutputs.colouredLight())
+			com.comedymonkey.createaddons.compat.veil.BackpackGlow.install();
 		// Pipez Covers: covered pipes are drawn as their cover, tinted like its block
 		if (net.neoforged.fml.ModList.get().isLoaded("pipez")) {
 			modBus.addListener(com.comedymonkey.createaddons.compat.pipez.cover.client.CoveredPipeModel::wrapPipes);
@@ -227,6 +235,7 @@ public class ComedyMonkeysCreateAddonsClient {
 		event.register(ModMenus.UPGRADED_CHEST.get(), UpgradedChestScreen::new);
 		event.register(ModMenus.LARGE_UPGRADED_CHEST.get(), LargeUpgradedChestScreen::new);
 		event.register(ModMenus.CRAFTING_BARREL.get(), CraftingBarrelScreen::new);
+		event.register(ModMenus.BACKPACK.get(), com.comedymonkey.createaddons.client.backpack.BackpackScreen::new);
 		event.register(ModMenus.AUTO_HARVESTER.get(), AutoHarvesterScreen::new);
 		event.register(ModMenus.ANIMAL_PEN.get(), AnimalPenScreen::new);
 		event.register(ModMenus.MONSTER_CAGE.get(), MonsterCageScreen::new);
@@ -243,6 +252,7 @@ public class ComedyMonkeysCreateAddonsClient {
 		event.registerBlockEntityRenderer(ModBlockEntities.LINE_POST.get(), com.comedymonkey.createaddons.client.line.LinePostRenderer::new);
 		event.registerBlockEntityRenderer(ModBlockEntities.UPGRADED_CHEST.get(), UpgradedChestRenderer::new);
 		event.registerBlockEntityRenderer(ModBlockEntities.CRAFTING_BARREL.get(), CraftingBarrelRenderer::new);
+		event.registerBlockEntityRenderer(ModBlockEntities.BACKPACK.get(), com.comedymonkey.createaddons.client.backpack.BackpackRenderer::new);
 		event.registerBlockEntityRenderer(ModBlockEntities.PRESSURE_CRUCIBLE.get(), PressureCrucibleRenderer::new);
 		event.registerBlockEntityRenderer(ModBlockEntities.COBBLE_GENERATOR.get(), CobbleGeneratorRenderer::new);
 		event.registerBlockEntityRenderer(ModBlockEntities.POINTED_DRIPSTONE_GENERATOR.get(), PointedDripstoneGeneratorRenderer::new);
@@ -312,6 +322,7 @@ public class ComedyMonkeysCreateAddonsClient {
 		com.comedymonkey.createaddons.client.juggernaut.SpringEngineRenderer.registerModels(event);
 		com.comedymonkey.createaddons.client.catapult.SpringCatapultRenderer.registerModels(event);
 		com.comedymonkey.createaddons.client.jetpack.JetpackModel.registerModels(event);
+		com.comedymonkey.createaddons.client.backpack.BackpackModel.registerModels(event);
 		MachineRenderers.registerModels(event);
 		AutoHarvesterRenderer.registerModels(event);
 		event.register(AnimalPenRenderer.MILK);
@@ -374,6 +385,18 @@ public class ComedyMonkeysCreateAddonsClient {
 				return renderer;
 			}
 		}, ModItems.BOTTLED_ANIMAL.get());
+		// the Backpacks as items: the bare placed pack, tinted by tier and dye
+		event.registerItem(new IClientItemExtensions() {
+			private com.comedymonkey.createaddons.client.backpack.BackpackItemRenderer renderer;
+
+			@Override
+			public BlockEntityWithoutLevelRenderer getCustomRenderer() {
+				if (renderer == null)
+					renderer = new com.comedymonkey.createaddons.client.backpack.BackpackItemRenderer();
+				return renderer;
+			}
+		}, java.util.Arrays.stream(com.comedymonkey.createaddons.content.backpack.BackpackTier.values())
+			.map(com.comedymonkey.createaddons.content.backpack.BackpackTier::item).toArray(net.minecraft.world.item.Item[]::new));
 		// the Clockwork Jetpacks as items: the jetpack itself, in 3D
 		event.registerItem(new IClientItemExtensions() {
 			private com.comedymonkey.createaddons.client.jetpack.JetpackItemRenderer renderer;
@@ -444,6 +467,8 @@ public class ComedyMonkeysCreateAddonsClient {
 		// a Clockwork Jetpack in the Curios Jetpack slot
 		if (ModList.get().isLoaded(ComedyMonkeysCreateAddons.CURIOS_ID))
 			event.enqueueWork(com.comedymonkey.createaddons.compat.curios.client.JetpackCurioRenderer::register);
+		if (net.neoforged.fml.ModList.get().isLoaded(com.comedymonkey.createaddons.ComedyMonkeysCreateAddons.CURIOS_ID))
+			event.enqueueWork(com.comedymonkey.createaddons.compat.curios.client.BackpackCurioRenderer::register);
 		if (!ModList.get().isLoaded(ComedyMonkeysCreateAddons.AERONAUTICS_ID)
 			|| !ModList.get().isLoaded(ComedyMonkeysCreateAddons.CURIOS_ID))
 			return;

@@ -203,6 +203,10 @@ public final class CMConfig {
 		public final ModConfigSpec.BooleanValue pipezFeedsBlazeBurners;
 		public final ModConfigSpec.BooleanValue blazeBurnerPipezOnly;
 		public final ModConfigSpec.BooleanValue pipezFeedsEngines;
+		// the Backpack (backpack spec D37, D38, D69)
+		public final ModConfigSpec.IntValue backpackMagnetRadius;
+		public final ModConfigSpec.ConfigValue<java.util.List<? extends Integer>> backpackTankBuckets;
+		public final ModConfigSpec.IntValue backpackRainSeconds;
 
 		Server(ModConfigSpec.Builder builder) {
 			builder.comment("Fluid Wellspring settings").push("fluidWellspring");
@@ -907,6 +911,16 @@ public final class CMConfig {
 				.define("pipezFeedsEngines", true);
 
 			builder.pop();
+
+			builder.comment("Backpack settings").push("backpack");
+			backpackMagnetRadius = builder.comment("How far, in blocks, a Magnet Upgrade pulls dropped items from.")
+				.translation("comedymonkeysaddons.configuration.backpackMagnetRadius").defineInRange("magnetRadius", 5, 1, 16);
+			backpackTankBuckets = builder.comment("Buckets each Water or Lava Tank holds, by tier: Backpack, Andesite, Copper, Brass, Netherite.")
+				.translation("comedymonkeysaddons.configuration.backpackTankBuckets")
+				.defineList("tankBuckets", java.util.List.of(4, 8, 16, 32, 64), () -> 4, o -> o instanceof Integer i && i >= 1 && i <= 1000);
+			backpackRainSeconds = builder.comment("Seconds for a Water Tank to gain one bucket in the rain, or while its wearer stands in water (0 = never).")
+				.translation("comedymonkeysaddons.configuration.backpackRainSeconds").defineInRange("rainSeconds", 30, 0, 3600);
+			builder.pop();
 		}
 
 		private static ModConfigSpec.IntValue rate(ModConfigSpec.Builder builder, String name, int def) {
@@ -1288,6 +1302,20 @@ public final class CMConfig {
 
 		public boolean pipezFeedsEngines() {
 			return get(pipezFeedsEngines);
+		}
+
+		public int backpackMagnetRadius() {
+			return get(backpackMagnetRadius);
+		}
+
+		public int backpackRainSeconds() {
+			return get(backpackRainSeconds);
+		}
+
+		/** Buckets per tank at this tier (0 Backpack ... 4 Netherite); the default before the config loads or if it's short. */
+		public int backpackTankBuckets(int tier, int fallback) {
+			java.util.List<? extends Integer> list = SERVER_SPEC.isLoaded() ? backpackTankBuckets.get() : null;
+			return list != null && tier < list.size() ? list.get(tier) : fallback;
 		}
 	}
 

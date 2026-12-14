@@ -1,0 +1,76 @@
+{
+	"parent": "block/block",
+	"render_type": "minecraft:cutout",
+	"ambientocclusion": false,
+	"textures": {
+		"0": "comedymonkeysaddons:block/backpack/worn",
+		"particle": "comedymonkeysaddons:block/backpack/worn"
+	},
+	"elements": [
+		{
+			"name": "beacon_lens",
+			"from": [
+				2.625,
+				23.75,
+				6.625
+			],
+			"to": [
+				4.125,
+				24.25,
+				8.125
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						11.5,
+						7.75,
+						12,
+						8
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"east": {
+					"uv": [
+						12,
+						7.75,
+						12.5,
+						8
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"south": {
+					"uv": [
+						12.5,
+						7.75,
+						13,
+						8
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"west": {
+					"uv": [
+						13,
+						7.75,
+						13.5,
+						8
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"up": {
+					"uv": [
+						14,
+						5.75,
+						14.5,
+						6.25
+					],
+					"texture": "#0",
+					"tintindex": 0
+				}
+			}
+		}
+	]
+}

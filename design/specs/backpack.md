@@ -97,6 +97,14 @@ Clarified: a leather backpack you can carry, wear or set down, built up the Crea
 | D66 | Tool swaps back | 2 s after you stop mining or fighting, the item you were holding returns to your hand | user, extras round |
 | D67 | Emergency eating | Below **3 hearts**, Feeding eats the best healing food (golden apple, golden carrot) even if some is wasted | user, extras round |
 | D68 | Tier on the model | Each tier visibly adds its metal (Andesite buckles, Copper plates, Brass frame, Netherite armour), so others can read your tier (art stage) | user, extras round |
+| D88 | Compacting recipes | **Reversible recipes only**: a 2x2 or 3x3 of one item whose result crafts back into the same items (nuggets ↔ ingots ↔ blocks, wheat ↔ hay bale). Sand never becomes sandstone, string never wool. The filter only narrows that further; an empty filter compacts every reversible recipe | user, building 2026-12-14 |
+| D89 | Removing a holding upgrade | Taking out an upgrade that holds things (Tool Holder tools, the Crafting grid, a filter item, buckets in a tank's slots) **empties them into the backpack's storage**; what doesn't fit **drops on the floor** (at the player, or at a placed pack). A tank with fluid in it still can't come out (rule 3) | user, building 2026-12-14 |
+| D90 | Walk-over pickups | With a carried pack's **Magnet on**, items the player walks over go **into the pack first**, through the same path as the Magnet's pulls (so Void and Compacting see them); what doesn't fit goes to the inventory as normal | user, building 2026-12-14 |
+| D91 | Feeding and the filter | **Without a filter** Feeding eats safe food only (D26's list plus anything with a harmful effect, such as raw chicken's Hunger). **With a filter, the filter decides**: whatever it lets through gets eaten, harmful food included | user, building 2026-12-14; refines D26 |
+| D92 | Compacting and hand-placed stacks | When something comes in, Compacting squeezes **every matching stack** in the pack, those put in by hand included (this replaces D69's "never on what the player puts in by hand") | user, 2026-12-14 (review) |
+| D93 | Emergency eating, once | Below 3 hearts Feeding **waits while Regeneration or Absorption is on**, so one golden apple is eaten, not one a second while the first is still healing | user, 2026-12-14 (review) |
+| D94 | LED and a light in hand | Under Aetheris, a light held in a hand (torch, lantern, a glowing tool) **wins over the worn LED** whatever its level; the LED lights the way when the hands hold no light | user, 2026-12-14 (review) |
+| D95 | Rearranging upgrades | Moving an upgrade between column slots still counts as taking it out (D89: its contents go into the pack). Left as is for 2.11.0 | user, 2026-12-14 (review) |
 
 ## Open Questions
 None. Eight rounds (2026-12-14) answered every gap. Numbers (D35–D38, D52, D69) get tuned in play-testing.

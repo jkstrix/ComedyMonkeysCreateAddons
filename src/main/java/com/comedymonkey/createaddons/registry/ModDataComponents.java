@@ -55,6 +55,23 @@ public final class ModDataComponents {
 		builder -> builder.persistent(com.mojang.serialization.Codec.intRange(0, Integer.MAX_VALUE)).networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.VAR_INT));
 
 	/**
+	 * On a Backpack: its id, by which the server keeps its contents (backpack spec, Technical Notes). Synced, so the
+	 * creative inventory's copies keep it.
+	 */
+	public static final Supplier<DataComponentType<java.util.UUID>> BACKPACK_ID = DATA_COMPONENTS.registerComponentType("backpack_id",
+		builder -> builder.persistent(net.minecraft.core.UUIDUtil.CODEC).networkSynchronized(net.minecraft.core.UUIDUtil.STREAM_CODEC));
+
+	/** On a Backpack: its dye (none: the undyed grey), one of the 16 hand-tuned colours (D48, D86). */
+	public static final Supplier<DataComponentType<DyeColor>> BACKPACK_DYE = DATA_COMPONENTS.registerComponentType("backpack_dye",
+		builder -> builder.persistent(DyeColor.CODEC).networkSynchronized(DyeColor.STREAM_CODEC));
+
+	/** On a Backpack: the upgrades it shows (worn model, tooltip). */
+	public static final Supplier<DataComponentType<com.comedymonkey.createaddons.content.backpack.BackpackLook>> BACKPACK_LOOK =
+		DATA_COMPONENTS.registerComponentType("backpack_look", builder -> builder
+			.persistent(com.comedymonkey.createaddons.content.backpack.BackpackLook.CODEC)
+			.networkSynchronized(com.comedymonkey.createaddons.content.backpack.BackpackLook.STREAM_CODEC));
+
+	/**
 	 * The most FE a Battery item can say it holds, whatever the config: the highest either the Battery's or an Industrial
 	 * Battery block's capacity can be set to (a block of a tower carries its share, up to that).
 	 */

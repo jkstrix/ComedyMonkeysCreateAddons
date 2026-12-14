@@ -1,0 +1,21 @@
+{
+  "type": "comedymonkeysaddons:backpack_tier",
+  "category": "equipment",
+  "pattern": [
+    "III",
+    "IBI",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "item": "create:andesite_alloy"
+    },
+    "B": {
+      "item": "comedymonkeysaddons:backpack"
+    }
+  },
+  "result": {
+    "id": "comedymonkeysaddons:andesite_backpack",
+    "count": 1
+  }
+}

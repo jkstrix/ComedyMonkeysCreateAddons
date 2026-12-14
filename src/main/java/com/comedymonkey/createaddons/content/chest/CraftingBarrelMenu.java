@@ -250,7 +250,7 @@ public final class CraftingBarrelMenu extends AbstractContainerMenu implements U
 	 * remainder such as a bucket) are left alone. Only fills: nothing is crafted. {@code playerItems} is the player's
 	 * main inventory (hotbar included); returns whether anything came out of it.
 	 */
-	static boolean refill(Container grid, List<ItemStack> before, Container storage, List<ItemStack> playerItems) {
+	public static boolean refill(Container grid, List<ItemStack> before, Container storage, List<ItemStack> playerItems) {
 		boolean storageChanged = false, inventoryChanged = false;
 		for (int slot = 0; slot < before.size(); slot++) {
 			ItemStack wanted = before.get(slot);

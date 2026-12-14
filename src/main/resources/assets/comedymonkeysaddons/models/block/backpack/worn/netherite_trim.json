@@ -1,0 +1,216 @@
+{
+	"parent": "block/block",
+	"render_type": "minecraft:cutout",
+	"ambientocclusion": false,
+	"textures": {
+		"0": "comedymonkeysaddons:block/backpack/worn",
+		"particle": "comedymonkeysaddons:block/backpack/worn"
+	},
+	"elements": [
+		{
+			"name": "skid_rail_face",
+			"from": [
+				-5.25,
+				12.5,
+				8.5
+			],
+			"to": [
+				5.25,
+				12.9,
+				8.9
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						6.75,
+						2.75,
+						7
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"east": {
+					"uv": [
+						8.75,
+						8.5,
+						9,
+						8.75
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"south": {
+					"uv": [
+						2.75,
+						6.75,
+						5.5,
+						7
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"west": {
+					"uv": [
+						9,
+						8.5,
+						9.25,
+						8.75
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"up": {
+					"uv": [
+						5.5,
+						6.75,
+						8.25,
+						7
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"down": {
+					"uv": [
+						8.25,
+						6.75,
+						11,
+						7
+					],
+					"texture": "#0",
+					"tintindex": 0
+				}
+			}
+		},
+		{
+			"name": "skid_rail_right",
+			"from": [
+				5,
+				12.5,
+				3.75
+			],
+			"to": [
+				5.25,
+				12.9,
+				8.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						9.25,
+						8.5,
+						9.5,
+						8.75
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"east": {
+					"uv": [
+						3.5,
+						7.5,
+						4.75,
+						7.75
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"west": {
+					"uv": [
+						4.75,
+						7.5,
+						6,
+						7.75
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"up": {
+					"uv": [
+						9.75,
+						2.5,
+						10,
+						3.75
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"down": {
+					"uv": [
+						10,
+						2.5,
+						10.25,
+						3.75
+					],
+					"texture": "#0",
+					"tintindex": 0
+				}
+			}
+		},
+		{
+			"name": "skid_rail_left",
+			"from": [
+				-5.25,
+				12.5,
+				3.75
+			],
+			"to": [
+				-5,
+				12.9,
+				8.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						9.5,
+						8.5,
+						9.75,
+						8.75
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"east": {
+					"uv": [
+						6,
+						7.5,
+						7.25,
+						7.75
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"west": {
+					"uv": [
+						7.25,
+						7.5,
+						8.5,
+						7.75
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"up": {
+					"uv": [
+						10.25,
+						2.5,
+						10.5,
+						3.75
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"down": {
+					"uv": [
+						10.5,
+						2.5,
+						10.75,
+						3.75
+					],
+					"texture": "#0",
+					"tintindex": 0
+				}
+			}
+		}
+	]
+}

@@ -539,6 +539,23 @@ public final class ModBlocks {
 			.noOcclusion();
 	}
 
+	// The Backpack, set down (backpack spec D43): one block per tier, sharing a class. Leather-soft to break by hand.
+	public static final DeferredBlock<com.comedymonkey.createaddons.content.backpack.BackpackBlock> BACKPACK = backpack("backpack", com.comedymonkey.createaddons.content.backpack.BackpackTier.PLAIN);
+	public static final DeferredBlock<com.comedymonkey.createaddons.content.backpack.BackpackBlock> ANDESITE_BACKPACK = backpack("andesite_backpack", com.comedymonkey.createaddons.content.backpack.BackpackTier.ANDESITE);
+	public static final DeferredBlock<com.comedymonkey.createaddons.content.backpack.BackpackBlock> COPPER_BACKPACK = backpack("copper_backpack", com.comedymonkey.createaddons.content.backpack.BackpackTier.COPPER);
+	public static final DeferredBlock<com.comedymonkey.createaddons.content.backpack.BackpackBlock> BRASS_BACKPACK = backpack("brass_backpack", com.comedymonkey.createaddons.content.backpack.BackpackTier.BRASS);
+	public static final DeferredBlock<com.comedymonkey.createaddons.content.backpack.BackpackBlock> NETHERITE_BACKPACK = backpack("netherite_backpack", com.comedymonkey.createaddons.content.backpack.BackpackTier.NETHERITE);
+
+	private static DeferredBlock<com.comedymonkey.createaddons.content.backpack.BackpackBlock> backpack(String id, com.comedymonkey.createaddons.content.backpack.BackpackTier tier) {
+		return BLOCKS.register(id, () -> new com.comedymonkey.createaddons.content.backpack.BackpackBlock(tier, BlockBehaviour.Properties.of()
+			.mapColor(MapColor.COLOR_GRAY)
+			.strength(0.8f)
+			.sound(SoundType.WOOL)
+			.noOcclusion()
+			.lightLevel(state -> state.getValue(com.comedymonkey.createaddons.content.backpack.BackpackBlock.LIT) ? 15 : 0)
+			.pushReaction(PushReaction.DESTROY)));
+	}
+
 	// the Juggernaut Ruins' copies of their vanilla blocks register here too
 	static {
 		com.comedymonkey.createaddons.content.juggernaut.ruin.RuinBlocks.register();

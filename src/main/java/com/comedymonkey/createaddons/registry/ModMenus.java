@@ -49,5 +49,8 @@ public final class ModMenus {
 	public static final DeferredHolder<MenuType<?>, MenuType<com.comedymonkey.createaddons.content.dripstone.PointedDripstoneGeneratorMenu>> POINTED_DRIPSTONE_GENERATOR =
 		MENUS.register("pointed_dripstone_generator", () -> IMenuTypeExtension.create(com.comedymonkey.createaddons.content.dripstone.PointedDripstoneGeneratorMenu::new));
 
+	public static final DeferredHolder<MenuType<?>, MenuType<com.comedymonkey.createaddons.content.backpack.BackpackMenu>> BACKPACK =
+		MENUS.register("backpack", () -> IMenuTypeExtension.create(com.comedymonkey.createaddons.content.backpack.BackpackMenu::new));
+
 	private ModMenus() {}
 }

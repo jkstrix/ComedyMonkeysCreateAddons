@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "comedymonkeysaddons:blocks/netherite_backpack",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "comedymonkeysaddons:netherite_backpack",
+          "functions": [
+            {
+              "function": "minecraft:copy_components",
+              "source": "block_entity",
+              "include": [
+                "comedymonkeysaddons:backpack_id",
+                "comedymonkeysaddons:backpack_dye",
+                "comedymonkeysaddons:backpack_look",
+                "minecraft:custom_name"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

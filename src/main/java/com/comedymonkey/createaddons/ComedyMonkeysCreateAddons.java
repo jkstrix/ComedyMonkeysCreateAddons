@@ -122,6 +122,7 @@ public class ComedyMonkeysCreateAddons {
 		modBus.addListener(com.comedymonkey.createaddons.gametest.JuggernautGameTests::register);
 		modBus.addListener(com.comedymonkey.createaddons.gametest.JetpackGameTests::register);
 		modBus.addListener(com.comedymonkey.createaddons.gametest.CatapultGameTests::register);
+		modBus.addListener(com.comedymonkey.createaddons.gametest.BackpackGameTests::register);
 		if (SableCompat.LOADED)
 			modBus.addListener(com.comedymonkey.createaddons.gametest.SableGameTests::register);
 		NeoForge.EVENT_BUS.addListener(TradeBotCommands::register);
@@ -143,6 +144,8 @@ public class ComedyMonkeysCreateAddons {
 		NeoForge.EVENT_BUS.addListener(TradeBotPicking::onLeftClickBlock);
 		NeoForge.EVENT_BUS.addListener(TradeBotPicking::onLogout);
 		NeoForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> TradeBotPicking.clear());
+		NeoForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> com.comedymonkey.createaddons.content.backpack.BackpackBlockEntity.clearLoaded());
+		com.comedymonkey.createaddons.content.backpack.BackpackEvents.register(NeoForge.EVENT_BUS);
 		// the wires round blocks a Schematicannon printed link up at the end of each tick
 		NeoForge.EVENT_BUS.addListener(com.comedymonkey.createaddons.content.line.PrintedRelinks::onLevelTick);
 		NeoForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> com.comedymonkey.createaddons.content.line.PrintedRelinks.clear());
@@ -335,6 +338,14 @@ public class ComedyMonkeysCreateAddons {
 			com.comedymonkey.createaddons.network.HelperBotStatusPayload.STREAM_CODEC,
 			(payload, context) -> context.enqueueWork(() -> com.comedymonkey.createaddons.client.helperbot.HelperBotClient.applyStatus(payload)));
 		event.registrar("1").playToServer(TradeBotStationPayload.TYPE, TradeBotStationPayload.STREAM_CODEC, TradeBotStationPayload::handle);
+		// the Backpack's Tool Holder: sneak and scroll cycles its tools (backpack spec D74)
+		event.registrar("1").playToServer(com.comedymonkey.createaddons.network.BackpackToolCyclePayload.TYPE,
+			com.comedymonkey.createaddons.network.BackpackToolCyclePayload.STREAM_CODEC,
+			com.comedymonkey.createaddons.network.BackpackToolCyclePayload::handle);
+		// the Backpack's keys: open, magnet on/off, hotbar swap (backpack spec D42, D65)
+		event.registrar("1").playToServer(com.comedymonkey.createaddons.network.BackpackKeyPayload.TYPE,
+			com.comedymonkey.createaddons.network.BackpackKeyPayload.STREAM_CODEC,
+			com.comedymonkey.createaddons.network.BackpackKeyPayload::handle);
 		// the Clockwork Jetpack: its keys and controls up, its toggles down to whoever can see the wearer
 		event.registrar("1").playToServer(com.comedymonkey.createaddons.network.JetpackTogglePayload.TYPE,
 			com.comedymonkey.createaddons.network.JetpackTogglePayload.STREAM_CODEC, com.comedymonkey.createaddons.network.JetpackTogglePayload::handle);
@@ -412,6 +423,8 @@ public class ComedyMonkeysCreateAddons {
 			registerCreateTooltip(ModItems.JETPACK_WINDING_STATION.get());
 			if (ModList.get().isLoaded(CURIOS_ID))
 				com.comedymonkey.createaddons.compat.curios.JetpackCurios.init();
+			if (ModList.get().isLoaded(CURIOS_ID))
+				com.comedymonkey.createaddons.compat.curios.BackpackCurios.init();
 			BlockStressValues.IMPACTS.register(ModBlocks.CLOCKWORK_RECEIVER.get(), CMConfig.SERVER::clockworkReceiverStress);
 			registerCreateTooltip(ModItems.WINDING_KEY.get());
 			registerCreateTooltip(ModItems.SPRING_ENGINE.get());

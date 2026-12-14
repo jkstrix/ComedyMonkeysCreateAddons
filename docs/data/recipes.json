@@ -278,6 +278,656 @@
   ]
  },
  {
+  "id": "comedymonkeysaddons:backpack/andesite_backpack",
+  "type": "crafting_shaped",
+  "machine": "minecraft",
+  "grid": [
+   [
+    {
+     "item": "create:andesite_alloy",
+     "count": 1
+    },
+    {
+     "item": "create:andesite_alloy",
+     "count": 1
+    },
+    {
+     "item": "create:andesite_alloy",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "create:andesite_alloy",
+     "count": 1
+    },
+    {
+     "item": "comedymonkeysaddons:backpack",
+     "count": 1
+    },
+    {
+     "item": "create:andesite_alloy",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "create:andesite_alloy",
+     "count": 1
+    },
+    {
+     "item": "create:andesite_alloy",
+     "count": 1
+    },
+    {
+     "item": "create:andesite_alloy",
+     "count": 1
+    }
+   ]
+  ],
+  "outputs": [
+   {
+    "item": "comedymonkeysaddons:andesite_backpack",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "id": "comedymonkeysaddons:backpack/backpack",
+  "type": "crafting_shaped",
+  "machine": "minecraft",
+  "grid": [
+   [
+    {
+     "item": "minecraft:string",
+     "count": 1
+    },
+    {
+     "item": "minecraft:leather",
+     "count": 1
+    },
+    {
+     "item": "minecraft:string",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "minecraft:leather",
+     "count": 1
+    },
+    {
+     "item": "minecraft:chest",
+     "count": 1
+    },
+    {
+     "item": "minecraft:leather",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "minecraft:leather",
+     "count": 1
+    },
+    {
+     "item": "minecraft:leather",
+     "count": 1
+    },
+    {
+     "item": "minecraft:leather",
+     "count": 1
+    }
+   ]
+  ],
+  "outputs": [
+   {
+    "item": "comedymonkeysaddons:backpack",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "id": "comedymonkeysaddons:backpack/bedroll_upgrade",
+  "type": "crafting_shapeless",
+  "machine": "minecraft",
+  "inputs": [
+   {
+    "item": "comedymonkeysaddons:upgrade_base",
+    "count": 1
+   },
+   {
+    "item": null,
+    "tag": "minecraft:beds",
+    "count": 1
+   }
+  ],
+  "outputs": [
+   {
+    "item": "comedymonkeysaddons:bedroll_upgrade",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "id": "comedymonkeysaddons:backpack/brass_backpack",
+  "type": "crafting_shaped",
+  "machine": "minecraft",
+  "grid": [
+   [
+    {
+     "item": "create:brass_ingot",
+     "count": 1
+    },
+    {
+     "item": "create:brass_ingot",
+     "count": 1
+    },
+    {
+     "item": "create:brass_ingot",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "create:brass_ingot",
+     "count": 1
+    },
+    {
+     "item": "comedymonkeysaddons:copper_backpack",
+     "count": 1
+    },
+    {
+     "item": "create:brass_ingot",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "create:brass_ingot",
+     "count": 1
+    },
+    {
+     "item": "create:brass_ingot",
+     "count": 1
+    },
+    {
+     "item": "create:brass_ingot",
+     "count": 1
+    }
+   ]
+  ],
+  "outputs": [
+   {
+    "item": "comedymonkeysaddons:brass_backpack",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "id": "comedymonkeysaddons:backpack/compacting_upgrade",
+  "type": "crafting_shapeless",
+  "machine": "minecraft",
+  "inputs": [
+   {
+    "item": "comedymonkeysaddons:upgrade_base",
+    "count": 1
+   },
+   {
+    "item": "create:mechanical_press",
+    "count": 1
+   }
+  ],
+  "outputs": [
+   {
+    "item": "comedymonkeysaddons:compacting_upgrade",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "id": "comedymonkeysaddons:backpack/copper_backpack",
+  "type": "crafting_shaped",
+  "machine": "minecraft",
+  "grid": [
+   [
+    {
+     "item": "minecraft:copper_ingot",
+     "tag": "c:ingots/copper",
+     "count": 1
+    },
+    {
+     "item": "minecraft:copper_ingot",
+     "tag": "c:ingots/copper",
+     "count": 1
+    },
+    {
+     "item": "minecraft:copper_ingot",
+     "tag": "c:ingots/copper",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "minecraft:copper_ingot",
+     "tag": "c:ingots/copper",
+     "count": 1
+    },
+    {
+     "item": "comedymonkeysaddons:andesite_backpack",
+     "count": 1
+    },
+    {
+     "item": "minecraft:copper_ingot",
+     "tag": "c:ingots/copper",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "minecraft:copper_ingot",
+     "tag": "c:ingots/copper",
+     "count": 1
+    },
+    {
+     "item": "minecraft:copper_ingot",
+     "tag": "c:ingots/copper",
+     "count": 1
+    },
+    {
+     "item": "minecraft:copper_ingot",
+     "tag": "c:ingots/copper",
+     "count": 1
+    }
+   ]
+  ],
+  "outputs": [
+   {
+    "item": "comedymonkeysaddons:copper_backpack",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "id": "comedymonkeysaddons:backpack/crafting_upgrade",
+  "type": "crafting_shapeless",
+  "machine": "minecraft",
+  "inputs": [
+   {
+    "item": "comedymonkeysaddons:upgrade_base",
+    "count": 1
+   },
+   {
+    "item": "minecraft:crafting_table",
+    "count": 1
+   }
+  ],
+  "outputs": [
+   {
+    "item": "comedymonkeysaddons:crafting_upgrade",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "id": "comedymonkeysaddons:backpack/deposit_upgrade",
+  "type": "crafting_shapeless",
+  "machine": "minecraft",
+  "inputs": [
+   {
+    "item": "comedymonkeysaddons:upgrade_base",
+    "count": 1
+   },
+   {
+    "item": "create:brass_funnel",
+    "count": 1
+   }
+  ],
+  "outputs": [
+   {
+    "item": "comedymonkeysaddons:deposit_upgrade",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "id": "comedymonkeysaddons:backpack/feeding_upgrade",
+  "type": "crafting_shapeless",
+  "machine": "minecraft",
+  "inputs": [
+   {
+    "item": "comedymonkeysaddons:upgrade_base",
+    "count": 1
+   },
+   {
+    "item": "create:andesite_funnel",
+    "count": 1
+   },
+   {
+    "item": "minecraft:golden_carrot",
+    "count": 1
+   }
+  ],
+  "outputs": [
+   {
+    "item": "comedymonkeysaddons:feeding_upgrade",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "id": "comedymonkeysaddons:backpack/lava_tank_upgrade",
+  "type": "crafting_shapeless",
+  "machine": "minecraft",
+  "inputs": [
+   {
+    "item": "comedymonkeysaddons:upgrade_base",
+    "count": 1
+   },
+   {
+    "item": "create:fluid_tank",
+    "count": 1
+   },
+   {
+    "item": "create:copper_sheet",
+    "count": 4
+   }
+  ],
+  "outputs": [
+   {
+    "item": "comedymonkeysaddons:lava_tank_upgrade",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "id": "comedymonkeysaddons:backpack/led_light_upgrade",
+  "type": "crafting_shapeless",
+  "machine": "minecraft",
+  "inputs": [
+   {
+    "item": "comedymonkeysaddons:upgrade_base",
+    "count": 1
+   },
+   {
+    "item": "comedymonkeysaddons:light_strip",
+    "count": 1
+   }
+  ],
+  "outputs": [
+   {
+    "item": "comedymonkeysaddons:led_light_upgrade",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "id": "comedymonkeysaddons:backpack/magnet_upgrade",
+  "type": "crafting_shapeless",
+  "machine": "minecraft",
+  "inputs": [
+   {
+    "item": "comedymonkeysaddons:upgrade_base",
+    "count": 1
+   },
+   {
+    "item": "create:iron_sheet",
+    "count": 2
+   },
+   {
+    "item": "minecraft:redstone",
+    "count": 1
+   }
+  ],
+  "outputs": [
+   {
+    "item": "comedymonkeysaddons:magnet_upgrade",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "id": "comedymonkeysaddons:backpack/netherite_backpack",
+  "type": "smithing_transform",
+  "machine": "minecraft",
+  "inputs": [
+   {
+    "item": "minecraft:netherite_upgrade_smithing_template",
+    "count": 1
+   },
+   {
+    "item": "comedymonkeysaddons:brass_backpack",
+    "count": 1
+   },
+   {
+    "item": "minecraft:netherite_ingot",
+    "tag": "c:ingots/netherite",
+    "count": 1
+   }
+  ],
+  "outputs": [
+   {
+    "item": "comedymonkeysaddons:netherite_backpack",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "id": "comedymonkeysaddons:backpack/refill_upgrade",
+  "type": "crafting_shapeless",
+  "machine": "minecraft",
+  "inputs": [
+   {
+    "item": "comedymonkeysaddons:upgrade_base",
+    "count": 1
+   },
+   {
+    "item": "create:chute",
+    "count": 1
+   }
+  ],
+  "outputs": [
+   {
+    "item": "comedymonkeysaddons:refill_upgrade",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "id": "comedymonkeysaddons:backpack/stack_upgrade_1",
+  "type": "crafting_shapeless",
+  "machine": "minecraft",
+  "inputs": [
+   {
+    "item": "comedymonkeysaddons:upgrade_base",
+    "count": 1
+   },
+   {
+    "item": "create:iron_sheet",
+    "count": 4
+   },
+   {
+    "item": "minecraft:chest",
+    "count": 1
+   }
+  ],
+  "outputs": [
+   {
+    "item": "comedymonkeysaddons:stack_upgrade_1",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "id": "comedymonkeysaddons:backpack/stack_upgrade_2",
+  "type": "sequenced_assembly",
+  "machine": "create",
+  "inputs": [
+   {
+    "item": "comedymonkeysaddons:stack_upgrade_1",
+    "count": 1
+   }
+  ],
+  "outputs": [
+   {
+    "item": "comedymonkeysaddons:stack_upgrade_2",
+    "count": 1
+   }
+  ],
+  "loops": 1,
+  "transitional": "comedymonkeysaddons:incomplete_stack_upgrade_2",
+  "sequence": [
+   {
+    "type": "deploying",
+    "inputs": [
+     {
+      "item": "create:brass_sheet",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "type": "deploying",
+    "inputs": [
+     {
+      "item": "create:precision_mechanism",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "type": "pressing",
+    "inputs": []
+   }
+  ]
+ },
+ {
+  "id": "comedymonkeysaddons:backpack/tool_holder_upgrade",
+  "type": "crafting_shapeless",
+  "machine": "minecraft",
+  "inputs": [
+   {
+    "item": "comedymonkeysaddons:upgrade_base",
+    "count": 1
+   },
+   {
+    "item": "create:brass_hand",
+    "count": 1
+   },
+   {
+    "item": "minecraft:leather",
+    "count": 1
+   }
+  ],
+  "outputs": [
+   {
+    "item": "comedymonkeysaddons:tool_holder_upgrade",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "id": "comedymonkeysaddons:backpack/upgrade_base",
+  "type": "crafting_shaped",
+  "machine": "minecraft",
+  "grid": [
+   [
+    {
+     "item": "create:andesite_alloy",
+     "count": 1
+    },
+    {
+     "item": "create:andesite_alloy",
+     "count": 1
+    },
+    {
+     "item": "create:andesite_alloy",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "create:andesite_alloy",
+     "count": 1
+    },
+    {
+     "item": "minecraft:leather",
+     "count": 1
+    },
+    {
+     "item": "create:andesite_alloy",
+     "count": 1
+    }
+   ],
+   [
+    {
+     "item": "create:andesite_alloy",
+     "count": 1
+    },
+    {
+     "item": "create:andesite_alloy",
+     "count": 1
+    },
+    {
+     "item": "create:andesite_alloy",
+     "count": 1
+    }
+   ]
+  ],
+  "outputs": [
+   {
+    "item": "comedymonkeysaddons:upgrade_base",
+    "count": 2
+   }
+  ]
+ },
+ {
+  "id": "comedymonkeysaddons:backpack/void_upgrade",
+  "type": "crafting_shapeless",
+  "machine": "minecraft",
+  "inputs": [
+   {
+    "item": "comedymonkeysaddons:upgrade_base",
+    "count": 1
+   },
+   {
+    "item": "minecraft:lava_bucket",
+    "count": 1
+   },
+   {
+    "item": "create:iron_sheet",
+    "count": 2
+   }
+  ],
+  "outputs": [
+   {
+    "item": "comedymonkeysaddons:void_upgrade",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "id": "comedymonkeysaddons:backpack/water_tank_upgrade",
+  "type": "crafting_shapeless",
+  "machine": "minecraft",
+  "inputs": [
+   {
+    "item": "comedymonkeysaddons:upgrade_base",
+    "count": 1
+   },
+   {
+    "item": "create:fluid_tank",
+    "count": 1
+   }
+  ],
+  "outputs": [
+   {
+    "item": "comedymonkeysaddons:water_tank_upgrade",
+    "count": 1
+   }
+  ]
+ },
+ {
   "id": "comedymonkeysaddons:battery",
   "type": "crafting_shaped",
   "machine": "minecraft",

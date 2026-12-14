@@ -1,0 +1,17 @@
+{
+  "values": [
+    "#c:glass_blocks",
+    "#c:glass_panes",
+    "#minecraft:ice",
+    "minecraft:ender_chest",
+    "minecraft:bookshelf",
+    "minecraft:chiseled_bookshelf",
+    "minecraft:glowstone",
+    "minecraft:sea_lantern",
+    "minecraft:turtle_egg",
+    "minecraft:sniffer_egg",
+    "minecraft:beehive",
+    "minecraft:bee_nest",
+    "minecraft:amethyst_cluster"
+  ]
+}

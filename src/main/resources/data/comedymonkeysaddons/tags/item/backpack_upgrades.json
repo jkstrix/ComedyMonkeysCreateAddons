@@ -1,0 +1,18 @@
+{
+  "values": [
+    "comedymonkeysaddons:crafting_upgrade",
+    "comedymonkeysaddons:feeding_upgrade",
+    "comedymonkeysaddons:magnet_upgrade",
+    "comedymonkeysaddons:tool_holder_upgrade",
+    "comedymonkeysaddons:water_tank_upgrade",
+    "comedymonkeysaddons:lava_tank_upgrade",
+    "comedymonkeysaddons:stack_upgrade_1",
+    "comedymonkeysaddons:stack_upgrade_2",
+    "comedymonkeysaddons:refill_upgrade",
+    "comedymonkeysaddons:deposit_upgrade",
+    "comedymonkeysaddons:void_upgrade",
+    "comedymonkeysaddons:compacting_upgrade",
+    "comedymonkeysaddons:bedroll_upgrade",
+    "comedymonkeysaddons:led_light_upgrade"
+  ]
+}

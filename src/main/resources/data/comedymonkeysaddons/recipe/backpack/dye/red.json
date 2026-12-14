@@ -1,0 +1,20 @@
+{
+  "type": "comedymonkeysaddons:backpack_dye",
+  "category": "equipment",
+  "group": "comedymonkeysaddons:backpack_dye",
+  "ingredients": [
+    {
+      "tag": "comedymonkeysaddons:backpacks"
+    },
+    {
+      "tag": "c:dyes/red"
+    }
+  ],
+  "result": {
+    "id": "comedymonkeysaddons:backpack",
+    "count": 1,
+    "components": {
+      "comedymonkeysaddons:backpack_dye": "red"
+    }
+  }
+}

@@ -1,5 +1,48 @@
 [
   {
+    "version": "2.11.0",
+    "from": "2.10.1",
+    "date": "2026-12-14",
+    "title": "Pack it up",
+    "summary": "The [[backpack]]: a leather pack you can make on day one, wear on your back or set down, with five tiers of Create metal and thirteen [[backpack-upgrades]].",
+    "highlights": [
+      "backpack",
+      "backpack-upgrades"
+    ],
+    "sections": [
+      {
+        "title": "Backpack",
+        "icon": "star",
+        "body": [
+          "Leather and string round a chest. Carry it, wear it on your back, or sneak-right-click to set it down; press **B** to open the one you're wearing.",
+          {
+            "list": [
+              "**Five tiers**: wrap it in Andesite Alloy, Copper, then Brass, and finish it in Netherite. 27 slots up to 108, and 2 upgrade slots up to 8. It keeps everything inside as it goes up.",
+              "**Dye it** any of the 16 colours; the hardware shows its tier.",
+              "**Worn**, it shows on your back with a Bedroll, the LED Light and a hanging Wrench when it has them.",
+              "**Set down**, anyone can open it, and its Magnet keeps working."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Thirteen upgrades",
+        "icon": "layers",
+        "body": [
+          "Each made from an Upgrade Base and a Create part, each with a switch to turn it off, and a settings panel beside the pack for those that need one.",
+          {
+            "list": [
+              "**Magnet**, **Feeding**, **Deposit**, **Void** and **Compacting** take a Create List or Attribute Filter.",
+              "**Crafting**: a grid that keeps its recipe and refills itself. **Tool Holder**: swaps in the right tool as you mine or fight, and back again.",
+              "**Water and Lava Tanks**, **Stack Upgrades I and II**, **Refill**, a **Bedroll** to sleep anywhere without moving your spawn, and a dyeable **LED Light**.",
+              "Keys for the Magnet and for swapping your hotbar with the pack's top row, unbound until you bind them."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
     "version": "2.10.1",
     "from": "2.10.0",
     "date": "2026-12-14",

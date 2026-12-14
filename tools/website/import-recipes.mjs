@@ -104,6 +104,9 @@ function convert(j) {
     case 'create:mechanical_crafting':
       return { ...base, grid: grid(j.pattern, j.key), outputs: [result(j.result)] };
     // the Trade Master's upgrade is Create's mechanical crafting that keeps the Trade Bot's data
+    // a Backpack tier up is plain shaped crafting that keeps the pack's contents and upgrades
+    case `${MOD}:backpack_tier`:
+      return { type: 'crafting_shaped', machine: 'minecraft', grid: grid(j.pattern, j.key), outputs: [result(j.result)] };
     case `${MOD}:trade_master_upgrade`:
       return { type: 'mechanical_crafting', machine: 'create', grid: grid(j.pattern, j.key), outputs: [result(j.result)] };
     case 'minecraft:crafting_shapeless':

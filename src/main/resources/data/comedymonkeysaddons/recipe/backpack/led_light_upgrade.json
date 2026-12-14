@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "comedymonkeysaddons:upgrade_base"
+    },
+    {
+      "item": "comedymonkeysaddons:light_strip"
+    }
+  ],
+  "result": {
+    "id": "comedymonkeysaddons:led_light_upgrade",
+    "count": 1
+  }
+}

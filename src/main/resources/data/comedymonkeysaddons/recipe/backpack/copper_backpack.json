@@ -1,0 +1,21 @@
+{
+  "type": "comedymonkeysaddons:backpack_tier",
+  "category": "equipment",
+  "pattern": [
+    "III",
+    "IBI",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "tag": "c:ingots/copper"
+    },
+    "B": {
+      "item": "comedymonkeysaddons:andesite_backpack"
+    }
+  },
+  "result": {
+    "id": "comedymonkeysaddons:copper_backpack",
+    "count": 1
+  }
+}

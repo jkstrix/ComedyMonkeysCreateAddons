@@ -42,5 +42,11 @@ public final class ModRecipes {
 	public static final DeferredHolder<RecipeSerializer<?>, com.comedymonkey.createaddons.content.tradebot.TradeMasterUpgradeRecipe.Serializer> TRADE_MASTER_UPGRADE_SERIALIZER =
 		SERIALIZERS.register("trade_master_upgrade", com.comedymonkey.createaddons.content.tradebot.TradeMasterUpgradeRecipe.Serializer::new);
 
+	/** Backpack tier steps and dyeing: vanilla shaped and shapeless, carrying the pack's id, dye and name. */
+	public static final DeferredHolder<RecipeSerializer<?>, com.comedymonkey.createaddons.content.backpack.BackpackRecipes.Tier.Serializer> BACKPACK_TIER_SERIALIZER =
+		SERIALIZERS.register("backpack_tier", com.comedymonkey.createaddons.content.backpack.BackpackRecipes.Tier.Serializer::new);
+	public static final DeferredHolder<RecipeSerializer<?>, com.comedymonkey.createaddons.content.backpack.BackpackRecipes.Dye.Serializer> BACKPACK_DYE_SERIALIZER =
+		SERIALIZERS.register("backpack_dye", com.comedymonkey.createaddons.content.backpack.BackpackRecipes.Dye.Serializer::new);
+
 	private ModRecipes() {}
 }

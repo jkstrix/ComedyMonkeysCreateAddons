@@ -1,0 +1,141 @@
+{
+	"parent": "block/block",
+	"render_type": "minecraft:cutout",
+	"ambientocclusion": false,
+	"textures": {
+		"0": "comedymonkeysaddons:block/backpack/worn",
+		"particle": "comedymonkeysaddons:block/backpack/worn"
+	},
+	"elements": [
+		{
+			"name": "pull_right",
+			"from": [
+				0.75,
+				21.5,
+				8.5
+			],
+			"to": [
+				1.5,
+				23,
+				8.75
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						15,
+						5.75,
+						15.25,
+						6.25
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"south": {
+					"uv": [
+						15.25,
+						5.75,
+						15.5,
+						6.25
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"west": {
+					"uv": [
+						15.5,
+						5.75,
+						15.75,
+						6.25
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"up": {
+					"uv": [
+						14,
+						8,
+						14.25,
+						8.25
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"down": {
+					"uv": [
+						14.25,
+						8,
+						14.5,
+						8.25
+					],
+					"texture": "#0",
+					"tintindex": 0
+				}
+			}
+		},
+		{
+			"name": "pull_left",
+			"from": [
+				-1.5,
+				21.5,
+				8.5
+			],
+			"to": [
+				-0.75,
+				23,
+				8.75
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						2.75,
+						6.25,
+						3,
+						6.75
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"south": {
+					"uv": [
+						3,
+						6.25,
+						3.25,
+						6.75
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"west": {
+					"uv": [
+						3.25,
+						6.25,
+						3.5,
+						6.75
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"up": {
+					"uv": [
+						4,
+						8.25,
+						4.25,
+						8.5
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"down": {
+					"uv": [
+						4.25,
+						8.25,
+						4.5,
+						8.5
+					],
+					"texture": "#0",
+					"tintindex": 0
+				}
+			}
+		}
+	]
+}

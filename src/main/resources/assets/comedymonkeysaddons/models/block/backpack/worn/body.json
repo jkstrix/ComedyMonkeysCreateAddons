@@ -1,0 +1,166 @@
+{
+	"parent": "block/block",
+	"render_type": "minecraft:cutout",
+	"ambientocclusion": false,
+	"textures": {
+		"0": "comedymonkeysaddons:block/backpack/worn",
+		"particle": "comedymonkeysaddons:block/backpack/worn"
+	},
+	"elements": [
+		{
+			"name": "body_core",
+			"from": [
+				-4.5,
+				14,
+				3.25
+			],
+			"to": [
+				4.5,
+				23.5,
+				8
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						4.5,
+						0,
+						5.75,
+						2.5
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"west": {
+					"uv": [
+						5.75,
+						0,
+						7,
+						2.5
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"up": {
+					"uv": [
+						6.5,
+						2.5,
+						8.75,
+						3.75
+					],
+					"texture": "#0",
+					"tintindex": 0
+				}
+			}
+		},
+		{
+			"name": "body_side_right",
+			"from": [
+				4.5,
+				14,
+				3.75
+			],
+			"to": [
+				5,
+				23.5,
+				7.75
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						9,
+						0,
+						9.25,
+						2.5
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"east": {
+					"uv": [
+						7,
+						0,
+						8,
+						2.5
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"south": {
+					"uv": [
+						9.25,
+						0,
+						9.5,
+						2.5
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"up": {
+					"uv": [
+						14.75,
+						2.5,
+						15,
+						3.5
+					],
+					"texture": "#0",
+					"tintindex": 0
+				}
+			}
+		},
+		{
+			"name": "body_side_left",
+			"from": [
+				-5,
+				14,
+				3.75
+			],
+			"to": [
+				-4.5,
+				23.5,
+				7.75
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						10.5,
+						0,
+						10.75,
+						2.5
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"south": {
+					"uv": [
+						10.75,
+						0,
+						11,
+						2.5
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"west": {
+					"uv": [
+						8,
+						0,
+						9,
+						2.5
+					],
+					"texture": "#0",
+					"tintindex": 0
+				},
+				"up": {
+					"uv": [
+						15,
+						2.5,
+						15.25,
+						3.5
+					],
+					"texture": "#0",
+					"tintindex": 0
+				}
+			}
+		}
+	]
+}

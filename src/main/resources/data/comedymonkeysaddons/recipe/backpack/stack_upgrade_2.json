@@ -1,0 +1,62 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "comedymonkeysaddons:stack_upgrade_1"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "comedymonkeysaddons:stack_upgrade_2"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "comedymonkeysaddons:incomplete_stack_upgrade_2"
+        },
+        {
+          "item": "create:brass_sheet"
+        }
+      ],
+      "results": [
+        {
+          "id": "comedymonkeysaddons:incomplete_stack_upgrade_2"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "comedymonkeysaddons:incomplete_stack_upgrade_2"
+        },
+        {
+          "item": "create:precision_mechanism"
+        }
+      ],
+      "results": [
+        {
+          "id": "comedymonkeysaddons:incomplete_stack_upgrade_2"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "comedymonkeysaddons:incomplete_stack_upgrade_2"
+        }
+      ],
+      "results": [
+        {
+          "id": "comedymonkeysaddons:incomplete_stack_upgrade_2"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "comedymonkeysaddons:incomplete_stack_upgrade_2"
+  }
+}
