@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backpack</title>
+<meta name="claude:search" content="A one-minute quick read of the Backpack, a Minecraft Create add-on item: a modern light grey backpack you carry, wear or set down, upgraded through Andesite, Copper, Brass and Netherite tiers, with thirteen upgrades such as a magnet, auto-feeding, a tool holder and water and lava tanks. It shows renders of the backpack models in short chunks you page through: the tier ladder, upgrades in three groups with their item models, how it joins a Create factory, the dyes, the placed pack, pack mode with a jetpack, the inventory screen, does and doesn't rules, what-if answers and readiness bars in a muted leather and brass palette. Also a game design spec summary or feature one-pager.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e6e6e1,#1a1a18);--sf:light-dark(#f2f2ee,#23231f);--fg:light-dark(#22231f,#e4e2da);--mu:light-dark(#5f6058,#a09e94);--ln:light-dark(#c9c8c0,#393832);
+--ac:light-dark(#8a6626,#c9a058);--car:#2e2f33;--iron:light-dark(#5a4750,#49393f);--and:light-dark(#5d656d,#535b63);--cu:light-dark(#8a5434,#9a6040);--br:light-dark(#8f7638,#a88a42);
+--fab:light-dark(#8a8c86,#7c7f79);--fab2:light-dark(#7c7f79,#6f726d);--zip:light-dark(#4a4d50,#3a3c3e);--can:#6f6552;--lea:light-dark(#6e4b30,#6a4a31);--lea2:light-dark(#86603f,#7e5b3d);--ok:light-dark(#4c7a46,#84b07c);--warn:light-dark(#a3712a,#d4a35a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 "IBM Plex Sans","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 16px 56px;display:grid;gap:44px}
+h1,h2,h3{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:600;margin:0;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(2.4rem,7vw,3.4rem);font-weight:700}
+h2{font-size:1.75rem}
+h3{font-size:1.15rem}
+p{margin:0}
+section{display:grid;gap:16px}
+.sub{color:var(--mu);max-width:64ch}
+.band{height:10px;border-radius:2px;background:linear-gradient(90deg,var(--car) 0 34%,var(--bg) 34% 35.5%,var(--and) 35.5% 52%,var(--bg) 52% 53.5%,var(--cu) 53.5% 70%,var(--bg) 70% 71.5%,var(--br) 71.5% 88%,var(--bg) 88% 89.5%,var(--iron) 89.5% 100%)}
+header{display:grid;gap:14px}
+.pitch{font-size:1.15rem;max-width:62ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:.85rem;font-weight:500;padding:6px 10px;border-radius:3px;border:1px solid var(--ln);background:var(--sf)}
+.chip.ok{border-color:var(--ok);color:var(--ok)}
+.chip.warn{border-color:var(--warn);color:var(--warn)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.pic{background:var(--sf);border:1px solid var(--ln);border-radius:4px;padding:10px}
+.pic{margin:0}.pic img,.shot img{display:block;width:100%;height:auto;border-radius:2px}
+.pic figcaption,.shot figcaption{font-size:.85rem;color:var(--mu);margin-top:8px}
+.shot{margin:0;background:var(--sf);border:1px solid var(--ln);border-radius:4px;padding:10px}
+.shot.px img{image-rendering:pixelated}
+.up:has(img){grid-template-columns:64px minmax(0,1fr);column-gap:12px}.up img{grid-row:1/4;width:64px;height:64px;border-radius:3px}.up:has(img)>:not(img){grid-column:2}
+.shot.px{max-width:780px}
+.idiot{list-style:none;margin:0;padding:0;display:grid;gap:6px 24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.idiot li{padding:6px 0 6px 14px;border-left:3px solid var(--ac);font-weight:500}
+.loop{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;counter-reset:s}
+.loop li{counter-increment:s;display:grid;gap:6px;align-content:start;padding:14px;background:var(--sf);border:1px solid var(--ln);border-radius:3px}
+.loop li::before{content:counter(s);font:600 1.4rem/1 "Saira Condensed",sans-serif;color:var(--ac)}
+.tiers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tier{background:var(--sf);border:1px solid var(--ln);border-radius:3px;padding:10px;display:grid;gap:6px;align-content:start}
+.tier b{font:600 1.1rem/1.1 "Saira Condensed",sans-serif}
+.tier span{color:var(--mu);font-size:.82rem}
+.tier em{font-style:normal;font-size:.82rem;font-weight:600}
+.tier i{display:block;height:6px;border-radius:2px}
+@media(max-width:640px){.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:4px;overflow:hidden}
+.nums div{background:var(--sf);padding:12px 14px;display:grid;gap:2px}
+.nums b{font:600 1.7rem/1 "Saira Condensed",sans-serif;color:var(--ac)}
+.nums span{font-size:.85rem;color:var(--mu)}
+.ups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+.up{background:var(--sf);border:1px solid var(--ln);border-radius:3px;padding:12px 14px;display:grid;gap:4px;align-content:start}
+.up b{font:600 1.1rem/1.1 "Saira Condensed",sans-serif}
+.up small{color:var(--mu);font-size:.8rem}
+.up small.p{color:var(--warn)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:3px;padding:14px 16px;display:grid;gap:8px;align-content:start}
+.card ul,.card ol{margin:0;padding-left:18px;display:grid;gap:5px}
+.card.do h3{color:var(--ok)}
+.card.dont h3,.card.open h3{color:var(--warn)}
+.qa{display:grid;gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:4px;overflow:hidden}
+.qa div{background:var(--sf);padding:12px 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:4px 18px}
+@media(max-width:600px){.qa div{grid-template-columns:minmax(0,1fr)}}
+.qa b{font-weight:600}
+.qa span{color:var(--mu)}
+.score{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3em;gap:12px;align-items:center}
+.row .t{height:10px;background:var(--ln);border-radius:2px;overflow:hidden}
+.row .t i{display:block;height:100%;background:var(--ac)}
+.row small{grid-column:2/4;color:var(--mu);font-size:.85rem;margin-top:-6px}
+.row b{font-variant-numeric:tabular-nums;text-align:end}
+.row.all b,.row.all span{font-weight:700}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+nav a{flex:none;font:500 .92rem/1 "IBM Plex Sans",sans-serif;padding:10px 12px;min-height:44px;display:flex;align-items:center;border:1px solid var(--ln);border-radius:3px;background:var(--sf);color:var(--fg);text-decoration:none}
+nav a[aria-current]{background:var(--ac);border-color:var(--ac);color:var(--bg)}
+nav a:focus-visible,.pager button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 0}}
+.chunk{display:none;gap:16px;min-height:340px;align-content:start}
+.chunk.on{display:grid}
+.step{color:var(--mu);font-size:.85rem}
+.pager{display:flex;justify-content:space-between;gap:12px}
+.pager button{font:600 1rem/1 "Saira Condensed",sans-serif;letter-spacing:.02em;min-height:44px;padding:0 18px;border:1px solid var(--ln);border-radius:3px;background:var(--sf);color:var(--fg);cursor:pointer}
+.pager button:disabled{opacity:.4;cursor:default}
+.wrap{gap:24px}
+footer{color:var(--mu);font-size:.88rem;border-top:1px solid var(--ln);padding-top:14px}
+code{font-size:.9em;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="band"></div>
+  <h1>Backpack</h1>
+  <div class="chips">
+    <span class="chip ok">Design 85% ready</span>
+    <span class="chip">Day one · leather, string, chest</span>
+    <span class="chip">Replaces Sophisticated Backpacks</span>
+  </div>
+</header>
+
+<nav id="nav" aria-label="Chunks"></nav>
+
+<main id="chunks">
+
+<section class="chunk" id="overview" data-t="Overview">
+  <p class="pitch">A modern backpack you make on day one: light grey fabric, leather trim, Create metal hardware. Carry it, <b>wear it</b> or <b>set it down</b> like a chest. Wrap it in <b>Andesite, Copper, then Brass</b> for more room, and finish it in Netherite.</p>
+  <div class="hero">
+    <figure class="pic">
+      <img src="backpack-page/worn.png" width="1152" height="384" alt="The Brass backpack worn, from three-quarter back, back and side: a light grey slab with a dark clamshell zip, brass corner guards, side rails and zip pulls, a flat leather handle on top beside a squat white LED light, a leather base with brass rivets, a canvas bedroll strapped under it and a Create Wrench hanging on a loop at the left">
+      <figcaption>Brass tier, worn. Clamshell zip, flat leather handle, squat LED Light on top, bedroll under the base, Create Wrench on its loop.</figcaption>
+    </figure>
+    <div>
+      <h2>If you read nothing else</h2>
+      <ul class="idiot" id="idiot"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="chunk" id="how-to" data-t="How you use it">
+  <h2>How you use it</h2>
+  <ol class="loop">
+    <li>Day one: sew a Backpack from leather, string and a chest. It works straight from your inventory.</li>
+    <li>Fit two upgrades, like a Magnet and Refill. Toggle any off when it gets in the way.</li>
+    <li>As Create comes online, wrap it in 8 Andesite Alloy, then Copper, then Brass ingots.</li>
+    <li>Pick your kit: Feeding and a Bedroll for trips, Tool Holder and Void for mining, tanks for building.</li>
+    <li>At home, set it down: hoppers and pipes treat it as a chest and tank, and its Magnet sweeps up stray items.</li>
+  </ol>
+</section>
+
+<section class="chunk" id="tiers" data-t="Tiers">
+  <h2>Tiers add room, never bigger stacks</h2>
+  <p class="sub">Wrap the backpack in 8 of the next metal. Netherite: template + 1 Netherite Ingot at a smithing table. Everything inside carries over.</p>
+  <figure class="shot"><img src="backpack-page/tiers.png" width="1100" height="220" alt="The five tiers side by side from three-quarter back: Plain with dark carbon hardware and leather patches, Andesite with gunmetal steel guards, Copper with copper guards and rivets, Brass with brass guards and side rails, Netherite with dark purple-grey netherite guards and a skid rail"><figcaption>Plain, Andesite, Copper, Brass, Netherite. The tier metal is the pack's only accent, and it's always on the hardware.</figcaption></figure>
+  <div class="tiers" id="tierbox"></div>
+  <div class="nums" id="nums"></div>
+</section>
+
+<section class="chunk" id="gather" data-t="Gathering upgrades">
+  <h2>Gathering upgrades</h2>
+  <p class="sub">Pick things up, throw junk away, pack it down, unload it. Magnet, Void, Deposit and Compacting take Create's List or Attribute Filters; the filter's own mode decides allow or deny.</p>
+  <div class="ups" data-g="g"></div>
+</section>
+
+<section class="chunk" id="survive" data-t="Survival upgrades">
+  <h2>Survival upgrades</h2>
+  <p class="sub">Keep you fed, armed, rested and lit on a long trip. Feeding takes a Create filter too. Each upgrade sits upright on its Upgrade Base.</p>
+  <div class="ups" data-g="s"></div>
+</section>
+
+<section class="chunk" id="build" data-t="Building upgrades">
+  <h2>Building upgrades</h2>
+  <p class="sub">Craft, refill, carry fluids and bulk. One of each kind per backpack; every backpack you carry is active.</p>
+  <div class="ups" data-g="b"></div>
+</section>
+
+<section class="chunk" id="create" data-t="Placed &amp; Create">
+  <h2>Set it down: it joins your factory</h2>
+  <div class="ups" id="placed"></div>
+</section>
+
+<section class="chunk" id="rules" data-t="Rules">
+  <h2>Rules</h2>
+  <div class="two">
+    <div class="card do"><h3>Does</h3><ul id="does"></ul></div>
+    <div class="card dont"><h3>Doesn't</h3><ul id="donts"></ul></div>
+  </div>
+</section>
+
+<section class="chunk" id="what-if" data-t="What if…?">
+  <h2>What if…?</h2>
+  <div class="qa" id="qa"></div>
+</section>
+
+<section class="chunk" id="look" data-t="Look">
+  <h2>Dye it, set it down, fly with it</h2>
+  <figure class="shot"><img src="backpack-page/dyes.png" width="990" height="220" alt="Seventeen backpacks in a grid: undyed light grey, then white, orange, magenta, light blue, yellow, lime, pink, gray, light gray, cyan, purple, blue, brown, green, red and black, each a muted version of the dye"><figcaption>Undyed, then the 16 dyes, hand-tuned and muted. The dye colours the fabric and the zips; leather, metal, bedroll and light keep their own.</figcaption></figure>
+  <div class="two">
+    <figure class="shot"><img src="backpack-page/placed.png" width="768" height="384" alt="The placed backpack from three-quarter front, closed, then open with its clamshell face swung down to show the dark lining, standing level on its bedroll"><figcaption>Placed: faces you, stands on its bedroll, and the clamshell swings open while the screen is up. No wrench when placed.</figcaption></figure>
+    <figure class="shot"><img src="backpack-page/pack_mode.png" width="768" height="384" alt="Pack mode from three-quarter back and side: the Clockwork Jetpack's drum and winding key set into the pack's face inside a dark steel flange with brass rivets, wing slits in the sides and thrust ducts under the base"><figcaption>Worn with the Clockwork Jetpack: the drum and key sit in the pack's face, the wings fold out of side slits, the ducts sit under the base.</figcaption></figure>
+  </div>
+</section>
+
+<section class="chunk" id="screen" data-t="Screen">
+  <h2>One screen: storage, upgrades, settings</h2>
+  <figure class="shot px"><img src="backpack-page/screen_brass.png" width="1029" height="852" alt="The Brass backpack screen: a column of six upgrade slots with on/off switches and tabs on the left, a 9 by 9 storage grid with a search field and sort button in its grey band, the Crafting settings panel open on the right with a 3 by 3 grid and result, and the player's inventory below"><figcaption>Brass, with the Crafting tab open. Netherite widens the grid to 12.</figcaption></figure>
+  <div class="ups" id="screenbits"></div>
+</section>
+
+<section class="chunk" id="status" data-t="Status">
+  <h2>Where it stands</h2>
+  <div class="two">
+    <div class="card"><h3>Nothing left to decide</h3><p>Eight rounds on 2026-12-14 settled every rule, number and recipe, and the art and screen reviews added a few more. Numbers get tuned in play-testing.</p></div>
+    <div class="card"><h3>Look and screen approved</h3><p>Every model is approved and saved in ModelMaker: the worn pack in 5 tiers and 16 dyes, the placed pack, the item, 14 upgrade items and pack mode with the Clockwork Jetpack. The screen layout is approved too. Next: export the models and write the code.</p></div>
+  </div>
+  <h2>How ready is the design?</h2>
+  <div class="score" id="sc"></div>
+</section>
+
+</main>
+
+<div class="pager"><button id="prev" type="button">← Previous</button><span class="step" id="step"></span><button id="next" type="button">Next →</button></div>
+
+<footer>Full spec: <code>design/specs/backpack.md</code>. Art brief: <code>design/briefs/backpack.md</code>. Screen preview: <code>design/gui/backpack-preview.html</code>. Related: <code>design/specs/clockwork-jetpack.md</code> (pack mode), <code>design/specs/crafting-barrel.md</code> (grid rules). Replaces Sophisticated Backpacks in Clockwork Commonwealth.</footer>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const list=(id,items)=>$(id).innerHTML=items.map(t=>`<li>${t}</li>`).join('');
+list('idiot',["Leather, string, chest: your first backpack.","Works from inventory, worn, or placed down.","Wrap in Andesite, Copper, Brass for more room.","Netherite: template plus one ingot.","Tiers add slots, never bigger stacks.","Stack Upgrade I doubles, II quadruples.","More tier, more upgrade slots (2 to 8).","Magnet and Feeding use Create filters.","Placed pack: a chest to hoppers, magnet still on.","Tool Holder hands you the right tool."]);
+
+const tiers=[["Plain","var(--car)","27 slots","2 upgrades","tanks 4 buckets","","Carbon-black pulls and buckles, leather corner patches"],["Andesite","var(--and)","45 slots","3 upgrades","tanks 8","","Gunmetal steel corner guards"],["Copper","var(--cu)","63 slots","4 upgrades","tanks 16","Lava Tank unlocks","Copper, plus rivets along the base"],["Brass","var(--br)","81 slots","6 upgrades","tanks 32","","Brass, plus side rails and handle anchors"],["Netherite","var(--iron)","108 slots","8 upgrades","tanks 64","fireproof, blast-proof","Netherite, plus a skid rail round the base"]];
+$('tierbox').innerHTML=tiers.map(([n,c,a,b,t,x,h])=>`<div class="tier"><i style="background:${c}"></i><b>${n}</b><span>${a}<br>${b}<br>${t}</span>${x?`<em>${x}</em>`:''}<span>${h}</span></div>`).join('');
+
+const nums=[["×2 / ×4","Stack Upgrade I / II"],["5 blocks","Magnet radius"],["6","tools in the Tool Holder"],["B","opens your backpack"]];
+$('nums').innerHTML=nums.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+
+const ups=[
+["g","Magnet","Pulls dropped items within 5 blocks. Never from belts, depots, fans or funnels. Keeps working when placed; an icon by the hotbar shows it's on.","Base + 2 Iron Sheets + Redstone"],
+["g","Void","Destroys filtered junk as it comes in. No filter, nothing voided.","Base + Lava Bucket + 2 Iron Sheets" ],
+["g","Compacting","Nuggets to ingots to blocks as they arrive.","Base + Mechanical Press" ],
+["g","Deposit","Sneak-click a chest, barrel or Item Vault to unload what it already holds.","Base + Brass Funnel" ],
+["s","Feeding","Eats when nothing's wasted; skips harmful food. Below 3 hearts it eats your best healing food anyway.","Base + Andesite Funnel + Golden Carrot"],
+["s","Tool Holder","6 tools + a Create Wrench, which hangs on the pack. Picks Silk Touch or Fortune when it matters, never a nearly-broken tool, the strongest weapon to fight; swaps back after 2 s. Sneak + scroll cycles them by hand.","Base + Brass Hand + Leather"],
+["s","Bedroll","Sleep anywhere it's night, without moving your spawn. A Sleep button on its tab in the screen.","Base + any Bed" ],
+["s","LED Light","Lights your way as you walk (a Veil light). Placed, the pack becomes a real light, as bright as a lantern. Cool white; dye it any colour.","Base + Light Strip"],
+["b","Crafting","3x3 grid that keeps its recipe and refills itself, like the Crafting Barrel.","Base + Crafting Table"],
+["b","Refill","Tops up a hotbar stack the moment it runs out, and replaces a tool that breaks in your hand.","Base + Chute" ],
+["b","Water Tank","Holds water; bucket slots; fills itself slowly in rain.","Base + Fluid Tank"],
+["b","Lava Tank","Holds lava; bucket slots. Copper backpack or better.","Base + Fluid Tank + 4 Copper Sheets"],
+["b","Upgrade Base","Every upgrade starts as one: a leather pad in an Andesite Alloy frame. Makes two.","Leather + Andesite Alloy"],
+["b","Stack I / II","Stacks of 128, then 256 (stackable items only).","I: Base + 4 Iron Sheets + Chest · II: sequenced assembly"]
+];
+const IMG={"Magnet":"magnet","Void":"void","Compacting":"compacting","Deposit":"deposit","Feeding":"feeding","Tool Holder":"tool_holder","Bedroll":"bedroll","LED Light":"led","Crafting":"crafting","Refill":"refill","Water Tank":"water","Lava Tank":"lava","Stack I / II":"stack2","Upgrade Base":"base"};
+const card=([n,d,r,p])=>`<div class="up">${IMG[n]?`<img src="backpack-page/up_${IMG[n]}.png" width="256" height="256" alt="The ${n} upgrade item">`:''}<b>${n}</b><span>${d}</span>${r?`<small class="${p?'p':''}">${r}${p?' (proposed)':''}</small>`:''}</div>`;
+document.querySelectorAll('[data-g]').forEach(el=>el.innerHTML=ups.filter(u=>u[0]===el.dataset.g).map(u=>card(u.slice(1))).join(''));
+
+$('placed').innerHTML=[
+["Hoppers and chutes","Treat a placed pack as a chest: in and out, every face. Funnels and arms too."],
+["Pipes and pumps","Fill and drain the Water and Lava Tanks of a placed pack."],
+["Magnet still on","A placed pack sweeps stray items into your sorting line."],
+["Vacuum trains","On a contraption, train or ship its Magnet keeps sweeping; when full, items overflow into the contraption's vaults and chests."],
+["Packages","A backpack can ride inside a Create package, a shulker or a bundle."],
+["Camp light","With an LED Light fitted, a placed pack lights up like a lantern and stops mob spawns."],
+["Put it on","Sneak-right-click a placed pack with an empty hand: it goes straight onto your back (the Curios back slot) if that's free, else into your inventory."],
+["Zip","Opening a placed pack plays a zipper; putting it on, the leather armour sound."],
+["Corpse","Your pack goes into your corpse and back into the same slot."],
+["Clockwork Jetpack","Worn together, the two models fit as one."]
+].map(card).join('');
+
+$('screenbits').innerHTML=[
+["Storage","9 wide; Netherite 12 wide. Search and our sort button sit in the band."],
+["Upgrade column","One plate per upgrade slot, an on/off switch beside each."],
+["Tabs","Upgrades with settings get a tab; it opens their panel on the right."],
+["Filters","Magnet, Feeding, Deposit, Void, Compacting: just a Create filter slot."],
+["Tanks","A gauge, a bucket in and an empty bucket out."],
+["Tool Holder, Bedroll","6 tool slots; a Sleep button."]
+].map(card).join('');
+
+list('does',["Work worn or directly in your inventory (not from inside a shulker)","Act as a chest and a tank when placed","Keep its Magnet running when set down","Carry over contents, upgrades and colour through tiers","Use only its own sort button"]);
+list('donts',["Give bigger stacks from a tier","Hold another backpack, even inside a shulker","Take items off belts, depots, fans or funnels","Need fuel or power for any upgrade","Let anyone open a backpack you're wearing"]);
+
+$('qa').innerHTML=[
+["I die without a grave mod?","It's set down where you died; only you can open it."],
+["I die in lava or the void?","It's set down at the nearest safe spot."],
+["I carry two packs with magnets?","Both work; the worn one fills first."],
+["I copy a backpack in creative?","The copy opens empty."],
+["I drop it while it's open?","The screen closes first."],
+["I pull out a Stack Upgrade that won't fit?","Refused, like a full tank."],
+["I fit a Void with no filter?","It voids nothing."],
+["I hide my back slot in Curios?","The worn pack hides too."],
+["My Netherite pack falls in lava?","It survives."]
+].map(([q,a])=>`<div><b>${q}</b><span>${a}</span></div>`).join('');
+
+
+const sc=[["Gameplay",100,"Every rule decided"],["World integration",100,"Models, jetpack fit and screen approved"],["Balance",85,"Approved but not yet played"],["Progression",100,"Ladder and every recipe approved"],["Automation",95,"Vacuum-train overflow needs a lag check in play"],["Edge cases",90,"Corpse restoring an inventory-slot pack to check"],["Overall",85,"The lowest area sets it"]];
+$('sc').innerHTML=sc.map(([n,v,r],i)=>`<div class="row${i===sc.length-1?' all':''}"><span>${n}</span><div class="t"><i style="width:${v}%"></i></div><b>${v}%</b><small>${r}</small></div>`).join('');
+
+const chunks=[...document.querySelectorAll('.chunk')];
+$('nav').innerHTML=chunks.map(c=>`<a href="#${c.id}">${c.dataset.t}</a>`).join('');
+const links=[...$('nav').querySelectorAll('a')];
+let cur=0;
+const show=(i,push)=>{
+  cur=Math.max(0,Math.min(chunks.length-1,i));
+  chunks.forEach((c,k)=>c.classList.toggle('on',k===cur));
+  links.forEach((a,k)=>k===cur?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+  links[cur].scrollIntoView({block:'nearest',inline:'nearest'});
+  $('step').textContent=`${cur+1} of ${chunks.length}`;
+  $('prev').disabled=cur===0;$('next').disabled=cur===chunks.length-1;
+  if(push&&location.hash!=='#'+chunks[cur].id)location.hash=chunks[cur].id;
+};
+const fromHash=()=>{const k=chunks.findIndex(c=>'#'+c.id===location.hash);show(k<0?0:k,false)};
+window.addEventListener('hashchange',fromHash);
+$('prev').addEventListener('click',()=>show(cur-1,true));
+$('next').addEventListener('click',()=>show(cur+1,true));
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')show(cur+1,true);if(e.key==='ArrowLeft')show(cur-1,true)});
+fromHash();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,770 @@
+{
+  "id": "ref_jetpack_ducts",
+  "name": "Jetpack ducts (reference)",
+  "description": "Reference copy of the Clockwork Jetpack's ducts (block/clockwork_jetpack_ducts), for fitting the Backpack's pack mode. Not exported.",
+  "format": "java_block",
+  "tags": [
+    "reference",
+    "jetpack"
+  ],
+  "source": {
+    "model": "clockwork_jetpack_ducts"
+  },
+  "bounds": {
+    "min": [
+      3.75,
+      4,
+      8.25
+    ],
+    "max": [
+      12.25,
+      8,
+      11.75
+    ]
+  },
+  "doc": {
+    "name": "ref_jetpack_ducts",
+    "format": "java_block",
+    "groups": [],
+    "cubes": [
+      {
+        "id": "mc-0-0",
+        "name": "duct_L",
+        "parent": null,
+        "from": [
+          4,
+          4,
+          8.5
+        ],
+        "to": [
+          7,
+          8,
+          11.5
+        ],
+        "origin": [
+          4,
+          4,
+          8.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "clockwork_jetpack_duct",
+        "faces": {
+          "north": {
+            "enabled": false
+          },
+          "east": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAyklEQVR4AayRMQrCQBBFhxRitUSwtFCwsrPzEJ7BY3gNj2Znq4WlYNhKbHTfwCxB1s2GJPDIzp/Mz85MddivP6fjLkJslOiVDHzGMThfHnK9e6V2E1kunPL0b9XIoZEDYmqg6Aa1m/5tNGnQ+JcYuWJckwYUAR90oQbbzVxWoW9oQt+3MA8gnoWZADE5QKcG1KDrL7n8OAasg9UAa2JlQGyrRDfQqYGiG+QGmjRghfRNIWfgjPZLNGC6bZg6mNY+o5lRNDCh73uwwRcAAP//a8Jo/AAAAAZJREFUAwCsCJrx/tg8cQAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              16,
+              16
+            ],
+            "source": {
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ],
+              "rotation": 0,
+              "print": "fv7ihn:ay"
+            }
+          },
+          "south": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAyklEQVR4AayRMQrCQBBFhxRitUSwtFCwsrPzEJ7BY3gNj2Znq4WlYNhKbHTfwCxB1s2GJPDIzp/Mz85MddivP6fjLkJslOiVDHzGMThfHnK9e6V2E1kunPL0b9XIoZEDYmqg6Aa1m/5tNGnQ+JcYuWJckwYUAR90oQbbzVxWoW9oQt+3MA8gnoWZADE5QKcG1KDrL7n8OAasg9UAa2JlQGyrRDfQqYGiG+QGmjRghfRNIWfgjPZLNGC6bZg6mNY+o5lRNDCh73uwwRcAAP//a8Jo/AAAAAZJREFUAwCsCJrx/tg8cQAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              16,
+              16
+            ],
+            "source": {
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ],
+              "rotation": 0,
+              "print": "fv7ihn:ay"
+            }
+          },
+          "west": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAyklEQVR4AayRMQrCQBBFhxRitUSwtFCwsrPzEJ7BY3gNj2Znq4WlYNhKbHTfwCxB1s2GJPDIzp/Mz85MddivP6fjLkJslOiVDHzGMThfHnK9e6V2E1kunPL0b9XIoZEDYmqg6Aa1m/5tNGnQ+JcYuWJckwYUAR90oQbbzVxWoW9oQt+3MA8gnoWZADE5QKcG1KDrL7n8OAasg9UAa2JlQGyrRDfQqYGiG+QGmjRghfRNIWfgjPZLNGC6bZg6mNY+o5lRNDCh73uwwRcAAP//a8Jo/AAAAAZJREFUAwCsCJrx/tg8cQAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              16,
+              16
+            ],
+            "source": {
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ],
+              "rotation": 0,
+              "print": "fv7ihn:ay"
+            }
+          },
+          "up": {
+            "enabled": true,
+            "material": "clockwork_jetpack_steel_plain",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAMAAAAECAYAAABLLYUHAAAAKklEQVR4ATSIyQkAAAjDpHQsXz7df5yCF1hoCIFH1h8k7QdJ5xtxNtjYAAAA//+MZY+WAAAABklEQVQDAEKhC14w4mm3AAAAAElFTkSuQmCC",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              3,
+              4
+            ],
+            "source": {
+              "uv": [
+                4,
+                8.5,
+                7,
+                11.5
+              ],
+              "rotation": 0,
+              "print": "1jb34cg:4y"
+            }
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "mc-0-1",
+        "name": "collar_L",
+        "parent": null,
+        "from": [
+          3.75,
+          4,
+          8.25
+        ],
+        "to": [
+          7.25,
+          4.75,
+          11.75
+        ],
+        "origin": [
+          3.75,
+          4,
+          8.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "clockwork_jetpack_collar",
+        "faces": {
+          "north": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAABCAYAAAAW/mTzAAAAE0lEQVR4AWKK81H5j4z7yyz+AwAAAP//ehhCBwAAAAZJREFUAwBb4AlzG0KoogAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              5,
+              1
+            ],
+            "source": {
+              "uv": [
+                8.75,
+                11.25,
+                12.25,
+                12
+              ],
+              "rotation": 0,
+              "print": "160izw9:46"
+            }
+          },
+          "east": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAABCAYAAAD5PA/NAAAAF0lEQVR4AWKK81H5D8J5UVr/+8ss/gMAAAD//3VmbogAAAAGSURBVAMAPGcHynX3TLsAAAAASUVORK5CYII=",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              4,
+              1
+            ],
+            "source": {
+              "uv": [
+                4.25,
+                11.25,
+                7.75,
+                12
+              ],
+              "rotation": 0,
+              "print": "1ueyq6s:4a"
+            }
+          },
+          "south": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAABCAYAAAAW/mTzAAAAGElEQVR4AWLKi9L6H+ejAsYgdn+ZxX8AAAAA//878BFoAAAABklEQVQDAF+cCbtcdORDAAAAAElFTkSuQmCC",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              5,
+              1
+            ],
+            "source": {
+              "uv": [
+                3.75,
+                11.25,
+                7.25,
+                12
+              ],
+              "rotation": 0,
+              "print": "n3nvuh:4a"
+            }
+          },
+          "west": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAABCAYAAAD5PA/NAAAAD0lEQVR4AWKK81H5j4wBAAAA//9CHmURAAAABklEQVQDADn3Bzd8NorYAAAAAElFTkSuQmCC",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              4,
+              1
+            ],
+            "source": {
+              "uv": [
+                8.25,
+                11.25,
+                11.75,
+                12
+              ],
+              "rotation": 0,
+              "print": "oxlfue:3y"
+            }
+          },
+          "up": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAECAYAAABGM/VAAAAAP0lEQVR4AWyJsQkAIAwEQwpLcQgrJ3AIJ7BwBEvXcFWxtIkk8F0eDo4/Hi3L7MVQ36sKkzM7z32koHOKAU7wDwAA//83kJL+AAAABklEQVQDAIviD8FNp7BzAAAAAElFTkSuQmCC",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              5,
+              4
+            ],
+            "source": {
+              "uv": [
+                3.75,
+                8.25,
+                7.25,
+                11.75
+              ],
+              "rotation": 0,
+              "print": "m6x5uj:5q"
+            }
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "mc-0-2",
+        "name": "throat_L",
+        "parent": null,
+        "from": [
+          4.05,
+          4.9,
+          8.55
+        ],
+        "to": [
+          6.95,
+          4.9,
+          11.45
+        ],
+        "origin": [
+          4.05,
+          4.9,
+          8.55
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "clockwork_jetpack_throat",
+        "faces": {
+          "north": {
+            "enabled": false
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAfklEQVR4AcyPUQqAMAxDxz7VI4jg/a+n/ioddKQpLcL8UKhb2uRtq+u23yNVy+AXAq7zKFjROQ6gIQ5EfQMQEwdZs8cA2PxGdwCTszB6OyALZLMfAaZ5yW5qZuj99glINkeCYI+7gRikINO20pNqAn4OoDMxY2mf1xDAxkg/AAAA//+c2B6OAAAABklEQVQDAPfAOcHem6ysAAAAAElFTkSuQmCC",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              16,
+              16
+            ],
+            "source": {
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ],
+              "rotation": 0,
+              "print": "rl1x32:82"
+            }
+          }
+        }
+      },
+      {
+        "id": "mc-0-3",
+        "name": "duct_R",
+        "parent": null,
+        "from": [
+          9,
+          4,
+          8.5
+        ],
+        "to": [
+          12,
+          8,
+          11.5
+        ],
+        "origin": [
+          9,
+          4,
+          8.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "clockwork_jetpack_duct",
+        "faces": {
+          "north": {
+            "enabled": false
+          },
+          "east": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAyklEQVR4AayRMQrCQBBFhxRitUSwtFCwsrPzEJ7BY3gNj2Znq4WlYNhKbHTfwCxB1s2GJPDIzp/Mz85MddivP6fjLkJslOiVDHzGMThfHnK9e6V2E1kunPL0b9XIoZEDYmqg6Aa1m/5tNGnQ+JcYuWJckwYUAR90oQbbzVxWoW9oQt+3MA8gnoWZADE5QKcG1KDrL7n8OAasg9UAa2JlQGyrRDfQqYGiG+QGmjRghfRNIWfgjPZLNGC6bZg6mNY+o5lRNDCh73uwwRcAAP//a8Jo/AAAAAZJREFUAwCsCJrx/tg8cQAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              16,
+              16
+            ],
+            "source": {
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ],
+              "rotation": 0,
+              "print": "fv7ihn:ay"
+            }
+          },
+          "south": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAyklEQVR4AayRMQrCQBBFhxRitUSwtFCwsrPzEJ7BY3gNj2Znq4WlYNhKbHTfwCxB1s2GJPDIzp/Mz85MddivP6fjLkJslOiVDHzGMThfHnK9e6V2E1kunPL0b9XIoZEDYmqg6Aa1m/5tNGnQ+JcYuWJckwYUAR90oQbbzVxWoW9oQt+3MA8gnoWZADE5QKcG1KDrL7n8OAasg9UAa2JlQGyrRDfQqYGiG+QGmjRghfRNIWfgjPZLNGC6bZg6mNY+o5lRNDCh73uwwRcAAP//a8Jo/AAAAAZJREFUAwCsCJrx/tg8cQAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              16,
+              16
+            ],
+            "source": {
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ],
+              "rotation": 0,
+              "print": "fv7ihn:ay"
+            }
+          },
+          "west": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAyklEQVR4AayRMQrCQBBFhxRitUSwtFCwsrPzEJ7BY3gNj2Znq4WlYNhKbHTfwCxB1s2GJPDIzp/Mz85MddivP6fjLkJslOiVDHzGMThfHnK9e6V2E1kunPL0b9XIoZEDYmqg6Aa1m/5tNGnQ+JcYuWJckwYUAR90oQbbzVxWoW9oQt+3MA8gnoWZADE5QKcG1KDrL7n8OAasg9UAa2JlQGyrRDfQqYGiG+QGmjRghfRNIWfgjPZLNGC6bZg6mNY+o5lRNDCh73uwwRcAAP//a8Jo/AAAAAZJREFUAwCsCJrx/tg8cQAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              16,
+              16
+            ],
+            "source": {
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ],
+              "rotation": 0,
+              "print": "fv7ihn:ay"
+            }
+          },
+          "up": {
+            "enabled": true,
+            "material": "clockwork_jetpack_steel_plain",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAMAAAAECAYAAABLLYUHAAAAK0lEQVR4ATSKwQkAQAjDSulY97qn+49TUBQtFBII34+8EztJGGmwDR50UAAAAP//E9bxmAAAAAZJREFUAwA3JQtqq4t+8AAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              3,
+              4
+            ],
+            "source": {
+              "uv": [
+                9,
+                8.5,
+                12,
+                11.5
+              ],
+              "rotation": 0,
+              "print": "12bpwu3:52"
+            }
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "mc-0-4",
+        "name": "collar_R",
+        "parent": null,
+        "from": [
+          8.75,
+          4,
+          8.25
+        ],
+        "to": [
+          12.25,
+          4.75,
+          11.75
+        ],
+        "origin": [
+          8.75,
+          4,
+          8.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "clockwork_jetpack_collar",
+        "faces": {
+          "north": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAABCAYAAAAW/mTzAAAAGElEQVR4AWLKi9L6H+ejAsYgdn+ZxX8AAAAA//878BFoAAAABklEQVQDAF+cCbtcdORDAAAAAElFTkSuQmCC",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              5,
+              1
+            ],
+            "source": {
+              "uv": [
+                3.75,
+                11.25,
+                7.25,
+                12
+              ],
+              "rotation": 0,
+              "print": "n3nvuh:4a"
+            }
+          },
+          "east": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAABCAYAAAD5PA/NAAAAF0lEQVR4AWKK81H5D8J5UVr/+8ss/gMAAAD//3VmbogAAAAGSURBVAMAPGcHynX3TLsAAAAASUVORK5CYII=",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              4,
+              1
+            ],
+            "source": {
+              "uv": [
+                4.25,
+                11.25,
+                7.75,
+                12
+              ],
+              "rotation": 0,
+              "print": "1ueyq6s:4a"
+            }
+          },
+          "south": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAABCAYAAAAW/mTzAAAAE0lEQVR4AWKK81H5j4z7yyz+AwAAAP//ehhCBwAAAAZJREFUAwBb4AlzG0KoogAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              5,
+              1
+            ],
+            "source": {
+              "uv": [
+                8.75,
+                11.25,
+                12.25,
+                12
+              ],
+              "rotation": 0,
+              "print": "160izw9:46"
+            }
+          },
+          "west": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAABCAYAAAD5PA/NAAAAD0lEQVR4AWKK81H5j4wBAAAA//9CHmURAAAABklEQVQDADn3Bzd8NorYAAAAAElFTkSuQmCC",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              4,
+              1
+            ],
+            "source": {
+              "uv": [
+                8.25,
+                11.25,
+                11.75,
+                12
+              ],
+              "rotation": 0,
+              "print": "oxlfue:3y"
+            }
+          },
+          "up": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAECAYAAABGM/VAAAAAQElEQVR4AUyJsQkAIBADJYWlOISVEziEE1g4gqVruKpY2rxEePjAFZdDr0mU0bKsWQQxeEecGfa5X20AHwaF/gAAAP//KLlFQAAAAAZJREFUAwCgAhV55uGJiQAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              5,
+              4
+            ],
+            "source": {
+              "uv": [
+                8.75,
+                8.25,
+                12.25,
+                11.75
+              ],
+              "rotation": 0,
+              "print": "11if11d:5u"
+            }
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "mc-0-5",
+        "name": "throat_R",
+        "parent": null,
+        "from": [
+          9.05,
+          4.9,
+          8.55
+        ],
+        "to": [
+          11.95,
+          4.9,
+          11.45
+        ],
+        "origin": [
+          9.05,
+          4.9,
+          8.55
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "clockwork_jetpack_throat",
+        "faces": {
+          "north": {
+            "enabled": false
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAfklEQVR4AcyPUQqAMAxDxz7VI4jg/a+n/ioddKQpLcL8UKhb2uRtq+u23yNVy+AXAq7zKFjROQ6gIQ5EfQMQEwdZs8cA2PxGdwCTszB6OyALZLMfAaZ5yW5qZuj99glINkeCYI+7gRikINO20pNqAn4OoDMxY2mf1xDAxkg/AAAA//+c2B6OAAAABklEQVQDAPfAOcHem6ysAAAAAElFTkSuQmCC",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              16,
+              16
+            ],
+            "source": {
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ],
+              "rotation": 0,
+              "print": "rl1x32:82"
+            }
+          }
+        }
+      }
+    ],
+    "materials": [
+      {
+        "id": "clockwork_jetpack_duct",
+        "name": "clockwork_jetpack_duct",
+        "color": "#6f5b2b",
+        "pattern": "smooth",
+        "noise": 0,
+        "prompt": "",
+        "source": {
+          "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAUUlEQVR4nGOI81H5319mAccgPgwTI84wOAwA4bwoLTiuyzCCY2QxZDUwfUQZgG4YQQMIuYZoFxBtwMDHAs2iEVv0kR2IJBmATSPBaCQXD7wBAH1d9Ex+WE7sAAAAAElFTkSuQmCC",
+          "size": [
+            16,
+            16
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "location": "comedymonkeysaddons:block/clockwork_jetpack_duct"
+        }
+      },
+      {
+        "id": "clockwork_jetpack_steel_plain",
+        "name": "clockwork_jetpack_steel_plain",
+        "color": "#3c424a",
+        "pattern": "smooth",
+        "noise": 0,
+        "prompt": "",
+        "source": {
+          "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAYklEQVR4nGOwcfL6jws7uPlhZSNjBmINwCWH0wBcmtHFSTYAXQ6rAdg0kxQG+GzHaQApmoiOBXyuwhoL5LgCwwXEhj6KAcSEOq5UiTcQYWL4XEV0IOKyiP4GEO0FQlEKkwcAEo7IYOo4048AAAAASUVORK5CYII=",
+          "size": [
+            16,
+            16
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "location": "comedymonkeysaddons:block/clockwork_jetpack_steel_plain"
+        }
+      },
+      {
+        "id": "clockwork_jetpack_collar",
+        "name": "clockwork_jetpack_collar",
+        "color": "#6e5a2a",
+        "pattern": "smooth",
+        "noise": 0,
+        "prompt": "",
+        "source": {
+          "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAl0lEQVR4nJVTwRGAIAxjGF9O4BBO4MMReLqGI+PBXbhQU6oPThtrmqYlnftS8rGW+9raE6fiFkMe/qknMUF9RwwCTuZCyE1fqilSYC+CmQJJgIA/eJhSNRCwAmWsxZoHloAN4hasgk7g9aYwl0DNN/Kg70FEwHFoojeFXyZ6I1OF5CLNqilV4R4oE4cWPAWRqqGFWbXoNj7cY/CkbD+XJgAAAABJRU5ErkJggg==",
+          "size": [
+            16,
+            16
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "location": "comedymonkeysaddons:block/clockwork_jetpack_collar"
+        }
+      },
+      {
+        "id": "clockwork_jetpack_throat",
+        "name": "clockwork_jetpack_throat",
+        "color": "#18191c",
+        "pattern": "smooth",
+        "noise": 0,
+        "prompt": "",
+        "source": {
+          "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAOklEQVR4nGOQkVP8TwlmoJkBQsKiKJhoA9A1EjKIgRTN2AyhngHEakY3ZDgZMPCxQJWERJWkTPfcCABLmEugQImJTAAAAABJRU5ErkJggg==",
+          "size": [
+            16,
+            16
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "location": "comedymonkeysaddons:block/clockwork_jetpack_throat"
+        }
+      }
+    ],
+    "style": {
+      "theme": "Minecraft-style voxel art",
+      "palette": [],
+      "wear": 0.2,
+      "symmetry": "none",
+      "symmetryPlane": 8
+    },
+    "animations": [],
+    "minecraft": {
+      "namespace": "comedymonkeysaddons",
+      "targetVersion": "1.21.1"
+    },
+    "target": {
+      "detail": 3,
+      "size": [
+        1,
+        1,
+        1
+      ]
+    },
+    "density": 1,
+    "order": {
+      "": [
+        "mc-0-0",
+        "mc-0-1",
+        "mc-0-2",
+        "mc-0-3",
+        "mc-0-4",
+        "mc-0-5"
+      ]
+    },
+    "positionKeys": "model"
+  }
+}

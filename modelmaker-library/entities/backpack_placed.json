@@ -1,0 +1,4205 @@
+{
+  "id": "backpack_placed",
+  "name": "Backpack (placed)",
+  "description": "Placed Backpack block, approved 2026-12-14. Same tier groups and tier-metal material as the worn 'backpack' entity. Face points north (towards the placer; the renderer turns it by facing). Base on y 0; with a Bedroll fitted the renderer lifts the pack bone 3 px (the bedroll group is centred under the base here). back_pads and straps_placed are placed-only. No wrench when placed (wrench_loop stays). Clip: place_open (face swings 35 degrees while open).",
+  "format": "animated_java",
+  "tags": [
+    "backpack",
+    "placed",
+    "block"
+  ],
+  "source": {
+    "model": "backpack_placed"
+  },
+  "bounds": {
+    "min": [
+      -5.25,
+      -3.25,
+      -3.75
+    ],
+    "max": [
+      5.25,
+      12,
+      3.25
+    ]
+  },
+  "doc": {
+    "name": "backpack_placed",
+    "format": "animated_java",
+    "groups": [
+      {
+        "id": "a2332431-6f2d-4701-bed5-b0116adc9f7f",
+        "name": "root",
+        "parent": null,
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "19d495db-3303-4cd6-9fec-e53827db86f0",
+        "name": "pack",
+        "parent": "a2332431-6f2d-4701-bed5-b0116adc9f7f",
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          180,
+          0
+        ]
+      },
+      {
+        "id": "22906f78-846b-4cfd-a882-5cc49d95807f",
+        "name": "lid",
+        "parent": "19d495db-3303-4cd6-9fec-e53827db86f0",
+        "origin": [
+          0,
+          1.5,
+          2.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "ab9a3503-7e94-4fcc-8350-a703259a2cc4",
+        "name": "bedroll",
+        "parent": "19d495db-3303-4cd6-9fec-e53827db86f0",
+        "origin": [
+          0,
+          -1.5,
+          0.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "86ce886d-4641-47bd-926b-c08a2deafe36",
+        "name": "bedroll_roll",
+        "parent": "ab9a3503-7e94-4fcc-8350-a703259a2cc4",
+        "origin": [
+          -5,
+          -1.5,
+          0.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "c579c354-4bef-470f-9214-ab9ffae1809f",
+        "name": "led",
+        "parent": "19d495db-3303-4cd6-9fec-e53827db86f0",
+        "origin": [
+          3.6,
+          11.25,
+          1.85
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "5f27546a-99de-4be3-9887-9b4e621aa709",
+        "name": "guards_top",
+        "parent": "22906f78-846b-4cfd-a882-5cc49d95807f",
+        "origin": [
+          0,
+          1.5,
+          2.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "834adef2-7e75-4176-90db-74006770d427",
+        "name": "guards_bottom",
+        "parent": "22906f78-846b-4cfd-a882-5cc49d95807f",
+        "origin": [
+          0,
+          1.5,
+          2.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "7d7c19c1-c486-453a-987b-c1abeaab1277",
+        "name": "patches_top",
+        "parent": "22906f78-846b-4cfd-a882-5cc49d95807f",
+        "origin": [
+          0,
+          1.5,
+          2.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "21f7eecc-12af-4255-b009-051312ed2879",
+        "name": "patches_bottom",
+        "parent": "22906f78-846b-4cfd-a882-5cc49d95807f",
+        "origin": [
+          0,
+          1.5,
+          2.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "2568863b-55e3-4fc6-8915-7e8a1797b802",
+        "name": "rivets",
+        "parent": "19d495db-3303-4cd6-9fec-e53827db86f0",
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "2e0c5479-9034-4e50-8de9-e2f431cafeb3",
+        "name": "brass_trim",
+        "parent": "19d495db-3303-4cd6-9fec-e53827db86f0",
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "5f6c90cb-54cd-4764-a8c6-d4dfa445e59c",
+        "name": "handle_feet",
+        "parent": "19d495db-3303-4cd6-9fec-e53827db86f0",
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "7f128063-d7d6-4c6c-aff1-740db7da3ec7",
+        "name": "netherite_trim",
+        "parent": "19d495db-3303-4cd6-9fec-e53827db86f0",
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "33098675-87e9-40c0-b5ec-1f5ab92ed3d4",
+        "name": "straps_placed",
+        "parent": "19d495db-3303-4cd6-9fec-e53827db86f0",
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "ab2cf4e8-a4c2-4283-8e5d-c6c33a835ebb",
+        "name": "back_pads",
+        "parent": "19d495db-3303-4cd6-9fec-e53827db86f0",
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "cubes": [
+      {
+        "id": "793fa2b6-8343-45f8-b2de-5cf32721653f",
+        "name": "body_core",
+        "parent": "19d495db-3303-4cd6-9fec-e53827db86f0",
+        "from": [
+          -4.5,
+          1.5,
+          -2.5
+        ],
+        "to": [
+          4.5,
+          11,
+          2.25
+        ],
+        "origin": [
+          0,
+          6.25,
+          -0.125
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "fabric",
+        "faces": {
+          "north": {
+            "enabled": true,
+            "material": "mesh"
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true,
+            "material": "lining"
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "360acb77-dbd8-42ca-8175-03e115a25e96",
+        "name": "body_side_right",
+        "parent": "19d495db-3303-4cd6-9fec-e53827db86f0",
+        "from": [
+          4.5,
+          1.5,
+          -2
+        ],
+        "to": [
+          5,
+          11,
+          2
+        ],
+        "origin": [
+          4.75,
+          6.25,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "fabric",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "50a3a0b0-2323-46b6-af8e-b0930367756b",
+        "name": "base_core",
+        "parent": "19d495db-3303-4cd6-9fec-e53827db86f0",
+        "from": [
+          -4.5,
+          0,
+          -2.5
+        ],
+        "to": [
+          4.5,
+          1.5,
+          2.75
+        ],
+        "origin": [
+          0,
+          0.75,
+          0.125
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "leather",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "936d0603-1415-45df-934c-40a93d51b380",
+        "name": "base_side_right",
+        "parent": "19d495db-3303-4cd6-9fec-e53827db86f0",
+        "from": [
+          4.5,
+          0,
+          -2
+        ],
+        "to": [
+          5,
+          1.5,
+          2.25
+        ],
+        "origin": [
+          4.75,
+          0.75,
+          0.125
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "leather",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "86194efd-3d50-463e-9253-51e9f3667685",
+        "name": "rail_right",
+        "parent": "2e0c5479-9034-4e50-8de9-e2f431cafeb3",
+        "from": [
+          4.5,
+          1.5,
+          -2.5
+        ],
+        "to": [
+          5,
+          11,
+          -2
+        ],
+        "origin": [
+          4.75,
+          6.25,
+          -2.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "brass",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "6f28addb-2bb4-4409-bf94-b2a5e20581d9",
+        "name": "rivet_base_right_outer",
+        "parent": "2568863b-55e3-4fc6-8915-7e8a1797b802",
+        "from": [
+          2.75,
+          0.5,
+          2.75
+        ],
+        "to": [
+          3.25,
+          1,
+          3
+        ],
+        "origin": [
+          3,
+          0.75,
+          2.875
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "brass",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "0f83489e-5c45-444b-bc98-8a4f11158dae",
+        "name": "rivet_base_right_inner",
+        "parent": "2568863b-55e3-4fc6-8915-7e8a1797b802",
+        "from": [
+          0.75,
+          0.5,
+          2.75
+        ],
+        "to": [
+          1.25,
+          1,
+          3
+        ],
+        "origin": [
+          1,
+          0.75,
+          2.875
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "brass",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "a29b28dc-ccd8-49ec-9a6a-2611b9a96fee",
+        "name": "lid_panel",
+        "parent": "22906f78-846b-4cfd-a882-5cc49d95807f",
+        "from": [
+          -4,
+          2,
+          2.25
+        ],
+        "to": [
+          4,
+          10.5,
+          2.75
+        ],
+        "origin": [
+          0,
+          6.25,
+          2.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "fabric",
+        "faces": {
+          "north": {
+            "enabled": true,
+            "material": "lining"
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "11e61b61-3554-4056-b47d-f4591304b08f",
+        "name": "zip_top",
+        "parent": "22906f78-846b-4cfd-a882-5cc49d95807f",
+        "from": [
+          -4.5,
+          10.5,
+          2.25
+        ],
+        "to": [
+          4.5,
+          11,
+          2.65
+        ],
+        "origin": [
+          0,
+          10.75,
+          2.45
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "zip",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "184bb5a5-27b7-4bc2-ba0e-038e6152ca46",
+        "name": "zip_bottom",
+        "parent": "22906f78-846b-4cfd-a882-5cc49d95807f",
+        "from": [
+          -4.5,
+          1.5,
+          2.25
+        ],
+        "to": [
+          4.5,
+          2,
+          2.65
+        ],
+        "origin": [
+          0,
+          1.75,
+          2.45
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "zip",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "cb082f09-9c3b-4931-b9d7-91ab728fcf0d",
+        "name": "zip_side_right",
+        "parent": "22906f78-846b-4cfd-a882-5cc49d95807f",
+        "from": [
+          4,
+          2,
+          2.25
+        ],
+        "to": [
+          4.5,
+          10.5,
+          2.65
+        ],
+        "origin": [
+          4.25,
+          6.25,
+          2.45
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "zip",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "13888d45-3cab-4d50-b8b0-98989d97eec8",
+        "name": "pull_right",
+        "parent": "22906f78-846b-4cfd-a882-5cc49d95807f",
+        "from": [
+          0.75,
+          9,
+          2.75
+        ],
+        "to": [
+          1.5,
+          10.5,
+          3
+        ],
+        "origin": [
+          1.125,
+          9.75,
+          2.875
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "brass",
+        "faces": {
+          "north": {
+            "enabled": false
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "0f0ff1f3-313d-4076-848b-d7c830a552c8",
+        "name": "guard_top_right_h",
+        "parent": "5f27546a-99de-4be3-9887-9b4e621aa709",
+        "from": [
+          3,
+          10.5,
+          2.65
+        ],
+        "to": [
+          4.5,
+          11,
+          3
+        ],
+        "origin": [
+          3.75,
+          10.75,
+          2.825
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "brass",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "4d1c29da-0a5f-4c41-8f9d-d9bb3a96827a",
+        "name": "guard_top_right_v",
+        "parent": "5f27546a-99de-4be3-9887-9b4e621aa709",
+        "from": [
+          4,
+          9,
+          2.65
+        ],
+        "to": [
+          4.5,
+          10.5,
+          3
+        ],
+        "origin": [
+          4.25,
+          9.75,
+          2.825
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "brass",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "1e506900-dd60-4a8a-9c5e-5a293c14da95",
+        "name": "guard_top_right_cap",
+        "parent": "5f27546a-99de-4be3-9887-9b4e621aa709",
+        "from": [
+          3,
+          11,
+          1.75
+        ],
+        "to": [
+          4.5,
+          11.25,
+          3
+        ],
+        "origin": [
+          3.75,
+          11.125,
+          2.375
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "brass",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "6479320c-a1f0-43e8-a37b-f49c46beb9e0",
+        "name": "guard_top_right_side",
+        "parent": "5f27546a-99de-4be3-9887-9b4e621aa709",
+        "from": [
+          4.5,
+          9,
+          2
+        ],
+        "to": [
+          4.75,
+          11.25,
+          3
+        ],
+        "origin": [
+          4.625,
+          10.125,
+          2.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "brass",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "fdab82b8-8de0-43c4-bca6-f82e8a57b500",
+        "name": "guard_bottom_right_h",
+        "parent": "834adef2-7e75-4176-90db-74006770d427",
+        "from": [
+          3,
+          1.5,
+          2.65
+        ],
+        "to": [
+          4.5,
+          2,
+          3
+        ],
+        "origin": [
+          3.75,
+          1.75,
+          2.825
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "brass",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "aa2aa2af-a6d2-450b-9866-a7f8bcc72910",
+        "name": "guard_bottom_right_v",
+        "parent": "834adef2-7e75-4176-90db-74006770d427",
+        "from": [
+          4,
+          2,
+          2.65
+        ],
+        "to": [
+          4.5,
+          3.5,
+          3
+        ],
+        "origin": [
+          4.25,
+          2.75,
+          2.825
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "brass",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "bb0e7983-eaa7-40c4-9712-f8a8d63e4533",
+        "name": "guard_bottom_right_side",
+        "parent": "834adef2-7e75-4176-90db-74006770d427",
+        "from": [
+          4.5,
+          1.5,
+          2
+        ],
+        "to": [
+          4.75,
+          3.5,
+          3
+        ],
+        "origin": [
+          4.625,
+          2.5,
+          2.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "brass",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "f28553c4-2ccf-432d-a3d8-8a661de1b3d6",
+        "name": "body_side_left",
+        "parent": "19d495db-3303-4cd6-9fec-e53827db86f0",
+        "from": [
+          -5,
+          1.5,
+          -2
+        ],
+        "to": [
+          -4.5,
+          11,
+          2
+        ],
+        "origin": [
+          -4.75,
+          6.25,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "fabric",
+        "faces": {
+          "north": {
+            "enabled": true,
+            "flipU": true
+          },
+          "east": {
+            "enabled": false,
+            "flipU": true
+          },
+          "south": {
+            "enabled": true,
+            "flipU": true
+          },
+          "west": {
+            "enabled": true,
+            "flipU": true
+          },
+          "up": {
+            "enabled": true,
+            "flipU": true
+          },
+          "down": {
+            "enabled": false,
+            "flipU": true
+          }
+        }
+      },
+      {
+        "id": "f1cc45ac-4e9b-417d-ab5e-f722a658d4ff",
+        "name": "base_side_left",
+        "parent": "19d495db-3303-4cd6-9fec-e53827db86f0",
+        "from": [
+          -5,
+          0,
+          -2
+        ],
+        "to": [
+          -4.5,
+          1.5,
+          2.25
+        ],
+        "origin": [
+          -4.75,
+          0.75,
+          0.125
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "leather",
+        "faces": {
+          "north": {
+            "enabled": true,
+            "flipU": true
+          },
+          "east": {
+            "enabled": false,
+            "flipU": true
+          },
+          "south": {
+            "enabled": true,
+            "flipU": true
+          },
+          "west": {
+            "enabled": true,
+            "flipU": true
+          },
+          "up": {
+            "enabled": true,
+            "flipU": true
+          },
+          "down": {
+            "enabled": true,
+            "flipU": true
+          }
+        }
+      },
+      {
+        "id": "6e929561-8ccd-4599-b41c-a8238f1fc6a5",
+        "name": "rail_left",
+        "parent": "2e0c5479-9034-4e50-8de9-e2f431cafeb3",
+        "from": [
+          -5,
+          1.5,
+          -2.5
+        ],
+        "to": [
+          -4.5,
+          11,
+          -2
+        ],
+        "origin": [
+          -4.75,
+          6.25,
+          -2.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "brass",
+        "faces": {
+          "north": {
+            "enabled": true,
+            "flipU": true
+          },
+          "east": {
+            "enabled": true,
+            "flipU": true
+          },
+          "south": {
+            "enabled": true,
+            "flipU": true
+          },
+          "west": {
+            "enabled": true,
+            "flipU": true
+          },
+          "up": {
+            "enabled": true,
+            "flipU": true
+          },
+          "down": {
+            "enabled": true,
+            "flipU": true
+          }
+        }
+      },
+      {
+        "id": "0110df6e-b031-482f-bebd-aede8a825922",
+        "name": "rivet_base_left_outer",
+        "parent": "2568863b-55e3-4fc6-8915-7e8a1797b802",
+        "from": [
+          -3.25,
+          0.5,
+          2.75
+        ],
+        "to": [
+          -2.75,
+          1,
+          3
+        ],
+        "origin": [
+          -3,
+          0.75,
+          2.875
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "brass",
+        "faces": {
+          "north": {
+            "enabled": true,
+            "flipU": true
+          },
+          "east": {
+            "enabled": true,
+            "flipU": true
+          },
+          "south": {
+            "enabled": true,
+            "flipU": true
+          },
+          "west": {
+            "enabled": true,
+            "flipU": true
+          },
+          "up": {
+            "enabled": true,
+            "flipU": true
+          },
+          "down": {
+            "enabled": true,
+            "flipU": true
+          }
+        }
+      },
+      {
+        "id": "8033e813-5aa0-40f4-b081-e1bfd97963b6",
+        "name": "rivet_base_left_inner",
+        "parent": "2568863b-55e3-4fc6-8915-7e8a1797b802",
+        "from": [
+          -1.25,
+          0.5,
+          2.75
+        ],
+        "to": [
+          -0.75,
+          1,
+          3
+        ],
+        "origin": [
+          -1,
+          0.75,
+          2.875
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "brass",
+        "faces": {
+          "north": {
+            "enabled": true,
+            "flipU": true
+          },
+          "east": {
+            "enabled": true,
+            "flipU": true
+          },
+          "south": {
+            "enabled": true,
+            "flipU": true
+          },
+          "west": {
+            "enabled": true,
+            "flipU": true
+          },
+          "up": {
+            "enabled": true,
+            "flipU": true
+          },
+          "down": {
+            "enabled": true,
+            "flipU": true
+          }
+        }
+      },
+      {
+        "id": "2fc12508-d28a-4a99-bd7a-2ae673475b39",
+        "name": "zip_side_left",
+        "parent": "22906f78-846b-4cfd-a882-5cc49d95807f",
+        "from": [
+          -4.5,
+          2,
+          2.25
+        ],
+        "to": [
+          -4,
+          10.5,
+          2.65
+        ],
+        "origin": [
+          -4.25,
+          6.25,
+          2.45
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "zip",
+        "faces": {
+          "north": {
+            "enabled": true,
+            "flipU": true
+          },
+          "east": {
+            "enabled": false,
+            "flipU": true
+          },
+          "south": {
+            "enabled": true,
+            "flipU": true
+          },
+          "west": {
+            "enabled": true,
+            "flipU": true
+          },
+          "up": {
+            "enabled": false,
+            "flipU": true
+          },
+          "down": {
+            "enabled": false,
+            "flipU": true
+          }
+        }
+      },
+      {
+        "id": "d51c765d-0fa9-44be-ab74-5bf12b7808ad",
+        "name": "pull_left",
+        "parent": "22906f78-846b-4cfd-a882-5cc49d95807f",
+        "from": [
+          -1.5,
+          9,
+          2.75
+        ],
+        "to": [
+          -0.75,
+          10.5,
+          3
+        ],
+        "origin": [
+          -1.125,
+          9.75,
+          2.875
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "brass",
+        "faces": {
+          "north": {
+            "enabled": false,
+            "flipU": true
+          },
+          "east": {
+            "enabled": true,
+            "flipU": true
+          },
+          "south": {
+            "enabled": true,
+            "flipU": true
+          },
+          "west": {
+            "enabled": true,
+            "flipU": true
+          },
+          "up": {
+            "enabled": true,
+            "flipU": true
+          },
+          "down": {
+            "enabled": true,
+            "flipU": true
+          }
+        }
+      },
+      {
+        "id": "20aab8aa-51c5-4cf4-92af-7d5d76c1fffe",
+        "name": "guard_top_left_h",
+        "parent": "5f27546a-99de-4be3-9887-9b4e621aa709",
+        "from": [
+          -4.5,
+          10.5,
+          2.65
+        ],
+        "to": [
+          -3,
+          11,
+          3
+        ],
+        "origin": [
+          -3.75,
+          10.75,
+          2.825
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "brass",
+        "faces": {
+          "north": {
+            "enabled": true,
+            "flipU": true
+          },
+          "east": {
+            "enabled": true,
+            "flipU": true
+          },
+          "south": {
+            "enabled": true,
+            "flipU": true
+          },
+          "west": {
+            "enabled": false,
+            "flipU": true
+          },
+          "up": {
+            "enabled": false,
+            "flipU": true
+          },
+          "down": {
+            "enabled": true,
+            "flipU": true
+          }
+        }
+      },
+      {
+        "id": "23e17d29-ff9c-4f1d-ba21-6e8561a669cf",
+        "name": "guard_top_left_v",
+        "parent": "5f27546a-99de-4be3-9887-9b4e621aa709",
+        "from": [
+          -4.5,
+          9,
+          2.65
+        ],
+        "to": [
+          -4,
+          10.5,
+          3
+        ],
+        "origin": [
+          -4.25,
+          9.75,
+          2.825
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "brass",
+        "faces": {
+          "north": {
+            "enabled": true,
+            "flipU": true
+          },
+          "east": {
+            "enabled": true,
+            "flipU": true
+          },
+          "south": {
+            "enabled": true,
+            "flipU": true
+          },
+          "west": {
+            "enabled": false,
+            "flipU": true
+          },
+          "up": {
+            "enabled": false,
+            "flipU": true
+          },
+          "down": {
+            "enabled": true,
+            "flipU": true
+          }
+        }
+      },
+      {
+        "id": "e3db1666-0b72-4e2b-bacd-0a3548189f3e",
+        "name": "guard_top_left_cap",
+        "parent": "5f27546a-99de-4be3-9887-9b4e621aa709",
+        "from": [
+          -4.5,
+          11,
+          1.75
+        ],
+        "to": [
+          -3,
+          11.25,
+          3
+        ],
+        "origin": [
+          -3.75,
+          11.125,
+          2.375
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "brass",
+        "faces": {
+          "north": {
+            "enabled": true,
+            "flipU": true
+          },
+          "east": {
+            "enabled": true,
+            "flipU": true
+          },
+          "south": {
+            "enabled": true,
+            "flipU": true
+          },
+          "west": {
+            "enabled": true,
+            "flipU": true
+          },
+          "up": {
+            "enabled": true,
+            "flipU": true
+          },
+          "down": {
+            "enabled": true,
+            "flipU": true
+          }
+        }
+      },
+      {
+        "id": "a6745724-f9c0-4605-8f07-f4ebfd673285",
+        "name": "guard_top_left_side",
+        "parent": "5f27546a-99de-4be3-9887-9b4e621aa709",
+        "from": [
+          -4.75,
+          9,
+          2
+        ],
+        "to": [
+          -4.5,
+          11.25,
+          3
+        ],
+        "origin": [
+          -4.625,
+          10.125,
+          2.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "brass",
+        "faces": {
+          "north": {
+            "enabled": true,
+            "flipU": true
+          },
+          "east": {
+            "enabled": true,
+            "flipU": true
+          },
+          "south": {
+            "enabled": true,
+            "flipU": true
+          },
+          "west": {
+            "enabled": true,
+            "flipU": true
+          },
+          "up": {
+            "enabled": true,
+            "flipU": true
+          },
+          "down": {
+            "enabled": true,
+            "flipU": true
+          }
+        }
+      },
+      {
+        "id": "2cfd7efb-6501-40fa-af0f-86a65859aaa1",
+        "name": "guard_bottom_left_h",
+        "parent": "834adef2-7e75-4176-90db-74006770d427",
+        "from": [
+          -4.5,
+          1.5,
+          2.65
+        ],
+        "to": [
+          -3,
+          2,
+          3
+        ],
+        "origin": [
+          -3.75,
+          1.75,
+          2.825
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "brass",
+        "faces": {
+          "north": {
+            "enabled": true,
+            "flipU": true
+          },
+          "east": {
+            "enabled": true,
+            "flipU": true
+          },
+          "south": {
+            "enabled": true,
+            "flipU": true
+          },
+          "west": {
+            "enabled": false,
+            "flipU": true
+          },
+          "up": {
+            "enabled": true,
+            "flipU": true
+          },
+          "down": {
+            "enabled": true,
+            "flipU": true
+          }
+        }
+      },
+      {
+        "id": "aef643c9-041c-459f-9fc0-d9c787286989",
+        "name": "guard_bottom_left_v",
+        "parent": "834adef2-7e75-4176-90db-74006770d427",
+        "from": [
+          -4.5,
+          2,
+          2.65
+        ],
+        "to": [
+          -4,
+          3.5,
+          3
+        ],
+        "origin": [
+          -4.25,
+          2.75,
+          2.825
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "brass",
+        "faces": {
+          "north": {
+            "enabled": true,
+            "flipU": true
+          },
+          "east": {
+            "enabled": true,
+            "flipU": true
+          },
+          "south": {
+            "enabled": true,
+            "flipU": true
+          },
+          "west": {
+            "enabled": false,
+            "flipU": true
+          },
+          "up": {
+            "enabled": true,
+            "flipU": true
+          },
+          "down": {
+            "enabled": false,
+            "flipU": true
+          }
+        }
+      },
+      {
+        "id": "abc20a57-483a-4dd3-bf1a-c66321c60b40",
+        "name": "guard_bottom_left_side",
+        "parent": "834adef2-7e75-4176-90db-74006770d427",
+        "from": [
+          -4.75,
+          1.5,
+          2
+        ],
+        "to": [
+          -4.5,
+          3.5,
+          3
+        ],
+        "origin": [
+          -4.625,
+          2.5,
+          2.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "brass",
+        "faces": {
+          "north": {
+            "enabled": true,
+            "flipU": true
+          },
+          "east": {
+            "enabled": true,
+            "flipU": true
+          },
+          "south": {
+            "enabled": true,
+            "flipU": true
+          },
+          "west": {
+            "enabled": true,
+            "flipU": true
+          },
+          "up": {
+            "enabled": true,
+            "flipU": true
+          },
+          "down": {
+            "enabled": true,
+            "flipU": true
+          }
+        }
+      },
+      {
+        "id": "7feba37e-31ee-46c3-aa53-8bb2cb67f38b",
+        "name": "bedroll_strap_right",
+        "parent": "ab9a3503-7e94-4fcc-8350-a703259a2cc4",
+        "from": [
+          2.75,
+          -3.25,
+          -1.5
+        ],
+        "to": [
+          3.5,
+          0,
+          2
+        ],
+        "origin": [
+          3.125,
+          -1.625,
+          0.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "leather",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "c605f9f6-cbf2-4b57-933f-a985f907f85b",
+        "name": "bedroll_buckle_right",
+        "parent": "ab9a3503-7e94-4fcc-8350-a703259a2cc4",
+        "from": [
+          2.75,
+          -2,
+          2
+        ],
+        "to": [
+          3.5,
+          -1.25,
+          2.25
+        ],
+        "origin": [
+          3.125,
+          -1.625,
+          2.125
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "brass",
+        "faces": {
+          "north": {
+            "enabled": false
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "80976190-45e0-4920-8161-663cf8b1f7f9",
+        "name": "bedroll_strap_left",
+        "parent": "ab9a3503-7e94-4fcc-8350-a703259a2cc4",
+        "from": [
+          -3.5,
+          -3.25,
+          -1.5
+        ],
+        "to": [
+          -2.75,
+          0,
+          2
+        ],
+        "origin": [
+          -3.125,
+          -1.625,
+          0.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "leather",
+        "faces": {
+          "north": {
+            "enabled": true,
+            "flipU": true
+          },
+          "east": {
+            "enabled": true,
+            "flipU": true
+          },
+          "south": {
+            "enabled": true,
+            "flipU": true
+          },
+          "west": {
+            "enabled": true,
+            "flipU": true
+          },
+          "up": {
+            "enabled": true,
+            "flipU": true
+          },
+          "down": {
+            "enabled": true,
+            "flipU": true
+          }
+        }
+      },
+      {
+        "id": "d4ae4104-e7ab-4bc6-a745-1f24f467be0a",
+        "name": "bedroll_buckle_left",
+        "parent": "ab9a3503-7e94-4fcc-8350-a703259a2cc4",
+        "from": [
+          -3.5,
+          -2,
+          2
+        ],
+        "to": [
+          -2.75,
+          -1.25,
+          2.25
+        ],
+        "origin": [
+          -3.125,
+          -1.625,
+          2.125
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "brass",
+        "faces": {
+          "north": {
+            "enabled": false,
+            "flipU": true
+          },
+          "east": {
+            "enabled": true,
+            "flipU": true
+          },
+          "south": {
+            "enabled": true,
+            "flipU": true
+          },
+          "west": {
+            "enabled": true,
+            "flipU": true
+          },
+          "up": {
+            "enabled": true,
+            "flipU": true
+          },
+          "down": {
+            "enabled": true,
+            "flipU": true
+          }
+        }
+      },
+      {
+        "id": "fd158e2b-fe31-4be4-80eb-dbb315b10b40",
+        "name": "wrench_loop",
+        "parent": "19d495db-3303-4cd6-9fec-e53827db86f0",
+        "from": [
+          -4.6,
+          0.75,
+          2.75
+        ],
+        "to": [
+          -3.6,
+          1.5,
+          3.25
+        ],
+        "origin": [
+          -4.1,
+          1.125,
+          3
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "leather",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "12f5f0a2-6cf3-4ead-a5f7-05ea1ab2c2e8",
+        "name": "bedroll_roll_1",
+        "parent": "86ce886d-4641-47bd-926b-c08a2deafe36",
+        "from": [
+          -5,
+          -2.5,
+          -1.25
+        ],
+        "to": [
+          5,
+          -0.5,
+          -0.25
+        ],
+        "origin": [
+          0,
+          -1.5,
+          -0.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "canvas",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "388c437d-2cf1-43a3-990b-2138d6359b43",
+        "name": "bedroll_roll_2",
+        "parent": "86ce886d-4641-47bd-926b-c08a2deafe36",
+        "from": [
+          -5,
+          -3,
+          -0.25
+        ],
+        "to": [
+          5,
+          0,
+          0.75
+        ],
+        "origin": [
+          0,
+          -1.5,
+          0.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "canvas",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "87f1b5ca-06f5-4bc7-9e87-ee140c9ef912",
+        "name": "bedroll_roll_3",
+        "parent": "86ce886d-4641-47bd-926b-c08a2deafe36",
+        "from": [
+          -5,
+          -2.5,
+          0.75
+        ],
+        "to": [
+          5,
+          -0.5,
+          1.75
+        ],
+        "origin": [
+          0,
+          -1.5,
+          1.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "canvas",
+        "faces": {
+          "north": {
+            "enabled": false
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "097d2260-d1ab-4412-beec-1b8d6aa9c429",
+        "name": "pocket_zip",
+        "parent": "22906f78-846b-4cfd-a882-5cc49d95807f",
+        "from": [
+          -3.5,
+          4.5,
+          2.75
+        ],
+        "to": [
+          3.5,
+          5,
+          3
+        ],
+        "origin": [
+          0,
+          4.75,
+          2.875
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "zip",
+        "faces": {
+          "north": {
+            "enabled": false
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "730b5376-7b2b-47bb-9655-ebcd437cae6e",
+        "name": "beacon_bezel",
+        "parent": "c579c354-4bef-470f-9214-ab9ffae1809f",
+        "from": [
+          2.5,
+          11,
+          0.75
+        ],
+        "to": [
+          4.25,
+          11.25,
+          2.5
+        ],
+        "origin": [
+          3.375,
+          11.125,
+          1.625
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "brass",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "5c23c616-a217-4cc2-9c77-6b2d9b3f2136",
+        "name": "beacon_lens",
+        "parent": "c579c354-4bef-470f-9214-ab9ffae1809f",
+        "from": [
+          2.625,
+          11.25,
+          0.875
+        ],
+        "to": [
+          4.125,
+          11.75,
+          2.375
+        ],
+        "origin": [
+          3.375,
+          11.5,
+          1.625
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "led",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "269a083d-35bc-465d-b7f9-28e3bee214b2",
+        "name": "beacon_cap",
+        "parent": "c579c354-4bef-470f-9214-ab9ffae1809f",
+        "from": [
+          2.875,
+          11.75,
+          1.125
+        ],
+        "to": [
+          3.875,
+          12,
+          2.125
+        ],
+        "origin": [
+          3.375,
+          11.875,
+          1.625
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "brass",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "f73eb0b2-e139-4697-bc0c-988291d25c1a",
+        "name": "patch_top_right_h",
+        "parent": "7d7c19c1-c486-453a-987b-c1abeaab1277",
+        "from": [
+          3,
+          10.5,
+          2.65
+        ],
+        "to": [
+          4.5,
+          11,
+          2.9
+        ],
+        "origin": [
+          3.75,
+          10.75,
+          2.775
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "leather",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "d7ee7daf-3452-470e-be2d-53ca2da36acc",
+        "name": "patch_top_right_v",
+        "parent": "7d7c19c1-c486-453a-987b-c1abeaab1277",
+        "from": [
+          4,
+          9,
+          2.65
+        ],
+        "to": [
+          4.5,
+          10.5,
+          2.9
+        ],
+        "origin": [
+          4.25,
+          9.75,
+          2.775
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "leather",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "bb450ea2-2e38-4b1a-8d2f-a738721d5376",
+        "name": "patch_top_left_h",
+        "parent": "7d7c19c1-c486-453a-987b-c1abeaab1277",
+        "from": [
+          -4.5,
+          10.5,
+          2.65
+        ],
+        "to": [
+          -3,
+          11,
+          2.9
+        ],
+        "origin": [
+          -3.75,
+          10.75,
+          2.775
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "leather",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "0a98a4ac-60bc-467b-9854-78e7ec77b3cb",
+        "name": "patch_top_left_v",
+        "parent": "7d7c19c1-c486-453a-987b-c1abeaab1277",
+        "from": [
+          -4.5,
+          9,
+          2.65
+        ],
+        "to": [
+          -4,
+          10.5,
+          2.9
+        ],
+        "origin": [
+          -4.25,
+          9.75,
+          2.775
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "leather",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "e5a4a450-ebf5-4a74-95fe-6cf1682747cb",
+        "name": "patch_bottom_right_h",
+        "parent": "21f7eecc-12af-4255-b009-051312ed2879",
+        "from": [
+          3,
+          1.5,
+          2.65
+        ],
+        "to": [
+          4.5,
+          2,
+          2.9
+        ],
+        "origin": [
+          3.75,
+          1.75,
+          2.775
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "leather",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "beff4817-775e-42ca-9cf0-7d4b58773290",
+        "name": "patch_bottom_right_v",
+        "parent": "21f7eecc-12af-4255-b009-051312ed2879",
+        "from": [
+          4,
+          2,
+          2.65
+        ],
+        "to": [
+          4.5,
+          3.5,
+          2.9
+        ],
+        "origin": [
+          4.25,
+          2.75,
+          2.775
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "leather",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "248a6a28-c970-4266-a4c5-e4a9ed30bb49",
+        "name": "patch_bottom_left_h",
+        "parent": "21f7eecc-12af-4255-b009-051312ed2879",
+        "from": [
+          -4.5,
+          1.5,
+          2.65
+        ],
+        "to": [
+          -3,
+          2,
+          2.9
+        ],
+        "origin": [
+          -3.75,
+          1.75,
+          2.775
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "leather",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "7ef0a7ad-9958-47c2-8ebe-d0773e5fc520",
+        "name": "patch_bottom_left_v",
+        "parent": "21f7eecc-12af-4255-b009-051312ed2879",
+        "from": [
+          -4.5,
+          2,
+          2.65
+        ],
+        "to": [
+          -4,
+          3.5,
+          2.9
+        ],
+        "origin": [
+          -4.25,
+          2.75,
+          2.775
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "leather",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "36644876-0dd6-400d-a380-a3ee8fbe9bbe",
+        "name": "skid_rail_face",
+        "parent": "7f128063-d7d6-4c6c-aff1-740db7da3ec7",
+        "from": [
+          -5.25,
+          0,
+          2.75
+        ],
+        "to": [
+          5.25,
+          0.4,
+          3.15
+        ],
+        "origin": [
+          0,
+          0.2,
+          2.95
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "brass",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "90de8b1b-8660-420b-a843-69925d64f17f",
+        "name": "skid_rail_right",
+        "parent": "7f128063-d7d6-4c6c-aff1-740db7da3ec7",
+        "from": [
+          5,
+          0,
+          -2
+        ],
+        "to": [
+          5.25,
+          0.4,
+          2.75
+        ],
+        "origin": [
+          5.125,
+          0.2,
+          0.375
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "brass",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "f83f9822-0a10-46f8-99e8-6865dffb8564",
+        "name": "skid_rail_left",
+        "parent": "7f128063-d7d6-4c6c-aff1-740db7da3ec7",
+        "from": [
+          -5.25,
+          0,
+          -2
+        ],
+        "to": [
+          -5,
+          0.4,
+          2.75
+        ],
+        "origin": [
+          -5.125,
+          0.2,
+          0.375
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "brass",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "0d7d6b51-3f69-40d4-9ed5-48db12539748",
+        "name": "handle_bar",
+        "parent": "19d495db-3303-4cd6-9fec-e53827db86f0",
+        "from": [
+          -2,
+          11,
+          -0.25
+        ],
+        "to": [
+          2,
+          11.35,
+          0.5
+        ],
+        "origin": [
+          0,
+          11.175,
+          0.125
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "leather",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "fefab7e0-ecb5-4689-a072-aa19f03fe1c0",
+        "name": "handle_anchor_right_leather",
+        "parent": "5f6c90cb-54cd-4764-a8c6-d4dfa445e59c",
+        "from": [
+          2,
+          11,
+          -0.5
+        ],
+        "to": [
+          2.75,
+          11.35,
+          0.75
+        ],
+        "origin": [
+          2.375,
+          11.175,
+          0.125
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "leather",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "b769a6ac-812b-4ac9-8d7d-69a2ed711a7c",
+        "name": "handle_anchor_left_leather",
+        "parent": "5f6c90cb-54cd-4764-a8c6-d4dfa445e59c",
+        "from": [
+          -2.75,
+          11,
+          -0.5
+        ],
+        "to": [
+          -2,
+          11.35,
+          0.75
+        ],
+        "origin": [
+          -2.375,
+          11.175,
+          0.125
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "leather",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "b3660987-13c8-466c-9199-7ebc0bfb38c7",
+        "name": "handle_anchor_right",
+        "parent": "2e0c5479-9034-4e50-8de9-e2f431cafeb3",
+        "from": [
+          2,
+          11,
+          -0.5
+        ],
+        "to": [
+          2.75,
+          11.35,
+          0.75
+        ],
+        "origin": [
+          2.375,
+          11.175,
+          0.125
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "brass",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "14a50f7b-c449-4231-9e14-e58ef8bcf279",
+        "name": "handle_anchor_left",
+        "parent": "2e0c5479-9034-4e50-8de9-e2f431cafeb3",
+        "from": [
+          -2.75,
+          11,
+          -0.5
+        ],
+        "to": [
+          -2,
+          11.35,
+          0.75
+        ],
+        "origin": [
+          -2.375,
+          11.175,
+          0.125
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "brass",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "7e839219-c9b6-49e0-92da-12ea0788f4b4",
+        "name": "pad_right",
+        "parent": "ab2cf4e8-a4c2-4283-8e5d-c6c33a835ebb",
+        "from": [
+          0.75,
+          2.5,
+          -2.75
+        ],
+        "to": [
+          4,
+          10.25,
+          -2.5
+        ],
+        "origin": [
+          2.375,
+          6.375,
+          -2.625
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "piping",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "878776d1-e5af-48d4-83d3-40b967c3232f",
+        "name": "pad_left",
+        "parent": "ab2cf4e8-a4c2-4283-8e5d-c6c33a835ebb",
+        "from": [
+          -4,
+          2.5,
+          -2.75
+        ],
+        "to": [
+          -0.75,
+          10.25,
+          -2.5
+        ],
+        "origin": [
+          -2.375,
+          6.375,
+          -2.625
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "piping",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "47650979-2e06-4e49-8f8c-5e58ab39ce0f",
+        "name": "strap_root_right",
+        "parent": "33098675-87e9-40c0-b5ec-1f5ab92ed3d4",
+        "from": [
+          1.75,
+          11,
+          -2.75
+        ],
+        "to": [
+          3.75,
+          11.25,
+          -1.75
+        ],
+        "origin": [
+          2.75,
+          11.125,
+          -2.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "fabric",
+        "faces": {
+          "north": {
+            "enabled": false
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "d97f573d-35df-41ec-acd9-c937b59641b0",
+        "name": "strap_top_right",
+        "parent": "33098675-87e9-40c0-b5ec-1f5ab92ed3d4",
+        "from": [
+          1.75,
+          9,
+          -3
+        ],
+        "to": [
+          3.75,
+          11.25,
+          -2.75
+        ],
+        "origin": [
+          2.75,
+          10.125,
+          -2.875
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "fabric",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "b9cc31f9-731d-4baf-af67-85f6bb5cc53d",
+        "name": "strap_upper_right",
+        "parent": "33098675-87e9-40c0-b5ec-1f5ab92ed3d4",
+        "from": [
+          1.75,
+          6.75,
+          -3.5
+        ],
+        "to": [
+          3.75,
+          9,
+          -3
+        ],
+        "origin": [
+          2.75,
+          7.875,
+          -3.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "fabric",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "96f03594-d936-442c-84fb-dbcbc96ab940",
+        "name": "strap_mid_right",
+        "parent": "33098675-87e9-40c0-b5ec-1f5ab92ed3d4",
+        "from": [
+          1.75,
+          4.25,
+          -3.75
+        ],
+        "to": [
+          3.75,
+          6.75,
+          -3.25
+        ],
+        "origin": [
+          2.75,
+          5.5,
+          -3.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "fabric",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "f2ecc95f-8d8d-407e-935c-3b17f353250b",
+        "name": "strap_lower_right",
+        "parent": "33098675-87e9-40c0-b5ec-1f5ab92ed3d4",
+        "from": [
+          1.75,
+          2.5,
+          -3.25
+        ],
+        "to": [
+          3.75,
+          4.25,
+          -2.75
+        ],
+        "origin": [
+          2.75,
+          3.375,
+          -3
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "fabric",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "115fb75d-0ab1-446c-8b88-dca789075ccd",
+        "name": "strap_end_right",
+        "parent": "33098675-87e9-40c0-b5ec-1f5ab92ed3d4",
+        "from": [
+          2,
+          1.25,
+          -3
+        ],
+        "to": [
+          3.5,
+          2.5,
+          -2.5
+        ],
+        "origin": [
+          2.75,
+          1.875,
+          -2.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "leather",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "18bb6dfc-c7f6-4bba-9f1e-2d38f30b1614",
+        "name": "strap_root_left",
+        "parent": "33098675-87e9-40c0-b5ec-1f5ab92ed3d4",
+        "from": [
+          -3.75,
+          11,
+          -2.75
+        ],
+        "to": [
+          -1.75,
+          11.25,
+          -1.75
+        ],
+        "origin": [
+          -2.75,
+          11.125,
+          -2.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "fabric",
+        "faces": {
+          "north": {
+            "enabled": false
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "91a12c2b-015b-449f-acb2-267db93a7d6c",
+        "name": "strap_top_left",
+        "parent": "33098675-87e9-40c0-b5ec-1f5ab92ed3d4",
+        "from": [
+          -3.75,
+          9,
+          -3
+        ],
+        "to": [
+          -1.75,
+          11.25,
+          -2.75
+        ],
+        "origin": [
+          -2.75,
+          10.125,
+          -2.875
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "fabric",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "1b92c053-c5ee-478a-8c92-73e16bd8b617",
+        "name": "strap_upper_left",
+        "parent": "33098675-87e9-40c0-b5ec-1f5ab92ed3d4",
+        "from": [
+          -3.75,
+          6.75,
+          -3.5
+        ],
+        "to": [
+          -1.75,
+          9,
+          -3
+        ],
+        "origin": [
+          -2.75,
+          7.875,
+          -3.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "fabric",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "6dea4abd-d93b-4102-8c47-b1721ec53c1c",
+        "name": "strap_mid_left",
+        "parent": "33098675-87e9-40c0-b5ec-1f5ab92ed3d4",
+        "from": [
+          -3.75,
+          4.25,
+          -3.75
+        ],
+        "to": [
+          -1.75,
+          6.75,
+          -3.25
+        ],
+        "origin": [
+          -2.75,
+          5.5,
+          -3.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "fabric",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "d3a2f482-9de3-429b-a6db-47a7521358e8",
+        "name": "strap_lower_left",
+        "parent": "33098675-87e9-40c0-b5ec-1f5ab92ed3d4",
+        "from": [
+          -3.75,
+          2.5,
+          -3.25
+        ],
+        "to": [
+          -1.75,
+          4.25,
+          -2.75
+        ],
+        "origin": [
+          -2.75,
+          3.375,
+          -3
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "fabric",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "766c55f0-6d58-4a4c-b991-a92d6437b2a7",
+        "name": "strap_end_left",
+        "parent": "33098675-87e9-40c0-b5ec-1f5ab92ed3d4",
+        "from": [
+          -3.5,
+          1.25,
+          -3
+        ],
+        "to": [
+          -2,
+          2.5,
+          -2.5
+        ],
+        "origin": [
+          -2.75,
+          1.875,
+          -2.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "leather",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      }
+    ],
+    "materials": [
+      {
+        "id": "fabric",
+        "name": "Light grey ripstop",
+        "color": "#7c7f79",
+        "pattern": "cloth",
+        "noise": 0.12,
+        "prompt": "light grey technical ripstop nylon, a very faint square grid weave, clean and new",
+        "metal": 0,
+        "rough": 0.9,
+        "relief": 0.08
+      },
+      {
+        "id": "piping",
+        "name": "Seam piping",
+        "color": "#6b6e6a",
+        "pattern": "cloth",
+        "noise": 0.1,
+        "prompt": "slightly darker grey fabric piping along a seam",
+        "metal": 0,
+        "rough": 0.9,
+        "relief": 0.08
+      },
+      {
+        "id": "lining",
+        "name": "Dark lining",
+        "color": "#3c424a",
+        "pattern": "cloth",
+        "noise": 0.1,
+        "prompt": "dark charcoal nylon lining inside a backpack",
+        "metal": 0,
+        "rough": 0.9,
+        "relief": 0.05
+      },
+      {
+        "id": "leather",
+        "name": "Leather trim",
+        "color": "#6a4a33",
+        "pattern": "smooth",
+        "noise": 0.18,
+        "prompt": "smooth mid brown leather trim with a faint stitch line along the edge",
+        "metal": 0,
+        "rough": 0.7,
+        "relief": 0.12
+      },
+      {
+        "id": "zip",
+        "name": "Zip",
+        "color": "#3c424a",
+        "pattern": "smooth",
+        "noise": 0.1,
+        "prompt": "dark grey zip tape with small dark metal teeth",
+        "metal": 0,
+        "rough": 0.6,
+        "relief": 0.1
+      },
+      {
+        "id": "mesh",
+        "name": "Back panel mesh",
+        "color": "#323337",
+        "pattern": "grate",
+        "noise": 0.1,
+        "prompt": "dark breathable air mesh back panel",
+        "metal": 0,
+        "rough": 0.9,
+        "relief": 0.12
+      },
+      {
+        "id": "brass",
+        "name": "Muted brass",
+        "color": "#8f7638",
+        "pattern": "metal",
+        "noise": 0.1,
+        "prompt": "muted satin brass hardware, clean",
+        "metal": 1,
+        "rough": 0.6,
+        "relief": 0.1
+      },
+      {
+        "id": "canvas",
+        "name": "Bedroll canvas",
+        "color": "#6f6552",
+        "pattern": "cloth",
+        "noise": 0.15,
+        "prompt": "rolled oiled canvas bedroll, faint weave",
+        "metal": 0,
+        "rough": 0.85,
+        "relief": 0.1
+      },
+      {
+        "id": "led",
+        "name": "LED lens",
+        "color": "#dfe9ec",
+        "pattern": "glow",
+        "noise": 0,
+        "prompt": "cool white LED lens, lit",
+        "metal": 0,
+        "rough": 0.3,
+        "emissive": 0.8,
+        "relief": 0
+      }
+    ],
+    "style": {
+      "theme": "A modern structured technical backpack in light grey ripstop fabric with leather trim and muted brass hardware, made clean and new by a Create workshop",
+      "palette": [
+        "#7c7f79",
+        "#8a8c86",
+        "#6b6e6a",
+        "#6a4a33",
+        "#8f7638",
+        "#3c424a",
+        "#26272a",
+        "#6f6552"
+      ],
+      "wear": 0.05,
+      "symmetry": "x",
+      "symmetryPlane": 0
+    },
+    "animations": [
+      {
+        "id": "d1f5350a-d1ab-456f-9d8c-43854dc8a00e",
+        "name": "place_open",
+        "loop": "hold",
+        "length": 0.35,
+        "tracks": [
+          {
+            "bone": "22906f78-846b-4cfd-a882-5cc49d95807f",
+            "rotation": [
+              {
+                "time": 0,
+                "value": [
+                  0,
+                  0,
+                  0
+                ],
+                "interpolation": "linear",
+                "easing": "linear"
+              },
+              {
+                "time": 0.25,
+                "value": [
+                  -38,
+                  0,
+                  0
+                ],
+                "interpolation": "linear",
+                "easing": "easeOutQuad"
+              },
+              {
+                "time": 0.35,
+                "value": [
+                  -35,
+                  0,
+                  0
+                ],
+                "interpolation": "catmullrom",
+                "easing": "linear"
+              }
+            ],
+            "position": [],
+            "scale": []
+          }
+        ],
+        "commands": []
+      }
+    ],
+    "minecraft": {
+      "namespace": "comedymonkeysaddons",
+      "targetVersion": "1.21.1"
+    },
+    "target": {
+      "detail": 4,
+      "size": [
+        1,
+        1,
+        1
+      ]
+    },
+    "density": 1,
+    "order": {
+      "": [
+        "a2332431-6f2d-4701-bed5-b0116adc9f7f"
+      ],
+      "a2332431-6f2d-4701-bed5-b0116adc9f7f": [
+        "19d495db-3303-4cd6-9fec-e53827db86f0"
+      ],
+      "19d495db-3303-4cd6-9fec-e53827db86f0": [
+        "22906f78-846b-4cfd-a882-5cc49d95807f",
+        "ab9a3503-7e94-4fcc-8350-a703259a2cc4",
+        "793fa2b6-8343-45f8-b2de-5cf32721653f",
+        "360acb77-dbd8-42ca-8175-03e115a25e96",
+        "50a3a0b0-2323-46b6-af8e-b0930367756b",
+        "936d0603-1415-45df-934c-40a93d51b380",
+        "f28553c4-2ccf-432d-a3d8-8a661de1b3d6",
+        "f1cc45ac-4e9b-417d-ab5e-f722a658d4ff",
+        "fd158e2b-fe31-4be4-80eb-dbb315b10b40",
+        "c579c354-4bef-470f-9214-ab9ffae1809f",
+        "2568863b-55e3-4fc6-8915-7e8a1797b802",
+        "2e0c5479-9034-4e50-8de9-e2f431cafeb3",
+        "5f6c90cb-54cd-4764-a8c6-d4dfa445e59c",
+        "7f128063-d7d6-4c6c-aff1-740db7da3ec7",
+        "0d7d6b51-3f69-40d4-9ed5-48db12539748",
+        "33098675-87e9-40c0-b5ec-1f5ab92ed3d4",
+        "ab2cf4e8-a4c2-4283-8e5d-c6c33a835ebb"
+      ],
+      "22906f78-846b-4cfd-a882-5cc49d95807f": [
+        "a29b28dc-ccd8-49ec-9a6a-2611b9a96fee",
+        "11e61b61-3554-4056-b47d-f4591304b08f",
+        "184bb5a5-27b7-4bc2-ba0e-038e6152ca46",
+        "cb082f09-9c3b-4931-b9d7-91ab728fcf0d",
+        "13888d45-3cab-4d50-b8b0-98989d97eec8",
+        "2fc12508-d28a-4a99-bd7a-2ae673475b39",
+        "d51c765d-0fa9-44be-ab74-5bf12b7808ad",
+        "097d2260-d1ab-4412-beec-1b8d6aa9c429",
+        "5f27546a-99de-4be3-9887-9b4e621aa709",
+        "834adef2-7e75-4176-90db-74006770d427",
+        "7d7c19c1-c486-453a-987b-c1abeaab1277",
+        "21f7eecc-12af-4255-b009-051312ed2879"
+      ],
+      "ab9a3503-7e94-4fcc-8350-a703259a2cc4": [
+        "7feba37e-31ee-46c3-aa53-8bb2cb67f38b",
+        "c605f9f6-cbf2-4b57-933f-a985f907f85b",
+        "80976190-45e0-4920-8161-663cf8b1f7f9",
+        "d4ae4104-e7ab-4bc6-a745-1f24f467be0a",
+        "86ce886d-4641-47bd-926b-c08a2deafe36"
+      ],
+      "86ce886d-4641-47bd-926b-c08a2deafe36": [
+        "12f5f0a2-6cf3-4ead-a5f7-05ea1ab2c2e8",
+        "388c437d-2cf1-43a3-990b-2138d6359b43",
+        "87f1b5ca-06f5-4bc7-9e87-ee140c9ef912"
+      ],
+      "c579c354-4bef-470f-9214-ab9ffae1809f": [
+        "730b5376-7b2b-47bb-9655-ebcd437cae6e",
+        "5c23c616-a217-4cc2-9c77-6b2d9b3f2136",
+        "269a083d-35bc-465d-b7f9-28e3bee214b2"
+      ],
+      "5f27546a-99de-4be3-9887-9b4e621aa709": [
+        "0f0ff1f3-313d-4076-848b-d7c830a552c8",
+        "4d1c29da-0a5f-4c41-8f9d-d9bb3a96827a",
+        "1e506900-dd60-4a8a-9c5e-5a293c14da95",
+        "6479320c-a1f0-43e8-a37b-f49c46beb9e0",
+        "20aab8aa-51c5-4cf4-92af-7d5d76c1fffe",
+        "23e17d29-ff9c-4f1d-ba21-6e8561a669cf",
+        "e3db1666-0b72-4e2b-bacd-0a3548189f3e",
+        "a6745724-f9c0-4605-8f07-f4ebfd673285"
+      ],
+      "834adef2-7e75-4176-90db-74006770d427": [
+        "fdab82b8-8de0-43c4-bca6-f82e8a57b500",
+        "aa2aa2af-a6d2-450b-9866-a7f8bcc72910",
+        "bb0e7983-eaa7-40c4-9712-f8a8d63e4533",
+        "2cfd7efb-6501-40fa-af0f-86a65859aaa1",
+        "aef643c9-041c-459f-9fc0-d9c787286989",
+        "abc20a57-483a-4dd3-bf1a-c66321c60b40"
+      ],
+      "7d7c19c1-c486-453a-987b-c1abeaab1277": [
+        "f73eb0b2-e139-4697-bc0c-988291d25c1a",
+        "d7ee7daf-3452-470e-be2d-53ca2da36acc",
+        "bb450ea2-2e38-4b1a-8d2f-a738721d5376",
+        "0a98a4ac-60bc-467b-9854-78e7ec77b3cb"
+      ],
+      "21f7eecc-12af-4255-b009-051312ed2879": [
+        "e5a4a450-ebf5-4a74-95fe-6cf1682747cb",
+        "beff4817-775e-42ca-9cf0-7d4b58773290",
+        "248a6a28-c970-4266-a4c5-e4a9ed30bb49",
+        "7ef0a7ad-9958-47c2-8ebe-d0773e5fc520"
+      ],
+      "2568863b-55e3-4fc6-8915-7e8a1797b802": [
+        "6f28addb-2bb4-4409-bf94-b2a5e20581d9",
+        "0f83489e-5c45-444b-bc98-8a4f11158dae",
+        "0110df6e-b031-482f-bebd-aede8a825922",
+        "8033e813-5aa0-40f4-b081-e1bfd97963b6"
+      ],
+      "2e0c5479-9034-4e50-8de9-e2f431cafeb3": [
+        "86194efd-3d50-463e-9253-51e9f3667685",
+        "6e929561-8ccd-4599-b41c-a8238f1fc6a5",
+        "b3660987-13c8-466c-9199-7ebc0bfb38c7",
+        "14a50f7b-c449-4231-9e14-e58ef8bcf279"
+      ],
+      "5f6c90cb-54cd-4764-a8c6-d4dfa445e59c": [
+        "fefab7e0-ecb5-4689-a072-aa19f03fe1c0",
+        "b769a6ac-812b-4ac9-8d7d-69a2ed711a7c"
+      ],
+      "7f128063-d7d6-4c6c-aff1-740db7da3ec7": [
+        "36644876-0dd6-400d-a380-a3ee8fbe9bbe",
+        "90de8b1b-8660-420b-a843-69925d64f17f",
+        "f83f9822-0a10-46f8-99e8-6865dffb8564"
+      ],
+      "33098675-87e9-40c0-b5ec-1f5ab92ed3d4": [
+        "47650979-2e06-4e49-8f8c-5e58ab39ce0f",
+        "d97f573d-35df-41ec-acd9-c937b59641b0",
+        "b9cc31f9-731d-4baf-af67-85f6bb5cc53d",
+        "96f03594-d936-442c-84fb-dbcbc96ab940",
+        "f2ecc95f-8d8d-407e-935c-3b17f353250b",
+        "115fb75d-0ab1-446c-8b88-dca789075ccd",
+        "18bb6dfc-c7f6-4bba-9f1e-2d38f30b1614",
+        "91a12c2b-015b-449f-acb2-267db93a7d6c",
+        "1b92c053-c5ee-478a-8c92-73e16bd8b617",
+        "6dea4abd-d93b-4102-8c47-b1721ec53c1c",
+        "d3a2f482-9de3-429b-a6db-47a7521358e8",
+        "766c55f0-6d58-4a4c-b991-a92d6437b2a7"
+      ],
+      "ab2cf4e8-a4c2-4283-8e5d-c6c33a835ebb": [
+        "7e839219-c9b6-49e0-92da-12ea0788f4b4",
+        "878776d1-e5af-48d4-83d3-40b967c3232f"
+      ]
+    },
+    "positionKeys": "model"
+  }
+}

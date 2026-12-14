@@ -1,0 +1,492 @@
+{
+  "id": "backpack_upgrade_base",
+  "name": "Upgrade Base",
+  "description": "Backpack Upgrade Base item (3D item model, approved 2026-12-14): upright andesite-alloy plate, leather pad, clip tab on top.",
+  "format": "java_block",
+  "tags": [
+    "backpack",
+    "upgrade",
+    "item"
+  ],
+  "source": {
+    "model": "backpack_upgrade_base",
+    "group": "base"
+  },
+  "bounds": {
+    "min": [
+      3,
+      2,
+      7
+    ],
+    "max": [
+      13,
+      13.5,
+      8.5
+    ]
+  },
+  "doc": {
+    "name": "backpack_upgrade_base",
+    "format": "java_block",
+    "groups": [
+      {
+        "id": "79d2fa3a-268b-47e4-a729-ed7952938996",
+        "name": "base",
+        "parent": null,
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "cubes": [
+      {
+        "id": "d1371d33-438b-4603-97e8-3abed3dd701a",
+        "name": "u_frame_top",
+        "parent": "79d2fa3a-268b-47e4-a729-ed7952938996",
+        "from": [
+          3,
+          11,
+          7
+        ],
+        "to": [
+          13,
+          12,
+          8.5
+        ],
+        "origin": [
+          8,
+          11.5,
+          7.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "andesite",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "e19ff9f0-734e-42d3-9faf-2dde51fbb6d6",
+        "name": "u_frame_bottom",
+        "parent": "79d2fa3a-268b-47e4-a729-ed7952938996",
+        "from": [
+          3,
+          2,
+          7
+        ],
+        "to": [
+          13,
+          3,
+          8.5
+        ],
+        "origin": [
+          8,
+          2.5,
+          7.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "andesite",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "dfc98502-e39b-43f8-a8c1-e75a7dfd70b7",
+        "name": "u_frame_left",
+        "parent": "79d2fa3a-268b-47e4-a729-ed7952938996",
+        "from": [
+          12,
+          3,
+          7
+        ],
+        "to": [
+          13,
+          11,
+          8.5
+        ],
+        "origin": [
+          12.5,
+          7,
+          7.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "andesite",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "3198d4b3-7d93-47d0-873c-9a11f9c874cb",
+        "name": "u_frame_right",
+        "parent": "79d2fa3a-268b-47e4-a729-ed7952938996",
+        "from": [
+          3,
+          3,
+          7
+        ],
+        "to": [
+          4,
+          11,
+          8.5
+        ],
+        "origin": [
+          3.5,
+          7,
+          7.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "andesite",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "2b577bb4-d822-4a84-96b9-1fa85b7d3651",
+        "name": "u_back",
+        "parent": "79d2fa3a-268b-47e4-a729-ed7952938996",
+        "from": [
+          4,
+          3,
+          7.75
+        ],
+        "to": [
+          12,
+          11,
+          8.5
+        ],
+        "origin": [
+          8,
+          7,
+          8.125
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "andesite",
+        "faces": {
+          "north": {
+            "enabled": false
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "ac816edf-8d76-47bd-b6d8-c35fb35563b6",
+        "name": "u_pad",
+        "parent": "79d2fa3a-268b-47e4-a729-ed7952938996",
+        "from": [
+          4,
+          3,
+          7.25
+        ],
+        "to": [
+          12,
+          11,
+          7.75
+        ],
+        "origin": [
+          8,
+          7,
+          7.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "leather",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "6a4e4cf0-c7d2-4421-a54a-ee66a0a16809",
+        "name": "u_tab",
+        "parent": "79d2fa3a-268b-47e4-a729-ed7952938996",
+        "from": [
+          6.5,
+          12,
+          7.25
+        ],
+        "to": [
+          9.5,
+          13.5,
+          8.25
+        ],
+        "origin": [
+          8,
+          12.75,
+          7.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "andesite",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "5f9f608f-7ab9-426e-82cb-a1bb0823ecb6",
+        "name": "u_tab_slot",
+        "parent": "79d2fa3a-268b-47e4-a729-ed7952938996",
+        "from": [
+          7,
+          12.5,
+          7
+        ],
+        "to": [
+          9,
+          13,
+          7.25
+        ],
+        "origin": [
+          8,
+          12.75,
+          7.125
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "carbon",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      }
+    ],
+    "materials": [
+      {
+        "id": "andesite",
+        "name": "Andesite alloy",
+        "color": "#7c7f79",
+        "pattern": "metal",
+        "noise": 0.35,
+        "prompt": "Andesite alloy",
+        "rough": 0.7,
+        "relief": 0.1
+      },
+      {
+        "id": "leather",
+        "name": "Leather pad",
+        "color": "#6a4a33",
+        "pattern": "smooth",
+        "noise": 0.35,
+        "prompt": "Leather pad",
+        "relief": 0.08
+      },
+      {
+        "id": "carbon",
+        "name": "Carbon polymer",
+        "color": "#26272a",
+        "pattern": "rubber",
+        "noise": 0.35,
+        "prompt": "Carbon polymer"
+      }
+    ],
+    "style": {
+      "theme": "Minecraft-style voxel art",
+      "palette": [],
+      "wear": 0.2,
+      "symmetry": "none",
+      "symmetryPlane": 8
+    },
+    "animations": [],
+    "minecraft": {
+      "namespace": "comedymonkeysaddons",
+      "targetVersion": "1.21.1"
+    },
+    "target": {
+      "detail": 3,
+      "size": [
+        1,
+        1,
+        1
+      ]
+    },
+    "density": 1,
+    "order": {
+      "": [
+        "79d2fa3a-268b-47e4-a729-ed7952938996"
+      ],
+      "79d2fa3a-268b-47e4-a729-ed7952938996": [
+        "d1371d33-438b-4603-97e8-3abed3dd701a",
+        "e19ff9f0-734e-42d3-9faf-2dde51fbb6d6",
+        "dfc98502-e39b-43f8-a8c1-e75a7dfd70b7",
+        "3198d4b3-7d93-47d0-873c-9a11f9c874cb",
+        "2b577bb4-d822-4a84-96b9-1fa85b7d3651",
+        "ac816edf-8d76-47bd-b6d8-c35fb35563b6",
+        "6a4e4cf0-c7d2-4421-a54a-ee66a0a16809",
+        "5f9f608f-7ab9-426e-82cb-a1bb0823ecb6"
+      ]
+    },
+    "positionKeys": "model"
+  }
+}

@@ -1,0 +1,60 @@
+{
+ "w": 291,
+ "h": 212,
+ "light": false,
+ "labels": [
+  {
+   "icon": "tool_holder",
+   "x": 10,
+   "y": 18,
+   "alpha": 1
+  },
+  {
+   "icon": "refill",
+   "x": 10,
+   "y": 36,
+   "alpha": 1
+  },
+  {
+   "icon": "led",
+   "x": 10,
+   "y": 54,
+   "alpha": 1
+  },
+  {
+   "text": "Andesite Backpack",
+   "x": 45,
+   "y": 3,
+   "light": false
+  },
+  {
+   "text": "↑",
+   "x": 195,
+   "y": 3,
+   "glyph": true
+  },
+  {
+   "text": "↓",
+   "x": 200,
+   "y": 3,
+   "glyph": true
+  },
+  {
+   "text": "Search…",
+   "x": 144,
+   "y": 3,
+   "dim": true
+  },
+  {
+   "text": "Tool Holder",
+   "x": 255,
+   "y": 3,
+   "center": true
+  },
+  {
+   "text": "Inventory",
+   "x": 47,
+   "y": 120
+  }
+ ]
+}

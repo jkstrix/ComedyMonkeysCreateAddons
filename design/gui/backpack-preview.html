@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Backpack screen (preview)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap">
+<style>
+  :root { --bg: #23262a; --fg: #d6d8d4; --muted: #8f918b; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, sans-serif; padding: 24px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  h2 { font-size: 15px; margin: 0 0 4px; font-weight: 600; }
+  p { margin: 0 0 12px; max-width: 90ch; color: var(--muted); }
+  ul { color: var(--muted); max-width: 90ch; margin: 0 0 24px; padding-left: 20px; }
+  section { margin-bottom: 40px; }
+  .screen { position: relative; image-rendering: pixelated; background-repeat: no-repeat; background-size: 100% 100%; }
+  .ic { position: absolute; width: 48px; height: 48px; }
+  .t { position: absolute; font-family: VT323, monospace; font-size: 27px; line-height: 1; white-space: nowrap; }
+  .t.small { font-size: 21px; top: 2px; }
+  .title { color: #2b2724; top: 6px; }
+  .title.light { color: #e6dee0; }
+  .dim { color: #6a6d68; }
+  .glyph { color: #fff; text-shadow: 3px 3px 0 #3f3f3f; font-family: system-ui, sans-serif; font-size: 22px; top: 4px !important; }
+  .inv { color: #33352f; }
+  .text { color: #d6d8d4; }
+</style>
+</head>
+<body>
+<h1>Backpack screen (preview)</h1>
+<p>Built from the mod's real GUI kit textures, shown at 3x. Icons are the approved upgrade models.</p>
+<ul>
+  <li><b>Storage panel</b> in the middle: 9 wide, Netherite 12 wide. Its band is the pack's fabric (or dye) with a leather lower edge and tier-metal corner guards, and holds the title, the search field and our sort button.</li>
+  <li><b>Upgrade column</b> on the left: the slots are mounting plates (andesite rim, leather inside). Each has an on/off switch beside it. Upgrades with settings get a tab on the left edge; the lit tab's panel is open.</li>
+  <li><b>Settings panel</b> on the right: opens from the tab, one at a time; click the lit tab again to close it.</li>
+  <li><b>Inventory panel</b> centred underneath, as on every screen.</li>
+</ul>
+  <section>
+    <h2>Plain Backpack, 27 slots, 2 upgrade slots</h2>
+    <p>Bedroll open: a Sleep button and a dim line saying why it can't sleep yet. One upgrade slot empty.</p>
+    <div class="screen" style="width:897px;height:528px;background-image:url(backpack/plain_27.png)">
+      <img class="ic" src="backpack/icons/bedroll.png" style="left:30px;top:54px;opacity:1">
+      <img class="ic" src="backpack/icons/base.png" style="left:30px;top:108px;opacity:0.3">
+      <div class="t title " style="left:135px;top:9px">Backpack</div>
+      <div class="t glyph " style="left:585px;top:9px">↑</div>
+      <div class="t glyph " style="left:600px;top:9px">↓</div>
+      <div class="t dim " style="left:432px;top:9px">Search…</div>
+      <div class="t title " style="left:477px;width:600px;text-align:center;top:9px">Bedroll</div>
+      <div class="t text small" style="left:477px;width:600px;text-align:center;top:63px">Sleep</div>
+      <div class="t dim small" style="left:477px;width:600px;text-align:center;top:108px">Only at night</div>
+      <div class="t inv " style="left:141px;top:252px">Inventory</div>
+    </div>
+  </section>
+  <section>
+    <h2>Andesite Backpack, 45 slots, 3 upgrade slots</h2>
+    <p>Tool Holder open: 6 tool slots, 3x2. Refill and the LED Light have no settings, so no tab; just their on/off switch.</p>
+    <div class="screen" style="width:873px;height:636px;background-image:url(backpack/andesite_45.png)">
+      <img class="ic" src="backpack/icons/tool_holder.png" style="left:30px;top:54px;opacity:1">
+      <img class="ic" src="backpack/icons/refill.png" style="left:30px;top:108px;opacity:1">
+      <img class="ic" src="backpack/icons/led.png" style="left:30px;top:162px;opacity:1">
+      <div class="t title " style="left:135px;top:9px">Andesite Backpack</div>
+      <div class="t glyph " style="left:585px;top:9px">↑</div>
+      <div class="t glyph " style="left:600px;top:9px">↓</div>
+      <div class="t dim " style="left:432px;top:9px">Search…</div>
+      <div class="t title " style="left:465px;width:600px;text-align:center;top:9px">Tool Holder</div>
+      <div class="t inv " style="left:141px;top:360px">Inventory</div>
+    </div>
+  </section>
+  <section>
+    <h2>Copper Backpack, dyed blue, 63 slots, 4 upgrade slots</h2>
+    <p>The band takes the dye. The Magnet's tab is lit and its panel is open: just the Create filter slot. The filter's own mode decides allow or deny; on/off is the switch on the upgrade's slot. Feeding, Deposit, Void and Compacting get the same panel.</p>
+    <div class="screen" style="width:897px;height:744px;background-image:url(backpack/copper_63_blue.png)">
+      <img class="ic" src="backpack/icons/magnet.png" style="left:30px;top:54px;opacity:1">
+      <img class="ic" src="backpack/icons/feeding.png" style="left:30px;top:108px;opacity:1">
+      <img class="ic" src="backpack/icons/refill.png" style="left:30px;top:162px;opacity:1">
+      <img class="ic" src="backpack/icons/base.png" style="left:30px;top:216px;opacity:0.3">
+      <div class="t title light " style="left:135px;top:9px">Copper Backpack</div>
+      <div class="t glyph " style="left:585px;top:9px">↑</div>
+      <div class="t glyph " style="left:600px;top:9px">↓</div>
+      <div class="t dim " style="left:432px;top:9px">Search…</div>
+      <div class="t title light " style="left:477px;width:600px;text-align:center;top:9px">Magnet</div>
+      <div class="t text small" style="left:747px;top:57px">Filter</div>
+      <div class="t dim small" style="left:747px;top:81px">Empty: all</div>
+      <div class="t text small" style="left:681px;top:120px">Range 5 blocks</div>
+      <div class="t inv " style="left:141px;top:468px">Inventory</div>
+    </div>
+  </section>
+  <section>
+    <h2>Brass Backpack, 81 slots, 6 upgrade slots</h2>
+    <p>Crafting open: 3x3 grid and result, like the Crafting Barrel. The Feeding Upgrade is switched off (switch down, icon dimmed).</p>
+    <div class="screen" style="width:1029px;height:852px;background-image:url(backpack/brass_81.png)">
+      <img class="ic" src="backpack/icons/crafting.png" style="left:30px;top:54px;opacity:1">
+      <img class="ic" src="backpack/icons/magnet.png" style="left:30px;top:108px;opacity:1">
+      <img class="ic" src="backpack/icons/feeding.png" style="left:30px;top:162px;opacity:0.55">
+      <img class="ic" src="backpack/icons/tool_holder.png" style="left:30px;top:216px;opacity:1">
+      <img class="ic" src="backpack/icons/water.png" style="left:30px;top:270px;opacity:1">
+      <img class="ic" src="backpack/icons/led.png" style="left:30px;top:324px;opacity:1">
+      <div class="t title " style="left:135px;top:9px">Brass Backpack</div>
+      <div class="t glyph " style="left:585px;top:9px">↑</div>
+      <div class="t glyph " style="left:600px;top:9px">↓</div>
+      <div class="t dim " style="left:432px;top:9px">Search…</div>
+      <div class="t title " style="left:543px;width:600px;text-align:center;top:9px">Crafting</div>
+      <div class="t inv " style="left:141px;top:576px">Inventory</div>
+    </div>
+  </section>
+  <section>
+    <h2>Netherite Backpack, 108 slots (12 wide), 8 upgrade slots</h2>
+    <p>Lava Tank open: a recessed gauge, bucket in at the top, empty bucket out below.</p>
+    <div class="screen" style="width:1035px;height:852px;background-image:url(backpack/netherite_108.png)">
+      <img class="ic" src="backpack/icons/lava.png" style="left:30px;top:54px;opacity:1">
+      <img class="ic" src="backpack/icons/water.png" style="left:30px;top:108px;opacity:1">
+      <img class="ic" src="backpack/icons/crafting.png" style="left:30px;top:162px;opacity:1">
+      <img class="ic" src="backpack/icons/magnet.png" style="left:30px;top:216px;opacity:1">
+      <img class="ic" src="backpack/icons/feeding.png" style="left:30px;top:270px;opacity:1">
+      <img class="ic" src="backpack/icons/tool_holder.png" style="left:30px;top:324px;opacity:1">
+      <img class="ic" src="backpack/icons/stack_2.png" style="left:30px;top:378px;opacity:1">
+      <img class="ic" src="backpack/icons/compacting.png" style="left:30px;top:432px;opacity:1">
+      <div class="t title " style="left:135px;top:9px">Netherite Backpack</div>
+      <div class="t glyph " style="left:747px;top:9px">↑</div>
+      <div class="t glyph " style="left:762px;top:9px">↓</div>
+      <div class="t dim " style="left:498px;top:9px">Search…</div>
+      <div class="t title " style="left:627px;width:600px;text-align:center;top:9px">Lava Tank</div>
+      <div class="t text small" style="left:843px;top:222px">38/64 buckets</div>
+      <div class="t inv " style="left:222px;top:576px">Inventory</div>
+    </div>
+  </section>
+</body>
+</html>

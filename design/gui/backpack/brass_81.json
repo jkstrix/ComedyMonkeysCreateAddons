@@ -1,0 +1,78 @@
+{
+ "w": 343,
+ "h": 284,
+ "light": false,
+ "labels": [
+  {
+   "icon": "crafting",
+   "x": 10,
+   "y": 18,
+   "alpha": 1
+  },
+  {
+   "icon": "magnet",
+   "x": 10,
+   "y": 36,
+   "alpha": 1
+  },
+  {
+   "icon": "feeding",
+   "x": 10,
+   "y": 54,
+   "alpha": 0.55
+  },
+  {
+   "icon": "tool_holder",
+   "x": 10,
+   "y": 72,
+   "alpha": 1
+  },
+  {
+   "icon": "water",
+   "x": 10,
+   "y": 90,
+   "alpha": 1
+  },
+  {
+   "icon": "led",
+   "x": 10,
+   "y": 108,
+   "alpha": 1
+  },
+  {
+   "text": "Brass Backpack",
+   "x": 45,
+   "y": 3,
+   "light": false
+  },
+  {
+   "text": "↑",
+   "x": 195,
+   "y": 3,
+   "glyph": true
+  },
+  {
+   "text": "↓",
+   "x": 200,
+   "y": 3,
+   "glyph": true
+  },
+  {
+   "text": "Search…",
+   "x": 144,
+   "y": 3,
+   "dim": true
+  },
+  {
+   "text": "Crafting",
+   "x": 281,
+   "y": 3,
+   "center": true
+  },
+  {
+   "text": "Inventory",
+   "x": 47,
+   "y": 192
+  }
+ ]
+}

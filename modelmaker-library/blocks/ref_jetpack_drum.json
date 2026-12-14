@@ -1,0 +1,908 @@
+{
+  "id": "ref_jetpack_drum",
+  "name": "Jetpack drum (reference)",
+  "description": "Reference copy of the Clockwork Jetpack's drum part (block/clockwork_jetpack_drum), for fitting the Backpack's pack mode. Not exported.",
+  "format": "java_block",
+  "tags": [
+    "reference",
+    "jetpack"
+  ],
+  "source": {
+    "model": "clockwork_jetpack_drum"
+  },
+  "bounds": {
+    "min": [
+      4,
+      8,
+      8.5
+    ],
+    "max": [
+      12,
+      16,
+      11.65
+    ]
+  },
+  "doc": {
+    "name": "ref_jetpack_drum",
+    "format": "java_block",
+    "groups": [],
+    "cubes": [
+      {
+        "id": "mc-0-0",
+        "name": "drum_mid",
+        "parent": null,
+        "from": [
+          4,
+          10,
+          8.5
+        ],
+        "to": [
+          12,
+          14,
+          11
+        ],
+        "origin": [
+          4,
+          10,
+          8.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "clockwork_jetpack_steel_plain",
+        "faces": {
+          "north": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAECAYAAACzzX7wAAAAO0lEQVR4AYSLMQoAIAwDS+mzHMTBwcH/PyagJCCoSwtHQ7h4aWOR2qc+841bchIiwgA8KjsWEhh+zmADAAD//1305ZwAAAAGSURBVAMAKPUUTUYot/wAAAAASUVORK5CYII=",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              8,
+              4
+            ],
+            "source": {
+              "uv": [
+                4,
+                2,
+                12,
+                6
+              ],
+              "rotation": 0,
+              "print": "o5jmbe:5m"
+            }
+          },
+          "east": {
+            "enabled": true,
+            "material": "clockwork_jetpack_drum_side",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAQCAYAAAAvf+5AAAAAq0lEQVR4AZyPMQoCQQxFl2WwFLyGjSAWglaWW9nqCawsLb2CRxUsZWAkXx4ks7PNLuxMfvLyk+k3u0M5noZyv67L67FXjH7ettLD+VL6zn3vz9epf5hSUiAQoYw7VstFl3NWRiDCCso2DoHkbbR3N00tgJbE3WI/YQQa0PrngX5U7RocWd4/iIYA4ugfRFMAccTFNE0BBGjdAWT0JMgeNqqGqMmRPWrIJlD7AQAA//+cjWKdAAAABklEQVQDAAnCPQFErh7iAAAAAElFTkSuQmCC",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              10,
+              16
+            ],
+            "source": {
+              "uv": [
+                0,
+                0,
+                10,
+                16
+              ],
+              "rotation": 0,
+              "print": "1qkgqfi:9q"
+            }
+          },
+          "south": {
+            "enabled": true,
+            "material": "clockwork_jetpack_drum_face",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAICAYAAADwdn+XAAAAiElEQVR4AZyPrQ2AMBSEm6YCBQRBSMBgEGgkqhKLIQzBXBhWYAImwGAQKAIoRBPouwn6k77Ltfnuksdr2Xw0Q19+cZIaDbGUoeFMH1kcbJxv7cwusW11AkbB9bx42Mi2P8C5EALGVbhSyjWLHFaAcxQUhL5nHc8zHxkUzGvCOhngw0SInZYI6A8AAP//+Q9ySQAAAAZJREFUAwA4wyzfP0k30gAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              16,
+              8
+            ],
+            "source": {
+              "uv": [
+                0,
+                4,
+                16,
+                12
+              ],
+              "rotation": 0,
+              "print": "1tgcnfc:8i"
+            }
+          },
+          "west": {
+            "enabled": true,
+            "material": "clockwork_jetpack_drum_side",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAQCAYAAAAvf+5AAAAAq0lEQVR4AZyPMQoCQQxFl2WwFLyGjSAWglaWW9nqCawsLb2CRxUsZWAkXx4ks7PNLuxMfvLyk+k3u0M5noZyv67L67FXjH7ettLD+VL6zn3vz9epf5hSUiAQoYw7VstFl3NWRiDCCso2DoHkbbR3N00tgJbE3WI/YQQa0PrngX5U7RocWd4/iIYA4ugfRFMAccTFNE0BBGjdAWT0JMgeNqqGqMmRPWrIJlD7AQAA//+cjWKdAAAABklEQVQDAAnCPQFErh7iAAAAAElFTkSuQmCC",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              10,
+              16
+            ],
+            "source": {
+              "uv": [
+                0,
+                0,
+                10,
+                16
+              ],
+              "rotation": 0,
+              "print": "1qkgqfi:9q"
+            }
+          },
+          "up": {
+            "enabled": true,
+            "material": "clockwork_jetpack_drum_side",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAKCAYAAAC9vt6cAAAArElEQVR4AaSSMQrCQBREP8MWEnHVKJIijRdQEDvPbOEFLKwtrEXEgyyos/BhMCsEEnjM7PyfYpbFdn94DwGTOLV5vTBqX3Qfu+Zlm+XDqH3RfcziyMi6jVnVa8acaEaP870xcrzWWdVrxvzybE0zetifL4TQmaSUOlm+g1J37Vmaewb2YDeFWQnueE5PwB7sxo7O6bbKXTlTOPez/4P4fQdVNTaq83v2XNV3PgAAAP//tcJEFwAAAAZJREFUAwDZkYI1TulxUAAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              16,
+              10
+            ],
+            "source": {
+              "uv": [
+                0,
+                0,
+                10,
+                16
+              ],
+              "rotation": 90,
+              "print": "9mcgws:9u"
+            }
+          },
+          "down": {
+            "enabled": true,
+            "material": "clockwork_jetpack_drum_side",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAKCAYAAAC9vt6cAAAArElEQVR4AaSSMQrCQBREP8MWEnHVKJIijRdQEDvPbOEFLKwtrEXEgyyos/BhMCsEEnjM7PyfYpbFdn94DwGTOLV5vTBqX3Qfu+Zlm+XDqH3RfcziyMi6jVnVa8acaEaP870xcrzWWdVrxvzybE0zetifL4TQmaSUOlm+g1J37Vmaewb2YDeFWQnueE5PwB7sxo7O6bbKXTlTOPez/4P4fQdVNTaq83v2XNV3PgAAAP//tcJEFwAAAAZJREFUAwDZkYI1TulxUAAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              16,
+              10
+            ],
+            "source": {
+              "uv": [
+                0,
+                0,
+                10,
+                16
+              ],
+              "rotation": 90,
+              "print": "9mcgws:9u"
+            }
+          }
+        }
+      },
+      {
+        "id": "mc-0-1",
+        "name": "drum_up1",
+        "parent": null,
+        "from": [
+          5,
+          14,
+          8.5
+        ],
+        "to": [
+          11,
+          15,
+          11
+        ],
+        "origin": [
+          5,
+          14,
+          8.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "clockwork_jetpack_steel_plain",
+        "faces": {
+          "north": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAABCAYAAAD9yd/wAAAAF0lEQVR4AWKycfL6D8IObn5gGsQGYQAAAAD//7hbIhMAAAAGSURBVAMAf1kKua4BLTkAAAAASUVORK5CYII=",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              6,
+              1
+            ],
+            "source": {
+              "uv": [
+                5,
+                1,
+                11,
+                2
+              ],
+              "rotation": 0,
+              "print": "wz3zte:4a"
+            }
+          },
+          "east": {
+            "enabled": true,
+            "material": "clockwork_jetpack_drum_side",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAQCAYAAAAvf+5AAAAAq0lEQVR4AZyPMQoCQQxFl2WwFLyGjSAWglaWW9nqCawsLb2CRxUsZWAkXx4ks7PNLuxMfvLyk+k3u0M5noZyv67L67FXjH7ettLD+VL6zn3vz9epf5hSUiAQoYw7VstFl3NWRiDCCso2DoHkbbR3N00tgJbE3WI/YQQa0PrngX5U7RocWd4/iIYA4ugfRFMAccTFNE0BBGjdAWT0JMgeNqqGqMmRPWrIJlD7AQAA//+cjWKdAAAABklEQVQDAAnCPQFErh7iAAAAAElFTkSuQmCC",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              10,
+              16
+            ],
+            "source": {
+              "uv": [
+                0,
+                0,
+                10,
+                16
+              ],
+              "rotation": 0,
+              "print": "1qkgqfi:9q"
+            }
+          },
+          "south": {
+            "enabled": true,
+            "material": "clockwork_jetpack_drum_face",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAACCAYAAABsfz2XAAAAVklEQVR4AXTJIQ6AIACF4TcO4dzsBpMzGQyOYDBo9wQmo9EreA1P4VUsBkYCEu0xOvzbnz4xyJn32fPYGhZllTzatXccp4VC1grf7/C8FrmiGeexthoBAAD//8Y4OWcAAAAGSURBVAMAzIsgekLNcjEAAAAASUVORK5CYII=",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              12,
+              2
+            ],
+            "source": {
+              "uv": [
+                2,
+                2,
+                14,
+                4
+              ],
+              "rotation": 0,
+              "print": "72ghqw:6m"
+            }
+          },
+          "west": {
+            "enabled": true,
+            "material": "clockwork_jetpack_drum_side",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAQCAYAAAAvf+5AAAAAq0lEQVR4AZyPMQoCQQxFl2WwFLyGjSAWglaWW9nqCawsLb2CRxUsZWAkXx4ks7PNLuxMfvLyk+k3u0M5noZyv67L67FXjH7ettLD+VL6zn3vz9epf5hSUiAQoYw7VstFl3NWRiDCCso2DoHkbbR3N00tgJbE3WI/YQQa0PrngX5U7RocWd4/iIYA4ugfRFMAccTFNE0BBGjdAWT0JMgeNqqGqMmRPWrIJlD7AQAA//+cjWKdAAAABklEQVQDAAnCPQFErh7iAAAAAElFTkSuQmCC",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              10,
+              16
+            ],
+            "source": {
+              "uv": [
+                0,
+                0,
+                10,
+                16
+              ],
+              "rotation": 0,
+              "print": "1qkgqfi:9q"
+            }
+          },
+          "up": {
+            "enabled": true,
+            "material": "clockwork_jetpack_drum_side",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAKCAYAAAC9vt6cAAAArElEQVR4AaSSMQrCQBREP8MWEnHVKJIijRdQEDvPbOEFLKwtrEXEgyyos/BhMCsEEnjM7PyfYpbFdn94DwGTOLV5vTBqX3Qfu+Zlm+XDqH3RfcziyMi6jVnVa8acaEaP870xcrzWWdVrxvzybE0zetifL4TQmaSUOlm+g1J37Vmaewb2YDeFWQnueE5PwB7sxo7O6bbKXTlTOPez/4P4fQdVNTaq83v2XNV3PgAAAP//tcJEFwAAAAZJREFUAwDZkYI1TulxUAAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              16,
+              10
+            ],
+            "source": {
+              "uv": [
+                0,
+                0,
+                10,
+                16
+              ],
+              "rotation": 90,
+              "print": "9mcgws:9u"
+            }
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "mc-0-2",
+        "name": "drum_up2",
+        "parent": null,
+        "from": [
+          6,
+          15,
+          8.5
+        ],
+        "to": [
+          10,
+          16,
+          11
+        ],
+        "origin": [
+          6,
+          15,
+          8.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "clockwork_jetpack_steel_plain",
+        "faces": {
+          "north": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAABCAYAAAD5PA/NAAAAFElEQVR4AWKycfL67+Dm9x9EgzAAAAD//5iH348AAAAGSURBVAMAOIMHK4NzcX4AAAAASUVORK5CYII=",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              4,
+              1
+            ],
+            "source": {
+              "uv": [
+                6,
+                0,
+                10,
+                1
+              ],
+              "rotation": 0,
+              "print": "1tc0ppc:46"
+            }
+          },
+          "east": {
+            "enabled": true,
+            "material": "clockwork_jetpack_drum_side",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAQCAYAAAAvf+5AAAAAq0lEQVR4AZyPMQoCQQxFl2WwFLyGjSAWglaWW9nqCawsLb2CRxUsZWAkXx4ks7PNLuxMfvLyk+k3u0M5noZyv67L67FXjH7ettLD+VL6zn3vz9epf5hSUiAQoYw7VstFl3NWRiDCCso2DoHkbbR3N00tgJbE3WI/YQQa0PrngX5U7RocWd4/iIYA4ugfRFMAccTFNE0BBGjdAWT0JMgeNqqGqMmRPWrIJlD7AQAA//+cjWKdAAAABklEQVQDAAnCPQFErh7iAAAAAElFTkSuQmCC",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              10,
+              16
+            ],
+            "source": {
+              "uv": [
+                0,
+                0,
+                10,
+                16
+              ],
+              "rotation": 0,
+              "print": "1qkgqfi:9q"
+            }
+          },
+          "south": {
+            "enabled": true,
+            "material": "clockwork_jetpack_drum_face",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAACCAYAAABllJ3tAAAAOklEQVR4AVzIoQ0AIAwEwE/zIyCYAIlAI0gFAsH+AoFkC0gQFRVnTqqO67U+7YQkNB2UuE0O6x8APAAAAP//naw83QAAAAZJREFUAwAyiRWRshk+jQAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              8,
+              2
+            ],
+            "source": {
+              "uv": [
+                4,
+                0,
+                12,
+                2
+              ],
+              "rotation": 0,
+              "print": "1rah3rv:5m"
+            }
+          },
+          "west": {
+            "enabled": true,
+            "material": "clockwork_jetpack_drum_side",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAQCAYAAAAvf+5AAAAAq0lEQVR4AZyPMQoCQQxFl2WwFLyGjSAWglaWW9nqCawsLb2CRxUsZWAkXx4ks7PNLuxMfvLyk+k3u0M5noZyv67L67FXjH7ettLD+VL6zn3vz9epf5hSUiAQoYw7VstFl3NWRiDCCso2DoHkbbR3N00tgJbE3WI/YQQa0PrngX5U7RocWd4/iIYA4ugfRFMAccTFNE0BBGjdAWT0JMgeNqqGqMmRPWrIJlD7AQAA//+cjWKdAAAABklEQVQDAAnCPQFErh7iAAAAAElFTkSuQmCC",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              10,
+              16
+            ],
+            "source": {
+              "uv": [
+                0,
+                0,
+                10,
+                16
+              ],
+              "rotation": 0,
+              "print": "1qkgqfi:9q"
+            }
+          },
+          "up": {
+            "enabled": true,
+            "material": "clockwork_jetpack_drum_side",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAKCAYAAAC9vt6cAAAArElEQVR4AaSSMQrCQBREP8MWEnHVKJIijRdQEDvPbOEFLKwtrEXEgyyos/BhMCsEEnjM7PyfYpbFdn94DwGTOLV5vTBqX3Qfu+Zlm+XDqH3RfcziyMi6jVnVa8acaEaP870xcrzWWdVrxvzybE0zetifL4TQmaSUOlm+g1J37Vmaewb2YDeFWQnueE5PwB7sxo7O6bbKXTlTOPez/4P4fQdVNTaq83v2XNV3PgAAAP//tcJEFwAAAAZJREFUAwDZkYI1TulxUAAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              16,
+              10
+            ],
+            "source": {
+              "uv": [
+                0,
+                0,
+                10,
+                16
+              ],
+              "rotation": 90,
+              "print": "9mcgws:9u"
+            }
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "mc-0-3",
+        "name": "drum_dn1",
+        "parent": null,
+        "from": [
+          5,
+          9,
+          8.5
+        ],
+        "to": [
+          11,
+          10,
+          11
+        ],
+        "origin": [
+          5,
+          9,
+          8.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "clockwork_jetpack_steel_plain",
+        "faces": {
+          "north": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAABCAYAAAD9yd/wAAAAD0lEQVR4AWKycfL6jw0DAAAA//9n/WTvAAAABklEQVQDAH6lCq2wuRSVAAAAAElFTkSuQmCC",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              6,
+              1
+            ],
+            "source": {
+              "uv": [
+                5,
+                6,
+                11,
+                7
+              ],
+              "rotation": 0,
+              "print": "yirduj:3y"
+            }
+          },
+          "east": {
+            "enabled": true,
+            "material": "clockwork_jetpack_drum_side",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAQCAYAAAAvf+5AAAAAq0lEQVR4AZyPMQoCQQxFl2WwFLyGjSAWglaWW9nqCawsLb2CRxUsZWAkXx4ks7PNLuxMfvLyk+k3u0M5noZyv67L67FXjH7ettLD+VL6zn3vz9epf5hSUiAQoYw7VstFl3NWRiDCCso2DoHkbbR3N00tgJbE3WI/YQQa0PrngX5U7RocWd4/iIYA4ugfRFMAccTFNE0BBGjdAWT0JMgeNqqGqMmRPWrIJlD7AQAA//+cjWKdAAAABklEQVQDAAnCPQFErh7iAAAAAElFTkSuQmCC",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              10,
+              16
+            ],
+            "source": {
+              "uv": [
+                0,
+                0,
+                10,
+                16
+              ],
+              "rotation": 0,
+              "print": "1qkgqfi:9q"
+            }
+          },
+          "south": {
+            "enabled": true,
+            "material": "clockwork_jetpack_drum_face",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAACCAYAAABsfz2XAAAASUlEQVR4AXyKsQ1AERQAX1S/+kQhEhsoVWpTiAlUSqUVTGIFE5jAMk/eAFxy1R1r2WFJFpU2T+np1SObW4P4P4iBww1q9Iwl4QAAAP//LU/zvwAAAAZJREFUAwC71BdTAXC7wQAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              12,
+              2
+            ],
+            "source": {
+              "uv": [
+                2,
+                12,
+                14,
+                14
+              ],
+              "rotation": 0,
+              "print": "1m0g0ir:66"
+            }
+          },
+          "west": {
+            "enabled": true,
+            "material": "clockwork_jetpack_drum_side",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAQCAYAAAAvf+5AAAAAq0lEQVR4AZyPMQoCQQxFl2WwFLyGjSAWglaWW9nqCawsLb2CRxUsZWAkXx4ks7PNLuxMfvLyk+k3u0M5noZyv67L67FXjH7ettLD+VL6zn3vz9epf5hSUiAQoYw7VstFl3NWRiDCCso2DoHkbbR3N00tgJbE3WI/YQQa0PrngX5U7RocWd4/iIYA4ugfRFMAccTFNE0BBGjdAWT0JMgeNqqGqMmRPWrIJlD7AQAA//+cjWKdAAAABklEQVQDAAnCPQFErh7iAAAAAElFTkSuQmCC",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              10,
+              16
+            ],
+            "source": {
+              "uv": [
+                0,
+                0,
+                10,
+                16
+              ],
+              "rotation": 0,
+              "print": "1qkgqfi:9q"
+            }
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": true,
+            "material": "clockwork_jetpack_drum_side",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAKCAYAAAC9vt6cAAAArElEQVR4AaSSMQrCQBREP8MWEnHVKJIijRdQEDvPbOEFLKwtrEXEgyyos/BhMCsEEnjM7PyfYpbFdn94DwGTOLV5vTBqX3Qfu+Zlm+XDqH3RfcziyMi6jVnVa8acaEaP870xcrzWWdVrxvzybE0zetifL4TQmaSUOlm+g1J37Vmaewb2YDeFWQnueE5PwB7sxo7O6bbKXTlTOPez/4P4fQdVNTaq83v2XNV3PgAAAP//tcJEFwAAAAZJREFUAwDZkYI1TulxUAAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              16,
+              10
+            ],
+            "source": {
+              "uv": [
+                0,
+                0,
+                10,
+                16
+              ],
+              "rotation": 90,
+              "print": "9mcgws:9u"
+            }
+          }
+        }
+      },
+      {
+        "id": "mc-0-4",
+        "name": "drum_dn2",
+        "parent": null,
+        "from": [
+          6,
+          8,
+          8.5
+        ],
+        "to": [
+          10,
+          9,
+          11
+        ],
+        "origin": [
+          6,
+          8,
+          8.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "clockwork_jetpack_steel_plain",
+        "faces": {
+          "north": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAABCAYAAAD5PA/NAAAAD0lEQVR4AWKycfL6j4wBAAAA//8EVCSiAAAABklEQVQDADf/Bx+nTwSpAAAAAElFTkSuQmCC",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              4,
+              1
+            ],
+            "source": {
+              "uv": [
+                6,
+                7,
+                10,
+                8
+              ],
+              "rotation": 0,
+              "print": "69s334:3y"
+            }
+          },
+          "east": {
+            "enabled": true,
+            "material": "clockwork_jetpack_drum_side",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAQCAYAAAAvf+5AAAAAq0lEQVR4AZyPMQoCQQxFl2WwFLyGjSAWglaWW9nqCawsLb2CRxUsZWAkXx4ks7PNLuxMfvLyk+k3u0M5noZyv67L67FXjH7ettLD+VL6zn3vz9epf5hSUiAQoYw7VstFl3NWRiDCCso2DoHkbbR3N00tgJbE3WI/YQQa0PrngX5U7RocWd4/iIYA4ugfRFMAccTFNE0BBGjdAWT0JMgeNqqGqMmRPWrIJlD7AQAA//+cjWKdAAAABklEQVQDAAnCPQFErh7iAAAAAElFTkSuQmCC",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              10,
+              16
+            ],
+            "source": {
+              "uv": [
+                0,
+                0,
+                10,
+                16
+              ],
+              "rotation": 0,
+              "print": "1qkgqfi:9q"
+            }
+          },
+          "south": {
+            "enabled": true,
+            "material": "clockwork_jetpack_drum_face",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAACCAYAAABllJ3tAAAAQklEQVR4AVTIIQ0AIBAF0D9SINFINIIhEAgCkABFBKIRgQAkIMRtx06eeOaZVBqvEXh2r8jFXNkQEfa1OM8pcgDwAQAA//+wP5EyAAAABklEQVQDABKoHT08HdivAAAAAElFTkSuQmCC",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              8,
+              2
+            ],
+            "source": {
+              "uv": [
+                4,
+                14,
+                12,
+                16
+              ],
+              "rotation": 0,
+              "print": "1ajwqi2:5u"
+            }
+          },
+          "west": {
+            "enabled": true,
+            "material": "clockwork_jetpack_drum_side",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAQCAYAAAAvf+5AAAAAq0lEQVR4AZyPMQoCQQxFl2WwFLyGjSAWglaWW9nqCawsLb2CRxUsZWAkXx4ks7PNLuxMfvLyk+k3u0M5noZyv67L67FXjH7ettLD+VL6zn3vz9epf5hSUiAQoYw7VstFl3NWRiDCCso2DoHkbbR3N00tgJbE3WI/YQQa0PrngX5U7RocWd4/iIYA4ugfRFMAccTFNE0BBGjdAWT0JMgeNqqGqMmRPWrIJlD7AQAA//+cjWKdAAAABklEQVQDAAnCPQFErh7iAAAAAElFTkSuQmCC",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              10,
+              16
+            ],
+            "source": {
+              "uv": [
+                0,
+                0,
+                10,
+                16
+              ],
+              "rotation": 0,
+              "print": "1qkgqfi:9q"
+            }
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": true,
+            "material": "clockwork_jetpack_drum_side",
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAKCAYAAAC9vt6cAAAArElEQVR4AaSSMQrCQBREP8MWEnHVKJIijRdQEDvPbOEFLKwtrEXEgyyos/BhMCsEEnjM7PyfYpbFdn94DwGTOLV5vTBqX3Qfu+Zlm+XDqH3RfcziyMi6jVnVa8acaEaP870xcrzWWdVrxvzybE0zetifL4TQmaSUOlm+g1J37Vmaewb2YDeFWQnueE5PwB7sxo7O6bbKXTlTOPez/4P4fQdVNTaq83v2XNV3PgAAAP//tcJEFwAAAAZJREFUAwDZkYI1TulxUAAAAABJRU5ErkJggg==",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              16,
+              10
+            ],
+            "source": {
+              "uv": [
+                0,
+                0,
+                10,
+                16
+              ],
+              "rotation": 90,
+              "print": "9mcgws:9u"
+            }
+          }
+        }
+      },
+      {
+        "id": "mc-0-5",
+        "name": "porthole_glass",
+        "parent": null,
+        "from": [
+          4,
+          8,
+          11.65
+        ],
+        "to": [
+          12,
+          16,
+          11.65
+        ],
+        "origin": [
+          4,
+          8,
+          11.65
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "clockwork_jetpack_glass",
+        "faces": {
+          "north": {
+            "enabled": false
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": true,
+            "detailImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAASElEQVR4AeyQsREAIAgDo4NZuoIzuoKli+mlxgKkoYC7NNzlQ6hwTmDAXPto2j0r0Dx6K18Ai5kB4gJtMs2UAHBpUQKA/AFwAQAA//+aZ7dsAAAABklEQVQDACWZDCEzkOhPAAAAAElFTkSuQmCC",
+            "detail": "imported texture",
+            "detailOwnsAlpha": true,
+            "detailSize": [
+              16,
+              16
+            ],
+            "source": {
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ],
+              "rotation": 0,
+              "print": "1osqggu:62"
+            }
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      }
+    ],
+    "materials": [
+      {
+        "id": "clockwork_jetpack_steel_plain",
+        "name": "clockwork_jetpack_steel_plain",
+        "color": "#3c424a",
+        "pattern": "smooth",
+        "noise": 0,
+        "prompt": "",
+        "source": {
+          "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAYklEQVR4nGOwcfL6jws7uPlhZSNjBmINwCWH0wBcmtHFSTYAXQ6rAdg0kxQG+GzHaQApmoiOBXyuwhoL5LgCwwXEhj6KAcSEOq5UiTcQYWL4XEV0IOKyiP4GEO0FQlEKkwcAEo7IYOo4048AAAAASUVORK5CYII=",
+          "size": [
+            16,
+            16
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "location": "comedymonkeysaddons:block/clockwork_jetpack_steel_plain"
+        }
+      },
+      {
+        "id": "clockwork_jetpack_drum_side",
+        "name": "clockwork_jetpack_drum_side",
+        "color": "#4c4b44",
+        "pattern": "smooth",
+        "noise": 0,
+        "prompt": "",
+        "source": {
+          "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAjklEQVR4nGPQN7H+b+Pk9T8vSut/f5kFmA3j12UYgdleAZFwcXTMgGwATAMy38HND6sBIHG4ASAONgNgLiLaBeheQDYAZiNBL8AU4goDdIPwhgHJXiDWAGRXEG0AutNRYoGYQMRmO4iN1QWwaKWKC3AlJKJTIkXRSHJewJeZQDZjS4148wJyZsJrACUpEQAXAtlu0LJ3kgAAAABJRU5ErkJggg==",
+          "size": [
+            16,
+            16
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "location": "comedymonkeysaddons:block/clockwork_jetpack_drum_side"
+        }
+      },
+      {
+        "id": "clockwork_jetpack_drum_face",
+        "name": "clockwork_jetpack_drum_face",
+        "color": "#34342f",
+        "pattern": "smooth",
+        "noise": 0,
+        "prompt": "",
+        "source": {
+          "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAf0lEQVR4nGOwcfL6D8IObn7/YWx0jE+OAZviugyj/3lRWigYJIZNLYoB/WUWYMViEtJYMcwgmItQDIDZikszsiEgizC8QIxmZENQDADZTqxmGIa5goFU29FdwQAKCIoMoNgFVDGA4kCkOBqpkpCIMQRbniA7M8HyAwOh7EoIAwCccZZRL+KTRQAAAABJRU5ErkJggg==",
+          "size": [
+            16,
+            16
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "location": "comedymonkeysaddons:block/clockwork_jetpack_drum_face"
+        }
+      },
+      {
+        "id": "clockwork_jetpack_glass",
+        "name": "clockwork_jetpack_glass",
+        "color": "#a9bac2",
+        "pattern": "smooth",
+        "noise": 0,
+        "prompt": "",
+        "source": {
+          "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGUlEQVR4nGNgGL5g5a5D/4eg5lEwCgYMAADlKAltWnvqPQAAAABJRU5ErkJggg==",
+          "size": [
+            16,
+            16
+          ],
+          "scale": [
+            1,
+            1
+          ],
+          "location": "comedymonkeysaddons:block/clockwork_jetpack_glass"
+        }
+      }
+    ],
+    "style": {
+      "theme": "Minecraft-style voxel art",
+      "palette": [],
+      "wear": 0.2,
+      "symmetry": "none",
+      "symmetryPlane": 8
+    },
+    "animations": [],
+    "minecraft": {
+      "namespace": "comedymonkeysaddons",
+      "targetVersion": "1.21.1"
+    },
+    "target": {
+      "detail": 3,
+      "size": [
+        1,
+        1,
+        1
+      ]
+    },
+    "density": 1,
+    "order": {
+      "": [
+        "mc-0-0",
+        "mc-0-1",
+        "mc-0-2",
+        "mc-0-3",
+        "mc-0-4",
+        "mc-0-5"
+      ]
+    },
+    "positionKeys": "model"
+  }
+}

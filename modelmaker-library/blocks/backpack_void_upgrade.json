@@ -1,0 +1,1264 @@
+{
+  "id": "backpack_void_upgrade",
+  "name": "Void Upgrade",
+  "description": "Backpack Void Upgrade item (approved 2026-12-14): the Upgrade Base with an iron crucible, dark mouth and one ember line.",
+  "format": "java_block",
+  "tags": [
+    "backpack",
+    "upgrade",
+    "item"
+  ],
+  "source": {
+    "model": "backpack_upgrade_base",
+    "group": "m_void"
+  },
+  "bounds": {
+    "min": [
+      3,
+      2,
+      3.25
+    ],
+    "max": [
+      13,
+      13.5,
+      8.5
+    ]
+  },
+  "doc": {
+    "name": "backpack_void_upgrade",
+    "format": "java_block",
+    "groups": [
+      {
+        "id": "054ca058-7348-42c2-99dd-034bacefbf83",
+        "name": "m_void",
+        "parent": null,
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "3ece44b7-b4c2-4782-84cb-c79e6a627478",
+        "name": "void_body",
+        "parent": "054ca058-7348-42c2-99dd-034bacefbf83",
+        "origin": [
+          8,
+          7,
+          4.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "32e29286-8fe2-491b-ae32-ffff98b3a938",
+        "name": "void_rim",
+        "parent": "054ca058-7348-42c2-99dd-034bacefbf83",
+        "origin": [
+          8,
+          7,
+          3.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "f9017360-a4c0-4a7a-bd28-c2cf676786f6",
+        "name": "void_mouth",
+        "parent": "054ca058-7348-42c2-99dd-034bacefbf83",
+        "origin": [
+          8,
+          7,
+          3.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "7ea8d00c-1f77-4557-bd52-c4a54e457c4b",
+        "name": "base_11",
+        "parent": "054ca058-7348-42c2-99dd-034bacefbf83",
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "cubes": [
+      {
+        "id": "3031780c-5ecd-4bc0-abe5-a0420d682506",
+        "name": "void_body_1",
+        "parent": "3ece44b7-b4c2-4782-84cb-c79e6a627478",
+        "from": [
+          6.5,
+          4,
+          4.25
+        ],
+        "to": [
+          9.5,
+          5,
+          7.25
+        ],
+        "origin": [
+          8,
+          4.5,
+          5.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "dark_iron",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "786baa7b-e890-4bd2-bd3b-5f249743a19e",
+        "name": "void_body_2",
+        "parent": "3ece44b7-b4c2-4782-84cb-c79e6a627478",
+        "from": [
+          5.5,
+          5,
+          4.25
+        ],
+        "to": [
+          10.5,
+          6,
+          7.25
+        ],
+        "origin": [
+          8,
+          5.5,
+          5.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "dark_iron",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "4de31092-6bd3-4c8b-8b4c-d6226ecc585f",
+        "name": "void_body_3",
+        "parent": "3ece44b7-b4c2-4782-84cb-c79e6a627478",
+        "from": [
+          5,
+          6,
+          4.25
+        ],
+        "to": [
+          11,
+          8,
+          7.25
+        ],
+        "origin": [
+          8,
+          7,
+          5.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "dark_iron",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "aa8292db-dc87-419e-b2db-0d74e090f48b",
+        "name": "void_body_4",
+        "parent": "3ece44b7-b4c2-4782-84cb-c79e6a627478",
+        "from": [
+          5.5,
+          8,
+          4.25
+        ],
+        "to": [
+          10.5,
+          9,
+          7.25
+        ],
+        "origin": [
+          8,
+          8.5,
+          5.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "dark_iron",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "ea5a0f46-5209-4892-9cc7-c70e39630014",
+        "name": "void_body_5",
+        "parent": "3ece44b7-b4c2-4782-84cb-c79e6a627478",
+        "from": [
+          6.5,
+          9,
+          4.25
+        ],
+        "to": [
+          9.5,
+          10,
+          7.25
+        ],
+        "origin": [
+          8,
+          9.5,
+          5.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "dark_iron",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "0f8bd58c-6d51-476a-b503-e6c764ee6782",
+        "name": "void_rim_1",
+        "parent": "32e29286-8fe2-491b-ae32-ffff98b3a938",
+        "from": [
+          6,
+          3.5,
+          3.75
+        ],
+        "to": [
+          10,
+          4.5,
+          4.25
+        ],
+        "origin": [
+          8,
+          4,
+          4
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "iron",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "f80143e7-a793-4741-a73a-3aac58f70b68",
+        "name": "void_rim_2",
+        "parent": "32e29286-8fe2-491b-ae32-ffff98b3a938",
+        "from": [
+          5,
+          4.5,
+          3.75
+        ],
+        "to": [
+          11,
+          5.5,
+          4.25
+        ],
+        "origin": [
+          8,
+          5,
+          4
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "iron",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "4f2f8acc-45bf-4236-b686-8979be7c4ea1",
+        "name": "void_rim_3",
+        "parent": "32e29286-8fe2-491b-ae32-ffff98b3a938",
+        "from": [
+          4.5,
+          5.5,
+          3.75
+        ],
+        "to": [
+          11.5,
+          8.5,
+          4.25
+        ],
+        "origin": [
+          8,
+          7,
+          4
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "iron",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "8e393110-e966-4269-a59d-ac4d07ff472d",
+        "name": "void_rim_4",
+        "parent": "32e29286-8fe2-491b-ae32-ffff98b3a938",
+        "from": [
+          5,
+          8.5,
+          3.75
+        ],
+        "to": [
+          11,
+          9.5,
+          4.25
+        ],
+        "origin": [
+          8,
+          9,
+          4
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "iron",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "52741368-5dbf-44ab-8f3a-7e8c8ea09a31",
+        "name": "void_rim_5",
+        "parent": "32e29286-8fe2-491b-ae32-ffff98b3a938",
+        "from": [
+          6,
+          9.5,
+          3.75
+        ],
+        "to": [
+          10,
+          10.5,
+          4.25
+        ],
+        "origin": [
+          8,
+          10,
+          4
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "iron",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "56c1c92b-1ebb-490f-94a0-8137a8228b49",
+        "name": "void_mouth_1",
+        "parent": "f9017360-a4c0-4a7a-bd28-c2cf676786f6",
+        "from": [
+          6.5,
+          4.5,
+          3.5
+        ],
+        "to": [
+          9.5,
+          5.5,
+          3.75
+        ],
+        "origin": [
+          8,
+          5,
+          3.625
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "carbon",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "04cd903d-2c64-45cc-a20a-fad1643e826e",
+        "name": "void_mouth_2",
+        "parent": "f9017360-a4c0-4a7a-bd28-c2cf676786f6",
+        "from": [
+          5.5,
+          5.5,
+          3.5
+        ],
+        "to": [
+          10.5,
+          8.5,
+          3.75
+        ],
+        "origin": [
+          8,
+          7,
+          3.625
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "carbon",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "bd93fe45-2676-4663-8a6c-61e0723765a6",
+        "name": "void_mouth_3",
+        "parent": "f9017360-a4c0-4a7a-bd28-c2cf676786f6",
+        "from": [
+          6.5,
+          8.5,
+          3.5
+        ],
+        "to": [
+          9.5,
+          9.5,
+          3.75
+        ],
+        "origin": [
+          8,
+          9,
+          3.625
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "carbon",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "16e7c9a6-e949-49af-9e96-2e9a26920d25",
+        "name": "void_ember",
+        "parent": "054ca058-7348-42c2-99dd-034bacefbf83",
+        "from": [
+          6.5,
+          5.5,
+          3.25
+        ],
+        "to": [
+          9.5,
+          5.75,
+          3.5
+        ],
+        "origin": [
+          8,
+          5.625,
+          3.375
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "lava",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "eea7fdb4-2e30-4c1d-9814-23a317fd423a",
+        "name": "u_frame_top_11",
+        "parent": "7ea8d00c-1f77-4557-bd52-c4a54e457c4b",
+        "from": [
+          3,
+          11,
+          7
+        ],
+        "to": [
+          13,
+          12,
+          8.5
+        ],
+        "origin": [
+          8,
+          11.5,
+          7.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "andesite",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "c940ad35-2acc-42dd-9244-0ceb8915c4fe",
+        "name": "u_frame_bottom_11",
+        "parent": "7ea8d00c-1f77-4557-bd52-c4a54e457c4b",
+        "from": [
+          3,
+          2,
+          7
+        ],
+        "to": [
+          13,
+          3,
+          8.5
+        ],
+        "origin": [
+          8,
+          2.5,
+          7.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "andesite",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "e3a8d9ec-1cc7-4ebe-83b2-a46b3a187e8b",
+        "name": "u_frame_left_11",
+        "parent": "7ea8d00c-1f77-4557-bd52-c4a54e457c4b",
+        "from": [
+          12,
+          3,
+          7
+        ],
+        "to": [
+          13,
+          11,
+          8.5
+        ],
+        "origin": [
+          12.5,
+          7,
+          7.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "andesite",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "2f768e99-2dec-4023-9938-3383a206905b",
+        "name": "u_frame_right_11",
+        "parent": "7ea8d00c-1f77-4557-bd52-c4a54e457c4b",
+        "from": [
+          3,
+          3,
+          7
+        ],
+        "to": [
+          4,
+          11,
+          8.5
+        ],
+        "origin": [
+          3.5,
+          7,
+          7.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "andesite",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "98f3f346-292c-443f-84ff-4be7ccbe905d",
+        "name": "u_back_11",
+        "parent": "7ea8d00c-1f77-4557-bd52-c4a54e457c4b",
+        "from": [
+          4,
+          3,
+          7.75
+        ],
+        "to": [
+          12,
+          11,
+          8.5
+        ],
+        "origin": [
+          8,
+          7,
+          8.125
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "andesite",
+        "faces": {
+          "north": {
+            "enabled": false
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "756a1524-5181-445c-91d8-7eb6f1d92356",
+        "name": "u_pad_11",
+        "parent": "7ea8d00c-1f77-4557-bd52-c4a54e457c4b",
+        "from": [
+          4,
+          3,
+          7.25
+        ],
+        "to": [
+          12,
+          11,
+          7.75
+        ],
+        "origin": [
+          8,
+          7,
+          7.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "leather",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "7b859183-2d47-4d3b-b392-1d24037e2c4d",
+        "name": "u_tab_11",
+        "parent": "7ea8d00c-1f77-4557-bd52-c4a54e457c4b",
+        "from": [
+          6.5,
+          12,
+          7.25
+        ],
+        "to": [
+          9.5,
+          13.5,
+          8.25
+        ],
+        "origin": [
+          8,
+          12.75,
+          7.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "andesite",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "76a3d8d1-7ebf-4595-a86b-0b85b42b3e60",
+        "name": "u_tab_slot_11",
+        "parent": "7ea8d00c-1f77-4557-bd52-c4a54e457c4b",
+        "from": [
+          7,
+          12.5,
+          7
+        ],
+        "to": [
+          9,
+          13,
+          7.25
+        ],
+        "origin": [
+          8,
+          12.75,
+          7.125
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "carbon",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      }
+    ],
+    "materials": [
+      {
+        "id": "andesite",
+        "name": "Andesite alloy",
+        "color": "#7c7f79",
+        "pattern": "metal",
+        "noise": 0.35,
+        "prompt": "Andesite alloy",
+        "rough": 0.7,
+        "relief": 0.1
+      },
+      {
+        "id": "leather",
+        "name": "Leather pad",
+        "color": "#6a4a33",
+        "pattern": "smooth",
+        "noise": 0.35,
+        "prompt": "Leather pad",
+        "relief": 0.08
+      },
+      {
+        "id": "carbon",
+        "name": "Carbon polymer",
+        "color": "#26272a",
+        "pattern": "rubber",
+        "noise": 0.35,
+        "prompt": "Carbon polymer"
+      },
+      {
+        "id": "iron",
+        "name": "Iron sheet",
+        "color": "#8a8c86",
+        "pattern": "metal",
+        "noise": 0.35,
+        "prompt": "Iron sheet",
+        "rough": 0.6,
+        "relief": 0.08
+      },
+      {
+        "id": "dark_iron",
+        "name": "Dark iron",
+        "color": "#4a4f55",
+        "pattern": "metal",
+        "noise": 0.35,
+        "prompt": "Dark iron",
+        "rough": 0.6
+      },
+      {
+        "id": "lava",
+        "name": "Lava glow",
+        "color": "#c06a2c",
+        "pattern": "glow",
+        "noise": 0.35,
+        "prompt": "Lava glow",
+        "emissive": 0.7
+      }
+    ],
+    "style": {
+      "theme": "Minecraft-style voxel art",
+      "palette": [],
+      "wear": 0.2,
+      "symmetry": "none",
+      "symmetryPlane": 8
+    },
+    "animations": [],
+    "minecraft": {
+      "namespace": "comedymonkeysaddons",
+      "targetVersion": "1.21.1"
+    },
+    "target": {
+      "detail": 3,
+      "size": [
+        1,
+        1,
+        1
+      ]
+    },
+    "density": 1,
+    "order": {
+      "": [
+        "054ca058-7348-42c2-99dd-034bacefbf83"
+      ],
+      "054ca058-7348-42c2-99dd-034bacefbf83": [
+        "3ece44b7-b4c2-4782-84cb-c79e6a627478",
+        "32e29286-8fe2-491b-ae32-ffff98b3a938",
+        "f9017360-a4c0-4a7a-bd28-c2cf676786f6",
+        "16e7c9a6-e949-49af-9e96-2e9a26920d25",
+        "7ea8d00c-1f77-4557-bd52-c4a54e457c4b"
+      ],
+      "3ece44b7-b4c2-4782-84cb-c79e6a627478": [
+        "3031780c-5ecd-4bc0-abe5-a0420d682506",
+        "786baa7b-e890-4bd2-bd3b-5f249743a19e",
+        "4de31092-6bd3-4c8b-8b4c-d6226ecc585f",
+        "aa8292db-dc87-419e-b2db-0d74e090f48b",
+        "ea5a0f46-5209-4892-9cc7-c70e39630014"
+      ],
+      "32e29286-8fe2-491b-ae32-ffff98b3a938": [
+        "0f8bd58c-6d51-476a-b503-e6c764ee6782",
+        "f80143e7-a793-4741-a73a-3aac58f70b68",
+        "4f2f8acc-45bf-4236-b686-8979be7c4ea1",
+        "8e393110-e966-4269-a59d-ac4d07ff472d",
+        "52741368-5dbf-44ab-8f3a-7e8c8ea09a31"
+      ],
+      "f9017360-a4c0-4a7a-bd28-c2cf676786f6": [
+        "56c1c92b-1ebb-490f-94a0-8137a8228b49",
+        "04cd903d-2c64-45cc-a20a-fad1643e826e",
+        "bd93fe45-2676-4663-8a6c-61e0723765a6"
+      ],
+      "7ea8d00c-1f77-4557-bd52-c4a54e457c4b": [
+        "eea7fdb4-2e30-4c1d-9814-23a317fd423a",
+        "c940ad35-2acc-42dd-9244-0ceb8915c4fe",
+        "e3a8d9ec-1cc7-4ebe-83b2-a46b3a187e8b",
+        "2f768e99-2dec-4023-9938-3383a206905b",
+        "98f3f346-292c-443f-84ff-4be7ccbe905d",
+        "756a1524-5181-445c-91d8-7eb6f1d92356",
+        "7b859183-2d47-4d3b-b392-1d24037e2c4d",
+        "76a3d8d1-7ebf-4595-a86b-0b85b42b3e60"
+      ]
+    },
+    "positionKeys": "model"
+  }
+}

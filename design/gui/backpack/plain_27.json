@@ -1,0 +1,69 @@
+{
+ "w": 299,
+ "h": 176,
+ "light": false,
+ "labels": [
+  {
+   "icon": "bedroll",
+   "x": 10,
+   "y": 18,
+   "alpha": 1
+  },
+  {
+   "icon": "base",
+   "x": 10,
+   "y": 36,
+   "alpha": 0.3
+  },
+  {
+   "text": "Backpack",
+   "x": 45,
+   "y": 3,
+   "light": false
+  },
+  {
+   "text": "↑",
+   "x": 195,
+   "y": 3,
+   "glyph": true
+  },
+  {
+   "text": "↓",
+   "x": 200,
+   "y": 3,
+   "glyph": true
+  },
+  {
+   "text": "Search…",
+   "x": 144,
+   "y": 3,
+   "dim": true
+  },
+  {
+   "text": "Bedroll",
+   "x": 259,
+   "y": 3,
+   "center": true
+  },
+  {
+   "text": "Sleep",
+   "x": 259,
+   "y": 21,
+   "center": true,
+   "small": true
+  },
+  {
+   "text": "Only at night",
+   "x": 259,
+   "y": 36,
+   "center": true,
+   "small": true,
+   "dim": true
+  },
+  {
+   "text": "Inventory",
+   "x": 47,
+   "y": 84
+  }
+ ]
+}

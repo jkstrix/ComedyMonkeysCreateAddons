@@ -1,0 +1,85 @@
+{
+ "w": 299,
+ "h": 248,
+ "light": true,
+ "labels": [
+  {
+   "icon": "magnet",
+   "x": 10,
+   "y": 18,
+   "alpha": 1
+  },
+  {
+   "icon": "feeding",
+   "x": 10,
+   "y": 36,
+   "alpha": 1
+  },
+  {
+   "icon": "refill",
+   "x": 10,
+   "y": 54,
+   "alpha": 1
+  },
+  {
+   "icon": "base",
+   "x": 10,
+   "y": 72,
+   "alpha": 0.3
+  },
+  {
+   "text": "Copper Backpack",
+   "x": 45,
+   "y": 3,
+   "light": true
+  },
+  {
+   "text": "↑",
+   "x": 195,
+   "y": 3,
+   "glyph": true
+  },
+  {
+   "text": "↓",
+   "x": 200,
+   "y": 3,
+   "glyph": true
+  },
+  {
+   "text": "Search…",
+   "x": 144,
+   "y": 3,
+   "dim": true
+  },
+  {
+   "text": "Magnet",
+   "x": 259,
+   "y": 3,
+   "center": true
+  },
+  {
+   "text": "Filter",
+   "x": 249,
+   "y": 19,
+   "small": true
+  },
+  {
+   "text": "Empty: all",
+   "x": 249,
+   "y": 27,
+   "small": true,
+   "dim": true
+  },
+  {
+   "text": "Range 5 blocks",
+   "x": 227,
+   "y": 40,
+   "small": true
+  },
+  {
+   "text": "Inventory",
+   "x": 47,
+   "y": 156
+  }
+ ]
+}

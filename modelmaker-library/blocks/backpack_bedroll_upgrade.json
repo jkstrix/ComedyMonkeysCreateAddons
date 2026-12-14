@@ -1,0 +1,1826 @@
+{
+  "id": "backpack_bedroll_upgrade",
+  "name": "Bedroll Upgrade",
+  "description": "Backpack Bedroll Upgrade item (approved 2026-12-14): the Upgrade Base with a canvas roll, spiral ends, two leather straps and brass buckles.",
+  "format": "java_block",
+  "tags": [
+    "backpack",
+    "upgrade",
+    "item"
+  ],
+  "source": {
+    "model": "backpack_upgrade_base",
+    "group": "m_bedroll"
+  },
+  "bounds": {
+    "min": [
+      3,
+      2,
+      1
+    ],
+    "max": [
+      13,
+      13.5,
+      8.5
+    ]
+  },
+  "doc": {
+    "name": "backpack_bedroll_upgrade",
+    "format": "java_block",
+    "groups": [
+      {
+        "id": "77b92e53-3764-48d6-b90c-d25e3cd3baed",
+        "name": "m_bedroll",
+        "parent": null,
+        "origin": [
+          8,
+          8,
+          7.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "f6c658cc-d213-4a54-9a2d-c12e485d86f2",
+        "name": "bedroll_roll",
+        "parent": "77b92e53-3764-48d6-b90c-d25e3cd3baed",
+        "origin": [
+          4.5,
+          7,
+          4.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "2047ddca-d192-4da2-bf7b-313468be2f88",
+        "name": "bedroll_end_right",
+        "parent": "77b92e53-3764-48d6-b90c-d25e3cd3baed",
+        "origin": [
+          4.25,
+          7,
+          4.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "87453564-cb1d-40fb-81d4-53968d5bfce4",
+        "name": "bedroll_end_left",
+        "parent": "77b92e53-3764-48d6-b90c-d25e3cd3baed",
+        "origin": [
+          11.5,
+          7,
+          4.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "84e7c710-7f9b-4ad9-9e1d-d3b8f573ca46",
+        "name": "bedroll_strap_right",
+        "parent": "77b92e53-3764-48d6-b90c-d25e3cd3baed",
+        "origin": [
+          5.625,
+          7,
+          4.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "7d225a83-f4ea-471d-9be9-d4773f0cb757",
+        "name": "bedroll_strap_left",
+        "parent": "77b92e53-3764-48d6-b90c-d25e3cd3baed",
+        "origin": [
+          9.625,
+          7,
+          4.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "0d963791-311f-406b-b64d-ddc724308ffc",
+        "name": "base_13",
+        "parent": "77b92e53-3764-48d6-b90c-d25e3cd3baed",
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "cubes": [
+      {
+        "id": "d84d318e-3e46-4b75-99c5-bcd75b168720",
+        "name": "bedroll_roll_1",
+        "parent": "f6c658cc-d213-4a54-9a2d-c12e485d86f2",
+        "from": [
+          4.5,
+          5.5,
+          1.25
+        ],
+        "to": [
+          11.5,
+          8.5,
+          2.25
+        ],
+        "origin": [
+          8,
+          7,
+          1.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "canvas_light",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "0bdb03cb-4643-4b50-95ca-7e1388f28f89",
+        "name": "bedroll_roll_2",
+        "parent": "f6c658cc-d213-4a54-9a2d-c12e485d86f2",
+        "from": [
+          4.5,
+          4.5,
+          2.25
+        ],
+        "to": [
+          11.5,
+          9.5,
+          3.25
+        ],
+        "origin": [
+          8,
+          7,
+          2.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "canvas_light",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "abc054bf-6163-4362-83ef-1e9c8cea08fa",
+        "name": "bedroll_roll_3",
+        "parent": "f6c658cc-d213-4a54-9a2d-c12e485d86f2",
+        "from": [
+          4.5,
+          4,
+          3.25
+        ],
+        "to": [
+          11.5,
+          10,
+          5.25
+        ],
+        "origin": [
+          8,
+          7,
+          4.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "canvas_light",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "e4241529-3a58-4a53-ac6e-faee3c6acf76",
+        "name": "bedroll_roll_4",
+        "parent": "f6c658cc-d213-4a54-9a2d-c12e485d86f2",
+        "from": [
+          4.5,
+          4.5,
+          5.25
+        ],
+        "to": [
+          11.5,
+          9.5,
+          6.25
+        ],
+        "origin": [
+          8,
+          7,
+          5.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "canvas_light",
+        "faces": {
+          "north": {
+            "enabled": false
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "1752b672-43bd-447b-86fc-e785af7deb11",
+        "name": "bedroll_roll_5",
+        "parent": "f6c658cc-d213-4a54-9a2d-c12e485d86f2",
+        "from": [
+          4.5,
+          5.5,
+          6.25
+        ],
+        "to": [
+          11.5,
+          8.5,
+          7.25
+        ],
+        "origin": [
+          8,
+          7,
+          6.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "canvas_light",
+        "faces": {
+          "north": {
+            "enabled": false
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "abf29180-8445-44e2-8e40-d88553d3d50a",
+        "name": "bedroll_end_right_1",
+        "parent": "2047ddca-d192-4da2-bf7b-313468be2f88",
+        "from": [
+          4.25,
+          5.5,
+          1.75
+        ],
+        "to": [
+          4.5,
+          8.5,
+          2.75
+        ],
+        "origin": [
+          4.375,
+          7,
+          2.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "blanket_edge",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "e3062097-0270-4b87-a6f8-6180938e9735",
+        "name": "bedroll_end_right_2",
+        "parent": "2047ddca-d192-4da2-bf7b-313468be2f88",
+        "from": [
+          4.25,
+          4.5,
+          2.75
+        ],
+        "to": [
+          4.5,
+          9.5,
+          5.75
+        ],
+        "origin": [
+          4.375,
+          7,
+          4.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "blanket_edge",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "11baeccd-2adb-41bd-af10-7d7e7ca500ff",
+        "name": "bedroll_end_right_3",
+        "parent": "2047ddca-d192-4da2-bf7b-313468be2f88",
+        "from": [
+          4.25,
+          5.5,
+          5.75
+        ],
+        "to": [
+          4.5,
+          8.5,
+          6.75
+        ],
+        "origin": [
+          4.375,
+          7,
+          6.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "blanket_edge",
+        "faces": {
+          "north": {
+            "enabled": false
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "4fce30ed-e703-4754-96f6-ec476a8aad46",
+        "name": "bedroll_end_left_1",
+        "parent": "87453564-cb1d-40fb-81d4-53968d5bfce4",
+        "from": [
+          11.5,
+          5.5,
+          1.75
+        ],
+        "to": [
+          11.75,
+          8.5,
+          2.75
+        ],
+        "origin": [
+          11.625,
+          7,
+          2.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "blanket_edge",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "520b2f24-faf7-48cd-8580-a8e56ceebe4b",
+        "name": "bedroll_end_left_2",
+        "parent": "87453564-cb1d-40fb-81d4-53968d5bfce4",
+        "from": [
+          11.5,
+          4.5,
+          2.75
+        ],
+        "to": [
+          11.75,
+          9.5,
+          5.75
+        ],
+        "origin": [
+          11.625,
+          7,
+          4.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "blanket_edge",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "843e73f5-edd0-436d-a41d-326231cdfe2b",
+        "name": "bedroll_end_left_3",
+        "parent": "87453564-cb1d-40fb-81d4-53968d5bfce4",
+        "from": [
+          11.5,
+          5.5,
+          5.75
+        ],
+        "to": [
+          11.75,
+          8.5,
+          6.75
+        ],
+        "origin": [
+          11.625,
+          7,
+          6.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "blanket_edge",
+        "faces": {
+          "north": {
+            "enabled": false
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "892aa164-4b9f-495a-9834-62806a3679c9",
+        "name": "bedroll_strap_right_1",
+        "parent": "84e7c710-7f9b-4ad9-9e1d-d3b8f573ca46",
+        "from": [
+          5.625,
+          5.5,
+          1.25
+        ],
+        "to": [
+          6.375,
+          8.5,
+          2.25
+        ],
+        "origin": [
+          6,
+          7,
+          1.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "leather",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "7bb6d8ca-c3a8-4481-b422-e0fbaf62c74a",
+        "name": "bedroll_strap_right_2",
+        "parent": "84e7c710-7f9b-4ad9-9e1d-d3b8f573ca46",
+        "from": [
+          5.625,
+          4.5,
+          2.25
+        ],
+        "to": [
+          6.375,
+          9.5,
+          3.25
+        ],
+        "origin": [
+          6,
+          7,
+          2.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "leather",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "afac16ee-fa20-4795-82fe-743aac590bf8",
+        "name": "bedroll_strap_right_3",
+        "parent": "84e7c710-7f9b-4ad9-9e1d-d3b8f573ca46",
+        "from": [
+          5.625,
+          4,
+          3.25
+        ],
+        "to": [
+          6.375,
+          10,
+          5.25
+        ],
+        "origin": [
+          6,
+          7,
+          4.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "leather",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "c948feaf-0814-4091-87df-de2166b5d24b",
+        "name": "bedroll_strap_right_4",
+        "parent": "84e7c710-7f9b-4ad9-9e1d-d3b8f573ca46",
+        "from": [
+          5.625,
+          4.5,
+          5.25
+        ],
+        "to": [
+          6.375,
+          9.5,
+          6.25
+        ],
+        "origin": [
+          6,
+          7,
+          5.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "leather",
+        "faces": {
+          "north": {
+            "enabled": false
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "e99e1b26-6a69-487b-b55f-f7fd976eff5c",
+        "name": "bedroll_strap_right_5",
+        "parent": "84e7c710-7f9b-4ad9-9e1d-d3b8f573ca46",
+        "from": [
+          5.625,
+          5.5,
+          6.25
+        ],
+        "to": [
+          6.375,
+          8.5,
+          7.25
+        ],
+        "origin": [
+          6,
+          7,
+          6.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "leather",
+        "faces": {
+          "north": {
+            "enabled": false
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "76b3d6ba-6adb-4573-bd21-ce3dc0a7494d",
+        "name": "bedroll_strap_left_1",
+        "parent": "7d225a83-f4ea-471d-9be9-d4773f0cb757",
+        "from": [
+          9.625,
+          5.5,
+          1.25
+        ],
+        "to": [
+          10.375,
+          8.5,
+          2.25
+        ],
+        "origin": [
+          10,
+          7,
+          1.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "leather",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "188891de-5ab4-4b8a-98db-21eacebec96b",
+        "name": "bedroll_strap_left_2",
+        "parent": "7d225a83-f4ea-471d-9be9-d4773f0cb757",
+        "from": [
+          9.625,
+          4.5,
+          2.25
+        ],
+        "to": [
+          10.375,
+          9.5,
+          3.25
+        ],
+        "origin": [
+          10,
+          7,
+          2.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "leather",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "c689a5dd-5c09-4ed8-aba5-c51d4d8d0975",
+        "name": "bedroll_strap_left_3",
+        "parent": "7d225a83-f4ea-471d-9be9-d4773f0cb757",
+        "from": [
+          9.625,
+          4,
+          3.25
+        ],
+        "to": [
+          10.375,
+          10,
+          5.25
+        ],
+        "origin": [
+          10,
+          7,
+          4.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "leather",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "07a63f60-3e51-4bcc-9a3c-9c606e0c0be5",
+        "name": "bedroll_strap_left_4",
+        "parent": "7d225a83-f4ea-471d-9be9-d4773f0cb757",
+        "from": [
+          9.625,
+          4.5,
+          5.25
+        ],
+        "to": [
+          10.375,
+          9.5,
+          6.25
+        ],
+        "origin": [
+          10,
+          7,
+          5.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "leather",
+        "faces": {
+          "north": {
+            "enabled": false
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "ae6e7492-de0b-4f76-af99-227e94b6e409",
+        "name": "bedroll_strap_left_5",
+        "parent": "7d225a83-f4ea-471d-9be9-d4773f0cb757",
+        "from": [
+          9.625,
+          5.5,
+          6.25
+        ],
+        "to": [
+          10.375,
+          8.5,
+          7.25
+        ],
+        "origin": [
+          10,
+          7,
+          6.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "leather",
+        "faces": {
+          "north": {
+            "enabled": false
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "1cfed4e1-8682-4e93-ba1d-c035b0aed6d1",
+        "name": "bedroll_spiral_right",
+        "parent": "77b92e53-3764-48d6-b90c-d25e3cd3baed",
+        "from": [
+          4,
+          6.5,
+          3.75
+        ],
+        "to": [
+          4.25,
+          7.5,
+          4.75
+        ],
+        "origin": [
+          4.125,
+          7,
+          4.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "canvas_light",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "8351d574-1629-4d3c-8cca-93720651cb4c",
+        "name": "bedroll_spiral_left",
+        "parent": "77b92e53-3764-48d6-b90c-d25e3cd3baed",
+        "from": [
+          11.75,
+          6.5,
+          3.75
+        ],
+        "to": [
+          12,
+          7.5,
+          4.75
+        ],
+        "origin": [
+          11.875,
+          7,
+          4.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "canvas_light",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "56ebb9cd-9cd8-4cff-b138-0e91b94cba0d",
+        "name": "bedroll_buckle_right",
+        "parent": "77b92e53-3764-48d6-b90c-d25e3cd3baed",
+        "from": [
+          5.75,
+          6.5,
+          1
+        ],
+        "to": [
+          6.25,
+          7.5,
+          1.25
+        ],
+        "origin": [
+          6,
+          7,
+          1.125
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "brass",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "57a45f91-fb29-4498-91f1-99f7f5b27400",
+        "name": "bedroll_buckle_left",
+        "parent": "77b92e53-3764-48d6-b90c-d25e3cd3baed",
+        "from": [
+          9.75,
+          6.5,
+          1
+        ],
+        "to": [
+          10.25,
+          7.5,
+          1.25
+        ],
+        "origin": [
+          10,
+          7,
+          1.125
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "brass",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "543916a9-448b-473f-afea-c745fb375690",
+        "name": "u_frame_top_13",
+        "parent": "0d963791-311f-406b-b64d-ddc724308ffc",
+        "from": [
+          3,
+          11,
+          7
+        ],
+        "to": [
+          13,
+          12,
+          8.5
+        ],
+        "origin": [
+          8,
+          11.5,
+          7.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "andesite",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "78fc6a4d-e01e-4e16-ab77-1ce5a1126dc6",
+        "name": "u_frame_bottom_13",
+        "parent": "0d963791-311f-406b-b64d-ddc724308ffc",
+        "from": [
+          3,
+          2,
+          7
+        ],
+        "to": [
+          13,
+          3,
+          8.5
+        ],
+        "origin": [
+          8,
+          2.5,
+          7.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "andesite",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      },
+      {
+        "id": "530123e9-eb55-4715-81af-6f5e49041dc6",
+        "name": "u_frame_left_13",
+        "parent": "0d963791-311f-406b-b64d-ddc724308ffc",
+        "from": [
+          12,
+          3,
+          7
+        ],
+        "to": [
+          13,
+          11,
+          8.5
+        ],
+        "origin": [
+          12.5,
+          7,
+          7.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "andesite",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "3875e303-47ab-45e5-a14a-7d2e3ca75c34",
+        "name": "u_frame_right_13",
+        "parent": "0d963791-311f-406b-b64d-ddc724308ffc",
+        "from": [
+          3,
+          3,
+          7
+        ],
+        "to": [
+          4,
+          11,
+          8.5
+        ],
+        "origin": [
+          3.5,
+          7,
+          7.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "andesite",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "a55fa1c9-a37b-479a-a120-d5ddcca0a288",
+        "name": "u_back_13",
+        "parent": "0d963791-311f-406b-b64d-ddc724308ffc",
+        "from": [
+          4,
+          3,
+          7.75
+        ],
+        "to": [
+          12,
+          11,
+          8.5
+        ],
+        "origin": [
+          8,
+          7,
+          8.125
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "andesite",
+        "faces": {
+          "north": {
+            "enabled": false
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "5c8fb6b0-00b1-4d8f-9210-ebcc8274aa6f",
+        "name": "u_pad_13",
+        "parent": "0d963791-311f-406b-b64d-ddc724308ffc",
+        "from": [
+          4,
+          3,
+          7.25
+        ],
+        "to": [
+          12,
+          11,
+          7.75
+        ],
+        "origin": [
+          8,
+          7,
+          7.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "leather",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": false
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": false
+          },
+          "up": {
+            "enabled": false
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "0b315dab-9e05-4c58-b1d2-dc015ba2061f",
+        "name": "u_tab_13",
+        "parent": "0d963791-311f-406b-b64d-ddc724308ffc",
+        "from": [
+          6.5,
+          12,
+          7.25
+        ],
+        "to": [
+          9.5,
+          13.5,
+          8.25
+        ],
+        "origin": [
+          8,
+          12.75,
+          7.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "andesite",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": true
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": false
+          }
+        }
+      },
+      {
+        "id": "62f93cb7-c007-4275-842b-d62eb9fbc311",
+        "name": "u_tab_slot_13",
+        "parent": "0d963791-311f-406b-b64d-ddc724308ffc",
+        "from": [
+          7,
+          12.5,
+          7
+        ],
+        "to": [
+          9,
+          13,
+          7.25
+        ],
+        "origin": [
+          8,
+          12.75,
+          7.125
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "inflate": 0,
+        "material": "carbon",
+        "faces": {
+          "north": {
+            "enabled": true
+          },
+          "east": {
+            "enabled": true
+          },
+          "south": {
+            "enabled": false
+          },
+          "west": {
+            "enabled": true
+          },
+          "up": {
+            "enabled": true
+          },
+          "down": {
+            "enabled": true
+          }
+        }
+      }
+    ],
+    "materials": [
+      {
+        "id": "andesite",
+        "name": "Andesite alloy",
+        "color": "#7c7f79",
+        "pattern": "metal",
+        "noise": 0.35,
+        "prompt": "Andesite alloy",
+        "rough": 0.7,
+        "relief": 0.1
+      },
+      {
+        "id": "leather",
+        "name": "Leather pad",
+        "color": "#6a4a33",
+        "pattern": "smooth",
+        "noise": 0.35,
+        "prompt": "Leather pad",
+        "relief": 0.08
+      },
+      {
+        "id": "carbon",
+        "name": "Carbon polymer",
+        "color": "#26272a",
+        "pattern": "rubber",
+        "noise": 0.35,
+        "prompt": "Carbon polymer"
+      },
+      {
+        "id": "brass",
+        "name": "Muted brass",
+        "color": "#8f7638",
+        "pattern": "metal",
+        "noise": 0.35,
+        "prompt": "Muted brass",
+        "rough": 0.6,
+        "relief": 0.08
+      },
+      {
+        "id": "canvas_light",
+        "name": "Bedroll canvas (item)",
+        "color": "#82775f",
+        "pattern": "cloth",
+        "noise": 0.35,
+        "prompt": "Bedroll canvas (item)"
+      },
+      {
+        "id": "blanket_edge",
+        "name": "Blanket edge",
+        "color": "#5a5242",
+        "pattern": "cloth",
+        "noise": 0.35,
+        "prompt": "Blanket edge"
+      }
+    ],
+    "style": {
+      "theme": "Minecraft-style voxel art",
+      "palette": [],
+      "wear": 0.2,
+      "symmetry": "none",
+      "symmetryPlane": 8
+    },
+    "animations": [],
+    "minecraft": {
+      "namespace": "comedymonkeysaddons",
+      "targetVersion": "1.21.1"
+    },
+    "target": {
+      "detail": 3,
+      "size": [
+        1,
+        1,
+        1
+      ]
+    },
+    "density": 1,
+    "order": {
+      "": [
+        "77b92e53-3764-48d6-b90c-d25e3cd3baed"
+      ],
+      "77b92e53-3764-48d6-b90c-d25e3cd3baed": [
+        "f6c658cc-d213-4a54-9a2d-c12e485d86f2",
+        "2047ddca-d192-4da2-bf7b-313468be2f88",
+        "87453564-cb1d-40fb-81d4-53968d5bfce4",
+        "84e7c710-7f9b-4ad9-9e1d-d3b8f573ca46",
+        "7d225a83-f4ea-471d-9be9-d4773f0cb757",
+        "1cfed4e1-8682-4e93-ba1d-c035b0aed6d1",
+        "8351d574-1629-4d3c-8cca-93720651cb4c",
+        "56ebb9cd-9cd8-4cff-b138-0e91b94cba0d",
+        "57a45f91-fb29-4498-91f1-99f7f5b27400",
+        "0d963791-311f-406b-b64d-ddc724308ffc"
+      ],
+      "f6c658cc-d213-4a54-9a2d-c12e485d86f2": [
+        "d84d318e-3e46-4b75-99c5-bcd75b168720",
+        "0bdb03cb-4643-4b50-95ca-7e1388f28f89",
+        "abc054bf-6163-4362-83ef-1e9c8cea08fa",
+        "e4241529-3a58-4a53-ac6e-faee3c6acf76",
+        "1752b672-43bd-447b-86fc-e785af7deb11"
+      ],
+      "2047ddca-d192-4da2-bf7b-313468be2f88": [
+        "abf29180-8445-44e2-8e40-d88553d3d50a",
+        "e3062097-0270-4b87-a6f8-6180938e9735",
+        "11baeccd-2adb-41bd-af10-7d7e7ca500ff"
+      ],
+      "87453564-cb1d-40fb-81d4-53968d5bfce4": [
+        "4fce30ed-e703-4754-96f6-ec476a8aad46",
+        "520b2f24-faf7-48cd-8580-a8e56ceebe4b",
+        "843e73f5-edd0-436d-a41d-326231cdfe2b"
+      ],
+      "84e7c710-7f9b-4ad9-9e1d-d3b8f573ca46": [
+        "892aa164-4b9f-495a-9834-62806a3679c9",
+        "7bb6d8ca-c3a8-4481-b422-e0fbaf62c74a",
+        "afac16ee-fa20-4795-82fe-743aac590bf8",
+        "c948feaf-0814-4091-87df-de2166b5d24b",
+        "e99e1b26-6a69-487b-b55f-f7fd976eff5c"
+      ],
+      "7d225a83-f4ea-471d-9be9-d4773f0cb757": [
+        "76b3d6ba-6adb-4573-bd21-ce3dc0a7494d",
+        "188891de-5ab4-4b8a-98db-21eacebec96b",
+        "c689a5dd-5c09-4ed8-aba5-c51d4d8d0975",
+        "07a63f60-3e51-4bcc-9a3c-9c606e0c0be5",
+        "ae6e7492-de0b-4f76-af99-227e94b6e409"
+      ],
+      "0d963791-311f-406b-b64d-ddc724308ffc": [
+        "543916a9-448b-473f-afea-c745fb375690",
+        "78fc6a4d-e01e-4e16-ab77-1ce5a1126dc6",
+        "530123e9-eb55-4715-81af-6f5e49041dc6",
+        "3875e303-47ab-45e5-a14a-7d2e3ca75c34",
+        "a55fa1c9-a37b-479a-a120-d5ddcca0a288",
+        "5c8fb6b0-00b1-4d8f-9210-ebcc8274aa6f",
+        "0b315dab-9e05-4c58-b1d2-dc015ba2061f",
+        "62f93cb7-c007-4275-842b-d62eb9fbc311"
+      ]
+    },
+    "positionKeys": "model"
+  }
+}
