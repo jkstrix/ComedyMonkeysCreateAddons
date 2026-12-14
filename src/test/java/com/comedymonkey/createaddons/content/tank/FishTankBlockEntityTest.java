@@ -137,13 +137,13 @@ class FishTankBlockEntityTest {
 		assertTrue(client.getTray().get(0).is(Items.BONE));
 		assertTrue(client.getTray().get(1).is(Items.COD));
 		assertTrue(client.getTray().get(2).is(Items.BONE_MEAL));
-		assertTrue(client.hasOutput());
+		assertTrue((client.getTrayUsed() > 0));
 
 		server.clearContent();
 		client.handleUpdateTag(server.getUpdateTag(registries), registries);
 		assertTrue(client.getShownFood().isEmpty());
 		assertEquals(0, client.getFoodCount());
-		assertFalse(client.hasOutput());
+		assertFalse((client.getTrayUsed() > 0));
 	}
 
 	/** A client goes by the creature's type to know it breeds: no tank in sight makes a creature just to ask. */

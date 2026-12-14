@@ -249,8 +249,8 @@ class MonsterCageBlockEntityTest {
 		assertEquals(3, client.getTray().size());
 		for (int i = 0; i < 3; i++)
 			assertTrue(ItemStack.isSameItemSameComponents(made[i], client.getTray().get(i)), "tray item " + i);
-		assertTrue(client.hasOutput());
-		assertEquals(server.hasOutput(), client.hasOutput());
+		assertTrue((client.getTrayUsed() > 0));
+		assertEquals(hasItems(server.getOutput()), (client.getTrayUsed() > 0));
 		// what the cage does with it reads the same either side
 		assertEquals(server.getStatus(), client.getStatus());
 
@@ -260,7 +260,7 @@ class MonsterCageBlockEntityTest {
 		assertTrue(client.getBowlChow().isEmpty());
 		assertEquals(0, client.getChowCount());
 		assertEquals(0, client.getTrayUsed());
-		assertFalse(client.hasOutput());
+		assertFalse((client.getTrayUsed() > 0));
 	}
 
 	/** On a client the inventories change only through an open menu; the bowl follows them. */
@@ -271,7 +271,7 @@ class MonsterCageBlockEntityTest {
 		assertEquals(7, client.getChowCount());
 		client.getOutput().setStackInSlot(4, new ItemStack(Items.ARROW, 3));
 		assertEquals(1, client.getTrayUsed());
-		assertTrue(client.hasOutput());
+		assertTrue((client.getTrayUsed() > 0));
 	}
 
 	/** A save, unlike a client packet, keeps the inventories whole. */
@@ -393,5 +393,13 @@ class MonsterCageBlockEntityTest {
 		pasted.loadWithComponents(copy, registries);
 		assertEquals(2, pasted.getChow().getSlots());
 		assertTrue(pasted.getChow().getStackInSlot(0).isEmpty());
+	}
+
+	/** Whether any output slot holds something (the block entities' own check went with the empty-hand take-out). */
+	private static boolean hasItems(net.neoforged.neoforge.items.IItemHandler handler) {
+		for (int i = 0; i < handler.getSlots(); i++)
+			if (!handler.getStackInSlot(i).isEmpty())
+				return true;
+		return false;
 	}
 }

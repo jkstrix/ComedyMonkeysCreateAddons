@@ -352,7 +352,7 @@ class AnimalPenBlockEntityTest {
 		assertTrue(pen.getCaptive().isEmpty());
 		assertEquals(0, pen.getCount());
 		assertTrue(pen.getTroughFood().isEmpty());
-		assertFalse(pen.hasOutput());
+		assertFalse(hasItems(pen.getOutput()));
 	}
 
 	@Test
@@ -554,5 +554,13 @@ class AnimalPenBlockEntityTest {
 
 	private CompoundTag packet(AnimalPenBlockEntity pen) {
 		return (CompoundTag) com.comedymonkey.createaddons.testutil.ReflectionAccess.call(pen, "updatePacketTag", registries);
+	}
+
+	/** Whether any output slot holds something (the block entities' own check went with the empty-hand take-out). */
+	private static boolean hasItems(net.neoforged.neoforge.items.IItemHandler handler) {
+		for (int i = 0; i < handler.getSlots(); i++)
+			if (!handler.getStackInSlot(i).isEmpty())
+				return true;
+		return false;
 	}
 }

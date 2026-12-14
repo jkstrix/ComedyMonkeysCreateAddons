@@ -77,7 +77,7 @@ class AutoHarvesterBlockEntityTest {
 			assertEquals(10, automation.insertItem(slot, wheat, false).getCount());
 			assertFalse(automation.isItemValid(slot, new ItemStack(Items.WHEAT_SEEDS)));
 		}
-		assertFalse(be.hasOutput());
+		assertFalse(hasItems(be.getOutput()));
 	}
 
 	@Test
@@ -123,7 +123,7 @@ class AutoHarvesterBlockEntityTest {
 	void automationTakesTheHarvestOut() {
 		AutoHarvesterBlockEntity be = harvester();
 		be.getOutput().setStackInSlot(3, new ItemStack(Items.WHEAT, 10));
-		assertTrue(be.hasOutput());
+		assertTrue(hasItems(be.getOutput()));
 		IItemHandler automation = be.getAutomationHandler();
 		assertEquals(10, automation.getStackInSlot(3).getCount());
 
@@ -134,7 +134,7 @@ class AutoHarvesterBlockEntityTest {
 		assertTrue(taken.is(Items.WHEAT));
 		assertEquals(6, be.getOutput().getStackInSlot(3).getCount());
 		assertEquals(6, automation.extractItem(3, 64, false).getCount());
-		assertFalse(be.hasOutput());
+		assertFalse(hasItems(be.getOutput()));
 	}
 
 	@Test
@@ -350,7 +350,7 @@ class AutoHarvesterBlockEntityTest {
 		AutoHarvesterBlockEntity loaded = planted(new ItemStack(Items.WHEAT_SEEDS));
 		loaded.read(new CompoundTag(), registries, false);
 		assertFalse(loaded.hasPlant());
-		assertFalse(loaded.hasOutput());
+		assertFalse(hasItems(loaded.getOutput()));
 		assertEquals(-1f, loaded.getHarvestProgress(0));
 		assertEquals(0, loaded.getBountifulLevel());
 	}
@@ -361,6 +361,14 @@ class AutoHarvesterBlockEntityTest {
 		be.getOutput().setStackInSlot(0, new ItemStack(Items.WHEAT, 3));
 		be.clearContent();
 		assertFalse(be.hasPlant());
-		assertFalse(be.hasOutput());
+		assertFalse(hasItems(be.getOutput()));
+	}
+
+	/** Whether any output slot holds something (the block entities' own check went with the empty-hand take-out). */
+	private static boolean hasItems(net.neoforged.neoforge.items.IItemHandler handler) {
+		for (int i = 0; i < handler.getSlots(); i++)
+			if (!handler.getStackInSlot(i).isEmpty())
+				return true;
+		return false;
 	}
 }
