@@ -377,21 +377,6 @@ public class AutoHarvesterBlockEntity extends KineticBlockEntity implements Clea
 		return automation;
 	}
 
-	public boolean hasOutput() {
-		for (int i = 0; i < OUTPUT_SLOTS; i++)
-			if (!output.getStackInSlot(i).isEmpty())
-				return true;
-		return false;
-	}
-
-	void giveOutputTo(Player player) {
-		for (int i = 0; i < OUTPUT_SLOTS; i++) {
-			ItemStack stack = output.extractItem(i, Integer.MAX_VALUE, false);
-			if (!stack.isEmpty())
-				player.getInventory().placeItemBackInInventory(stack);
-		}
-	}
-
 	void dropContents() {
 		if (level == null || level.isClientSide)
 			return;

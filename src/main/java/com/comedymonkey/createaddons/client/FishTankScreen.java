@@ -89,8 +89,8 @@ public class FishTankScreen extends AbstractContainerScreen<FishTankMenu> {
 		FishTankBlockEntity be = menu.getBlockEntity();
 		if (be.hasCreature())
 			graphics.drawString(font, be.getSchool(), 8, SCHOOL_Y, GuiKit.TEXT, false);
-		graphics.drawString(font, be.getStatus(), 8, be.hasCreature() ? STATUS_Y : SCHOOL_Y,
-			be.isBreeding() ? GuiKit.TEXT : GuiKit.BAD, false);
+		GuiKit.drawFitted(graphics, font, be.getStatus(), 8, be.hasCreature() ? STATUS_Y : SCHOOL_Y, imageWidth - 16, be.hasCreature() ? 1 : 2,
+			be.isBreeding() ? GuiKit.TEXT : GuiKit.BAD);
 	}
 
 	private List<Component> breedTooltip(FishTankBlockEntity be) {

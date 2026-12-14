@@ -87,7 +87,7 @@
           "Deploy a wooden chest and then Andesite Alloy onto an Upgrade Template to make a [[chest-upgrade-template]]. Deploy two copper sheets onto that and press it: a Copper [[chest-upgrades|Chest Upgrade]].",
           "Right-click any chest with it. The chest keeps its items and now holds 128 to a slot. Later tiers (Iron, Gold, Diamond, Netherite) are each built on the one before, and climbing a tier hands the old upgrade back.",
           {
-            "tip": "Open an upgraded chest's upgrade screen with a **Wrench**, not sneak + empty hand (that's Carry On's pickup)."
+            "tip": "An upgraded chest's **upgrade slot** is in its own screen: take the upgrade out there to get a plain chest back. The **Wrench** turns the chest."
           }
         ]
       },

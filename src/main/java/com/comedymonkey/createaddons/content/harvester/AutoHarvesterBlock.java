@@ -13,7 +13,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
@@ -26,12 +25,13 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import com.comedymonkey.createaddons.content.Wrenches;
 
 /**
  * Auto Harvester: a cobble-generator-style box with a planter inside. Use a seed, crop or sapling on it to plant it;
  * with a shaft turning in the back it grows the plant and harvests it over and over, the plant itself never used up.
- * Empty-handed, use takes out the harvest and sneak-use takes the plant back; a wrench opens a screen with both.
- * See {@link AutoHarvesterBlockEntity}.
+ * Empty-handed, use opens a screen with the plant and the harvest; a wrench turns it. See {@link AutoHarvesterBlockEntity}.
  */
 public final class AutoHarvesterBlock extends KineticBlock implements IBE<AutoHarvesterBlockEntity> {
 	/** The front, with the window. The shaft goes into the opposite face. */
@@ -90,33 +90,17 @@ public final class AutoHarvesterBlock extends KineticBlock implements IBE<AutoHa
 	}
 
 	/**
-	 * Empty hand: the harvest into the inventory, or (sneaking) the plant back out. Also called for items that
-	 * didn't use the block, so it checks the hand really is empty.
+	 * Empty hand opens the planter and harvest screen; the wrench turns the block, as Create's does. Also called for
+	 * items that didn't use the block, so it checks the hand really is empty. Not for a Deployer's fake player, which
+	 * would hold the screen open forever.
 	 */
 	@Override
 	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-		if (!player.getMainHandItem().isEmpty() || !(level.getBlockEntity(pos) instanceof AutoHarvesterBlockEntity be))
+		if (!player.getMainHandItem().isEmpty() || player instanceof FakePlayer
+			|| !(level.getBlockEntity(pos) instanceof AutoHarvesterBlockEntity be))
 			return InteractionResult.PASS;
-		if (player.isShiftKeyDown() ? !be.hasPlant() : !be.hasOutput())
-			return InteractionResult.PASS;
-		if (!level.isClientSide) {
-			if (player.isShiftKeyDown())
-				player.getInventory().placeItemBackInInventory(be.unplant());
-			else
-				be.giveOutputTo(player);
-		}
-		return InteractionResult.sidedSuccess(level.isClientSide);
-	}
-
-	/** A wrench opens the planter and harvest screen (sneak-wrenching still picks the block up). */
-	@Override
-	public InteractionResult onWrenched(BlockState state, UseOnContext context) {
-		Level level = context.getLevel();
-		BlockPos pos = context.getClickedPos();
-		if (!(level.getBlockEntity(pos) instanceof AutoHarvesterBlockEntity be))
-			return InteractionResult.PASS;
-		if (context.getPlayer() instanceof ServerPlayer player)
-			player.openMenu(be);
+		if (player instanceof ServerPlayer serverPlayer)
+			serverPlayer.openMenu(be);
 		return InteractionResult.sidedSuccess(level.isClientSide);
 	}
 
@@ -146,5 +130,11 @@ public final class AutoHarvesterBlock extends KineticBlock implements IBE<AutoHa
 	@Override
 	public BlockEntityType<? extends AutoHarvesterBlockEntity> getBlockEntityType() {
 		return ModBlockEntities.AUTO_HARVESTER.get();
+	}
+
+	/** The wrench turns it a quarter clockwise from any face (see {@link Wrenches#turnClockwise}). */
+	@Override
+	public BlockState getRotatedBlockState(BlockState originalState, Direction targetedFace) {
+		return Wrenches.turnClockwise(originalState);
 	}
 }

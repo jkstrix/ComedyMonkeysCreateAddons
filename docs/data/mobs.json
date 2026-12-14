@@ -598,7 +598,7 @@
       "Servers can turn escapes off in the config (the cage just stops). On Peaceful nothing escapes."
     ],
     "tips": [
-      "Only the cage's owner (or their team) can wrench or break it, and nobody can during an alarm.",
+      "Only the cage's owner (or their team) can open, turn or break it, and nobody can turn or break it during an alarm.",
       "The cage can't be carried with Carry On, and on a moving contraption it doesn't count down."
     ],
     "facts": [

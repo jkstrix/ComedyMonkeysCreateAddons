@@ -825,21 +825,6 @@ public class AnimalPenBlockEntity extends KineticBlockEntity implements Clearabl
 		return milkOut;
 	}
 
-	public boolean hasOutput() {
-		for (int i = 0; i < output.getSlots(); i++)
-			if (!output.getStackInSlot(i).isEmpty())
-				return true;
-		return false;
-	}
-
-	void giveOutputTo(Player player) {
-		for (int i = 0; i < output.getSlots(); i++) {
-			ItemStack stack = output.extractItem(i, Integer.MAX_VALUE, false);
-			if (!stack.isEmpty())
-				player.getInventory().placeItemBackInInventory(stack);
-		}
-	}
-
 	/** Broken: the bottle, the food and the output, and the extra animals as their drops. */
 	void dropContents() {
 		if (!(level instanceof ServerLevel server))

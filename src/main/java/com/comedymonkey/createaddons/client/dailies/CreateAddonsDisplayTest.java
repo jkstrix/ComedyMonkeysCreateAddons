@@ -10,7 +10,6 @@ import com.comedymonkey.createaddons.client.tradebot.TradeBotLinkPicking;
 import com.comedymonkey.createaddons.client.tradebot.TradeBotStationScreen;
 import com.comedymonkey.createaddons.client.tradebot.TradeMasterStationScreen;
 import com.comedymonkey.createaddons.content.chest.ChestTier;
-import com.comedymonkey.createaddons.content.chest.ChestUpgrades;
 import com.comedymonkey.createaddons.content.chest.UpgradedChestBlock;
 import com.comedymonkey.createaddons.content.dripstone.PointedDripstoneGeneratorBlockEntity;
 import com.comedymonkey.createaddons.content.line.Fitting;
@@ -144,8 +143,6 @@ final class CreateAddonsDisplayTest implements DisplayTest {
 				standBy(stage, LARGE_LEFT);
 				use(stage, LARGE_LEFT);
 			}),
-			new Display("an upgraded chest's upgrade window", window("chest_upgrade"),
-				stage -> stage.onServer(player -> ChestUpgrades.openUpgradeGui(player, CHEST))),
 			new Display("a wellspring's window", window("wellspring"), stage -> openWindow(stage, WELLSPRING)),
 			new Display("an auto harvester's window", window("auto_harvester"), stage -> openWindow(stage, HARVESTER)),
 			new Display("an animal pen's window", window("animal_pen"), stage -> openWindow(stage, PEN)),

@@ -109,12 +109,11 @@ public final class WellspringScenes {
 
 		// Upgrade GUI
 		scene.overlay().showControls(top, Pointing.DOWN, 50)
-			.rightClick()
-			.withItem(new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("create", "wrench"))));
+			.rightClick();
 		scene.idle(10);
 		// text_6
 		scene.overlay().showText(80)
-			.text("Right-click with a Wrench, or sneak and right-click, to open the upgrade screen where upgrades can be added or removed")
+			.text("Right-click with an empty hand to open the upgrade screen, where upgrades can be added or removed")
 			.pointAt(top)
 			.placeNearTarget()
 			.attachKeyFrame();

@@ -99,7 +99,7 @@ public class VillagerBreederScreen extends AbstractContainerScreen<VillagerBreed
 		graphics.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, GuiKit.INVENTORY_TEXT, false);
 		VillagerBreederBlockEntity be = menu.getBlockEntity();
 		graphics.drawString(font, be.getParentsLine(), 8, PARENTS_Y, be.parentCount() > 0 ? GuiKit.TEXT : GuiKit.BAD, false);
-		graphics.drawString(font, be.getStatus(), 8, STATUS_Y, be.isReady() ? GuiKit.TEXT : GuiKit.BAD, false);
+		GuiKit.drawFitted(graphics, font, be.getStatus(), 8, STATUS_Y, imageWidth - 16, 1, be.isReady() ? GuiKit.TEXT : GuiKit.BAD);
 	}
 
 	private List<Component> waitTooltip(VillagerBreederBlockEntity be) {

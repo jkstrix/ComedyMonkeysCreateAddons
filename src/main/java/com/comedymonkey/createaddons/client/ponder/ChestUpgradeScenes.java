@@ -14,8 +14,6 @@ import net.createmod.ponder.api.scene.SceneBuilder;
 import net.createmod.ponder.api.scene.SceneBuildingUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -114,12 +112,11 @@ public final class ChestUpgradeScenes {
 
 		// Upgrade GUI
 		scene.overlay().showControls(top, Pointing.DOWN, 50)
-			.rightClick()
-			.withItem(new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("create", "wrench"))));
+			.rightClick();
 		scene.idle(10);
 		// text_6
 		scene.overlay().showText(90)
-			.text("Right-click with a Wrench to open the upgrade screen. Taking the upgrade out turns it back into a normal chest")
+			.text("The upgrade sits in its own slot in the chest's screen. Taking it out there turns it back into a normal chest")
 			.pointAt(top)
 			.placeNearTarget()
 			.attachKeyFrame();

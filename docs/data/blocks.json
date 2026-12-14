@@ -20,7 +20,7 @@
       "when": "As soon as you can run a sequenced assembly line. The first [[upgrade-template]] leads straight to the [[chest-upgrade-template]] and a Copper Chest Upgrade.",
       "interacts": "Hoppers, Create funnels, arms and Pipez fill slots to the full upgraded limit. Contraptions keep the bigger stacks while they move, Carry On carries the chest with everything in it, and [[trade-bot|Trade Bot]] can use one as an input or output like any container.",
       "mistakes": [
-        "Sneak + empty hand is Carry On's pickup, so it won't open the upgrade screen. Use a Wrench (or sneak + right-click with an upgrade).",
+        "Reaching for the Wrench to change the upgrade. The upgrade slot is in the chest's own screen; the Wrench turns the chest.",
         "Taking an upgrade out, or swapping in a lower one, is refused while any stack is too big for the smaller limit. Empty the big stacks first.",
         "A double chest needs only one upgrade for both halves. Don't buy two.",
         "Tools, armour and other unstackable items are never multiplied: a slot still holds one."
@@ -36,8 +36,8 @@
         "27, or 54 from Diamond up (108 as a double chest)"
       ],
       [
-        "Opens upgrade screen",
-        "Wrench, or sneak + right-click with an upgrade"
+        "Upgrade slot",
+        "In the chest's own screen"
       ],
       [
         "Blast-proof",
@@ -130,7 +130,8 @@
     "mechanics": [
       "Right-click a chest with an upgrade to turn it into an upgraded one; it keeps its items. Using a higher tier upgrades it again and hands back the old upgrade.",
       "**Sneak + right-click the side of a single upgraded chest with a chest** to extend it into a double chest of the same tier, sharing its one upgrade.",
-      "The Wrench screen swaps the upgrade, or takes it out to turn it back into a vanilla chest. Downgrades that would leave stacks or slots that don't fit are refused.",
+      "The **upgrade slot** in the chest's own screen swaps the upgrade, or takes it out to turn it back into a vanilla chest. Downgrades that would leave stacks or slots that don't fit are refused.",
+      "The **Wrench** turns the chest a quarter turn, from any face; a double chest turns half a turn about its middle, keeping both halves and their contents. Sneak + Wrench picks it up.",
       "The **sort button** in the band at the top of the screen merges stacks up to the slot's real limit and orders them by item.",
       "Quick moves use the real stack sizes. Four buttons by the Inventory label put everything in, put in only what the chest already holds, take everything out, or take out only what you carry.",
       "The mouse wheel over a slot moves one item at a time, and shift + drag shift-clicks every slot you sweep. Inventory Profiles Next is kept off these screens, because it simulates vanilla stacks.",
@@ -181,7 +182,7 @@
       "interacts": "Funnels, hoppers, arms and Pipez fill it to its upgraded limit. It rides contraptions and Aeronautics physics objects with its contents, and Carry On carries it.",
       "mistakes": [
         "There are no double barrels. If you need more room in one block, go to Diamond or Netherite for 54 slots.",
-        "Opening the upgrade screen needs a Wrench: sneak + empty hand is Carry On's pickup.",
+        "Reaching for the Wrench to change the upgrade. The upgrade slot is in the barrel's own screen; the Wrench turns the barrel.",
         "Downgrading is refused while stacks are too big for the lower tier."
       ]
     },

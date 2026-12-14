@@ -226,7 +226,6 @@ public class ComedyMonkeysCreateAddonsClient {
 		event.register(ModMenus.WELLSPRING.get(), WellspringScreen::new);
 		event.register(ModMenus.UPGRADED_CHEST.get(), UpgradedChestScreen::new);
 		event.register(ModMenus.LARGE_UPGRADED_CHEST.get(), LargeUpgradedChestScreen::new);
-		event.register(ModMenus.CHEST_UPGRADE.get(), ChestUpgradeScreen::new);
 		event.register(ModMenus.CRAFTING_BARREL.get(), CraftingBarrelScreen::new);
 		event.register(ModMenus.AUTO_HARVESTER.get(), AutoHarvesterScreen::new);
 		event.register(ModMenus.ANIMAL_PEN.get(), AnimalPenScreen::new);

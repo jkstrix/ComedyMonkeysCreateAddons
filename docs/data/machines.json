@@ -25,7 +25,7 @@
         "Water and Lava Upgrades can't be mixed: a Wellspring makes one fluid. Build a second one for the other.",
         "More than three generation upgrades of one kind won't fit, and a fourth doesn't make it faster.",
         "A full tank stops generating, so a Wellspring with nothing drawing from it is wasting its upgrades.",
-        "Sneak + empty hand is Carry On's pickup, so open the upgrade screen with a Wrench instead."
+        "Sneaking with an empty hand is Carry On's pickup: open the upgrade screen with a plain right-click."
       ]
     },
     "stats": [
@@ -103,7 +103,7 @@
     "rules": [
       "Up to 3 generation upgrades, all of one kind, each in a lid socket with a lens in its fluid's colour.",
       "Up to 3 Capacity Upgrades, which have their own slots.",
-      "Right-click with an upgrade to install it; a Wrench (or sneak + right-click) opens the upgrade screen to add or remove them.",
+      "Right-click with an upgrade to install it; right-click with an empty hand to open the upgrade screen and add or remove them.",
       "Generation stops while the tank is full."
     ],
     "efficiency": [
@@ -1335,7 +1335,7 @@
       "when": "Early: it needs Andesite Alloy, 2 Iron Blocks, Andesite Casing, 2 Dripstone Blocks and a Fluid Pipe, four Pointed Dripstone from a dripstone cave to seed it, and a steady water supply.",
       "interacts": "Water comes in through any side but the window and the back (the top and bottom too) from Create pipes, [[fluid-lines|Fluid Lines]] or a [[fluid-wellspring]]; funnels, hoppers, chutes and arms take the Pointed Dripstone out from any side.",
       "mistakes": [
-        "It needs all four seed Pointed Dripstone: right-click it with them. They stay in; the Wrench screen gives them back.",
+        "It needs all four seed Pointed Dripstone: right-click it with them. They stay in; its screen gives them back.",
         "Water goes in through any side but the window and the back (the top and bottom too), and nothing but water goes in.",
         "Power it through the back only, and empty it or it stops when it holds a stack."
       ]
@@ -1391,14 +1391,14 @@
       "Four Pointed Dripstone by hand, once."
     ],
     "outputs": [
-      "Pointed Dripstone, pulled from any side by item transport, or by hand in its Wrench screen."
+      "Pointed Dripstone, pulled from any side by item transport, or by hand in its screen."
     ],
     "throughput": [
       "About 720 Pointed Dripstone an hour at 256 RPM, 180 at 64 RPM."
     ],
     "rules": [
       "Stops, with no stress, when full, switched off by redstone, missing a seed or out of water.",
-      "Right-click with a Wrench for its screen: the seed, the growth and water gauges, and the store, with quick moves.",
+      "Right-click with an empty hand for its screen: the seed, the growth and water gauges, and the store, with quick moves. A Wrench turns it, from any face.",
       "Craft it with a Transmitter (shapeless) for the Wireless one."
     ],
     "variants": [
@@ -1469,7 +1469,7 @@
         "More speed doesn't make it faster. It always uses 512 SU; the only speed-up is Bountiful.",
         "Grass, ferns, dead bushes, roots, sprouts, seagrass and lily pads are refused.",
         "It holds nine stacks of harvest and stops when full, so give it a way out.",
-        "Sneak-wrench picks it up; to open the screen, use the wrench without sneaking."
+        "Reaching for the Wrench to open it. An empty hand opens its screen; the Wrench turns it from any face, and sneak-Wrench picks it up."
       ]
     },
     "stats": [
@@ -1523,7 +1523,7 @@
     },
     "inputs": [
       "A shaft into the back.",
-      "One seed, crop or sapling: used on it, put in the planter slot in the wrench screen, or inserted by funnels and arms while it's empty."
+      "One seed, crop or sapling: used on it, put in the planter slot in its screen, or inserted by funnels and arms while it's empty."
     ],
     "outputs": [
       "A crop's full-grown drops (wheat and the odd seed, a melon's slices).",
@@ -1535,7 +1535,7 @@
       "Bountiful I, II and III make it grow 1.5, 2 and 2.5 times as fast."
     ],
     "rules": [
-      "Empty-handed use takes the harvest out; sneak-use takes the plant back.",
+      "Right-click with an empty hand to open its screen: the harvest and the plant come out there.",
       "While empty or full it puts no stress on the network.",
       "Item tags `comedymonkeysaddons:auto_harvester_plantable` and `auto_harvester_blacklist` add or forbid plants.",
       "Bountiful goes on with an anvil and stays when it's broken and placed again."
@@ -1600,7 +1600,7 @@
       }
     ],
     "tips": [
-      "The wrench screen shows the plant, the harvest and a growth gauge with the time per harvest and the Bountiful level.",
+      "Its screen (right-click with an empty hand) shows the plant, the harvest and a growth gauge with the time per harvest and the Bountiful level.",
       "Buy Bountiful books from a Librarian: enchanting tables never offer it.",
       "Fast growers like sugar cane and sweet berries harvest about three times as often as wheat."
     ],
@@ -1642,7 +1642,7 @@
       "mistakes": [
         "Only adults count: only they breed, drop loot, grow wool, lay eggs or give milk. A sword leaves the young to grow up.",
         "It only breeds, grows and produces while its shaft turns. Speed doesn't matter, but stopping does.",
-        "Taking the bottle out in the wrench screen empties the pen: the other adults are butchered into the output.",
+        "Taking the bottle out in its screen empties the pen: the other adults are butchered into the output.",
         "Water creatures are refused, with a hint: use a Fish Tank."
       ]
     },
@@ -1828,7 +1828,7 @@
       }
     ],
     "tips": [
-      "The wrench screen shows the trough, a breeding gauge with the time until the next litter grows up, a milk gauge, the output, and how many adults and young there are.",
+      "Its screen (right-click with an empty hand) shows the trough, a breeding gauge with the time until the next litter grows up, a milk gauge, the output, and how many adults and young there are.",
       "Fill the herd before you cull: a sword takes half the adults, so let them breed up first.",
       "Buy Fruitful books from a Librarian."
     ],
@@ -2072,7 +2072,7 @@
         "Faster shafts eat chow faster too: each new monster costs 1, 2 or 4 Monster Chow, whatever the speed.",
         "The Andesite cage refuses Nether, End and rare monsters. The hint tells you which cage you need.",
         "A Deployer's cull gives no XP; only your own sword does.",
-        "Taking the jar out in the wrench screen culls the rest into the output, so don't do it by accident."
+        "Taking the jar out in its screen culls the rest into the output, so don't do it by accident."
       ]
     },
     "stats": [
@@ -2261,7 +2261,7 @@
       }
     ],
     "tips": [
-      "Goggles and the wrench screen show the horde, the chow cost and the time per monster at your speed.",
+      "Goggles and its screen show the horde, the chow cost and the time per monster at your speed.",
       "A comparator reads how full of monsters it is.",
       "Dispensers catch with an empty jar and let monsters out with a full one; Deployers can catch, release and cull."
     ],

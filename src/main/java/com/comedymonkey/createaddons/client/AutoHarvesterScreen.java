@@ -78,7 +78,7 @@ public class AutoHarvesterScreen extends AbstractContainerScreen<AutoHarvesterMe
 		graphics.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, GuiKit.INVENTORY_TEXT, false);
 		graphics.drawString(font, tr("gui.auto_harvester.plant"), 20, 22, GuiKit.LABEL, false);
 		AutoHarvesterBlockEntity be = menu.getBlockEntity();
-		graphics.drawString(font, be.getStatus(), 8, STATUS_Y, be.isWorking() ? GuiKit.TEXT : GuiKit.BAD, false);
+		GuiKit.drawFitted(graphics, font, be.getStatus(), 8, STATUS_Y, imageWidth - 16, 1, be.isWorking() ? GuiKit.TEXT : GuiKit.BAD);
 	}
 
 	private List<Component> gaugeTooltip() {

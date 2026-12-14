@@ -1,7 +1,6 @@
 package com.comedymonkey.createaddons.content.chest;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -18,8 +17,8 @@ import net.minecraft.world.level.block.state.BlockState;
  *     <li>on a vanilla chest or barrel: turns it into an upgraded chest or barrel of this tier</li>
  *     <li>on an upgraded chest of a lower tier: upgrades it and hands back the old upgrade</li>
  *     <li>on a Crafting Barrel: a plain one takes this tier; a lower tier rises as above</li>
- *     <li>sneaking on an upgraded chest: opens its upgrade GUI</li>
  * </ul>
+ * Taking an upgrade out, or swapping to a lower tier, is done in the upgrade slot of the chest's own screen.
  */
 public class ChestUpgradeItem extends Item {
 	private final ChestTier tier;
@@ -46,12 +45,6 @@ public class ChestUpgradeItem extends Item {
 			return InteractionResult.PASS;
 		if (level.isClientSide)
 			return InteractionResult.SUCCESS;
-
-		if (upgraded && player.isShiftKeyDown()) {
-			if (player instanceof ServerPlayer serverPlayer)
-				ChestUpgrades.openUpgradeGui(serverPlayer, pos);
-			return InteractionResult.SUCCESS;
-		}
 
 		if (vanillaChest)
 			ChestUpgrades.upgradeVanillaChest(level, pos, state, tier, player, stack);

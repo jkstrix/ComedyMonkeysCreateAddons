@@ -16,8 +16,6 @@ import net.createmod.ponder.api.scene.SceneBuildingUtil;
 import net.createmod.ponder.api.scene.Selection;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
@@ -33,10 +31,6 @@ import net.minecraft.world.phys.Vec3;
  */
 public final class CageScenes {
 	private CageScenes() {}
-
-	private static ItemStack wrench() {
-		return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("create", "wrench")));
-	}
 
 	// ---------------------------------------------------------------- Monster Cages
 
@@ -133,10 +127,9 @@ public final class CageScenes {
 		scene.idle(100);
 
 		scene.overlay().showControls(util.vector().topOf(cage), Pointing.DOWN, 60)
-			.rightClick()
-			.withItem(wrench());
+			.rightClick();
 		scene.overlay().showText(90)
-			.text("A Wrench opens its screen. Taking the jar out there empties the cage, and the rest go into its output")
+			.text("Right-click with an empty hand to open its screen. Taking the jar out there empties the cage, and the rest go into its output")
 			.pointAt(util.vector().topOf(cage))
 			.placeNearTarget()
 			.attachKeyFrame();
@@ -362,10 +355,9 @@ public final class CageScenes {
 		scene.idle(90);
 
 		scene.overlay().showControls(util.vector().topOf(tank), Pointing.DOWN, 60)
-			.rightClick()
-			.withItem(wrench());
+			.rightClick();
 		scene.overlay().showText(100)
-			.text("A Wrench opens its screen. The Brass Fish Tank holds 512, and Fruitful, from a Librarian, makes either faster")
+			.text("Right-click with an empty hand to open its screen. The Brass Fish Tank holds 512, and Fruitful, from a Librarian, makes either faster")
 			.pointAt(util.vector().topOf(tank))
 			.placeNearTarget()
 			.attachKeyFrame();

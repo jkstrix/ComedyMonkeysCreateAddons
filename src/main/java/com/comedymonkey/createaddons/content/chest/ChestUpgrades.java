@@ -26,6 +26,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -122,6 +123,32 @@ public final class ChestUpgrades {
 				UpgradedStorage.closeScreens(level, chest);
 			level.setBlock(part, partState.setValue(UpgradedChestBlock.TIER, tier), PAIR_FLAGS);
 		}
+	}
+
+	/**
+	 * The wrench's turn: a single chest a quarter turn clockwise, a double chest half a turn about its middle (both
+	 * halves stay put, face the other way and swap sides, so they stay paired). Returns true if it turned.
+	 */
+	static boolean turn(Level level, BlockPos pos, BlockState state) {
+		List<BlockPos> parts = halves(level, pos, state);
+		boolean pair = parts.size() == 2;
+		Rotation rotation = pair ? Rotation.CLOCKWISE_180 : Rotation.CLOCKWISE_90;
+		for (BlockPos part : parts) {
+			BlockState partState = level.getBlockState(part);
+			if (!(partState.getBlock() instanceof UpgradedChestBlock))
+				return false;
+			// The halves' order in an open screen follows their sides, which swap
+			if (pair && level.getBlockEntity(part) instanceof UpgradedChestBlockEntity chest)
+				UpgradedStorage.closeScreens(level, chest);
+		}
+		for (BlockPos part : parts) {
+			BlockState partState = level.getBlockState(part);
+			BlockState turned = partState.setValue(UpgradedChestBlock.FACING, rotation.rotate(partState.getValue(UpgradedChestBlock.FACING)));
+			if (pair)
+				turned = turned.setValue(UpgradedChestBlock.TYPE, partState.getValue(UpgradedChestBlock.TYPE).getOpposite());
+			level.setBlock(part, turned, PAIR_FLAGS);
+		}
+		return true;
 	}
 
 	/** Upgraded chest -> vanilla chest (both halves). Callers make sure every stack fits a normal chest first. */
@@ -267,25 +294,28 @@ public final class ChestUpgrades {
 
 	/**
 	 * Opens the right chest screen for a container: 3 or 6 rows, or the 12x9 one for a diamond double chest. A null
-	 * tier (a plain Crafting Barrel's storage on a contraption) gets the untinted band.
+	 * tier (a plain Crafting Barrel's storage on a contraption) gets the untinted band. {@code pocketPos}: the block
+	 * whose upgrade the screen's {@link UpgradePocket} holds, or null for no pocket (a chest on a contraption).
 	 */
 	static void openChestMenu(ServerPlayer player, Container container, Component name, int multiplier,
-							  @org.jetbrains.annotations.Nullable ChestTier tier) {
+							  @org.jetbrains.annotations.Nullable ChestTier tier, @org.jetbrains.annotations.Nullable BlockPos pocketPos) {
 		int size = container.getContainerSize();
 		if (size > LargeUpgradedChestMenu.SLOTS / 2) {
 			player.openMenu(new SimpleMenuProvider((id, inventory, p) -> new LargeUpgradedChestMenu(id, inventory, container,
-				tier), name), buf -> {
+				tier, pocketPos), name), buf -> {
 				buf.writeVarInt(multiplier);
 				buf.writeVarInt(tier == null ? -1 : tier.ordinal());
+				UpgradePocket.write(buf, pocketPos);
 			});
 			return;
 		}
 		int rows = size / 9;
 		player.openMenu(new SimpleMenuProvider((id, inventory, p) -> new UpgradedChestMenu(id, inventory, container, rows,
-			tier), name), buf -> {
+			tier, pocketPos), name), buf -> {
 			buf.writeVarInt(multiplier);
 			buf.writeVarInt(tier == null ? -1 : tier.ordinal());
 			buf.writeVarInt(rows);
+			UpgradePocket.write(buf, pocketPos);
 		});
 	}
 
@@ -302,15 +332,7 @@ public final class ChestUpgrades {
 			container = new BigCompoundContainer(selfFirst ? self : other, selfFirst ? other : self, self::multiplier);
 			name = Component.translatable(ComedyMonkeysCreateAddons.MOD_ID + ".chest.large", self.getTier().chestName());
 		}
-		openChestMenu(player, container, name, self.multiplier(), self.getTier());
-	}
-
-	/** Wrench (or sneak + right-click with an upgrade) on an upgraded chest or barrel. */
-	public static void openUpgradeGui(ServerPlayer player, BlockPos pos) {
-		player.openMenu(new SimpleMenuProvider(
-				(id, inventory, p) -> new ChestUpgradeMenu(id, inventory, pos),
-				Component.translatable(ComedyMonkeysCreateAddons.MOD_ID + ".gui.chest_upgrade.title")),
-			buf -> buf.writeBlockPos(pos));
+		openChestMenu(player, container, name, self.multiplier(), self.getTier(), pos);
 	}
 
 	/**

@@ -31,12 +31,15 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import com.comedymonkey.createaddons.content.Wrenches;
 
 /**
  * The Monster Cages (design/specs/monster-cage-and-fish-tank.md, Part 1): Andesite and Brass, each dry or Flooded,
  * and the Netherite cage for the Wither. A sister of the Animal Pens: the shaft goes into the back, items in and out
- * on every face, a wrench opens the screen. The Netherite cage remembers who placed it: only they (and their team) can
- * wrench or break it, and nobody can while its field is down (D41, D46). See {@link MonsterCageBlockEntity}.
+ * on every face, an empty hand opens the screen and a wrench turns it. The Netherite cage remembers who placed it: only
+ * they (and their team) can open, wrench or break it, and nobody can turn or break it while its field is down (D41, D46).
+ * See {@link MonsterCageBlockEntity}.
  */
 public final class MonsterCageBlock extends KineticBlock implements IBE<MonsterCageBlockEntity> {
 	/** The front, with the bars. The shaft goes into the opposite face. */
@@ -107,31 +110,34 @@ public final class MonsterCageBlock extends KineticBlock implements IBE<MonsterC
 		return ItemInteractionResult.sidedSuccess(level.isClientSide);
 	}
 
-	/** Empty hand: what it's made into the inventory. */
+	/**
+	 * Empty hand opens the screen, the Netherite cage's only for its owner. Not for a Deployer's fake player, which
+	 * would hold the screen open forever.
+	 */
 	@Override
 	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-		if (!player.getMainHandItem().isEmpty() || !(level.getBlockEntity(pos) instanceof MonsterCageBlockEntity be)
-			|| !be.hasOutput())
+		if (!player.getMainHandItem().isEmpty() || player instanceof FakePlayer
+			|| !(level.getBlockEntity(pos) instanceof MonsterCageBlockEntity be))
 			return InteractionResult.PASS;
-		if (!level.isClientSide)
-			be.giveOutputTo(player);
+		if (player instanceof ServerPlayer serverPlayer) {
+			if (!be.mayManage(serverPlayer))
+				serverPlayer.displayClientMessage(Component.translatable("comedymonkeysaddons.gui.monster_cage.not_owner", be.getOwnerName()), true);
+			else
+				serverPlayer.openMenu(be);
+		}
 		return InteractionResult.sidedSuccess(level.isClientSide);
 	}
 
-	/** A wrench opens the screen (sneak-wrenching still picks it up); the Netherite cage only for its owner. */
+	/** The wrench turns it, as Create's does; the Netherite cage only for its owner, and never while its field is down. */
 	@Override
 	public InteractionResult onWrenched(BlockState state, UseOnContext context) {
-		Level level = context.getLevel();
-		BlockPos pos = context.getClickedPos();
-		if (!(level.getBlockEntity(pos) instanceof MonsterCageBlockEntity be))
-			return InteractionResult.PASS;
-		if (context.getPlayer() instanceof ServerPlayer player) {
-			if (!be.mayManage(player))
-				player.displayClientMessage(Component.translatable("comedymonkeysaddons.gui.monster_cage.not_owner", be.getOwnerName()), true);
-			else
-				player.openMenu(be);
+		if (context.getLevel().getBlockEntity(context.getClickedPos()) instanceof MonsterCageBlockEntity be
+			&& context.getPlayer() != null && !be.mayBreak(context.getPlayer())) {
+			if (!context.getLevel().isClientSide)
+				context.getPlayer().displayClientMessage(be.whyNotBreak(context.getPlayer()), true);
+			return InteractionResult.FAIL;
 		}
-		return InteractionResult.sidedSuccess(level.isClientSide);
+		return super.onWrenched(state, context);
 	}
 
 	@Override
@@ -196,5 +202,11 @@ public final class MonsterCageBlock extends KineticBlock implements IBE<MonsterC
 	@Override
 	public BlockEntityType<? extends MonsterCageBlockEntity> getBlockEntityType() {
 		return ModBlockEntities.MONSTER_CAGE.get();
+	}
+
+	/** The wrench turns it a quarter clockwise from any face (see {@link Wrenches#turnClockwise}). */
+	@Override
+	public BlockState getRotatedBlockState(BlockState originalState, Direction targetedFace) {
+		return Wrenches.turnClockwise(originalState);
 	}
 }

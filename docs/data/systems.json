@@ -605,7 +605,7 @@
         "id": "wellspring",
         "title": "Wellspring upgrades",
         "body": [
-          "Right-click a [[fluid-wellspring]] with an upgrade to install it; a Wrench opens its upgrade screen to add or remove them. Each generation upgrade plugs into a socket on the lid; each Capacity Upgrade is a canister in the lid's back row.",
+          "Right-click a [[fluid-wellspring]] with an upgrade to install it; right-click it with an empty hand to open its upgrade screen and add or remove them. Each generation upgrade plugs into a socket on the lid; each Capacity Upgrade is a canister in the lid's back row.",
           {
             "table": {
               "head": [
@@ -841,7 +841,7 @@
               "Power goes into a shaft in the **back**.",
               "**No stress while idle**: empty, full, out of food or water, or overstressed, the block puts no load on the network.",
               "Output goes into slots (9, or 18 on the Brass blocks; nine stacks on the Harvester) that hoppers, chutes, funnels and arms empty from any side, or you empty by hand. A full Harvester stops; a cage or tank throws what doesn't fit out of its front.",
-              "A **Wrench** opens the screen: the plant, bottle or jar, the food, gauges, the output and the count, with quick-move buttons and the mouse wheel on the output.",
+              "An **empty hand** opens the screen (the **Wrench** turns the block, from any face): the plant, bottle or jar, the food, gauges, the output and the count, with quick-move buttons and the mouse wheel on the output.",
               "Taking the bottle or jar out empties the block: the others are culled into the output.",
               "Pens, cages and tanks grow nothing while their chunk is unloaded. On a contraption they ride along with their contents, without working.",
               "Only empty cages and tanks can be upgraded (Andesite to Brass, dry to Flooded, Fish Tank to Brass Fish Tank)."
@@ -1959,7 +1959,7 @@
           "Wellsprings, upgraded chests and barrels, Batteries (with their charge), and the Andesite and Brass cages, pens and tanks can be carried and placed back with their contents.",
           {
             "list": [
-              "Sneak + empty hand is Carry On's pickup, which is why the mod's upgrade screens open with a Wrench.",
+              "Sneak + empty hand is Carry On's pickup. A plain right-click with an empty hand opens a block's screen, and the Wrench turns it.",
               "Place a carried upgraded chest against the side of a matching single one to join them into a double. Picking up half of a double moves the upgrade to whichever half needs it, and is refused if neither half would fit a vanilla chest.",
               "Trade Bot (and his station), the Netherite Monster Cage and the Cuckoo Clock's weights are on Carry On's blacklist."
             ]

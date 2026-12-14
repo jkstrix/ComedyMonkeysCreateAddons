@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chest upgrade slot (preview)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap">
+<style>
+  :root { --bg: #23262a; --fg: #d6d8d4; --muted: #8f918b; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, sans-serif; padding: 24px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  h2 { font-size: 15px; margin: 0 0 8px; color: var(--muted); font-weight: 500; }
+  p { margin: 0 0 16px; max-width: 80ch; color: var(--muted); }
+  .row { display: flex; gap: 40px; flex-wrap: wrap; align-items: flex-start; margin-bottom: 28px; }
+  .screen { position: relative; image-rendering: pixelated; background-repeat: no-repeat; background-size: 100% 100%; }
+  .t { position: absolute; font-family: VT323, monospace; font-size: 27px; line-height: 1; white-space: nowrap; }
+  .title { color: #2b2724; top: 6px; text-align: center; }
+  .inv { color: #33352f; }
+  .tip { position: absolute; background: #100010f0; border: 3px solid #25015b; padding: 6px 9px; font-family: VT323, monospace; font-size: 24px; line-height: 1.1; white-space: nowrap; z-index: 2; }
+  .tip .gold { color: #ffaa00; } .tip .grey { color: #aaa; } .tip .dark { color: #555; }
+  .rec { color: #8fd66f; font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>Chest upgrade slot, moved into the chest's own screen (preview)</h1>
+<p>The separate upgrade popup goes. The upgrade slot now sits in the chest's own screen, with the same rules: a click takes the upgrade
+  out (turning it back into a plain chest, when everything still fits), and putting another upgrade in swaps tiers. The same goes for upgraded
+  barrels and the Crafting Barrel. Built from the mod's real GUI textures, with the band tinted as in game. Shown at 3x.</p>
+
+<h2>Three ways to place it, on a Gold Chest</h2>
+<div class="row">
+  <div>
+    <h2><span class="rec">A (recommended):</span> a small pocket panel to the right</h2>
+    <div class="screen" style="width:618px;height:528px;background-image:url(chest-upgrade-slot/a_right_3row.png)">
+      <div class="t title" style="left:0;width:528px">Gold Chest</div>
+      <div class="t inv" style="left:24px;top:252px">Inventory</div>
+      <div class="tip" style="left:300px;top:110px">
+        <div>Gold Chest</div><div class="gold">Stack size x4</div><div class="grey">Up to 256 items per slot</div>
+        <div class="dark">Take the upgrade out to turn it back into a normal chest</div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <h2>B: the same pocket, to the left</h2>
+    <div class="screen" style="width:618px;height:528px;background-image:url(chest-upgrade-slot/b_left_3row.png)">
+      <div class="t title" style="left:90px;width:528px">Gold Chest</div>
+      <div class="t inv" style="left:114px;top:252px">Inventory</div>
+    </div>
+  </div>
+  <div>
+    <h2>C: inside the panel, in an extra column (every chest texture gets wider)</h2>
+    <div class="screen" style="width:594px;height:528px;background-image:url(chest-upgrade-slot/c_column_3row.png)">
+      <div class="t title" style="left:0;width:594px">Gold Chest</div>
+      <div class="t inv" style="left:57px;top:252px">Inventory</div>
+    </div>
+  </div>
+</div>
+
+<h2>Option A on the other screens</h2>
+<div class="row">
+  <div>
+    <h2>Large Iron Chest (6 rows)</h2>
+    <div class="screen" style="width:618px;height:690px;background-image:url(chest-upgrade-slot/a_right_6row.png)">
+      <div class="t title" style="left:0;width:528px">Large Iron Chest</div>
+      <div class="t inv" style="left:24px;top:414px">Inventory</div>
+    </div>
+  </div>
+  <div>
+    <h2>Large Diamond Chest (12 x 9)</h2>
+    <div class="screen" style="width:780px;height:852px;background-image:url(chest-upgrade-slot/a_right_large.png)">
+      <div class="t title" style="left:0;width:690px">Large Diamond Chest</div>
+      <div class="t inv" style="left:186px;top:576px">Inventory</div>
+    </div>
+  </div>
+  <div>
+    <h2>Copper Crafting Barrel</h2>
+    <div class="screen" style="width:990px;height:528px;background-image:url(chest-upgrade-slot/a_right_crafting.png)">
+      <div class="t title" style="left:0;width:900px">Copper Crafting Barrel</div>
+      <div class="t inv" style="left:210px;top:252px">Inventory</div>
+    </div>
+  </div>
+</div>
+<p>On a contraption (a chest riding a train or a Sable ship), there's no block to change, so the pocket isn't shown.
+  A plain Crafting Barrel has no upgrade yet, so its pocket shows an empty slot that takes one.</p>
+</body>
+</html>

@@ -144,4 +144,18 @@ public class CMJeiPlugin implements IModPlugin {
 	public void registerRecipeTransferHandlers(mezz.jei.api.registration.IRecipeTransferRegistration registration) {
 		registration.addRecipeTransferHandler(new CraftingBarrelTransferInfo());
 	}
+
+	/** The upgrade pocket beside an upgraded chest's or barrel's screen lies outside the panel: JEI keeps clear of it. */
+	@Override
+	public void registerGuiHandlers(mezz.jei.api.registration.IGuiHandlerRegistration registration) {
+		registration.addGenericGuiContainerHandler(net.minecraft.client.gui.screens.inventory.AbstractContainerScreen.class,
+			new mezz.jei.api.gui.handlers.IGuiContainerHandler<net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?>>() {
+				@Override
+				public java.util.List<net.minecraft.client.renderer.Rect2i> getGuiExtraAreas(
+					net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> screen) {
+					net.minecraft.client.renderer.Rect2i area = com.comedymonkey.createaddons.client.UpgradePocketGui.area(screen);
+					return area == null ? java.util.List.of() : java.util.List.of(area);
+				}
+			});
+	}
 }

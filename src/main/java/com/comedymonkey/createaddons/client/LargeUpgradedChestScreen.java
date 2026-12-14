@@ -32,11 +32,20 @@ public class LargeUpgradedChestScreen extends AbstractContainerScreen<LargeUpgra
 	@Override
 	public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
 		super.render(graphics, mouseX, mouseY, partialTick);
-		renderTooltip(graphics, mouseX, mouseY);
+		if (!UpgradePocketGui.renderTooltip(graphics, font, this, mouseX, mouseY))
+			renderTooltip(graphics, mouseX, mouseY);
+	}
+
+	/** The upgrade pocket sits outside the panel: a click on it isn't a click outside (which would drop the cursor). */
+	@Override
+	protected boolean hasClickedOutside(double mouseX, double mouseY, int guiLeft, int guiTop, int mouseButton) {
+		return super.hasClickedOutside(mouseX, mouseY, guiLeft, guiTop, mouseButton)
+			&& !UpgradePocketGui.contains(this, mouseX, mouseY);
 	}
 
 	@Override
 	protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
+		UpgradePocketGui.renderBg(graphics, this);
 		graphics.blit(TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 512);
 		if (menu.getTier() != null)
 			GuiKit.tintBand(graphics, TEXTURE, leftPos, topPos, imageWidth, 256, 512, menu.getTier());

@@ -1,7 +1,6 @@
 package com.comedymonkey.createaddons.registry;
 
 import com.comedymonkey.createaddons.ComedyMonkeysCreateAddons;
-import com.comedymonkey.createaddons.content.chest.ChestUpgradeMenu;
 import com.comedymonkey.createaddons.content.chest.LargeUpgradedChestMenu;
 import com.comedymonkey.createaddons.content.chest.UpgradedChestMenu;
 import com.comedymonkey.createaddons.content.harvester.AutoHarvesterMenu;
@@ -29,9 +28,6 @@ public final class ModMenus {
 
 	public static final DeferredHolder<MenuType<?>, MenuType<com.comedymonkey.createaddons.content.chest.CraftingBarrelMenu>> CRAFTING_BARREL =
 		MENUS.register("crafting_barrel", () -> IMenuTypeExtension.create(com.comedymonkey.createaddons.content.chest.CraftingBarrelMenu::new));
-
-	public static final DeferredHolder<MenuType<?>, MenuType<ChestUpgradeMenu>> CHEST_UPGRADE =
-		MENUS.register("chest_upgrade", () -> IMenuTypeExtension.create(ChestUpgradeMenu::new));
 
 	public static final DeferredHolder<MenuType<?>, MenuType<AutoHarvesterMenu>> AUTO_HARVESTER =
 		MENUS.register("auto_harvester", () -> IMenuTypeExtension.create(AutoHarvesterMenu::new));

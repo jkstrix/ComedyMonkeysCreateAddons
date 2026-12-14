@@ -6,6 +6,7 @@ import com.comedymonkey.createaddons.registry.ModMenus;
 
 import org.anti_ad.mc.ipn.api.IPNIgnore;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
@@ -22,7 +23,7 @@ import net.minecraft.world.item.ItemStack;
  * @IPNPlayerSideOnly, so, like the single chest, it's told to ignore this menu outright.
  */
 @IPNIgnore
-public final class LargeUpgradedChestMenu extends AbstractContainerMenu implements UpgradedChestView, QuickTransferMenu {
+public final class LargeUpgradedChestMenu extends AbstractContainerMenu implements UpgradedChestView, QuickTransferMenu, UpgradePocketMenu {
 	public static final int COLUMNS = 12;
 	public static final int ROWS = 9;
 	public static final int SLOTS = COLUMNS * ROWS;
@@ -32,18 +33,25 @@ public final class LargeUpgradedChestMenu extends AbstractContainerMenu implemen
 	public static final int WIDTH = CHEST_X * 2 + COLUMNS * 18 - 2;
 	public static final int HEIGHT = CHEST_Y + ROWS * 18 + 4;
 
+	/** One past the player's last slot: the upgrade pocket's slot, if any, comes after. */
+	private static final int PLAYER_END = SLOTS + 36;
+
 	private final Container container;
+	/** The upgrade slot beside the chest; none on a contraption. */
+	@org.jetbrains.annotations.Nullable
+	private final UpgradePocket pocket;
 	/** Client side only (for the screen's colour): the chest's tier (null: untinted). */
 	@org.jetbrains.annotations.Nullable
 	private final ChestTier tier;
 
 	public LargeUpgradedChestMenu(int containerId, Inventory inventory, RegistryFriendlyByteBuf extraData) {
 		this(containerId, inventory, new UpgradedChestMenu.ClientChestContainer(SLOTS, extraData.readVarInt()),
-			ChestTier.byIndex(extraData.readVarInt()));
+			ChestTier.byIndex(extraData.readVarInt()), UpgradePocket.read(extraData));
 	}
 
+	/** {@code pocketPos}: the block whose upgrade the pocket holds, or null for none (a chest on a contraption). */
 	public LargeUpgradedChestMenu(int containerId, Inventory inventory, Container container,
-								  @org.jetbrains.annotations.Nullable ChestTier tier) {
+								  @org.jetbrains.annotations.Nullable ChestTier tier, @org.jetbrains.annotations.Nullable BlockPos pocketPos) {
 		super(ModMenus.LARGE_UPGRADED_CHEST.get(), containerId);
 		checkContainerSize(container, SLOTS);
 		this.container = container;
@@ -54,6 +62,40 @@ public final class LargeUpgradedChestMenu extends AbstractContainerMenu implemen
 			for (int col = 0; col < COLUMNS; col++)
 				addSlot(new UpgradedChestMenu.BigSlot(container, col + row * COLUMNS, CHEST_X + col * 18, CHEST_Y + row * 18));
 		MenuLayout.addPlayerInventory(this::addSlot, inventory, MenuLayout.inventoryLeft(WIDTH), MenuLayout.inventoryTop(HEIGHT));
+		pocket = pocketPos == null ? null : new UpgradePocket(inventory.player, pocketPos, WIDTH);
+		if (pocket != null) {
+			addSlot(pocket.slot());
+			addDataSlot(pocket.fitsData());
+		}
+	}
+
+	@Override
+	@org.jetbrains.annotations.Nullable
+	public UpgradePocket pocket() {
+		return pocket;
+	}
+
+	/** Double-click collecting, drags and quick moves leave the pocket alone. */
+	@Override
+	public boolean canTakeItemForPickAll(ItemStack stack, Slot slot) {
+		return slot.index < PLAYER_END && super.canTakeItemForPickAll(stack, slot);
+	}
+
+	@Override
+	public boolean canDragTo(Slot slot) {
+		return slot.index < PLAYER_END && super.canDragTo(slot);
+	}
+
+	@Override
+	public boolean allowsQuickTransfer(Slot slot) {
+		return slot.index < PLAYER_END;
+	}
+
+	@Override
+	public void broadcastChanges() {
+		if (pocket != null)
+			pocket.refresh();
+		super.broadcastChanges();
 	}
 
 	@org.jetbrains.annotations.Nullable
@@ -73,19 +115,28 @@ public final class LargeUpgradedChestMenu extends AbstractContainerMenu implemen
 
 	@Override
 	public void clicked(int slotId, int button, ClickType clickType, Player player) {
+		if (pocket != null)
+			pocket.refresh();
 		if (!UpgradedChestMenu.handleOversizedSwap(this, slotId, button, clickType, player, SLOTS))
 			super.clicked(slotId, button, clickType, player);
+		if (pocket != null)
+			pocket.afterClick();
 	}
 
 	@Override
 	public ItemStack quickMoveStack(Player player, int index) {
 		Slot slot = slots.get(index);
+		if (index >= PLAYER_END) {
+			if (pocket != null)
+				pocket.quickMove(player);
+			return ItemStack.EMPTY;
+		}
 		if (!slot.hasItem())
 			return ItemStack.EMPTY;
 		ItemStack stack = slot.getItem();
 		ItemStack original = stack.copy();
 		if (index < SLOTS) {
-			if (!moveItemStackTo(stack, SLOTS, slots.size(), true))
+			if (!moveItemStackTo(stack, SLOTS, PLAYER_END, true))
 				return ItemStack.EMPTY;
 		} else if (!moveItemStackTo(stack, 0, SLOTS, false)) {
 			return ItemStack.EMPTY;

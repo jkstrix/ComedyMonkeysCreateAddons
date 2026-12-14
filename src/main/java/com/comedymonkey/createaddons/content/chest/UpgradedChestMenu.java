@@ -9,6 +9,7 @@ import org.anti_ad.mc.ipn.api.IPNIgnore;
 import java.util.ArrayList;
 import java.util.List;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -31,25 +32,41 @@ import net.minecraft.world.item.ItemStack;
  * skips @IPNPlayerSideOnly, so it's told to ignore this menu outright, which drops its chest-side buttons.
  */
 @IPNIgnore
-public class UpgradedChestMenu extends ChestMenu implements UpgradedChestView, QuickTransferMenu {
+public class UpgradedChestMenu extends ChestMenu implements UpgradedChestView, QuickTransferMenu, UpgradePocketMenu {
 	public static final int WIDTH = 176;
 	private final int chestSlots;
+	/** One past the player's last slot: the upgrade pocket's slot, if any, comes after. */
+	private final int playerEnd;
+	/** The upgrade slot beside the chest; none on a contraption. */
+	@org.jetbrains.annotations.Nullable
+	private final UpgradePocket pocket;
 	/** Client side only (for the screen's colour): the chest's tier, null for a plain Crafting Barrel's storage. */
 	@org.jetbrains.annotations.Nullable
 	private final ChestTier tier;
 
-	/** Client side: multiplier, tier and row count come from the open-menu packet, so slot limits match the server. */
+	/**
+	 * Client side: multiplier, tier, row count and the pocket's block come from the open-menu packet, so slot limits
+	 * and slots match the server.
+	 */
 	public UpgradedChestMenu(int containerId, Inventory inventory, RegistryFriendlyByteBuf extraData) {
-		this(containerId, inventory, extraData.readVarInt(), ChestTier.byIndex(extraData.readVarInt()), extraData.readVarInt());
+		this(containerId, inventory, extraData.readVarInt(), ChestTier.byIndex(extraData.readVarInt()), extraData.readVarInt(),
+			UpgradePocket.read(extraData));
 	}
 
-	private UpgradedChestMenu(int containerId, Inventory inventory, int multiplier, @org.jetbrains.annotations.Nullable ChestTier tier, int rows) {
-		this(containerId, inventory, new ClientChestContainer(rows * 9, multiplier), rows, tier);
+	private UpgradedChestMenu(int containerId, Inventory inventory, int multiplier, @org.jetbrains.annotations.Nullable ChestTier tier, int rows,
+							  @org.jetbrains.annotations.Nullable BlockPos pocketPos) {
+		this(containerId, inventory, new ClientChestContainer(rows * 9, multiplier), rows, tier, pocketPos);
 	}
 
-	/** {@code rows} is 3 or 6. */
+	/** {@code rows} is 3 or 6. No upgrade pocket (a chest on a contraption). */
 	public UpgradedChestMenu(int containerId, Inventory inventory, Container container, int rows,
 							 @org.jetbrains.annotations.Nullable ChestTier tier) {
+		this(containerId, inventory, container, rows, tier, null);
+	}
+
+	/** {@code rows} is 3 or 6; {@code pocketPos}: the block whose upgrade the pocket holds, or null for none. */
+	public UpgradedChestMenu(int containerId, Inventory inventory, Container container, int rows,
+							 @org.jetbrains.annotations.Nullable ChestTier tier, @org.jetbrains.annotations.Nullable BlockPos pocketPos) {
 		super(ModMenus.UPGRADED_CHEST.get(), containerId, inventory, container, rows);
 		this.tier = tier;
 		chestSlots = rows * 9;
@@ -68,6 +85,18 @@ public class UpgradedChestMenu extends ChestMenu implements UpgradedChestView, Q
 			slot.index = chestSlots + i;
 			slots.set(chestSlots + i, slot);
 		}
+		playerEnd = slots.size();
+		pocket = pocketPos == null ? null : new UpgradePocket(inventory.player, pocketPos, WIDTH);
+		if (pocket != null) {
+			addSlot(pocket.slot());
+			addDataSlot(pocket.fitsData());
+		}
+	}
+
+	@Override
+	@org.jetbrains.annotations.Nullable
+	public UpgradePocket pocket() {
+		return pocket;
 	}
 
 	/** Height of the chest panel for 3 or 6 rows. */
@@ -92,8 +121,61 @@ public class UpgradedChestMenu extends ChestMenu implements UpgradedChestView, Q
 
 	@Override
 	public void clicked(int slotId, int button, ClickType clickType, Player player) {
+		if (pocket != null)
+			pocket.refresh();
 		if (!handleOversizedSwap(this, slotId, button, clickType, player, chestSlots))
 			super.clicked(slotId, button, clickType, player);
+		if (pocket != null)
+			pocket.afterClick();
+	}
+
+	@Override
+	public void broadcastChanges() {
+		if (pocket != null)
+			pocket.refresh();
+		super.broadcastChanges();
+	}
+
+	/** As a chest's, but the pocket is neither the chest nor the player's inventory. */
+	@Override
+	public ItemStack quickMoveStack(Player player, int index) {
+		Slot slot = slots.get(index);
+		if (index >= playerEnd) {
+			if (pocket != null)
+				pocket.quickMove(player);
+			return ItemStack.EMPTY;
+		}
+		if (!slot.hasItem())
+			return ItemStack.EMPTY;
+		ItemStack stack = slot.getItem();
+		ItemStack original = stack.copy();
+		if (index < chestSlots) {
+			if (!moveItemStackTo(stack, chestSlots, playerEnd, true))
+				return ItemStack.EMPTY;
+		} else if (!moveItemStackTo(stack, 0, chestSlots, false)) {
+			return ItemStack.EMPTY;
+		}
+		if (stack.isEmpty())
+			slot.setByPlayer(ItemStack.EMPTY);
+		else
+			slot.setChanged();
+		return original;
+	}
+
+	/** Double-click collecting and drags leave the pocket alone. */
+	@Override
+	public boolean canTakeItemForPickAll(ItemStack stack, Slot slot) {
+		return slot.index < playerEnd && super.canTakeItemForPickAll(stack, slot);
+	}
+
+	@Override
+	public boolean canDragTo(Slot slot) {
+		return slot.index < playerEnd && super.canDragTo(slot);
+	}
+
+	@Override
+	public boolean allowsQuickTransfer(Slot slot) {
+		return slot.index < playerEnd;
 	}
 
 	/**

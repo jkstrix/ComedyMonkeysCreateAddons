@@ -19,8 +19,6 @@ import net.createmod.ponder.api.scene.SceneBuildingUtil;
 import net.createmod.ponder.api.scene.Selection;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Cow;
@@ -40,10 +38,6 @@ import net.minecraft.world.phys.Vec3;
  */
 public final class FarmScenes {
 	private FarmScenes() {}
-
-	private static ItemStack wrench() {
-		return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("create", "wrench")));
-	}
 
 	public static void harvester(SceneBuilder builder, SceneBuildingUtil util) {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
@@ -129,10 +123,9 @@ public final class FarmScenes {
 		scene.idle(100);
 
 		scene.overlay().showControls(util.vector().topOf(harvester), Pointing.DOWN, 60)
-			.rightClick()
-			.withItem(wrench());
+			.rightClick();
 		scene.overlay().showText(80)
-			.text("A Wrench opens its screen: the plant, the harvest and how far it has grown")
+			.text("Right-click with an empty hand to open its screen: the plant, the harvest and how far it has grown")
 			.pointAt(util.vector().topOf(harvester))
 			.placeNearTarget()
 			.attachKeyFrame();
@@ -258,10 +251,9 @@ public final class FarmScenes {
 		scene.idle(100);
 
 		scene.overlay().showControls(util.vector().topOf(pen), Pointing.DOWN, 60)
-			.rightClick()
-			.withItem(wrench());
+			.rightClick();
 		scene.overlay().showText(90)
-			.text("A Wrench opens its screen. Taking the bottle out there empties the pen, and the rest go into its output")
+			.text("Right-click with an empty hand to open its screen. Taking the bottle out there empties the pen, and the rest go into its output")
 			.pointAt(util.vector().topOf(pen))
 			.placeNearTarget()
 			.attachKeyFrame();

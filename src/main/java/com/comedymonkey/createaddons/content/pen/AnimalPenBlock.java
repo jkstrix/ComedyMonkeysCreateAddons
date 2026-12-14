@@ -13,7 +13,6 @@ import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
@@ -25,12 +24,14 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import com.comedymonkey.createaddons.content.Wrenches;
 
 /**
  * Animal Pen and Brass Animal Pen: a cobble-generator-style box that keeps one captured animal and breeds it up to the
  * pen's capacity, with a shaft turning in the back and its food in the trough. Use a sword on it to take half the
- * animals (their drops), shears to shear its sheep, a bucket or bowl to milk it; empty-handed, use takes out what
- * it's made; a wrench opens its screen. See {@link AnimalPenBlockEntity}.
+ * animals (their drops), shears to shear its sheep, a bucket or bowl to milk it; empty-handed, use opens its screen;
+ * a wrench turns it. See {@link AnimalPenBlockEntity}.
  */
 public final class AnimalPenBlock extends KineticBlock implements IBE<AnimalPenBlockEntity> {
 	/** The front, with the window. The shaft goes into the opposite face. */
@@ -90,26 +91,17 @@ public final class AnimalPenBlock extends KineticBlock implements IBE<AnimalPenB
 		return ItemInteractionResult.sidedSuccess(level.isClientSide);
 	}
 
-	/** Empty hand: what it's made into the inventory. Also called for items that didn't use it, hence the check. */
+	/**
+	 * Empty hand opens the pen's screen; the wrench turns the pen, as Create's does. Also called for items that didn't
+	 * use it, hence the check. Not for a Deployer's fake player, which would hold the screen open forever.
+	 */
 	@Override
 	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-		if (!player.getMainHandItem().isEmpty() || !(level.getBlockEntity(pos) instanceof AnimalPenBlockEntity be)
-			|| !be.hasOutput())
+		if (!player.getMainHandItem().isEmpty() || player instanceof FakePlayer
+			|| !(level.getBlockEntity(pos) instanceof AnimalPenBlockEntity be))
 			return InteractionResult.PASS;
-		if (!level.isClientSide)
-			be.giveOutputTo(player);
-		return InteractionResult.sidedSuccess(level.isClientSide);
-	}
-
-	/** A wrench opens the pen's screen (sneak-wrenching still picks the block up). */
-	@Override
-	public InteractionResult onWrenched(BlockState state, UseOnContext context) {
-		Level level = context.getLevel();
-		BlockPos pos = context.getClickedPos();
-		if (!(level.getBlockEntity(pos) instanceof AnimalPenBlockEntity be))
-			return InteractionResult.PASS;
-		if (context.getPlayer() instanceof ServerPlayer player)
-			player.openMenu(be);
+		if (player instanceof ServerPlayer serverPlayer)
+			serverPlayer.openMenu(be);
 		return InteractionResult.sidedSuccess(level.isClientSide);
 	}
 
@@ -140,5 +132,11 @@ public final class AnimalPenBlock extends KineticBlock implements IBE<AnimalPenB
 	@Override
 	public BlockEntityType<? extends AnimalPenBlockEntity> getBlockEntityType() {
 		return ModBlockEntities.ANIMAL_PEN.get();
+	}
+
+	/** The wrench turns it a quarter clockwise from any face (see {@link Wrenches#turnClockwise}). */
+	@Override
+	public BlockState getRotatedBlockState(BlockState originalState, Direction targetedFace) {
+		return Wrenches.turnClockwise(originalState);
 	}
 }

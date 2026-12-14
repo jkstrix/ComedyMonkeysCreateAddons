@@ -326,7 +326,7 @@ public final class UpgradedChestBlockEntity extends BaseContainerBlockEntity imp
 
 	@Override
 	protected AbstractContainerMenu createMenu(int containerId, Inventory inventory) {
-		return new UpgradedChestMenu(containerId, inventory, this, getContainerSize() / 9, getTier());
+		return new UpgradedChestMenu(containerId, inventory, this, getContainerSize() / 9, getTier(), worldPosition);
 	}
 
 	/**
@@ -338,6 +338,7 @@ public final class UpgradedChestBlockEntity extends BaseContainerBlockEntity imp
 		buffer.writeVarInt(multiplier());
 		buffer.writeVarInt(getTier().ordinal());
 		buffer.writeVarInt(getContainerSize() / 9);
+		UpgradePocket.write(buffer, worldPosition);
 	}
 
 	@Override

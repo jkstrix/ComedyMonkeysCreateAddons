@@ -1456,23 +1456,6 @@ public class MonsterCageBlockEntity extends KineticBlockEntity implements Cleara
 		return automation;
 	}
 
-	public boolean hasOutput() {
-		if (showsSummary())
-			return trayUsed > 0;
-		for (int i = 0; i < output.getSlots(); i++)
-			if (!output.getStackInSlot(i).isEmpty())
-				return true;
-		return false;
-	}
-
-	void giveOutputTo(Player player) {
-		for (int i = 0; i < output.getSlots(); i++) {
-			ItemStack stack = output.extractItem(i, Integer.MAX_VALUE, false);
-			if (!stack.isEmpty())
-				player.getInventory().placeItemBackInInventory(stack);
-		}
-	}
-
 	/** Broken: the jar, the chow and the output, and the rest of the horde culled into drops (D29). */
 	void dropContents() {
 		if (!(level instanceof ServerLevel server))

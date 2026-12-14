@@ -2,7 +2,6 @@ package com.comedymonkey.createaddons.content.wellspring;
 
 import org.jetbrains.annotations.Nullable;
 
-import com.comedymonkey.createaddons.content.Wrenches;
 import com.comedymonkey.createaddons.registry.ModBlockEntities;
 import com.mojang.serialization.MapCodec;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
@@ -26,6 +25,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.fluids.FluidUtil;
 
 public final class WellspringBlock extends BaseEntityBlock implements IWrenchable,
@@ -90,18 +90,7 @@ public final class WellspringBlock extends BaseEntityBlock implements IWrenchabl
 		if (!(level.getBlockEntity(pos) instanceof WellspringBlockEntity be))
 			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 
-		// Wrench opens the upgrade GUI (sneaking with it still dismantles, as in Create)
-		if (Wrenches.isWrench(stack))
-			return openGui(level, pos, player, be) == InteractionResult.PASS
-				? ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
-				: ItemInteractionResult.sidedSuccess(level.isClientSide);
-
 		if (stack.getItem() instanceof WellspringUpgradeItem upgrade) {
-			// Sneaking with an upgrade opens the GUI (the item lets sneak-use reach the block)
-			if (player.isShiftKeyDown())
-				return openGui(level, pos, player, be) == InteractionResult.PASS
-					? ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
-					: ItemInteractionResult.sidedSuccess(level.isClientSide);
 			if (!level.isClientSide)
 				be.tryInstallUpgrade(upgrade, stack, player);
 			return ItemInteractionResult.sidedSuccess(level.isClientSide);
@@ -120,14 +109,12 @@ public final class WellspringBlock extends BaseEntityBlock implements IWrenchabl
 	@Override
 	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
 											   BlockHitResult hit) {
-		// Sneak + right-click opens the upgrade GUI
-		if (!player.isShiftKeyDown() || !(level.getBlockEntity(pos) instanceof WellspringBlockEntity be))
+		// Empty hand opens the upgrade GUI (also called for items that didn't use it, hence the check; not for a
+		// Deployer's fake player, which would hold the screen open forever)
+		if (!player.getMainHandItem().isEmpty() || player instanceof FakePlayer
+			|| !(level.getBlockEntity(pos) instanceof WellspringBlockEntity be))
 			return InteractionResult.PASS;
-		return openGui(level, pos, player, be);
-	}
-
-	private static InteractionResult openGui(Level level, BlockPos pos, Player player, WellspringBlockEntity be) {
-		if (!level.isClientSide && player instanceof ServerPlayer serverPlayer)
+		if (player instanceof ServerPlayer serverPlayer)
 			serverPlayer.openMenu(be);
 		return InteractionResult.sidedSuccess(level.isClientSide);
 	}

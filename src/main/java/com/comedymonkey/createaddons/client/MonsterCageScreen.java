@@ -94,8 +94,8 @@ public class MonsterCageScreen extends AbstractContainerScreen<MonsterCageMenu> 
 		MonsterCageBlockEntity be = menu.getBlockEntity();
 		if (be.hasMonster())
 			graphics.drawString(font, be.getHorde(), 8, HORDE_Y, GuiKit.TEXT, false);
-		graphics.drawString(font, be.getStatus(), 8, be.hasMonster() ? STATUS_Y : HORDE_Y,
-			be.isGrowing() ? GuiKit.TEXT : GuiKit.BAD, false);
+		GuiKit.drawFitted(graphics, font, be.getStatus(), 8, be.hasMonster() ? STATUS_Y : HORDE_Y, imageWidth - 16, be.hasMonster() ? 1 : 2,
+			be.isGrowing() ? GuiKit.TEXT : GuiKit.BAD);
 	}
 
 	private List<Component> growTooltip(MonsterCageBlockEntity be) {

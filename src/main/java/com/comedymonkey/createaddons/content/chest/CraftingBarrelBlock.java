@@ -104,15 +104,12 @@ public final class CraftingBarrelBlock extends BaseEntityBlock implements IWrenc
 			barrel.recheckOpen();
 	}
 
-	/** Wrench opens the upgrade GUI (sneaking with it still dismantles, as in Create). */
+	/** A wrench is left to the wrench: it turns the barrel from any face (sneaking, it dismantles). */
 	@Override
 	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
 											  Player player, InteractionHand hand, BlockHitResult hit) {
-		if (!Wrenches.isWrench(stack))
-			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-		if (!level.isClientSide && player instanceof ServerPlayer serverPlayer)
-			ChestUpgrades.openUpgradeGui(serverPlayer, pos);
-		return ItemInteractionResult.sidedSuccess(level.isClientSide);
+		return Wrenches.isWrench(stack) ? ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION
+			: ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 	}
 
 	/** Right-click anywhere: storage, grid and result in one screen (spec D18). */
@@ -199,5 +196,11 @@ public final class CraftingBarrelBlock extends BaseEntityBlock implements IWrenc
 	public void revertToVanilla(Level level, BlockPos pos) {
 		CraftingBarrelUpgrades.setTier(level, pos, CraftingBarrelTier.PLAIN);
 		level.playSound(null, pos, net.minecraft.sounds.SoundEvents.ITEM_FRAME_REMOVE_ITEM, net.minecraft.sounds.SoundSource.BLOCKS, 0.8f, 0.9f);
+	}
+
+	/** The wrench turns it a quarter clockwise from any face (see {@link Wrenches#turnClockwise}). */
+	@Override
+	public BlockState getRotatedBlockState(BlockState originalState, Direction targetedFace) {
+		return Wrenches.turnClockwise(originalState);
 	}
 }

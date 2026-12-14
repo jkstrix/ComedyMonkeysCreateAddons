@@ -227,7 +227,7 @@
       "interacts": "Pipes, pumps and [[fluid-lines|Fluid Lines]] (with an [[intake]]) draw from the Wellspring on any side. It can share the Wellspring with [[capacity-upgrade|Capacity Upgrades]], which have their own slots.",
       "mistakes": [
         "Mixing kinds. A Wellspring takes one kind of generation upgrade at a time; empty it of its current fluid before you switch kinds.",
-        "Opening the upgrade screen with sneak + empty hand. That's Carry On's pickup; use a Wrench.",
+        "Opening the upgrade screen with sneak + empty hand. That's Carry On's pickup; right-click without sneaking.",
         "Expecting a fourth upgrade to help: three of one kind is the maximum."
       ]
     },
@@ -265,7 +265,7 @@
       "A Spout fills a [[drip-template]] with 250 mB of water."
     ],
     "uses": [
-      "Right-click a [[fluid-wellspring]] with it to install it; the Wrench screen adds and removes upgrades.",
+      "Right-click a [[fluid-wellspring]] with it to install it; right-click it with an empty hand for the screen that adds and removes upgrades.",
       "Each one plugs into a socket on the Wellspring's lid, with a lens in its fluid's colour."
     ],
     "tips": [
@@ -306,7 +306,7 @@
       "interacts": "A Lava Wellspring next to a Honey or Chocolate one makes Create's limestone or scoria where the fluids meet. Draw from it with pipes, pumps or [[fluid-lines|Fluid Lines]] and an [[intake]].",
       "mistakes": [
         "Mixing kinds. A Wellspring takes one kind of generation upgrade at a time; empty it of its current fluid before you switch kinds.",
-        "Opening the upgrade screen with sneak + empty hand. That's Carry On's pickup; use a Wrench.",
+        "Opening the upgrade screen with sneak + empty hand. That's Carry On's pickup; right-click without sneaking.",
         "Under-supplying a big consumer. One fully upgraded Lava Wellspring (50 mB/s) runs a [[magma-engine]] (10 mB/s) five times over, but a [[geothermal-turbine]] needs 90 mB/s: two maxed Wellsprings."
       ]
     },
@@ -448,7 +448,7 @@
       "interacts": "Pair it with a [[lava-upgrade|Lava Wellspring]] for limestone. Pipes and [[fluid-lines|Fluid Lines]] draw it like any fluid.",
       "mistakes": [
         "Mixing kinds. A Wellspring takes one kind of generation upgrade at a time; empty it of its current fluid before you switch kinds.",
-        "Opening the upgrade screen with sneak + empty hand. That's Carry On's pickup; use a Wrench.",
+        "Opening the upgrade screen with sneak + empty hand. That's Carry On's pickup; right-click without sneaking.",
         "Stopping the sequence early. It takes three full loops of four steps."
       ]
     },
@@ -523,7 +523,7 @@
       "interacts": "Pair it with a [[lava-upgrade|Lava Wellspring]] for scoria.",
       "mistakes": [
         "Mixing kinds. A Wellspring takes one kind of generation upgrade at a time; empty it of its current fluid before you switch kinds.",
-        "Opening the upgrade screen with sneak + empty hand. That's Carry On's pickup; use a Wrench.",
+        "Opening the upgrade screen with sneak + empty hand. That's Carry On's pickup; right-click without sneaking.",
         "Stopping the sequence early. It takes three full loops of four steps."
       ]
     },
@@ -729,7 +729,7 @@
     ],
     "uses": [
       "Right-click a chest or barrel to upgrade it. Using a higher tier on an upgraded one replaces the upgrade and hands back the old one.",
-      "Use a Wrench (or sneak + right-click with an upgrade) on an upgraded chest to open its upgrade screen.",
+      "Open an upgraded chest or barrel to swap or take out its upgrade, in the upgrade slot of its own screen.",
       "Sneak + right-click the side of a single upgraded chest with a chest to extend it into a double of the same tier."
     ],
     "tips": [
@@ -1251,7 +1251,7 @@
         "Trying to catch a monster. The Capture Bottle refuses it, with a hint: monsters need an [[iron-jar]].",
         "Putting a bottled fish or axolotl in an Animal Pen. Pens refuse water creatures and point you to the Fish Tank.",
         "Trying to take someone else's tamed pet: it can't be caught.",
-        "Using an empty bottle on a tank to get a creature back out. That's done from the tank's Wrench screen, which also culls the rest into the output.",
+        "Using an empty bottle on a tank to get a creature back out. That's done from the tank's screen (right-click with an empty hand), which also culls the rest into the output.",
         "Catching a villager while someone is trading with it: the bottle waits until the trade is done. Wandering traders and zombie villagers can't be caught."
       ]
     },

@@ -13,7 +13,6 @@ import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
@@ -26,6 +25,8 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import com.comedymonkey.createaddons.content.Wrenches;
 
 /**
  * Fish Tank and Brass Fish Tank (design/specs/monster-cage-and-fish-tank.md, Part 2): the Animal Pens' breeding,
@@ -88,22 +89,17 @@ public final class FishTankBlock extends KineticBlock implements IBE<FishTankBlo
 		return ItemInteractionResult.sidedSuccess(level.isClientSide);
 	}
 
+	/**
+	 * Empty hand opens the screen; the wrench turns the tank, as Create's does. Not for a Deployer's fake player, which
+	 * would hold the screen open forever.
+	 */
 	@Override
 	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-		if (!player.getMainHandItem().isEmpty() || !(level.getBlockEntity(pos) instanceof FishTankBlockEntity be) || !be.hasOutput())
+		if (!player.getMainHandItem().isEmpty() || player instanceof FakePlayer
+			|| !(level.getBlockEntity(pos) instanceof FishTankBlockEntity be))
 			return InteractionResult.PASS;
-		if (!level.isClientSide)
-			be.giveOutputTo(player);
-		return InteractionResult.sidedSuccess(level.isClientSide);
-	}
-
-	@Override
-	public InteractionResult onWrenched(BlockState state, UseOnContext context) {
-		Level level = context.getLevel();
-		if (!(level.getBlockEntity(context.getClickedPos()) instanceof FishTankBlockEntity be))
-			return InteractionResult.PASS;
-		if (context.getPlayer() instanceof ServerPlayer player)
-			player.openMenu(be);
+		if (player instanceof ServerPlayer serverPlayer)
+			serverPlayer.openMenu(be);
 		return InteractionResult.sidedSuccess(level.isClientSide);
 	}
 
@@ -132,5 +128,11 @@ public final class FishTankBlock extends KineticBlock implements IBE<FishTankBlo
 	@Override
 	public BlockEntityType<? extends FishTankBlockEntity> getBlockEntityType() {
 		return ModBlockEntities.FISH_TANK.get();
+	}
+
+	/** The wrench turns it a quarter clockwise from any face (see {@link Wrenches#turnClockwise}). */
+	@Override
+	public BlockState getRotatedBlockState(BlockState originalState, Direction targetedFace) {
+		return Wrenches.turnClockwise(originalState);
 	}
 }

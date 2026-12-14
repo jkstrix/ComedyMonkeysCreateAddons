@@ -110,6 +110,7 @@ public class ComedyMonkeysCreateAddons {
 		modBus.addListener(com.comedymonkey.createaddons.gametest.SchematicannonGameTests::register);
 		modBus.addListener(com.comedymonkey.createaddons.gametest.BatteryGameTests::register);
 		modBus.addListener(com.comedymonkey.createaddons.gametest.TankGameTests::register);
+		modBus.addListener(com.comedymonkey.createaddons.gametest.ControlsGameTests::register);
 		modBus.addListener(com.comedymonkey.createaddons.gametest.VillagerBreederGameTests::register);
 		modBus.addListener(com.comedymonkey.createaddons.gametest.VillagerNurseryGameTests::register);
 		// the Villager Breeder's foods and their points

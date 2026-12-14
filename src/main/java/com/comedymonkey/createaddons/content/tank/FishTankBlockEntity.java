@@ -867,23 +867,6 @@ public class FishTankBlockEntity extends KineticBlockEntity implements Clearable
 		return new LangBuilder(ComedyMonkeysCreateAddons.MOD_ID);
 	}
 
-	public boolean hasOutput() {
-		if (showsSummary())
-			return trayUsed > 0;
-		for (int i = 0; i < output.getSlots(); i++)
-			if (!output.getStackInSlot(i).isEmpty())
-				return true;
-		return false;
-	}
-
-	void giveOutputTo(Player player) {
-		for (int i = 0; i < output.getSlots(); i++) {
-			ItemStack stack = output.extractItem(i, Integer.MAX_VALUE, false);
-			if (!stack.isEmpty())
-				player.getInventory().placeItemBackInInventory(stack);
-		}
-	}
-
 	void dropContents() {
 		if (!(level instanceof ServerLevel server))
 			return;

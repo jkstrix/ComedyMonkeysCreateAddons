@@ -84,13 +84,13 @@ public final class DripstoneGeneratorScenes {
 		scene.overlay().showControls(util.vector().blockSurface(util.grid().at(2, 1, 2), Direction.NORTH), Pointing.DOWN, 40)
 			.withItem(new ItemStack(Items.POINTED_DRIPSTONE));
 		scene.overlay().showText(100)
-			.text("Collect from any side, or by hand in its Wrench screen. Full, switched off, unseeded or dry, it rests and uses no stress")
+			.text("Collect from any side, or by hand in its screen (right-click with an empty hand). Full, switched off, unseeded or dry, it rests and uses no stress")
 			.pointAt(util.vector().blockSurface(util.grid().at(2, 1, 2), Direction.WEST))
 			.placeNearTarget()
 			.attachKeyFrame();
 		scene.idle(110);
 
-		scene.overlay().showControls(util.vector().topOf(gen), Pointing.DOWN, 40).rightClick().withItem(new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("create", "wrench"))));
+		scene.overlay().showControls(util.vector().topOf(gen), Pointing.DOWN, 40).rightClick();
 		scene.idle(50);
 
 		swap(scene, gen, ModBlocks.WIRELESS_POINTED_DRIPSTONE_GENERATOR.get());

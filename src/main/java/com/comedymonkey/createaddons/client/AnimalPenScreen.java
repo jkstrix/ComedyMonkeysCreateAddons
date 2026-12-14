@@ -94,8 +94,8 @@ public class AnimalPenScreen extends AbstractContainerScreen<AnimalPenMenu> {
 		AnimalPenBlockEntity be = menu.getBlockEntity();
 		if (be.hasAnimal())
 			graphics.drawString(font, be.getHerd(), 8, HERD_Y, GuiKit.TEXT, false);
-		graphics.drawString(font, be.getStatus(), 8, be.hasAnimal() ? STATUS_Y : HERD_Y,
-			be.isBreeding() ? GuiKit.TEXT : GuiKit.BAD, false);
+		GuiKit.drawFitted(graphics, font, be.getStatus(), 8, be.hasAnimal() ? STATUS_Y : HERD_Y, imageWidth - 16, be.hasAnimal() ? 1 : 2,
+			be.isBreeding() ? GuiKit.TEXT : GuiKit.BAD);
 	}
 
 	private List<Component> breedTooltip(AnimalPenBlockEntity be) {

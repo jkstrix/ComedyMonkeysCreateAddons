@@ -75,6 +75,34 @@ public final class GuiKit {
 		graphics.drawString(font, title, (width - font.width(title)) / 2, 3, colour, false);
 	}
 
+	/**
+	 * Draws text at (x, y) inside {@code maxWidth}: wrapped onto up to {@code maxLines} lines, and only if it still
+	 * doesn't fit, shrunk until it does. Lines are 10 pixels apart.
+	 */
+	public static void drawFitted(GuiGraphics graphics, Font font, Component text, int x, int y, int maxWidth,
+			int maxLines, int colour) {
+		var lines = font.split(text, maxWidth);
+		if (lines.size() <= maxLines) {
+			for (int i = 0; i < lines.size(); i++)
+				graphics.drawString(font, lines.get(i), x, y + i * 10, colour, false);
+			return;
+		}
+		// Too long even wrapped: wrap wider and scale the block down to fit the width
+		float scale = 1;
+		for (int width = maxWidth + 8; ; width += 8) {
+			lines = font.split(text, width);
+			scale = Math.min((float) maxWidth / width, (float) maxLines / lines.size());
+			if (lines.size() <= maxLines || width > maxWidth * 4)
+				break;
+		}
+		graphics.pose().pushPose();
+		graphics.pose().translate(x, y, 0);
+		graphics.pose().scale(scale, scale, 1);
+		for (int i = 0; i < lines.size(); i++)
+			graphics.drawString(font, lines.get(i), 0, i * 10, colour, false);
+		graphics.pose().popPose();
+	}
+
 	/** Where the "Inventory" label goes, for a machine panel of the given size. */
 	public static int inventoryLabelX(int machineWidth) {
 		return MenuLayout.inventoryLeft(machineWidth) + 8;

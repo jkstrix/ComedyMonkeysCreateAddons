@@ -13,7 +13,6 @@ import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
@@ -27,13 +26,14 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.common.util.FakePlayer;
+import com.comedymonkey.createaddons.content.Wrenches;
 
 /**
  * The Pointed Dripstone Generator (design/specs/pointed-dripstone-generator.md): a stone generator's sealed box with a
  * little dripstone cave inside. The window ({@code facing}) faces the player when placed and a shaft goes into the back,
  * as the Cobblestone Generators; four Pointed Dripstone put in by hand seed it, water comes in from the sides, and the
- * grown tips are knocked off into its store (see {@link PointedDripstoneGeneratorBlockEntity}). The wrench opens its
- * screen.
+ * grown tips are knocked off into its store (see {@link PointedDripstoneGeneratorBlockEntity}). An empty hand opens its
+ * screen; the wrench turns it.
  */
 public final class PointedDripstoneGeneratorBlock extends KineticBlock implements IBE<PointedDripstoneGeneratorBlockEntity> {
 	/** The front, with the window. The shaft goes into the opposite face. */
@@ -101,15 +101,17 @@ public final class PointedDripstoneGeneratorBlock extends KineticBlock implement
 		return ItemInteractionResult.sidedSuccess(level.isClientSide);
 	}
 
-	/** The wrench opens its screen (sneaking, it picks the block up, as Create's wrench does). */
+	/**
+	 * Empty hand opens its screen; the wrench turns it, as Create's does. Also called for items that didn't use it,
+	 * so it checks the hand really is empty. Not for a Deployer's fake player, which would hold the screen open forever.
+	 */
 	@Override
-	public InteractionResult onWrenched(BlockState state, UseOnContext context) {
-		Level level = context.getLevel();
-		if (!(level.getBlockEntity(context.getClickedPos()) instanceof PointedDripstoneGeneratorBlockEntity be))
+	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+		if (!player.getMainHandItem().isEmpty() || player instanceof FakePlayer
+			|| !(level.getBlockEntity(pos) instanceof PointedDripstoneGeneratorBlockEntity be))
 			return InteractionResult.PASS;
-		// (not for a Deployer's fake player, which would hold the screen open forever)
-		if (context.getPlayer() instanceof ServerPlayer player && !(player instanceof FakePlayer))
-			player.openMenu(be, buf -> buf.writeBlockPos(be.getBlockPos()));
+		if (player instanceof ServerPlayer serverPlayer)
+			serverPlayer.openMenu(be, buf -> buf.writeBlockPos(be.getBlockPos()));
 		return InteractionResult.sidedSuccess(level.isClientSide);
 	}
 
@@ -148,5 +150,11 @@ public final class PointedDripstoneGeneratorBlock extends KineticBlock implement
 	@Override
 	public BlockEntityType<? extends PointedDripstoneGeneratorBlockEntity> getBlockEntityType() {
 		return ModBlockEntities.POINTED_DRIPSTONE_GENERATOR.get();
+	}
+
+	/** The wrench turns it a quarter clockwise from any face (see {@link Wrenches#turnClockwise}). */
+	@Override
+	public BlockState getRotatedBlockState(BlockState originalState, Direction targetedFace) {
+		return Wrenches.turnClockwise(originalState);
 	}
 }

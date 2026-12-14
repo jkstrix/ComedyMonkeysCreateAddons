@@ -280,12 +280,13 @@ public final class CraftingBarrelBlockEntity extends BaseContainerBlockEntity im
 		return new CraftingBarrelMenu(containerId, inventory, this);
 	}
 
-	/** What the screen needs to know before any slot arrives: stack size, tier (for the colour) and rows. */
+	/** What the screen needs to know before any slot arrives: stack size, tier (for the colour), rows and its pocket. */
 	@Override
 	public void writeClientSideData(AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
 		buffer.writeVarInt(multiplier());
 		buffer.writeVarInt(craftingTier().ordinal());
 		buffer.writeVarInt(getContainerSize() / 9);
+		UpgradePocket.write(buffer, worldPosition);
 	}
 
 	// ---------------------------------------------------------------- persistence

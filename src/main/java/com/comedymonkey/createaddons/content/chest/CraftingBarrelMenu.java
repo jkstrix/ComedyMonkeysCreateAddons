@@ -11,6 +11,7 @@ import com.comedymonkey.createaddons.content.MenuLayout;
 import com.comedymonkey.createaddons.content.QuickTransferMenu;
 import com.comedymonkey.createaddons.registry.ModMenus;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
 import net.minecraft.server.level.ServerPlayer;
@@ -38,7 +39,7 @@ import net.minecraft.world.level.Level;
  */
 /* Inventory Profiles Next assumes vanilla stack sizes, which the storage's oversized stacks break (see UpgradedChestMenu). */
 @IPNIgnore
-public final class CraftingBarrelMenu extends AbstractContainerMenu implements UpgradedChestView, QuickTransferMenu {
+public final class CraftingBarrelMenu extends AbstractContainerMenu implements UpgradedChestView, QuickTransferMenu, UpgradePocketMenu {
 	public static final int WIDTH = 300;
 	public static final int GRID_X = 186, GRID_Y = 18;
 	public static final int RESULT_X = 272, RESULT_Y = 36;
@@ -58,24 +59,35 @@ public final class CraftingBarrelMenu extends AbstractContainerMenu implements U
 	private final int gridStart;
 	private final int resultIndex;
 	private final int playerStart;
+	/** One past the player's last slot: the upgrade pocket's slot comes after. */
+	private final int playerEnd;
+	/** The upgrade slot beside the barrel (a plain barrel's is empty, ready for its first upgrade). */
+	@Nullable
+	private final UpgradePocket pocket;
 
-	/** Client side: stack size, tier and rows come from the open-menu packet, so slot limits match the server. */
+	/**
+	 * Client side: stack size, tier, rows and the pocket's block come from the open-menu packet, so slot limits and
+	 * slots match the server.
+	 */
 	public CraftingBarrelMenu(int containerId, Inventory inventory, RegistryFriendlyByteBuf extraData) {
 		this(containerId, inventory, extraData.readVarInt(), CraftingBarrelTier.values()[extraData.readVarInt()],
-			extraData.readVarInt());
+			extraData.readVarInt(), UpgradePocket.read(extraData));
 	}
 
-	private CraftingBarrelMenu(int containerId, Inventory inventory, int multiplier, CraftingBarrelTier tier, int rows) {
+	private CraftingBarrelMenu(int containerId, Inventory inventory, int multiplier, CraftingBarrelTier tier, int rows,
+							   @Nullable BlockPos pocketPos) {
 		this(containerId, inventory, new UpgradedChestMenu.ClientChestContainer(rows * 9, multiplier),
-			CraftingBarrelGrid.client(), null, tier, rows);
+			CraftingBarrelGrid.client(), null, tier, rows, pocketPos);
 	}
 
 	public CraftingBarrelMenu(int containerId, Inventory inventory, CraftingBarrelBlockEntity barrel) {
-		this(containerId, inventory, barrel, barrel.getGrid(), barrel, barrel.craftingTier(), barrel.getContainerSize() / 9);
+		this(containerId, inventory, barrel, barrel.getGrid(), barrel, barrel.craftingTier(), barrel.getContainerSize() / 9,
+			barrel.getBlockPos());
 	}
 
 	private CraftingBarrelMenu(int containerId, Inventory inventory, Container storage, CraftingContainer grid,
-							   @Nullable CraftingBarrelBlockEntity barrel, CraftingBarrelTier tier, int rows) {
+							   @Nullable CraftingBarrelBlockEntity barrel, CraftingBarrelTier tier, int rows,
+							   @Nullable BlockPos pocketPos) {
 		super(ModMenus.CRAFTING_BARREL.get(), containerId);
 		this.storage = storage;
 		this.grid = grid;
@@ -98,6 +110,12 @@ public final class CraftingBarrelMenu extends AbstractContainerMenu implements U
 		playerStart = slots.size();
 		MenuLayout.addPlayerInventory(this::addSlot, inventory, MenuLayout.inventoryLeft(WIDTH),
 			MenuLayout.inventoryTop(height(rows)));
+		playerEnd = slots.size();
+		pocket = pocketPos == null ? null : new UpgradePocket(player, pocketPos, WIDTH);
+		if (pocket != null) {
+			addSlot(pocket.slot());
+			addDataSlot(pocket.fitsData());
+		}
 
 		// The grid may already hold a recipe: the first full sync sends its result
 		if (player instanceof ServerPlayer serverPlayer)
@@ -130,6 +148,12 @@ public final class CraftingBarrelMenu extends AbstractContainerMenu implements U
 	}
 
 	@Override
+	@Nullable
+	public UpgradePocket pocket() {
+		return pocket;
+	}
+
+	@Override
 	public Container getChestContainer() {
 		return storage;
 	}
@@ -142,7 +166,7 @@ public final class CraftingBarrelMenu extends AbstractContainerMenu implements U
 	/** Quick moves are for the storage: the grid and result belong to crafting. */
 	@Override
 	public boolean allowsQuickTransfer(Slot slot) {
-		return slot.index < gridStart || slot.index >= playerStart;
+		return slot.index < gridStart || slot.index >= playerStart && slot.index < playerEnd;
 	}
 
 	@Override
@@ -159,13 +183,29 @@ public final class CraftingBarrelMenu extends AbstractContainerMenu implements U
 
 	@Override
 	public boolean canTakeItemForPickAll(ItemStack stack, Slot slot) {
-		return slot.container != result && super.canTakeItemForPickAll(stack, slot);
+		return slot.container != result && slot.index < playerEnd && super.canTakeItemForPickAll(stack, slot);
+	}
+
+	@Override
+	public boolean canDragTo(Slot slot) {
+		return slot.index < playerEnd && super.canDragTo(slot);
+	}
+
+	@Override
+	public void broadcastChanges() {
+		if (pocket != null)
+			pocket.refresh();
+		super.broadcastChanges();
 	}
 
 	@Override
 	public void clicked(int slotId, int button, ClickType clickType, Player player) {
+		if (pocket != null)
+			pocket.refresh();
 		if (!UpgradedChestMenu.handleOversizedSwap(this, slotId, button, clickType, player, storageSlots))
 			super.clicked(slotId, button, clickType, player);
+		if (pocket != null)
+			pocket.afterClick();
 	}
 
 	// ---------------------------------------------------------------- the result
@@ -287,7 +327,7 @@ public final class CraftingBarrelMenu extends AbstractContainerMenu implements U
 					continue;
 				moveItemStackTo(stack, 0, storageSlots, false);
 				if (!stack.isEmpty())
-					moveItemStackTo(stack, playerStart, slots.size(), true);
+					moveItemStackTo(stack, playerStart, playerEnd, true);
 				grid.setItem(i, stack);
 			}
 		});
@@ -299,6 +339,11 @@ public final class CraftingBarrelMenu extends AbstractContainerMenu implements U
 	@Override
 	public ItemStack quickMoveStack(Player player, int index) {
 		Slot slot = slots.get(index);
+		if (index >= playerEnd) {
+			if (pocket != null)
+				pocket.quickMove(player);
+			return ItemStack.EMPTY;
+		}
 		if (!slot.hasItem())
 			return ItemStack.EMPTY;
 		if (index == resultIndex) {
@@ -310,11 +355,11 @@ public final class CraftingBarrelMenu extends AbstractContainerMenu implements U
 		ItemStack original = stack.copy();
 		if (index < storageSlots) {
 			// Storage -> player (a normal stack at most per slot, as in an upgraded barrel)
-			if (!moveItemStackTo(stack, playerStart, slots.size(), true))
+			if (!moveItemStackTo(stack, playerStart, playerEnd, true))
 				return ItemStack.EMPTY;
 		} else if (index < resultIndex) {
 			// Grid -> storage, then the player
-			if (!moveItemStackTo(stack, 0, storageSlots, false) && !moveItemStackTo(stack, playerStart, slots.size(), false))
+			if (!moveItemStackTo(stack, 0, storageSlots, false) && !moveItemStackTo(stack, playerStart, playerEnd, false))
 				return ItemStack.EMPTY;
 		} else if (!moveItemStackTo(stack, 0, storageSlots, false)) {
 			// Player -> storage

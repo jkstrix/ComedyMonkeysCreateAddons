@@ -49,7 +49,8 @@ public class CraftingBarrelTransferInfo implements IRecipeTransferInfo<CraftingB
 	@Override
 	public List<Slot> getInventorySlots(CraftingBarrelMenu container, RecipeHolder<CraftingRecipe> recipe) {
 		List<Slot> slots = new ArrayList<>(container.slots.subList(0, container.gridStart()));
-		slots.addAll(container.slots.subList(container.firstPlayerSlot(), container.slots.size()));
+		// The player's 36 slots, not the upgrade pocket after them
+		slots.addAll(container.slots.subList(container.firstPlayerSlot(), container.firstPlayerSlot() + 36));
 		return slots;
 	}
 }

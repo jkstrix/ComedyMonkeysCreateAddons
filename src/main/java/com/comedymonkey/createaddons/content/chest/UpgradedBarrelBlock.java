@@ -102,15 +102,13 @@ public final class UpgradedBarrelBlock extends BaseEntityBlock implements IWrenc
 			barrel.recheckOpen();
 	}
 
-	/** Wrench opens the upgrade GUI (sneaking with it still dismantles, as in Create). */
+	/** A wrench is left to the wrench, never opening the barrel. */
 	@Override
 	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
 											  Player player, InteractionHand hand, BlockHitResult hit) {
-		if (!Wrenches.isWrench(stack))
-			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-		if (!level.isClientSide && player instanceof ServerPlayer serverPlayer)
-			ChestUpgrades.openUpgradeGui(serverPlayer, pos);
-		return ItemInteractionResult.sidedSuccess(level.isClientSide);
+		// A wrench is left to the wrench: it turns the barrel, as Create's turns its own blocks (sneaking, it dismantles)
+		return Wrenches.isWrench(stack) ? ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION
+			: ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 	}
 
 	@Override
@@ -119,7 +117,7 @@ public final class UpgradedBarrelBlock extends BaseEntityBlock implements IWrenc
 		if (level.isClientSide)
 			return InteractionResult.SUCCESS;
 		if (player instanceof ServerPlayer serverPlayer && level.getBlockEntity(pos) instanceof UpgradedBarrelBlockEntity barrel)
-			ChestUpgrades.openChestMenu(serverPlayer, barrel, barrel.getDisplayName(), barrel.multiplier(), barrel.getTier());
+			ChestUpgrades.openChestMenu(serverPlayer, barrel, barrel.getDisplayName(), barrel.multiplier(), barrel.getTier(), pos);
 		return InteractionResult.CONSUME;
 	}
 

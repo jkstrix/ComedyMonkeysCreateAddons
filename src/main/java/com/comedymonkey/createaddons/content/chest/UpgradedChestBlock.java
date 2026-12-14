@@ -221,17 +221,25 @@ public final class UpgradedChestBlock extends BaseEntityBlock implements IWrench
 	}
 
 	/**
-	 * Right-click with a wrench opens the upgrade GUI (sneaking with one still dismantles, as in Create). Sneak +
-	 * empty hand is left alone so Carry On can pick the chest up.
+	 * A wrench is left to the wrench (it turns the chest, see {@link #onWrenched}; sneaking, it dismantles), instead of
+	 * opening the chest. Sneak + empty hand is left alone so Carry On can pick the chest up.
 	 */
 	@Override
 	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
 											  Player player, InteractionHand hand, BlockHitResult hit) {
-		if (!Wrenches.isWrench(stack))
-			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-		if (!level.isClientSide && player instanceof ServerPlayer serverPlayer)
-			ChestUpgrades.openUpgradeGui(serverPlayer, pos);
-		return ItemInteractionResult.sidedSuccess(level.isClientSide);
+		return Wrenches.isWrench(stack) ? ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION
+			: ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+	}
+
+	/**
+	 * The wrench on any face turns the chest: a single chest a quarter turn clockwise, a double chest half a turn about
+	 * its middle (it can't turn a quarter in place).
+	 */
+	@Override
+	public InteractionResult onWrenched(BlockState state, net.minecraft.world.item.context.UseOnContext context) {
+		if (!context.getLevel().isClientSide && ChestUpgrades.turn(context.getLevel(), context.getClickedPos(), state))
+			IWrenchable.playRotateSound(context.getLevel(), context.getClickedPos());
+		return InteractionResult.SUCCESS;
 	}
 
 	/** Right-click opens the chest. */

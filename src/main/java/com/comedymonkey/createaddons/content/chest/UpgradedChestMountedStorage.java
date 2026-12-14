@@ -166,7 +166,7 @@ public class UpgradedChestMountedStorage extends MountedItemStorage {
 			}
 		}
 
-		ChestUpgrades.openChestMenu(player, container, name, multiplier(), tier);
+		ChestUpgrades.openChestMenu(player, container, name, multiplier(), tier, null);
 		playSound(level, contraption, localCenter, true, barrel);
 		return true;
 	}
