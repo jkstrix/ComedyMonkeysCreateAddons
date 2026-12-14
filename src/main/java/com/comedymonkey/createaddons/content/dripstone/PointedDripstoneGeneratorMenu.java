@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.items.SlotItemHandler;
 
 /**
- * Wrench screen of a Pointed Dripstone Generator, laid out as the Fish Tank's on the Animal Pens' artwork: the seed (four
+ * Screen of a Pointed Dripstone Generator, laid out as the Fish Tank's on the Animal Pens' artwork: the seed (four
  * Pointed Dripstone; take them out here), the growth and water gauges, the store (take only), and the player's inventory.
  */
 /* Inventory Profiles Next's sorting would shuffle these machine slots. */

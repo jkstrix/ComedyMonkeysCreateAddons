@@ -319,7 +319,7 @@ public class AutoHarvesterBlockEntity extends KineticBlockEntity implements Clea
 		}
 	}
 
-	// ---------------------------------------------------------------- the wrench screen
+	// ---------------------------------------------------------------- the screen
 
 	@Override
 	public Component getDisplayName() {

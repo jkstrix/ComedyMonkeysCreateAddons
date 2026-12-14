@@ -1959,7 +1959,7 @@
           "Wellsprings, upgraded chests and barrels, Batteries (with their charge), and the Andesite and Brass cages, pens and tanks can be carried and placed back with their contents.",
           {
             "list": [
-              "Sneak + empty hand is Carry On's pickup. A plain right-click with an empty hand opens a block's screen, and the Wrench turns it.",
+              "Sneak + empty hand is Carry On's pickup. A plain right-click with an empty hand opens their screens, and the Wrench turns the chests, barrels, cages, pens and tanks.",
               "Place a carried upgraded chest against the side of a matching single one to join them into a double. Picking up half of a double moves the upgrade to whichever half needs it, and is refused if neither half would fit a vanilla chest.",
               "Trade Bot (and his station), the Netherite Monster Cage and the Cuckoo Clock's weights are on Carry On's blacklist."
             ]

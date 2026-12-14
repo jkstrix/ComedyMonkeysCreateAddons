@@ -31,7 +31,7 @@ through its wrench screen.
 | D13 | Stress | **4 SU per RPM**, as a Mechanical Drill (1,024 SU at 256 RPM); **0 while idle**. Config | user, round 2 |
 | D14 | Storage | Holds **64** Pointed Dripstone, then stops | user, round 2 |
 | D15 | Seed in | **Right-click with Pointed Dripstone** puts in as many as it needs, up to 4. Automation can't put the seed in or take it out | user, round 2 ("hand and wrench, same UI rules as the mob cages") |
-| D16 | Wrench screen | **Right-click with a Wrench** opens its screen, as the cages: the seed slot (take the seed out here), the water gauge, the growth gauge (time per Pointed Dripstone at the current speed) and the output, in the Create-style GUI kit. Sneak + Wrench picks the block up, as Create blocks do | user, round 2 (cage rules); GUI kit rule |
+| D16 | Wrench screen | **Right-click with a Wrench** opens its screen, as the cages (since 1b9898e: an empty hand opens it, and the Wrench turns the block from any face): the seed slot (take the seed out here), the water gauge, the growth gauge (time per Pointed Dripstone at the current speed) and the output, in the Create-style GUI kit. Sneak + Wrench picks the block up, as Create blocks do | user, round 2 (cage rules); GUI kit rule |
 | D17 | Hand output | The screen's output **works by hand**, with the quick-move buttons and mouse wheel | user, round 3 |
 | D18 | Automation output | Funnels, hoppers, chutes, pipes and arms take the output from **any side** | user, round 2 (family rules) |
 | D19 | Water in | **Water only** (other fluids refused), into **any side but the front and back** | user, round 2 |

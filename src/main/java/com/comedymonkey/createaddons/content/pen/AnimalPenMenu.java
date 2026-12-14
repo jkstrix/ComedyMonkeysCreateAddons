@@ -19,7 +19,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.SlotItemHandler;
 
 /**
- * Wrench screen of an Animal Pen: the captured animal's bottle (take it out to empty the pen), what the pen has made
+ * Screen of an Animal Pen: the captured animal's bottle (take it out to empty the pen), what the pen has made
  * (take only; three columns, six on the Brass pen), the trough's food in a row underneath, and the player's inventory.
  */
 /* Inventory Profiles Next's sorting would shuffle these machine slots. */

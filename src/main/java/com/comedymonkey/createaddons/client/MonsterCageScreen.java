@@ -23,7 +23,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * Wrench screen of a Monster Cage, on the Animal Pens' artwork: the jar and the Monster Chow on the left, a growth gauge
+ * Screen of a Monster Cage, on the Animal Pens' artwork: the jar and the Monster Chow on the left, a growth gauge
  * and a second gauge (water in a Flooded cage, FE in the Netherite one), what it has made on the right, and the horde
  * and what it's doing underneath.
  */

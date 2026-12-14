@@ -122,17 +122,26 @@ public class UpgradedChestMenu extends ChestMenu implements UpgradedChestView, Q
 	@Override
 	public void clicked(int slotId, int button, ClickType clickType, Player player) {
 		if (pocket != null)
-			pocket.refresh();
-		if (!handleOversizedSwap(this, slotId, button, clickType, player, chestSlots))
+			pocket.beforeClick(button, clickType, player);
+		if ((pocket == null || !pocket.swapFromStack(slotId, clickType, player))
+			&& !handleOversizedSwap(this, slotId, button, clickType, player, chestSlots))
 			super.clicked(slotId, button, clickType, player);
 		if (pocket != null)
 			pocket.afterClick();
 	}
 
+	/** A pocket change still pending as the screen closes is settled first (see {@link UpgradePocket#settle}). */
+	@Override
+	public void removed(Player player) {
+		if (pocket != null)
+			pocket.settle();
+		super.removed(player);
+	}
+
 	@Override
 	public void broadcastChanges() {
 		if (pocket != null)
-			pocket.refresh();
+			pocket.settle();
 		super.broadcastChanges();
 	}
 

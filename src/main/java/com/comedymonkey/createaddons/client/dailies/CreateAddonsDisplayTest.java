@@ -44,6 +44,8 @@ final class CreateAddonsDisplayTest implements DisplayTest {
 	private static final BlockPos CHEST = new BlockPos(2, -60, -1);
 	/** The diamond double chest's halves, facing west: the left half's partner is to its north (clockwise). */
 	private static final BlockPos LARGE_RIGHT = new BlockPos(3, -60, 1), LARGE_LEFT = new BlockPos(3, -60, 2);
+	/** A plain Crafting Barrel: its upgrade pocket, empty. */
+	private static final BlockPos CRAFTING_BARREL = new BlockPos(-1, -60, -1);
 	private static final BlockPos WELLSPRING = new BlockPos(-8, -60, -4);
 	private static final BlockPos HARVESTER = new BlockPos(-6, -60, -4);
 	private static final BlockPos PEN = new BlockPos(-4, -60, -4);
@@ -69,6 +71,7 @@ final class CreateAddonsDisplayTest implements DisplayTest {
 			BlockState diamond = chest.setValue(UpgradedChestBlock.TIER, ChestTier.DIAMOND);
 			level.setBlock(LARGE_RIGHT, diamond.setValue(UpgradedChestBlock.TYPE, ChestType.RIGHT), Block.UPDATE_ALL);
 			level.setBlock(LARGE_LEFT, diamond.setValue(UpgradedChestBlock.TYPE, ChestType.LEFT), Block.UPDATE_ALL);
+			level.setBlock(CRAFTING_BARREL, ModBlocks.CRAFTING_BARREL.get().defaultBlockState(), Block.UPDATE_ALL);
 			level.setBlock(WELLSPRING, ModBlocks.WELLSPRING.get().defaultBlockState(), Block.UPDATE_ALL);
 			level.setBlock(HARVESTER, ModBlocks.AUTO_HARVESTER.get().defaultBlockState(), Block.UPDATE_ALL);
 			level.setBlock(PEN, ModBlocks.ANIMAL_PEN.get().defaultBlockState(), Block.UPDATE_ALL);
@@ -97,8 +100,8 @@ final class CreateAddonsDisplayTest implements DisplayTest {
 	}
 
 	/**
-	 * Opens a machine's window as its block does on the server (a wrench, or sneak-use for the wellspring), standing by it
-	 * first: the server shuts a window at once when its player is too far from the block.
+	 * Opens a machine's window as its block does on the server (an empty hand), standing by it first: the server shuts a
+	 * window at once when its player is too far from the block.
 	 */
 	private static void openWindow(Stage stage, BlockPos pos) throws Exception {
 		standBy(stage, pos);
@@ -142,6 +145,10 @@ final class CreateAddonsDisplayTest implements DisplayTest {
 			new Display("a diamond double chest", window("large_upgraded_chest"), stage -> {
 				standBy(stage, LARGE_LEFT);
 				use(stage, LARGE_LEFT);
+			}),
+			new Display("a plain crafting barrel, its upgrade pocket empty", window("crafting_barrel"), stage -> {
+				standBy(stage, CRAFTING_BARREL);
+				use(stage, CRAFTING_BARREL);
 			}),
 			new Display("a wellspring's window", window("wellspring"), stage -> openWindow(stage, WELLSPRING)),
 			new Display("an auto harvester's window", window("auto_harvester"), stage -> openWindow(stage, HARVESTER)),

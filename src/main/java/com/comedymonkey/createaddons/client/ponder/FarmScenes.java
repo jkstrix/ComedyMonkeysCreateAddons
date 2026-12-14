@@ -408,7 +408,7 @@ public final class FarmScenes {
 		scene.overlay().showControls(util.vector().blockSurface(breeder, Direction.NORTH), Pointing.DOWN, 50)
 			.rightClick();
 		scene.overlay().showText(80)
-			.text("Right-click it to open it like a chest, with its parents, food and babies")
+			.text("Right-click it with an empty hand to open it like a chest, with its parents, food and babies")
 			.pointAt(util.vector().blockSurface(breeder, Direction.NORTH))
 			.placeNearTarget()
 			.attachKeyFrame();
@@ -497,7 +497,7 @@ public final class FarmScenes {
 		scene.overlay().showControls(util.vector().blockSurface(nursery, Direction.NORTH), Pointing.DOWN, 50)
 			.rightClick();
 		scene.overlay().showText(100)
-			.text("Right-click opens it like a chest. Six cradles in all, for babies and grown Villagers together. A baby taken out early starts over")
+			.text("Right-click with an empty hand opens it like a chest. Six cradles in all, for babies and grown Villagers together. A baby taken out early starts over")
 			.pointAt(util.vector().blockSurface(nursery, Direction.NORTH))
 			.placeNearTarget()
 			.attachKeyFrame();

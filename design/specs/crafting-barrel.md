@@ -48,7 +48,7 @@ None. Rounds 1 and 2 (2026-12-13) answered every gap; round 2 accepted the remai
 4. **Craft.** Taking the result uses one of each ingredient as vanilla does; crafting remainders (buckets, bottles) go into the emptied grid slot if it's free, otherwise to the player, as at a crafting table.
 5. **Refill.** After each craft, every grid slot it used is topped back up to what it held before, with the same item (same components), from the barrel first, then the player's inventory. Only the grid is filled; nothing is crafted by the refill (D9).
 6. **Shift-click.** Crafts as many times as the grid's current contents allow, puts the results in the player's inventory, refills once and stops (D9).
-7. **Upgrades.** Chest upgrade on a plain Crafting Barrel: becomes that tier. On a lower tier: rises and hands back the old upgrade. Sneak-use or wrench: upgrade GUI; taking the upgrade out leaves a plain Crafting Barrel, if the stacks fit (D2, D10). The grid is untouched by any of this.
+7. **Upgrades.** Chest upgrade on a plain Crafting Barrel: becomes that tier. On a lower tier: rises and hands back the old upgrade. Its screen has an upgrade pocket (since 1b9898e; it was a separate upgrade GUI): taking the upgrade out leaves a plain Crafting Barrel, if the stacks fit (D2, D10). The grid is untouched by any of this.
 8. **Automation.** Storage only, on every face (D12). The grid and result are never offered to item handlers.
 9. **Breaking.** Drops everything (D14). Netherite is blast-proof.
 10. **Several players.** One shared grid; the server decides each craft, so two players clicking at once can't both take one set of ingredients (D13).
@@ -91,7 +91,7 @@ Early game: a barrel and a crafting table are first-day blocks, so it's useful f
 - **Block entity:** the barrel storage (reuse `UpgradedBarrelBlockEntity` logic: oversized stacks, `UpgradedChestItemHandler`, `PartialSafeNBT`), plus a 9-slot grid container. Grid saved in NBT and sent in the update tag for the renderer.
 - **Renderer:** a BER draws the nine grid items lying flat on the top in their grid cells, turned with the facing; a movement behaviour draws them on contraptions (D15).
 - **Menu:** storage rows (3 or 6) plus the grid and result; `QuickTransferMenu`, sort button, clear-grid button; Create-style GUI kit; JEI recipe transfer handler pulling from barrel then player.
-- **Upgrade code:** `ChestUpgradeItem`, `ChestUpgradeMenu` and `ContraptionUpgradeInteraction` learn the Crafting Barrel; reverting goes to the plain Crafting Barrel.
+- **Upgrade code:** `ChestUpgradeItem`, the upgrade pocket (`UpgradePocket`, which replaced `ChestUpgradeMenu`) and `ContraptionUpgradeInteraction` learn the Crafting Barrel; reverting goes to the plain Crafting Barrel.
 - **Config:** none new; the stack multipliers are the existing `CMConfig` keys.
 - **Data:** shapeless recipe (barrel + crafting_table), loot table (self, with contents in NBT like the barrel), `minecraft:mineable/axe` tag, lang for six names, JEI info, Ponder text.
 - **Tests:** game tests for refill (barrel first, then player), the shift-click cap, the grid surviving close and reload, the drops on breaking, upgrade and revert, and two players at once; unit tests for refill matching.

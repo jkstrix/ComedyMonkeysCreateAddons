@@ -108,12 +108,14 @@ public final class QuickTransferControls {
 	/** Shift held while dragging: shift-click each slot the mouse reaches, once, either side of the screen. */
 	public static void onMouseDragged(ScreenEvent.MouseDragged.Pre event) {
 		if (event.getMouseButton() != 0 || !Screen.hasShiftDown()
-			|| !(event.getScreen() instanceof AbstractContainerScreen<?> screen) || !(screen.getMenu() instanceof QuickTransferMenu)
+			|| !(event.getScreen() instanceof AbstractContainerScreen<?> screen) || !(screen.getMenu() instanceof QuickTransferMenu menu)
 			|| !screen.getMenu().getCarried().isEmpty())
 			return;
 		Slot slot = screen.getSlotUnderMouse();
 		Minecraft minecraft = Minecraft.getInstance();
-		if (slot == null || !slot.hasItem() || minecraft.gameMode == null || !DRAGGED.add(slot.index))
+		// slots that do more than hold items (a chest's upgrade pocket) are only shift-clicked on purpose, never swept
+		if (slot == null || !slot.hasItem() || !menu.allowsQuickTransfer(slot) || minecraft.gameMode == null
+			|| !DRAGGED.add(slot.index))
 			return;
 		minecraft.gameMode.handleInventoryMouseClick(screen.getMenu().containerId, slot.index, 0, ClickType.QUICK_MOVE,
 			minecraft.player);

@@ -22,7 +22,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * Wrench screen of an Animal Pen: the animal and its food on the left, a breeding gauge and a milk gauge, what it
+ * Screen of an Animal Pen: the animal and its food on the left, a breeding gauge and a milk gauge, what it
  * has made on the right, and how many it has and what it's doing underneath.
  */
 public class AnimalPenScreen extends AbstractContainerScreen<AnimalPenMenu> {

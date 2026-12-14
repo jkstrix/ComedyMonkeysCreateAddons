@@ -117,9 +117,9 @@ public final class ChestUpgrades {
 			BlockState partState = level.getBlockState(part);
 			if (!(partState.getBlock() instanceof UpgradedChestBlock) || partState.getValue(UpgradedChestBlock.TIER) == tier)
 				continue;
-			// Fewer slots would crash an open screen, and more would shift a double chest's second half
-			if (tier.slots() != partState.getValue(UpgradedChestBlock.TIER).slots()
-				&& level.getBlockEntity(part) instanceof UpgradedChestBlockEntity chest)
+			// Open screens close: fewer slots would crash one, more would shift a double chest's second half, and its
+			// stack sizes and tier were fixed when it opened (someone else's screen would go on predicting the old ones)
+			if (level.getBlockEntity(part) instanceof UpgradedChestBlockEntity chest)
 				UpgradedStorage.closeScreens(level, chest);
 			level.setBlock(part, partState.setValue(UpgradedChestBlock.TIER, tier), PAIR_FLAGS);
 		}

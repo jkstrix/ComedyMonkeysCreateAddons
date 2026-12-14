@@ -1930,7 +1930,7 @@
     ],
     "rules": [
       "The parents come back out exactly as they went in: job, trades, level and name. Each keeps its own breeding wait, so swapping parents never skips it.",
-      "Right-click opens it like a chest; using a bottled villager, a Villager item or food on it puts it straight in.",
+      "Right-click with an empty hand opens it like a chest (the Wrench turns it, from any face); using a bottled villager, a Villager item or food on it puts it straight in.",
       "A Baby Villager never grows up as an item, in the Breeder or any chest. A player lets it out by using it on a block, or a [[villager-nursery]] raises it.",
       "Goggles show the parents, the wait and the food; a comparator reads how full the basket is; Display Links show the babies and the status.",
       "No enchantment goes on it."
@@ -2027,7 +2027,7 @@
     ],
     "rules": [
       "Only Baby Villagers go in: grown Villagers and Capture Bottles are refused, with a hint.",
-      "Right-click opens it like a chest, each baby with a bar for its growth and its time left.",
+      "Right-click with an empty hand opens it like a chest, each baby with a bar for its growth and its time left.",
       "A cradle rocks only while it holds a baby; a grown Villager shows as a packed bedroll in its cradle.",
       "It makes no sound at all.",
       "Goggles show what's growing; a comparator reads how many are grown; Display Links show the count and the status."

@@ -90,7 +90,8 @@ public final class DripstoneGeneratorScenes {
 			.attachKeyFrame();
 		scene.idle(110);
 
-		scene.overlay().showControls(util.vector().topOf(gen), Pointing.DOWN, 40).rightClick();
+		// on a side: the wireless one's top holds its frequency slots, which an empty hand would clear
+		scene.overlay().showControls(util.vector().blockSurface(gen, Direction.NORTH), Pointing.DOWN, 40).rightClick();
 		scene.idle(50);
 
 		swap(scene, gen, ModBlocks.WIRELESS_POINTED_DRIPSTONE_GENERATOR.get());

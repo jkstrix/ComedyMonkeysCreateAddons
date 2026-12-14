@@ -2,6 +2,9 @@ package com.comedymonkey.createaddons.content.chest;
 
 import org.jetbrains.annotations.Nullable;
 
+import org.slf4j.Logger;
+
+import com.mojang.logging.LogUtils;
 import com.comedymonkey.createaddons.advancement.ModAdvancements;
 import com.comedymonkey.createaddons.content.MenuLayout;
 
@@ -10,7 +13,9 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -29,9 +34,12 @@ import net.minecraft.world.phys.Vec3;
  * Only for a screen opened on a block: a chest riding a contraption has no pocket. The slot is the menu's last, after
  * the player's inventory, so the menu keeps it out of shift-clicks, quick moves, double-click collecting and drags.
  * A change is held until the click that made it is over ({@link #afterClick}): changing the block mid-click can close
- * this very screen while the click still has the old upgrade in hand.
+ * this very screen while the click still has the old upgrade in hand. The slot only changes inside a click
+ * ({@link #beforeClick}), never through other mods' slot packets (JEI's recipe transfer), and every change is checked
+ * again before it's applied, and undone if it no longer fits.
  */
 public final class UpgradePocket {
+	private static final Logger LOGGER = LogUtils.getLogger();
 	/** The pocket panel, beside the block's panel with the kit's gap. */
 	public static final int WIDTH = 26, HEIGHT = 40;
 	/** The slot inside the pocket. */
@@ -50,6 +58,13 @@ public final class UpgradePocket {
 	private int syncedFits;
 	/** The slot changed in this click: apply it once the click is over. */
 	private boolean changed;
+	/** Inside a click ({@link #beforeClick} to {@link #afterClick}): the only time the slot may change. */
+	private boolean inClick;
+	/**
+	 * In this click, the stack that may be swapped in while the upgrade can't come out on its own: the cursor's for a
+	 * plain click, the hotbar or off-hand item for a number-key or F swap. Empty for anything else.
+	 */
+	private ItemStack swapIn = ItemStack.EMPTY;
 
 	/** {@code panelWidth}: the block's own panel, which the pocket sits beside. */
 	public UpgradePocket(Player player, BlockPos pos, int panelWidth) {
@@ -162,40 +177,132 @@ public final class UpgradePocket {
 	}
 
 	/**
+	 * Both sides, as a click starts (before {@link #refresh}): the slot may change until {@link #afterClick}. Notes what
+	 * the click could swap in (see {@link #swapIn}).
+	 */
+	public void beforeClick(int button, ClickType clickType, Player player) {
+		refresh();
+		inClick = true;
+		swapIn = switch (clickType) {
+			case PICKUP -> player.containerMenu.getCarried();
+			case SWAP -> button >= 0 && button < player.getInventory().getContainerSize()
+				? player.getInventory().getItem(button) : ItemStack.EMPTY;
+			default -> ItemStack.EMPTY;
+		};
+	}
+
+	/**
 	 * Server, once a click is over: if it changed the slot, change the block to match and open its screen again (the
 	 * new tier can have other slots and stack sizes, and a removed upgrade leaves a vanilla chest). The old upgrade,
 	 * on the cursor, goes into the player's inventory as the screen closes.
 	 */
 	public void afterClick() {
+		inClick = false;
+		swapIn = ItemStack.EMPTY;
+		if (apply())
+			// As a right-click on it would (opening it closes this screen; a vanilla chest with a block on its lid stays
+			// shut, and this screen then closes as its block is gone)
+			if (player instanceof ServerPlayer serverPlayer)
+				level.getBlockState(pos).useWithoutItem(level, serverPlayer,
+					new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
+	}
+
+	/**
+	 * Server, every sync and as the screen closes: a change that got in some other way than a click (there should be
+	 * none) is applied, or undone, then and there, never left for the slot to be refreshed over.
+	 */
+	public void settle() {
+		if (changed && !inClick)
+			apply();
+		refresh();
+	}
+
+	/**
+	 * Server: makes the block match a changed slot. Checked again first, whatever let the change through: taking the
+	 * upgrade out needs every stack to fit a vanilla block, and a new tier needs them to fit it. A change that doesn't
+	 * fit is undone instead. Returns whether the block changed.
+	 */
+	private boolean apply() {
 		if (!changed)
-			return;
+			return false;
 		changed = false;
 		if (level.isClientSide || !(level.getBlockState(pos).getBlock() instanceof TieredStorageBlock block))
-			return;
+			return false;
 		ItemStack stack = container.getItem(0);
 		ChestTier before = block.tierOf(level.getBlockState(pos));
 		if (stack.isEmpty()) {
 			// A plain Crafting Barrel's empty slot was never an upgrade to take out
 			if (before == null)
-				return;
+				return false;
+			if (!canRemoveUpgrade())
+				return undo(before);
 			block.revertToVanilla(level, pos);
-		} else if (stack.getItem() instanceof ChestUpgradeItem upgrade) {
-			if (upgrade.getTier() == before)
-				return;
-			block.setTier(level, pos, upgrade.getTier());
+			return true;
+		}
+		if (!(stack.getItem() instanceof ChestUpgradeItem upgrade))
+			return undo(before);
+		if (upgrade.getTier() == before)
+			return false;
+		if (!tierFits(upgrade.getTier()))
+			return undo(before);
+		block.setTier(level, pos, upgrade.getTier());
+		// Only a step up earns the upgrade advancement, not a swap down
+		if (before == null || upgrade.getTier().ordinal() > before.ordinal())
 			ModAdvancements.award(player, block instanceof UpgradedBarrelBlock || block instanceof CraftingBarrelBlock
 				? ModAdvancements.BARREL_UPGRADE : ModAdvancements.CHEST_UPGRADE, stack, upgrade.getTier().ordinal());
-		} else {
-			return;
-		}
-		// As a right-click on it would (opening it closes this screen; a vanilla chest with a block on its lid stays shut,
-		// and this screen then closes as its block is gone)
-		if (player instanceof ServerPlayer serverPlayer)
-			level.getBlockState(pos).useWithoutItem(level, serverPlayer,
-				new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
+		return true;
 	}
 
-	/** Shift-click on the pocket: the upgrade straight into the player's inventory. */
+	/**
+	 * Puts the block's own upgrade back in the slot after a change that mustn't happen: whatever went in goes back to
+	 * the player, and the upgrade that came out is taken back from the cursor or the inventory.
+	 */
+	private boolean undo(@Nullable ChestTier before) {
+		ItemStack wrong = container.getItem(0);
+		ItemStack own = upgradeOf(before);
+		if (!own.isEmpty() && !takeBack(own)) {
+			// Nowhere to be found: leave the block as it is rather than hand out a second upgrade
+			LOGGER.warn("Upgrade pocket at {}: couldn't take back {} from {}", pos, own,
+				player.getName().getString());
+			own = ItemStack.EMPTY;
+		}
+		container.setItem(0, own);
+		if (!wrong.isEmpty())
+			player.getInventory().placeItemBackInInventory(wrong);
+		return false;
+	}
+
+	private boolean takeBack(ItemStack upgrade) {
+		ItemStack carried = player.containerMenu.getCarried();
+		if (ItemStack.isSameItem(carried, upgrade)) {
+			carried.shrink(1);
+			return true;
+		}
+		Inventory inventory = player.getInventory();
+		for (int i = 0; i < inventory.getContainerSize(); i++)
+			if (ItemStack.isSameItem(inventory.getItem(i), upgrade)) {
+				inventory.removeItem(i, 1);
+				return true;
+			}
+		return false;
+	}
+
+	/**
+	 * A plain click on the pocket with several upgrades on the cursor: swaps one of them in (vanilla only swaps a
+	 * cursor stack that fits the slot whole). The old upgrade goes into the inventory. Returns whether it did.
+	 */
+	public boolean swapFromStack(int slotId, ClickType clickType, Player player) {
+		ItemStack carried = player.containerMenu.getCarried();
+		if (slotId != slot.index || clickType != ClickType.PICKUP || carried.getCount() < 2 || !slot.hasItem()
+			|| ItemStack.isSameItem(carried, slot.getItem()) || !slot.mayPickup(player) || !slot.mayPlace(carried))
+			return false;
+		ItemStack old = slot.getItem();
+		slot.set(carried.split(1));
+		player.getInventory().placeItemBackInInventory(old);
+		return true;
+	}
+
+	/** Shift-click on the pocket: the upgrade straight into the player's inventory, only if it may come out. */
 	public void quickMove(Player player) {
 		if (!slot.hasItem() || !slot.mayPickup(player))
 			return;
@@ -221,16 +328,17 @@ public final class UpgradePocket {
 
 		@Override
 		public boolean mayPlace(ItemStack stack) {
-			return isValidReplacement(stack);
+			return inClick && isValidReplacement(stack);
 		}
 
 		/**
-		 * Taking the upgrade out needs every stack and slot to fit a normal chest. Swapping is also allowed when the
-		 * player is holding a replacement that still fits (vanilla checks this before a swap).
+		 * Only in a click. Taking the upgrade out needs every stack and slot to fit a normal chest. A swap is also
+		 * allowed when the click brings a replacement that still fits (vanilla checks this before swapping), but a
+		 * shift-click or a throw with one on the cursor is still a take-out.
 		 */
 		@Override
 		public boolean mayPickup(Player player) {
-			return canRemoveUpgrade() || isValidReplacement(player.containerMenu.getCarried());
+			return inClick && (canRemoveUpgrade() || isValidReplacement(swapIn));
 		}
 
 		@Override

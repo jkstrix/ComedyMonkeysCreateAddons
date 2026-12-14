@@ -22,7 +22,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * Wrench screen of a Fish Tank, on the Animal Pens' artwork (as the Monster Cages): the Capture Bottle and the Fish Food
+ * Screen of a Fish Tank, on the Animal Pens' artwork (as the Monster Cages): the Capture Bottle and the Fish Food
  * on the left, a breeding gauge and the water beside them, what's in the net on the right, and the school and what
  * it's doing underneath.
  */

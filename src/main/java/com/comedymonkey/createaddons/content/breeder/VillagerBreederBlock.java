@@ -1,5 +1,6 @@
 package com.comedymonkey.createaddons.content.breeder;
 
+import com.comedymonkey.createaddons.content.Wrenches;
 import com.comedymonkey.createaddons.registry.ModBlockEntities;
 import com.simibubi.create.content.kinetics.base.KineticBlock;
 import com.simibubi.create.foundation.block.IBE;
@@ -24,6 +25,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.common.util.FakePlayer;
 
 /**
  * Villager Breeder (design/specs/villager-breeder.md): a sealed process box, sister of the Animal Pen, where two parent
@@ -74,23 +76,32 @@ public final class VillagerBreederBlock extends KineticBlock implements IBE<Vill
 	}
 
 	/**
-	 * A parent (bottled villager or Villager item) or food goes in; a wrench does its usual thing; anything else opens
-	 * the screen, as a chest does.
+	 * A parent (bottled villager or Villager item) or food goes in; a wrench does its usual thing (it turns the block
+	 * from any face); anything else is left to the item. An empty hand opens the screen ({@link #useWithoutItem}).
 	 */
 	@Override
 	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
 											  InteractionHand hand, BlockHitResult hit) {
-		if (com.comedymonkey.createaddons.content.Wrenches.isWrench(stack))
-			return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+		if (Wrenches.isWrench(stack))
+			return Wrenches.useWrench(this, stack, state, level, player, hand, hit);
 		if (!(level.getBlockEntity(pos) instanceof VillagerBreederBlockEntity be) || !be.use(player, hand, stack))
 			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 		return ItemInteractionResult.sidedSuccess(level.isClientSide);
 	}
 
+	/**
+	 * An empty hand opens the screen. Also called after an item that didn't use the block, hence the check; not for a
+	 * Deployer's fake player, which would hold the screen open forever. Something in the off hand that the block takes
+	 * is used on it first.
+	 */
 	@Override
 	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-		if (!(level.getBlockEntity(pos) instanceof VillagerBreederBlockEntity be))
+		if (!player.getMainHandItem().isEmpty() || player instanceof FakePlayer
+			|| !(level.getBlockEntity(pos) instanceof VillagerBreederBlockEntity be))
 			return InteractionResult.PASS;
+		ItemInteractionResult offhand = useItemOn(player.getOffhandItem(), state, level, pos, player, InteractionHand.OFF_HAND, hit);
+		if (offhand.consumesAction())
+			return offhand.result();
 		if (player instanceof ServerPlayer serverPlayer)
 			serverPlayer.openMenu(be);
 		return InteractionResult.sidedSuccess(level.isClientSide);
@@ -123,5 +134,11 @@ public final class VillagerBreederBlock extends KineticBlock implements IBE<Vill
 	@Override
 	public BlockEntityType<? extends VillagerBreederBlockEntity> getBlockEntityType() {
 		return ModBlockEntities.VILLAGER_BREEDER.get();
+	}
+
+	/** The wrench turns it a quarter clockwise from any face (see {@link Wrenches#turnClockwise}). */
+	@Override
+	public BlockState getRotatedBlockState(BlockState originalState, Direction targetedFace) {
+		return Wrenches.turnClockwise(originalState);
 	}
 }

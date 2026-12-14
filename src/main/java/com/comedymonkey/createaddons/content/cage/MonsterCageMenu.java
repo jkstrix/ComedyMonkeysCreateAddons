@@ -19,7 +19,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.SlotItemHandler;
 
 /**
- * Wrench screen of a Monster Cage, laid out as the Animal Pen's: the monster's jar (take it out to empty the cage), what
+ * Screen of a Monster Cage, laid out as the Animal Pen's: the monster's jar (take it out to empty the cage), what
  * the cage has made (take only), the Monster Chow in a row underneath, and the player's inventory.
  */
 /* Inventory Profiles Next's sorting would shuffle these machine slots. */

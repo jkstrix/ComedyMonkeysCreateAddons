@@ -45,6 +45,14 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
+import net.minecraft.world.inventory.Slot;
+import io.netty.channel.embedded.EmbeddedChannel;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.server.network.CommonListenerCookie;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
 
 /**
  * The mod's one rule for using blocks: an empty hand opens a block's item screen, and the wrench turns the block (it
@@ -69,6 +77,12 @@ public final class ControlsGameTests {
 		Opener(GameTestHelper helper) {
 			super(helper.getLevel().getServer(), helper.getLevel(), new GameProfile(UUID.randomUUID(), "opener"),
 				ClientInformation.createDefault());
+			// A connection to nowhere, for the slot packets an item handed back sends; the player never joins the
+			// server (another mod's join sync throws for a mock player)
+			Connection link = new Connection(PacketFlow.SERVERBOUND);
+			new EmbeddedChannel(link);
+			new ServerGamePacketListenerImpl(helper.getLevel().getServer(), link, this,
+				CommonListenerCookie.createInitial(getGameProfile(), false));
 		}
 
 		@Override
@@ -82,6 +96,7 @@ public final class ControlsGameTests {
 			opened = provider;
 			return OptionalInt.empty();
 		}
+
 	}
 
 	/** Uses the block at {@code pos} on the given face, as a right-click there would. */
@@ -103,9 +118,10 @@ public final class ControlsGameTests {
 	public static void emptyHandOpensItemScreens(GameTestHelper helper) {
 		Block[] blocks = { ModBlocks.ANIMAL_PEN.get(), ModBlocks.BRASS_ANIMAL_PEN.get(), ModBlocks.MONSTER_CAGE.get(),
 			ModBlocks.FLOODED_MONSTER_CAGE.get(), ModBlocks.FISH_TANK.get(), ModBlocks.AUTO_HARVESTER.get(),
-			ModBlocks.POINTED_DRIPSTONE_GENERATOR.get(), ModBlocks.WELLSPRING.get() };
+			ModBlocks.POINTED_DRIPSTONE_GENERATOR.get(), ModBlocks.WELLSPRING.get(), ModBlocks.VILLAGER_BREEDER.get(),
+			ModBlocks.VILLAGER_NURSERY.get() };
 		for (int i = 0; i < blocks.length; i++) {
-			BlockPos pos = new BlockPos(1 + i, 2, 2);
+			BlockPos pos = new BlockPos(i % 5, 2, 1 + i / 5 * 2);
 			BlockState state = blocks[i].defaultBlockState();
 			if (state.hasProperty(BlockStateProperties.HORIZONTAL_FACING))
 				state = state.setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH);
@@ -122,7 +138,38 @@ public final class ControlsGameTests {
 			use(helper, pos, holding, Direction.NORTH);
 			if (holding.opened != null)
 				helper.fail(blocks[i].getDescriptionId() + ": cobblestone in hand opened its screen", pos);
+
+			// A Deployer's fake player never opens one (it would hold it open forever)
+			FakePlayer fake = FakePlayerFactory.getMinecraft(helper.getLevel());
+			fake.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+			fake.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
+			use(helper, pos, fake, Direction.NORTH);
+			if (fake.containerMenu != fake.inventoryMenu)
+				helper.fail(blocks[i].getDescriptionId() + ": a fake player opened " + fake.containerMenu, pos);
 		}
+		helper.succeed();
+	}
+
+	/** With the main hand empty, something in the off hand the block takes is used on it instead of opening the screen. */
+	@GameTest(template = COURSE)
+	public static void offHandItemIsUsedBeforeTheScreen(GameTestHelper helper) {
+		BlockPos pos = new BlockPos(2, 2, 2);
+		helper.setBlock(pos, facing(ModBlocks.POINTED_DRIPSTONE_GENERATOR.get(), Direction.NORTH));
+		Opener player = new Opener(helper);
+		player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+		player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.POINTED_DRIPSTONE, 4));
+		use(helper, pos, player, Direction.NORTH);
+		if (player.opened != null)
+			helper.fail("the screen opened instead of the off-hand dripstone seeding it", pos);
+		if (player.getOffhandItem().getCount() == 4)
+			helper.fail("the off-hand Pointed Dripstone wasn't used", pos);
+		// Something it doesn't take, in the off hand, leaves the screen to open
+		Opener other = new Opener(helper);
+		other.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+		other.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.TORCH));
+		use(helper, pos, other, Direction.NORTH);
+		if (other.opened == null)
+			helper.fail("a torch in the off hand kept the screen shut", pos);
 		helper.succeed();
 	}
 
@@ -133,9 +180,10 @@ public final class ControlsGameTests {
 	@GameTest(template = COURSE)
 	public static void wrenchTurnsMachines(GameTestHelper helper) {
 		Block[] blocks = { ModBlocks.ANIMAL_PEN.get(), ModBlocks.MONSTER_CAGE.get(), ModBlocks.FISH_TANK.get(),
-			ModBlocks.AUTO_HARVESTER.get(), ModBlocks.POINTED_DRIPSTONE_GENERATOR.get(), ModBlocks.CRAFTING_BARREL.get() };
+			ModBlocks.AUTO_HARVESTER.get(), ModBlocks.POINTED_DRIPSTONE_GENERATOR.get(), ModBlocks.CRAFTING_BARREL.get(),
+			ModBlocks.VILLAGER_BREEDER.get(), ModBlocks.VILLAGER_NURSERY.get() };
 		for (int i = 0; i < blocks.length; i++) {
-			BlockPos pos = new BlockPos(1 + i, 2, 2);
+			BlockPos pos = new BlockPos(i % 5, 2, 1 + i / 5 * 2);
 			helper.setBlock(pos, facing(blocks[i], Direction.NORTH));
 			Opener player = new Opener(helper);
 			player.setItemInHand(InteractionHand.MAIN_HAND, wrench());
@@ -280,10 +328,110 @@ public final class ControlsGameTests {
 		menu.clicked(menu.pocket().slot().index, 0, ClickType.PICKUP, player);
 		if (helper.getBlockState(pos).getValue(UpgradedChestBlock.TIER) != ChestTier.DIAMOND)
 			helper.fail("tier " + helper.getBlockState(pos).getValue(UpgradedChestBlock.TIER) + " after putting Diamond in", pos);
-		if (!menu.getCarried().is(ChestTier.GOLD.upgradeItem()))
+		// on the cursor, or in the inventory if the screen closed first (a tier change closes every screen on the chest)
+		if (!menu.getCarried().is(ChestTier.GOLD.upgradeItem()) && player.getInventory().countItem(ChestTier.GOLD.upgradeItem()) != 1)
 			helper.fail("the Gold upgrade didn't come back: " + menu.getCarried());
 		if (player.opened == null)
 			helper.fail("the chest wasn't opened again for its new slots");
+		helper.succeed();
+	}
+
+	/** Every stack a {@code size} the vanilla chest can't hold, in all 27 slots: too full to take the upgrade out. */
+	private static void overfill(UpgradedChestBlockEntity chest, int size) {
+		for (int i = 0; i < 27; i++)
+			chest.setItem(i, new ItemStack(Items.COBBLESTONE, size));
+	}
+
+	private static int upgrades(Opener player, ChestTier tier) {
+		return player.getInventory().countItem(tier.upgradeItem())
+			+ (player.containerMenu.getCarried().is(tier.upgradeItem()) ? player.containerMenu.getCarried().getCount() : 0);
+	}
+
+	/**
+	 * A shift-click on the pocket with an upgrade on the cursor is still a take-out, and refused when it doesn't fit:
+	 * it once reverted the chest anyway and threw away what didn't fit.
+	 */
+	@GameTest(template = COURSE)
+	public static void pocketShiftClickWithAnUpgradeHeldStillRefuses(GameTestHelper helper) {
+		BlockPos pos = new BlockPos(2, 2, 2);
+		UpgradedChestBlockEntity chest = chest(helper, pos, ChestTier.GOLD);
+		overfill(chest, 128);
+		Opener player = new Opener(helper);
+		UpgradedChestMenu menu = open(helper, player, chest);
+		menu.setCarried(new ItemStack(ChestTier.GOLD.upgradeItem()));
+		menu.clicked(menu.pocket().slot().index, 0, ClickType.QUICK_MOVE, player);
+		if (!helper.getBlockState(pos).is(ModBlocks.UPGRADED_CHEST.get())
+			|| helper.getBlockState(pos).getValue(UpgradedChestBlock.TIER) != ChestTier.GOLD)
+			helper.fail("an over-full chest was turned back: " + helper.getBlockState(pos), pos);
+		int cobble = helper.getBlockEntity(pos) instanceof net.minecraft.world.Container c ? c.countItem(Items.COBBLESTONE) : -1;
+		if (cobble != 27 * 128)
+			helper.fail(cobble + " cobblestone left of " + 27 * 128, pos);
+		if (upgrades(player, ChestTier.GOLD) != 1)
+			helper.fail("the player has " + upgrades(player, ChestTier.GOLD) + " Gold upgrades, not the 1 they held");
+		helper.succeed();
+	}
+
+	/** A number-key swap brings a fitting upgrade in even when the chest is too full to take its own out alone. */
+	@GameTest(template = COURSE)
+	public static void pocketNumberKeySwapsWhenTooFull(GameTestHelper helper) {
+		BlockPos pos = new BlockPos(2, 2, 2);
+		UpgradedChestBlockEntity chest = chest(helper, pos, ChestTier.GOLD);
+		overfill(chest, 128);
+		Opener player = new Opener(helper);
+		player.getInventory().setItem(0, new ItemStack(ChestTier.DIAMOND.upgradeItem()));
+		UpgradedChestMenu menu = open(helper, player, chest);
+		menu.clicked(menu.pocket().slot().index, 0, ClickType.SWAP, player);
+		if (helper.getBlockState(pos).getValue(UpgradedChestBlock.TIER) != ChestTier.DIAMOND)
+			helper.fail("tier " + helper.getBlockState(pos).getValue(UpgradedChestBlock.TIER) + " after swapping Diamond in", pos);
+		if (upgrades(player, ChestTier.GOLD) != 1 || upgrades(player, ChestTier.DIAMOND) != 0)
+			helper.fail("the player has " + upgrades(player, ChestTier.GOLD) + " Gold and " + upgrades(player, ChestTier.DIAMOND)
+				+ " Diamond upgrades, not 1 and 0");
+		helper.succeed();
+	}
+
+	/** Several upgrades on the cursor: one goes in, the rest stay, and the old one comes back. */
+	@GameTest(template = COURSE)
+	public static void pocketSwapsOneFromAStack(GameTestHelper helper) {
+		BlockPos pos = new BlockPos(2, 2, 2);
+		UpgradedChestBlockEntity chest = chest(helper, pos, ChestTier.IRON);
+		Opener player = new Opener(helper);
+		UpgradedChestMenu menu = open(helper, player, chest);
+		menu.setCarried(new ItemStack(ChestTier.DIAMOND.upgradeItem(), 2));
+		menu.clicked(menu.pocket().slot().index, 0, ClickType.PICKUP, player);
+		if (helper.getBlockState(pos).getValue(UpgradedChestBlock.TIER) != ChestTier.DIAMOND)
+			helper.fail("tier " + helper.getBlockState(pos).getValue(UpgradedChestBlock.TIER) + " after putting Diamond in", pos);
+		if (upgrades(player, ChestTier.DIAMOND) != 1 || upgrades(player, ChestTier.IRON) != 1)
+			helper.fail("the player has " + upgrades(player, ChestTier.DIAMOND) + " Diamond and " + upgrades(player, ChestTier.IRON)
+				+ " Iron upgrades, not 1 and 1");
+		helper.succeed();
+	}
+
+	/**
+	 * Outside a click the pocket can't be taken from (JEI's recipe transfer reaches slots directly), and a change made
+	 * to it some other way is undone at the next sync rather than applied or lost.
+	 */
+	@GameTest(template = COURSE)
+	public static void pocketOnlyChangesInAClick(GameTestHelper helper) {
+		BlockPos pos = new BlockPos(2, 2, 2);
+		UpgradedChestBlockEntity chest = chest(helper, pos, ChestTier.IRON);
+		Opener player = new Opener(helper);
+		UpgradedChestMenu menu = open(helper, player, chest);
+		Slot slot = menu.pocket().slot();
+		if (slot.mayPickup(player) || !slot.safeTake(1, 1, player).isEmpty())
+			helper.fail("the pocket gave its upgrade up outside a click");
+		menu.broadcastChanges();
+		if (helper.getBlockState(pos).getValue(UpgradedChestBlock.TIER) != ChestTier.IRON || upgrades(player, ChestTier.IRON) != 0)
+			helper.fail("the Iron upgrade left the chest outside a click");
+
+		// Emptied behind its back while too full: the chest keeps its tier and every stack
+		overfill(chest, 128);
+		slot.set(ItemStack.EMPTY);
+		menu.broadcastChanges();
+		if (!helper.getBlockState(pos).is(ModBlocks.UPGRADED_CHEST.get())
+			|| helper.getBlockState(pos).getValue(UpgradedChestBlock.TIER) != ChestTier.IRON)
+			helper.fail("a pocket emptied outside a click turned the chest back: " + helper.getBlockState(pos), pos);
+		if (!slot.getItem().is(ChestTier.IRON.upgradeItem()))
+			helper.fail("the pocket shows " + slot.getItem() + ", not the chest's Iron upgrade");
 		helper.succeed();
 	}
 

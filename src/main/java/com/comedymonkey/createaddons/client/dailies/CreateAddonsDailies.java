@@ -34,7 +34,7 @@ import net.neoforged.neoforge.common.NeoForge;
  * ComedyMonkeysCreateAddonsClient), so the mod runs as before without it; it is compiled against Dailies' API jar in
  * libs/, which is never packed in.
  * <ul>
- * <li>The chests' and machines' windows (upgraded chests, the chest upgrade window, the auto harvester, animal pen,
+ * <li>The chests' and machines' windows (upgraded chests with their upgrade pocket, the auto harvester, animal pen,
  * monster cage, fish tank, pointed dripstone generator and wellspring) are windows the server opens, so Dailies records
  * and draws them already, slots, gauges and all. What their screens hold that the server never sent is only the Sort
  * and quick move buttons we add as they open, which Dailies' playback leaves out; they are added back here.</li>

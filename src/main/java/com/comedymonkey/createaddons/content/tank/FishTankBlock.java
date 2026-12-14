@@ -98,6 +98,11 @@ public final class FishTankBlock extends KineticBlock implements IBE<FishTankBlo
 		if (!player.getMainHandItem().isEmpty() || player instanceof FakePlayer
 			|| !(level.getBlockEntity(pos) instanceof FishTankBlockEntity be))
 			return InteractionResult.PASS;
+		// Something in the off hand that the block takes (a jar, food, a seed...) is used on it, as it was before an empty
+		// main hand opened the screen: the off hand only gets its own turn if this one passes
+		ItemInteractionResult offhand = useItemOn(player.getOffhandItem(), state, level, pos, player, InteractionHand.OFF_HAND, hit);
+		if (offhand.consumesAction())
+			return offhand.result();
 		if (player instanceof ServerPlayer serverPlayer)
 			serverPlayer.openMenu(be);
 		return InteractionResult.sidedSuccess(level.isClientSide);

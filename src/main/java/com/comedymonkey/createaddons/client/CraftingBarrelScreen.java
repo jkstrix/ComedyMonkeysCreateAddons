@@ -51,6 +51,7 @@ public class CraftingBarrelScreen extends AbstractContainerScreen<CraftingBarrel
 	@Override
 	protected void init() {
 		super.init();
+		leftPos = UpgradePocketGui.fitLeft(this, leftPos);
 		// Left of the Sort button, which sits at the band's right end
 		int x = leftPos + imageWidth - 7 - GuiKit.SORT_W * 2 - 3;
 		Button clear = new ClearButton(x, topPos + 1, b -> PacketDistributor.sendToServer(new ClearCraftingGridPayload()));

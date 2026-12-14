@@ -108,8 +108,9 @@ public final class CraftingBarrelBlock extends BaseEntityBlock implements IWrenc
 	@Override
 	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
 											  Player player, InteractionHand hand, BlockHitResult hit) {
-		return Wrenches.isWrench(stack) ? ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION
-			: ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+		if (Wrenches.isWrench(stack))
+			return Wrenches.useWrench(this, stack, state, level, player, hand, hit);
+		return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 	}
 
 	/** Right-click anywhere: storage, grid and result in one screen (spec D18). */

@@ -94,7 +94,7 @@ public final class LargeUpgradedChestMenu extends AbstractContainerMenu implemen
 	@Override
 	public void broadcastChanges() {
 		if (pocket != null)
-			pocket.refresh();
+			pocket.settle();
 		super.broadcastChanges();
 	}
 
@@ -116,8 +116,9 @@ public final class LargeUpgradedChestMenu extends AbstractContainerMenu implemen
 	@Override
 	public void clicked(int slotId, int button, ClickType clickType, Player player) {
 		if (pocket != null)
-			pocket.refresh();
-		if (!UpgradedChestMenu.handleOversizedSwap(this, slotId, button, clickType, player, SLOTS))
+			pocket.beforeClick(button, clickType, player);
+		if ((pocket == null || !pocket.swapFromStack(slotId, clickType, player))
+			&& !UpgradedChestMenu.handleOversizedSwap(this, slotId, button, clickType, player, SLOTS))
 			super.clicked(slotId, button, clickType, player);
 		if (pocket != null)
 			pocket.afterClick();
@@ -155,6 +156,8 @@ public final class LargeUpgradedChestMenu extends AbstractContainerMenu implemen
 
 	@Override
 	public void removed(Player player) {
+		if (pocket != null)
+			pocket.settle();
 		super.removed(player);
 		container.stopOpen(player);
 	}

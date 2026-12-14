@@ -227,8 +227,9 @@ public final class UpgradedChestBlock extends BaseEntityBlock implements IWrench
 	@Override
 	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
 											  Player player, InteractionHand hand, BlockHitResult hit) {
-		return Wrenches.isWrench(stack) ? ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION
-			: ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+		if (Wrenches.isWrench(stack))
+			return Wrenches.useWrench(this, stack, state, level, player, hand, hit);
+		return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 	}
 
 	/**

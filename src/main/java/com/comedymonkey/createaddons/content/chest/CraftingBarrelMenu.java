@@ -176,6 +176,8 @@ public final class CraftingBarrelMenu extends AbstractContainerMenu implements U
 
 	@Override
 	public void removed(Player player) {
+		if (pocket != null)
+			pocket.settle();
 		super.removed(player);
 		// The grid stays as it is: what is left in it belongs to the block (spec D3)
 		storage.stopOpen(player);
@@ -194,15 +196,16 @@ public final class CraftingBarrelMenu extends AbstractContainerMenu implements U
 	@Override
 	public void broadcastChanges() {
 		if (pocket != null)
-			pocket.refresh();
+			pocket.settle();
 		super.broadcastChanges();
 	}
 
 	@Override
 	public void clicked(int slotId, int button, ClickType clickType, Player player) {
 		if (pocket != null)
-			pocket.refresh();
-		if (!UpgradedChestMenu.handleOversizedSwap(this, slotId, button, clickType, player, storageSlots))
+			pocket.beforeClick(button, clickType, player);
+		if ((pocket == null || !pocket.swapFromStack(slotId, clickType, player))
+			&& !UpgradedChestMenu.handleOversizedSwap(this, slotId, button, clickType, player, storageSlots))
 			super.clicked(slotId, button, clickType, player);
 		if (pocket != null)
 			pocket.afterClick();

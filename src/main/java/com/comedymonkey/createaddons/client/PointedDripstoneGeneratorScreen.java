@@ -22,7 +22,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 /**
- * Wrench screen of a Pointed Dripstone Generator, in the GUI kit on the Animal Pens' layout (as the Fish Tank's): the
+ * Screen of a Pointed Dripstone Generator, in the GUI kit on the Animal Pens' layout (as the Fish Tank's): the
  * seed slot on the left, the growth and water gauges beside it, the store in the middle, and what it's doing underneath.
  */
 public class PointedDripstoneGeneratorScreen extends AbstractContainerScreen<PointedDripstoneGeneratorMenu> {

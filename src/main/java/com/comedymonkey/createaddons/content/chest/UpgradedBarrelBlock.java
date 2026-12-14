@@ -107,8 +107,9 @@ public final class UpgradedBarrelBlock extends BaseEntityBlock implements IWrenc
 	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
 											  Player player, InteractionHand hand, BlockHitResult hit) {
 		// A wrench is left to the wrench: it turns the barrel, as Create's turns its own blocks (sneaking, it dismantles)
-		return Wrenches.isWrench(stack) ? ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION
-			: ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+		if (Wrenches.isWrench(stack))
+			return Wrenches.useWrench(this, stack, state, level, player, hand, hit);
+		return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 	}
 
 	@Override

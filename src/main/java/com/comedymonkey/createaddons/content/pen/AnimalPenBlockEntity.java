@@ -698,7 +698,7 @@ public class AnimalPenBlockEntity extends KineticBlockEntity implements Clearabl
 		}
 	}
 
-	// ---------------------------------------------------------------- the wrench screen and readouts
+	// ---------------------------------------------------------------- the screen and readouts
 
 	@Override
 	public Component getDisplayName() {

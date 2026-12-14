@@ -69,9 +69,9 @@ public final class BarrelUpgrades {
 		BlockState state = level.getBlockState(pos);
 		if (!(state.getBlock() instanceof UpgradedBarrelBlock) || state.getValue(UpgradedBarrelBlock.TIER) == tier)
 			return;
-		// Fewer slots would crash an open screen, and more would never show up in it
-		if (tier.slots() != state.getValue(UpgradedBarrelBlock.TIER).slots()
-			&& level.getBlockEntity(pos) instanceof UpgradedBarrelBlockEntity barrel)
+		// Open screens close: fewer slots would crash one, more would never show up in it, and its stack sizes and tier
+		// were fixed when it opened
+		if (level.getBlockEntity(pos) instanceof UpgradedBarrelBlockEntity barrel)
 			UpgradedStorage.closeScreens(level, barrel);
 		level.setBlock(pos, state.setValue(UpgradedBarrelBlock.TIER, tier), 3);
 	}

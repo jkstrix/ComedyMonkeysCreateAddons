@@ -17,7 +17,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.SlotItemHandler;
 
 /**
- * Wrench screen of a Fish Tank, laid out as the Animal Pen's: the creature's bottle (take it out to empty the tank), what
+ * Screen of a Fish Tank, laid out as the Animal Pen's: the creature's bottle (take it out to empty the tank), what
  * the tank has made (take only), the Fish Food in a row underneath, and the player's inventory.
  */
 /* Inventory Profiles Next's sorting would shuffle these machine slots. */

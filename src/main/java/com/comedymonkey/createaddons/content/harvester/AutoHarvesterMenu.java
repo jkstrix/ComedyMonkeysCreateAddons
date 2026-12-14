@@ -18,7 +18,7 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.SlotItemHandler;
 
-/** Wrench screen: the planter slot, the nine harvest slots (take only) and the player's inventory. */
+/** Its screen (an empty hand opens it): the planter slot, the nine harvest slots (take only) and the player's inventory. */
 /* Inventory Profiles Next's sorting would shuffle these machine slots (and can't handle the pen's big food stack). */
 @IPNIgnore
 public final class AutoHarvesterMenu extends AbstractContainerMenu implements QuickTransferMenu {

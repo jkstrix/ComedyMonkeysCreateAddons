@@ -41,6 +41,7 @@ import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.minecraft.server.level.ServerPlayer;
 
 /**
  * The Villager Nursery's rules (design/specs/villager-nursery.md, Technical Notes' test list) on the Trade Bot's empty
@@ -256,10 +257,11 @@ public final class VillagerNurseryGameTests {
 	public static void rightClickOpensTheScreen(GameTestHelper helper) {
 		BlockPos at = new BlockPos(4, 1, 4);
 		VillagerNurseryBlockEntity nursery = nursery(helper, at);
-		// A mock server player can't join this test server (another mod's join sync throws for it), so a fake player
-		// that keeps what it was asked to open stands in for one
+		// A real (not fake: a Deployer's never opens it) server player that keeps what it was asked to open; it doesn't
+		// join the server (another mod's join sync throws for a mock player)
 		MenuProvider[] opened = new MenuProvider[1];
-		FakePlayer player = new FakePlayer(helper.getLevel(), new GameProfile(UUID.randomUUID(), "opener")) {
+		ServerPlayer player = new ServerPlayer(helper.getLevel().getServer(), helper.getLevel(),
+			new GameProfile(UUID.randomUUID(), "opener"), net.minecraft.server.level.ClientInformation.createDefault()) {
 			@Override
 			public java.util.OptionalInt openMenu(@org.jetbrains.annotations.Nullable MenuProvider provider) {
 				opened[0] = provider;

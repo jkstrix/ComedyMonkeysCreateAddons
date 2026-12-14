@@ -19,7 +19,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.InventoryMenu;
 
-/** Wrench screen of the Auto Harvester: planter on the left, harvest in the middle, growth gauge on the right. */
+/** Screen of the Auto Harvester: planter on the left, harvest in the middle, growth gauge on the right. */
 public class AutoHarvesterScreen extends AbstractContainerScreen<AutoHarvesterMenu> {
 	private static final ResourceLocation TEXTURE = ComedyMonkeysCreateAddons.asResource("textures/gui/auto_harvester.png");
 	private static final ResourceLocation SPROUT = ComedyMonkeysCreateAddons.asResource("block/auto_harvester_crop");

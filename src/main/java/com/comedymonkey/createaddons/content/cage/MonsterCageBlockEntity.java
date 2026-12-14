@@ -98,6 +98,7 @@ import net.neoforged.neoforge.items.IItemHandlerModifiable;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.scores.PlayerTeam;
 
 /**
  * A Monster Cage (design/specs/monster-cage-and-fish-tank.md, Part 1). It keeps one jarred monster and a horde of the
@@ -456,14 +457,24 @@ public class MonsterCageBlockEntity extends KineticBlockEntity implements Cleara
 		return ownerName;
 	}
 
-	/** Its owner, their team, or an operator in creative; anyone at all for the other cages. */
+	/**
+	 * Its owner, their team, or an operator in creative; anyone at all for the other cages. The owner needn't be
+	 * online or nearby: with them out of reach their team is looked up by name on the scoreboard, which the client has
+	 * too, so both sides agree.
+	 */
 	public boolean mayManage(Player player) {
 		if (!isNetherite() || owner == null || owner.equals(player.getUUID()))
 			return true;
 		if (player.isCreative() && player.hasPermissions(2))
 			return true;
-		Player ownerPlayer = level == null ? null : level.getPlayerByUUID(owner);
-		return ownerPlayer != null && player.isAlliedTo(ownerPlayer);
+		if (level == null)
+			return false;
+		Player ownerPlayer = level.getServer() != null ? level.getServer().getPlayerList().getPlayer(owner)
+			: level.getPlayerByUUID(owner);
+		if (ownerPlayer != null)
+			return player.isAlliedTo(ownerPlayer);
+		PlayerTeam ownerTeam = ownerName.isEmpty() ? null : level.getScoreboard().getPlayersTeam(ownerName);
+		return ownerTeam != null && ownerTeam == player.getTeam();
 	}
 
 	/** Nobody can break or empty a Netherite cage while its field is down with a Wither in it (D41). */
@@ -1276,7 +1287,7 @@ public class MonsterCageBlockEntity extends KineticBlockEntity implements Cleara
 		return viewDistanceSqr;
 	}
 
-	// ---------------------------------------------------------------- the wrench screen and readouts
+	// ---------------------------------------------------------------- the screen and readouts
 
 	@Override
 	public Component getDisplayName() {

@@ -49,14 +49,13 @@ public final class CraftingBarrelUpgrades {
 
 	/**
 	 * Changes the tier, keeping storage and grid (the block entity resizes its storage; callers check it fits). Screens
-	 * close first when the slot count changes: a screen opened earlier would keep the old slots.
+	 * close first: one opened earlier would keep the old slots, stack size and tier.
 	 */
 	static void setTier(Level level, BlockPos pos, CraftingBarrelTier tier) {
 		BlockState state = level.getBlockState(pos);
 		if (!(state.getBlock() instanceof CraftingBarrelBlock) || state.getValue(CraftingBarrelBlock.TIER) == tier)
 			return;
-		if (tier.slots() != state.getValue(CraftingBarrelBlock.TIER).slots()
-			&& level.getBlockEntity(pos) instanceof CraftingBarrelBlockEntity barrel)
+		if (level.getBlockEntity(pos) instanceof CraftingBarrelBlockEntity barrel)
 			UpgradedStorage.closeScreens(level, barrel);
 		level.setBlock(pos, state.setValue(CraftingBarrelBlock.TIER, tier), 3);
 	}

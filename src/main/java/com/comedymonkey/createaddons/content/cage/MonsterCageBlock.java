@@ -119,6 +119,11 @@ public final class MonsterCageBlock extends KineticBlock implements IBE<MonsterC
 		if (!player.getMainHandItem().isEmpty() || player instanceof FakePlayer
 			|| !(level.getBlockEntity(pos) instanceof MonsterCageBlockEntity be))
 			return InteractionResult.PASS;
+		// Something in the off hand that the block takes (a jar, food, a seed...) is used on it, as it was before an empty
+		// main hand opened the screen: the off hand only gets its own turn if this one passes
+		ItemInteractionResult offhand = useItemOn(player.getOffhandItem(), state, level, pos, player, InteractionHand.OFF_HAND, hit);
+		if (offhand.consumesAction())
+			return offhand.result();
 		if (player instanceof ServerPlayer serverPlayer) {
 			if (!be.mayManage(serverPlayer))
 				serverPlayer.displayClientMessage(Component.translatable("comedymonkeysaddons.gui.monster_cage.not_owner", be.getOwnerName()), true);
